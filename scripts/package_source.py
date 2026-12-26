@@ -192,7 +192,7 @@ def project():
     # Both playable packages read this file from the import directory.
     # Preserve the same input even before the user reimports their CD.
     files["analysis/Creator-License.txt"] = files["Licenses/Creator-License.txt"]
-    for name in (LAUNCHER, ".gitignore", "index.html", "main.js", "package.json",
+    for name in (LAUNCHER, ".gitignore", "public/og-image.png", "index.html", "main.js", "package.json",
                  "package-lock.json", "requirements.txt", "vite.config.js"):
         files[name] = read(ROOT / name)
     # Keep the original assembly and pseudocode available as plain files.

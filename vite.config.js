@@ -21,6 +21,7 @@ export default defineConfig({
     name:'creator-game-files',
     apply:'build',
     async writeBundle({dir}){
+      await cp('public/og-image.png',join(dir,'og-image.png'))
       // Only publish the browser resources produced by the importer.
       // A Finder metadata file may also exist in the public directory.
       await cp('public/art',join(dir,'art'),{
