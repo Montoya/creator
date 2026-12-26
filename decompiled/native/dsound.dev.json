@@ -1,0 +1,1723 @@
+{
+ "module": "dsound.dev",
+ "description": "DirectSound driver",
+ "source": "3d control/dsound.dev",
+ "sha256": "31163cfdc996f631f7b77318d19fdadbc5eb9b2f42aa380c19b5432f8c47564c",
+ "entries": 118,
+ "decompiled": 116,
+ "missing": [],
+ "thunks": 2,
+ "noBody": [],
+ "origins": {
+  "analyzer": 79,
+  "code operand": 22,
+  "inferred": 17
+ },
+ "globals": {},
+ "functions": {
+  "10001000": {
+   "origin": "analyzer",
+   "name": "FUN_10001000",
+   "bytes": 150,
+   "calls": [
+    "@FreeLibrary",
+    "@GetProcAddress",
+    "@LoadLibraryA"
+   ],
+   "thunk": false,
+   "asmLine": 1,
+   "asmLast": 43,
+   "line": 9,
+   "last": 29
+  },
+  "100010a0": {
+   "origin": "analyzer",
+   "name": "FUN_100010a0",
+   "bytes": 47,
+   "calls": [
+    "@FreeLibrary"
+   ],
+   "thunk": false,
+   "asmLine": 45,
+   "asmLast": 53,
+   "line": 32,
+   "last": 42
+  },
+  "100010d0": {
+   "name": "FUN_100010d0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005b87"
+   ],
+   "label": "sub_100010d0",
+   "bytes": 5,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 55,
+   "asmLast": 56,
+   "line": 45,
+   "last": 49
+  },
+  "100010e0": {
+   "origin": "analyzer",
+   "name": "FUN_100010e0",
+   "bytes": 126,
+   "calls": [
+    "10001000",
+    "100018c0"
+   ],
+   "thunk": false,
+   "asmLine": 58,
+   "asmLast": 84,
+   "line": 52,
+   "last": 94,
+   "warnings": 1
+  },
+  "10001160": {
+   "origin": "analyzer",
+   "name": "FUN_10001160",
+   "bytes": 17,
+   "calls": [
+    "10001a10"
+   ],
+   "thunk": false,
+   "asmLine": 86,
+   "asmLast": 90,
+   "line": 97,
+   "last": 103
+  },
+  "10001180": {
+   "name": "DispatchNote",
+   "origin": "inferred",
+   "bytes": 239,
+   "calls": [
+    "10001270",
+    "10001950",
+    "10001be0",
+    "10001c50",
+    "10001ec0"
+   ],
+   "thunk": false,
+   "asmLine": 92,
+   "asmLast": 168,
+   "line": 106,
+   "last": 137,
+   "warnings": 1
+  },
+  "10001270": {
+   "name": "DecodeNotePacket",
+   "origin": "inferred",
+   "bytes": 354,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 170,
+   "asmLast": 270,
+   "line": 140,
+   "last": 210
+  },
+  "10001430": {
+   "name": "DispatchSoundCommand",
+   "origin": "inferred",
+   "bytes": 39,
+   "calls": [
+    "10002600"
+   ],
+   "thunk": false,
+   "asmLine": 272,
+   "asmLast": 286,
+   "line": 213,
+   "last": 228,
+   "warnings": 1
+  },
+  "10001460": {
+   "origin": "analyzer",
+   "name": "FUN_10001460",
+   "bytes": 8,
+   "calls": [
+    "10001a10"
+   ],
+   "thunk": false,
+   "asmLine": 288,
+   "asmLast": 290,
+   "line": 231,
+   "last": 236
+  },
+  "10001470": {
+   "origin": "analyzer",
+   "name": "FUN_10001470",
+   "bytes": 8,
+   "calls": [
+    "100029f0"
+   ],
+   "thunk": false,
+   "asmLine": 292,
+   "asmLast": 294,
+   "line": 239,
+   "last": 244
+  },
+  "10001480": {
+   "origin": "analyzer",
+   "name": "FUN_10001480",
+   "bytes": 14,
+   "calls": [
+    "10002ac0"
+   ],
+   "thunk": false,
+   "asmLine": 296,
+   "asmLast": 300,
+   "line": 247,
+   "last": 252
+  },
+  "10001490": {
+   "origin": "analyzer",
+   "name": "FUN_10001490",
+   "bytes": 20,
+   "calls": [
+    "10002b20"
+   ],
+   "thunk": false,
+   "asmLine": 302,
+   "asmLast": 309,
+   "line": 255,
+   "last": 260
+  },
+  "100014b0": {
+   "origin": "analyzer",
+   "name": "FUN_100014b0",
+   "bytes": 22,
+   "calls": [
+    "10002ca0"
+   ],
+   "thunk": false,
+   "asmLine": 311,
+   "asmLast": 320,
+   "line": 263,
+   "last": 270
+  },
+  "100014d0": {
+   "origin": "analyzer",
+   "name": "FUN_100014d0",
+   "bytes": 20,
+   "calls": [
+    "10002a40"
+   ],
+   "thunk": false,
+   "asmLine": 322,
+   "asmLast": 329,
+   "line": 273,
+   "last": 278
+  },
+  "100014f0": {
+   "origin": "analyzer",
+   "name": "FUN_100014f0",
+   "bytes": 24,
+   "calls": [
+    "10002ce0"
+   ],
+   "thunk": false,
+   "asmLine": 331,
+   "asmLast": 340,
+   "line": 281,
+   "last": 286
+  },
+  "10001510": {
+   "origin": "analyzer",
+   "name": "FUN_10001510",
+   "bytes": 22,
+   "calls": [
+    "10002df0"
+   ],
+   "thunk": false,
+   "asmLine": 342,
+   "asmLast": 351,
+   "line": 289,
+   "last": 297
+  },
+  "10001530": {
+   "origin": "analyzer",
+   "name": "FUN_10001530",
+   "bytes": 16,
+   "calls": [
+    "10002e30"
+   ],
+   "thunk": false,
+   "asmLine": 353,
+   "asmLast": 358,
+   "line": 300,
+   "last": 305
+  },
+  "10001540": {
+   "origin": "analyzer",
+   "name": "_DllEntryPoint@12",
+   "bytes": 87,
+   "calls": [
+    "10005cb0"
+   ],
+   "thunk": false,
+   "asmLine": 360,
+   "asmLast": 399,
+   "line": 308,
+   "last": 330,
+   "warnings": 1
+  },
+  "100015a0": {
+   "origin": "analyzer",
+   "name": "APIEntryPoint",
+   "bytes": 87,
+   "calls": [
+    "10005b80",
+    "10005c90"
+   ],
+   "thunk": false,
+   "asmLine": 401,
+   "asmLast": 424,
+   "line": 333,
+   "last": 368,
+   "warnings": 1
+  },
+  "10001600": {
+   "origin": "analyzer",
+   "name": "FUN_10001600",
+   "bytes": 6,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 426,
+   "asmLast": 426,
+   "line": 371,
+   "last": 380,
+   "warnings": 3
+  },
+  "10001610": {
+   "name": "FUN_10001610",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10001933"
+   ],
+   "label": "sub_10001610",
+   "bytes": 135,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 428,
+   "asmLast": 471,
+   "line": 383,
+   "last": 417,
+   "warnings": 1
+  },
+  "100016a0": {
+   "name": "FUN_100016a0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10001ea3"
+   ],
+   "label": "sub_100016a0",
+   "bytes": 33,
+   "calls": [
+    "10001a10"
+   ],
+   "thunk": false,
+   "asmLine": 473,
+   "asmLast": 480,
+   "line": 420,
+   "last": 428
+  },
+  "100016d0": {
+   "origin": "analyzer",
+   "name": "FUN_100016d0",
+   "bytes": 36,
+   "calls": [
+    "10001700",
+    "10002fb0"
+   ],
+   "thunk": false,
+   "asmLine": 482,
+   "asmLast": 494,
+   "line": 431,
+   "last": 442
+  },
+  "10001700": {
+   "origin": "analyzer",
+   "name": "FUN_10001700",
+   "bytes": 356,
+   "calls": [
+    "@GetVersionExA"
+   ],
+   "thunk": false,
+   "asmLine": 496,
+   "asmLast": 595,
+   "line": 445,
+   "last": 497
+  },
+  "10001870": {
+   "origin": "analyzer",
+   "name": "FUN_10001870",
+   "bytes": 72,
+   "calls": [
+    "10002fb0"
+   ],
+   "thunk": false,
+   "asmLine": 597,
+   "asmLast": 617,
+   "line": 500,
+   "last": 514
+  },
+  "100018c0": {
+   "origin": "analyzer",
+   "name": "FUN_100018c0",
+   "bytes": 69,
+   "calls": [
+    "10001910",
+    "10001930"
+   ],
+   "thunk": false,
+   "asmLine": 619,
+   "asmLast": 639,
+   "line": 517,
+   "last": 538
+  },
+  "10001910": {
+   "origin": "analyzer",
+   "name": "FUN_10001910",
+   "bytes": 18,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 641,
+   "asmLast": 647,
+   "line": 541,
+   "last": 549
+  },
+  "10001930": {
+   "origin": "analyzer",
+   "name": "FUN_10001930",
+   "bytes": 24,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 649,
+   "asmLast": 653,
+   "line": 552,
+   "last": 558
+  },
+  "10001950": {
+   "origin": "analyzer",
+   "name": "FUN_10001950",
+   "bytes": 186,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 655,
+   "asmLast": 707,
+   "line": 561,
+   "last": 598
+  },
+  "10001a10": {
+   "origin": "analyzer",
+   "name": "FUN_10001a10",
+   "bytes": 188,
+   "calls": [
+    "10001870",
+    "10001ad0",
+    "10001b90",
+    "10001bc0",
+    "@KillTimer"
+   ],
+   "thunk": false,
+   "asmLine": 709,
+   "asmLast": 765,
+   "line": 601,
+   "last": 641
+  },
+  "10001ad0": {
+   "origin": "analyzer",
+   "name": "FUN_10001ad0",
+   "bytes": 60,
+   "calls": [
+    "10001b10",
+    "10001b70"
+   ],
+   "thunk": false,
+   "asmLine": 767,
+   "asmLast": 790,
+   "line": 644,
+   "last": 658
+  },
+  "10001b10": {
+   "origin": "analyzer",
+   "name": "FUN_10001b10",
+   "bytes": 38,
+   "calls": [
+    "10001b40"
+   ],
+   "thunk": false,
+   "asmLine": 792,
+   "asmLast": 808,
+   "line": 661,
+   "last": 673
+  },
+  "10001b40": {
+   "origin": "analyzer",
+   "name": "FUN_10001b40",
+   "bytes": 47,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 810,
+   "asmLast": 824,
+   "line": 676,
+   "last": 692
+  },
+  "10001b70": {
+   "origin": "analyzer",
+   "name": "FUN_10001b70",
+   "bytes": 30,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 826,
+   "asmLast": 835,
+   "line": 695,
+   "last": 706
+  },
+  "10001b90": {
+   "origin": "analyzer",
+   "name": "FUN_10001b90",
+   "bytes": 42,
+   "calls": [
+    "@LocalFree"
+   ],
+   "thunk": false,
+   "asmLine": 837,
+   "asmLast": 852,
+   "line": 709,
+   "last": 723
+  },
+  "10001bc0": {
+   "origin": "analyzer",
+   "name": "FUN_10001bc0",
+   "bytes": 27,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 854,
+   "asmLast": 864,
+   "line": 726,
+   "last": 737
+  },
+  "10001be0": {
+   "name": "FindMatchingVoice",
+   "origin": "inferred",
+   "bytes": 106,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 866,
+   "asmLast": 912,
+   "line": 740,
+   "last": 762
+  },
+  "10001c50": {
+   "name": "ReleaseVoice",
+   "origin": "inferred",
+   "bytes": 120,
+   "calls": [
+    "10001ad0",
+    "10001cd0",
+    "10001d20",
+    "10001e90"
+   ],
+   "thunk": false,
+   "asmLine": 914,
+   "asmLast": 956,
+   "line": 765,
+   "last": 792
+  },
+  "10001cd0": {
+   "name": "LookupVoice",
+   "origin": "inferred",
+   "bytes": 76,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 958,
+   "asmLast": 987,
+   "line": 795,
+   "last": 810
+  },
+  "10001d20": {
+   "name": "StartQueuedVoice",
+   "origin": "inferred",
+   "bytes": 82,
+   "calls": [
+    "10001d80"
+   ],
+   "thunk": false,
+   "asmLine": 989,
+   "asmLast": 1025,
+   "line": 813,
+   "last": 827
+  },
+  "10001d80": {
+   "origin": "analyzer",
+   "name": "FUN_10001d80",
+   "bytes": 172,
+   "calls": [
+    "10001e30"
+   ],
+   "thunk": false,
+   "asmLine": 1027,
+   "asmLast": 1097,
+   "line": 830,
+   "last": 880
+  },
+  "10001e30": {
+   "origin": "analyzer",
+   "name": "FUN_10001e30",
+   "bytes": 96,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1099,
+   "asmLast": 1144,
+   "line": 883,
+   "last": 904
+  },
+  "10001e90": {
+   "origin": "analyzer",
+   "name": "FUN_10001e90",
+   "bytes": 44,
+   "calls": [
+    "@SetTimer"
+   ],
+   "thunk": false,
+   "asmLine": 1146,
+   "asmLast": 1158,
+   "line": 907,
+   "last": 914
+  },
+  "10001ec0": {
+   "name": "PlayEffect",
+   "origin": "inferred",
+   "engine": "PlayEffect",
+   "bytes": 829,
+   "calls": [
+    "10001ad0",
+    "10001cd0",
+    "10001d20",
+    "10002200",
+    "100022e0",
+    "100023d0",
+    "10005e30",
+    "@KillTimer"
+   ],
+   "thunk": false,
+   "asmLine": 1160,
+   "asmLast": 1392,
+   "line": 917,
+   "last": 1048,
+   "warnings": 1
+  },
+  "10002200": {
+   "name": "EffectPitch",
+   "origin": "inferred",
+   "engine": "EffectPitch",
+   "bytes": 213,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1394,
+   "asmLast": 1471,
+   "line": 1051,
+   "last": 1084
+  },
+  "100022e0": {
+   "name": "AllocateVoice",
+   "origin": "inferred",
+   "bytes": 78,
+   "calls": [
+    "10002330"
+   ],
+   "thunk": false,
+   "asmLine": 1473,
+   "asmLast": 1498,
+   "line": 1087,
+   "last": 1110
+  },
+  "10002330": {
+   "origin": "analyzer",
+   "name": "FUN_10002330",
+   "bytes": 146,
+   "calls": [
+    "10001b40",
+    "@LocalAlloc"
+   ],
+   "thunk": false,
+   "asmLine": 1500,
+   "asmLast": 1561,
+   "line": 1113,
+   "last": 1156
+  },
+  "100023d0": {
+   "origin": "analyzer",
+   "name": "FUN_100023d0",
+   "bytes": 162,
+   "calls": [
+    "100016d0",
+    "10002480",
+    "10002530"
+   ],
+   "thunk": false,
+   "asmLine": 1563,
+   "asmLast": 1626,
+   "line": 1159,
+   "last": 1193
+  },
+  "10002480": {
+   "origin": "analyzer",
+   "name": "FUN_10002480",
+   "bytes": 165,
+   "calls": [
+    "10001e30"
+   ],
+   "thunk": false,
+   "asmLine": 1628,
+   "asmLast": 1697,
+   "line": 1196,
+   "last": 1246
+  },
+  "10002530": {
+   "origin": "analyzer",
+   "name": "FUN_10002530",
+   "bytes": 205,
+   "calls": [
+    "10002480"
+   ],
+   "thunk": false,
+   "asmLine": 1699,
+   "asmLast": 1760,
+   "line": 1249,
+   "last": 1288
+  },
+  "10002600": {
+   "name": "EditOrQueryVoice",
+   "origin": "inferred",
+   "bytes": 480,
+   "calls": [
+    "10001cd0",
+    "10001d20",
+    "100029b0",
+    "10005e30"
+   ],
+   "thunk": false,
+   "asmLine": 1762,
+   "asmLast": 1937,
+   "line": 1291,
+   "last": 1442,
+   "warnings": 1
+  },
+  "100026f0": {
+   "name": "MixChannels",
+   "origin": "inferred",
+   "engine": "MixChannels",
+   "bytes": 382,
+   "calls": [
+    "10005e30"
+   ],
+   "thunk": false,
+   "asmLine": 1939,
+   "asmLast": 2047,
+   "line": 1445,
+   "last": 1517,
+   "warnings": 1
+  },
+  "1000286e": {
+   "origin": "analyzer",
+   "name": "caseD_1",
+   "bytes": 58,
+   "calls": [
+    "10002200"
+   ],
+   "thunk": false,
+   "asmLine": 2049,
+   "asmLast": 2072,
+   "line": 1520,
+   "last": 1533
+  },
+  "100029b0": {
+   "name": "ReadBufferStatus",
+   "origin": "inferred",
+   "bytes": 56,
+   "calls": [
+    "10001d80"
+   ],
+   "thunk": false,
+   "asmLine": 2074,
+   "asmLast": 2099,
+   "line": 1536,
+   "last": 1548
+  },
+  "100029f0": {
+   "origin": "analyzer",
+   "name": "FUN_100029f0",
+   "bytes": 73,
+   "calls": [
+    "100029b0"
+   ],
+   "thunk": false,
+   "asmLine": 2101,
+   "asmLast": 2131,
+   "line": 1551,
+   "last": 1565
+  },
+  "10002a40": {
+   "origin": "analyzer",
+   "name": "FUN_10002a40",
+   "bytes": 121,
+   "calls": [
+    "10001cd0"
+   ],
+   "thunk": false,
+   "asmLine": 2133,
+   "asmLast": 2179,
+   "line": 1568,
+   "last": 1592
+  },
+  "10002ac0": {
+   "origin": "analyzer",
+   "name": "FUN_10002ac0",
+   "bytes": 89,
+   "calls": [
+    "10001cd0"
+   ],
+   "thunk": false,
+   "asmLine": 2181,
+   "asmLast": 2223,
+   "line": 1595,
+   "last": 1617
+  },
+  "10002b20": {
+   "origin": "analyzer",
+   "name": "FUN_10002b20",
+   "bytes": 136,
+   "calls": [
+    "10001ad0",
+    "100022e0",
+    "10002bb0",
+    "@KillTimer"
+   ],
+   "thunk": false,
+   "asmLine": 2225,
+   "asmLast": 2272,
+   "line": 1620,
+   "last": 1646
+  },
+  "10002bb0": {
+   "origin": "analyzer",
+   "name": "FUN_10002bb0",
+   "bytes": 140,
+   "calls": [
+    "100016d0"
+   ],
+   "thunk": false,
+   "asmLine": 2274,
+   "asmLast": 2318,
+   "line": 1649,
+   "last": 1678
+  },
+  "10002c40": {
+   "origin": "analyzer",
+   "name": "FUN_10002c40",
+   "bytes": 83,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 2320,
+   "asmLast": 2355,
+   "line": 1681,
+   "last": 1704
+  },
+  "10002ca0": {
+   "origin": "analyzer",
+   "name": "FUN_10002ca0",
+   "bytes": 50,
+   "calls": [
+    "10001cd0",
+    "10002c40"
+   ],
+   "thunk": false,
+   "asmLine": 2357,
+   "asmLast": 2374,
+   "line": 1707,
+   "last": 1718
+  },
+  "10002ce0": {
+   "origin": "analyzer",
+   "name": "FUN_10002ce0",
+   "bytes": 268,
+   "calls": [
+    "10001cd0",
+    "10001e30",
+    "10002c40"
+   ],
+   "thunk": false,
+   "asmLine": 2376,
+   "asmLast": 2479,
+   "line": 1721,
+   "last": 1780
+  },
+  "10002df0": {
+   "origin": "analyzer",
+   "name": "FUN_10002df0",
+   "bytes": 64,
+   "calls": [
+    "10001cd0"
+   ],
+   "thunk": false,
+   "asmLine": 2481,
+   "asmLast": 2509,
+   "line": 1783,
+   "last": 1802
+  },
+  "10002e30": {
+   "origin": "analyzer",
+   "name": "FUN_10002e30",
+   "bytes": 43,
+   "calls": [
+    "10001ad0",
+    "10001cd0",
+    "10001e90"
+   ],
+   "thunk": false,
+   "asmLine": 2511,
+   "asmLast": 2524,
+   "line": 1805,
+   "last": 1818
+  },
+  "10002e60": {
+   "name": "UpdateVoices",
+   "origin": "inferred",
+   "bytes": 221,
+   "calls": [
+    "10001c50",
+    "10001d20",
+    "100029b0",
+    "10002c40"
+   ],
+   "thunk": false,
+   "asmLine": 2526,
+   "asmLast": 2602,
+   "line": 1821,
+   "last": 1855
+  },
+  "10002f40": {
+   "name": "UpdatePlayAudio",
+   "origin": "inferred",
+   "codeOffsets": [
+    "10005c74"
+   ],
+   "bytes": 26,
+   "calls": [
+    "10001600",
+    "10002e60"
+   ],
+   "thunk": false,
+   "asmLine": 2604,
+   "asmLast": 2609,
+   "line": 1858,
+   "last": 1866
+  },
+  "10002f60": {
+   "name": "ServiceAudioTimer",
+   "origin": "inferred",
+   "codeOffsets": [
+    "10002fd7"
+   ],
+   "bytes": 66,
+   "calls": [
+    "10001a10",
+    "10002e60"
+   ],
+   "thunk": false,
+   "asmLine": 2611,
+   "asmLast": 2627,
+   "line": 1869,
+   "last": 1881
+  },
+  "10002fb0": {
+   "name": "SetAudioTimerEnabled",
+   "origin": "inferred",
+   "bytes": 160,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 2629,
+   "asmLast": 2660,
+   "line": 1884,
+   "last": 1907,
+   "warnings": 1
+  },
+  "10003050": {
+   "origin": "analyzer",
+   "name": "FUN_10003050",
+   "bytes": 392,
+   "calls": [
+    "@MessageBoxA",
+    "@SetLastError",
+    "@mciGetErrorStringA",
+    "@mciSendCommandA",
+    "@waveOutGetDevCapsA",
+    "@waveOutGetVolume",
+    "@waveOutOpen",
+    "@waveOutSetVolume"
+   ],
+   "thunk": false,
+   "asmLine": 2662,
+   "asmLast": 2772,
+   "line": 1910,
+   "last": 1967,
+   "warnings": 1
+  },
+  "100031e0": {
+   "origin": "analyzer",
+   "name": "FUN_100031e0",
+   "bytes": 144,
+   "calls": [
+    "10004ce0",
+    "@MessageBoxA",
+    "@waveOutClose",
+    "@waveOutSetVolume"
+   ],
+   "thunk": false,
+   "asmLine": 2774,
+   "asmLast": 2813,
+   "line": 1970,
+   "last": 1996
+  },
+  "10003270": {
+   "origin": "analyzer",
+   "name": "FUN_10003270",
+   "bytes": 139,
+   "calls": [
+    "@waveInOpen"
+   ],
+   "thunk": false,
+   "asmLine": 2815,
+   "asmLast": 2848,
+   "line": 1999,
+   "last": 2028
+  },
+  "10003300": {
+   "origin": "analyzer",
+   "name": "FUN_10003300",
+   "bytes": 165,
+   "calls": [
+    "@waveInClose",
+    "@waveInReset",
+    "@waveInStop",
+    "@waveInUnprepareHeader"
+   ],
+   "thunk": false,
+   "asmLine": 2850,
+   "asmLast": 2899,
+   "line": 2031,
+   "last": 2061
+  },
+  "100033b0": {
+   "origin": "analyzer",
+   "name": "FUN_100033b0",
+   "bytes": 641,
+   "calls": [
+    "@GlobalAlloc",
+    "@GlobalFree",
+    "@GlobalLock",
+    "@waveOutOpen"
+   ],
+   "thunk": false,
+   "asmLine": 2901,
+   "asmLast": 3055,
+   "line": 2064,
+   "last": 2181,
+   "warnings": 1
+  },
+  "10003640": {
+   "origin": "analyzer",
+   "name": "FUN_10003640",
+   "bytes": 172,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 3057,
+   "asmLast": 3092,
+   "line": 2184,
+   "last": 2207,
+   "warnings": 1
+  },
+  "100036f0": {
+   "origin": "analyzer",
+   "name": "FUN_100036f0",
+   "bytes": 192,
+   "calls": [
+    "100031e0",
+    "10003300",
+    "@GlobalFree",
+    "@GlobalUnlock"
+   ],
+   "thunk": false,
+   "asmLine": 3094,
+   "asmLast": 3147,
+   "line": 2210,
+   "last": 2242
+  },
+  "100037b0": {
+   "origin": "analyzer",
+   "name": "FUN_100037b0",
+   "bytes": 137,
+   "calls": [
+    "100037b0"
+   ],
+   "thunk": false,
+   "asmLine": 3149,
+   "asmLast": 3196,
+   "line": 2245,
+   "last": 2275
+  },
+  "10003840": {
+   "origin": "analyzer",
+   "name": "FUN_10003840",
+   "bytes": 1084,
+   "calls": [
+    "10003050",
+    "100037b0",
+    "10003ce0"
+   ],
+   "thunk": false,
+   "asmLine": 3198,
+   "asmLast": 3533,
+   "line": 2278,
+   "last": 2456
+  },
+  "10003ce0": {
+   "name": "FUN_10003ce0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "1000366e"
+   ],
+   "label": "sub_10003ce0",
+   "bytes": 205,
+   "calls": [
+    "100031e0",
+    "10003db0",
+    "100047f0",
+    "10004900",
+    "10004aa0"
+   ],
+   "thunk": false,
+   "asmLine": 3535,
+   "asmLast": 3586,
+   "line": 2459,
+   "last": 2498
+  },
+  "10003db0": {
+   "origin": "analyzer",
+   "name": "FUN_10003db0",
+   "bytes": 2611,
+   "calls": [
+    "@waveOutUnprepareHeader"
+   ],
+   "thunk": false,
+   "asmLine": 3588,
+   "asmLast": 4283,
+   "line": 2501,
+   "last": 2911
+  },
+  "100047f0": {
+   "origin": "analyzer",
+   "name": "FUN_100047f0",
+   "bytes": 272,
+   "calls": [
+    "@waveOutPrepareHeader",
+    "@waveOutUnprepareHeader",
+    "@waveOutWrite"
+   ],
+   "thunk": false,
+   "asmLine": 4285,
+   "asmLast": 4357,
+   "line": 2914,
+   "last": 2947
+  },
+  "10004900": {
+   "origin": "analyzer",
+   "name": "FUN_10004900",
+   "bytes": 415,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 4359,
+   "asmLast": 4494,
+   "line": 2950,
+   "last": 3048
+  },
+  "10004aa0": {
+   "origin": "analyzer",
+   "name": "FUN_10004aa0",
+   "bytes": 414,
+   "calls": [
+    "10003300",
+    "@waveInAddBuffer",
+    "@waveInPrepareHeader",
+    "@waveInUnprepareHeader"
+   ],
+   "thunk": false,
+   "asmLine": 4496,
+   "asmLast": 4603,
+   "line": 3051,
+   "last": 3104
+  },
+  "10004c40": {
+   "name": "FUN_10004c40",
+   "origin": "code operand",
+   "codeOffsets": [
+    "1000307d",
+    "1000343e",
+    "100034b2"
+   ],
+   "label": "sub_10004c40",
+   "bytes": 77,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 4605,
+   "asmLast": 4626,
+   "line": 3107,
+   "last": 3119
+  },
+  "10004c90": {
+   "name": "FUN_10004c90",
+   "origin": "code operand",
+   "codeOffsets": [
+    "1000328c"
+   ],
+   "label": "sub_10004c90",
+   "bytes": 77,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 4628,
+   "asmLast": 4649,
+   "line": 3122,
+   "last": 3134
+  },
+  "10004ce0": {
+   "origin": "analyzer",
+   "name": "FUN_10004ce0",
+   "bytes": 196,
+   "calls": [
+    "10003300",
+    "@waveOutReset",
+    "@waveOutUnprepareHeader"
+   ],
+   "thunk": false,
+   "asmLine": 4651,
+   "asmLast": 4716,
+   "line": 3137,
+   "last": 3182
+  },
+  "10004db0": {
+   "origin": "analyzer",
+   "name": "FUN_10004db0",
+   "bytes": 200,
+   "calls": [
+    "100031e0",
+    "10003270",
+    "10003ce0",
+    "@waveInStart"
+   ],
+   "thunk": false,
+   "asmLine": 4718,
+   "asmLast": 4774,
+   "line": 3185,
+   "last": 3220
+  },
+  "10004e80": {
+   "origin": "analyzer",
+   "name": "FUN_10004e80",
+   "bytes": 874,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 4776,
+   "asmLast": 5043,
+   "line": 3223,
+   "last": 3355,
+   "warnings": 1
+  },
+  "100051f0": {
+   "origin": "analyzer",
+   "name": "FUN_100051f0",
+   "bytes": 397,
+   "calls": [
+    "@malloc"
+   ],
+   "thunk": false,
+   "asmLine": 5045,
+   "asmLast": 5151,
+   "line": 3358,
+   "last": 3425
+  },
+  "10005380": {
+   "origin": "analyzer",
+   "name": "FUN_10005380",
+   "bytes": 88,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 5153,
+   "asmLast": 5181,
+   "line": 3428,
+   "last": 3450
+  },
+  "100053e0": {
+   "origin": "analyzer",
+   "name": "FUN_100053e0",
+   "bytes": 96,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 5183,
+   "asmLast": 5218,
+   "line": 3453,
+   "last": 3472
+  },
+  "10005440": {
+   "origin": "analyzer",
+   "name": "FUN_10005440",
+   "bytes": 82,
+   "calls": [
+    "10003050"
+   ],
+   "thunk": false,
+   "asmLine": 5220,
+   "asmLast": 5244,
+   "line": 3475,
+   "last": 3490
+  },
+  "100054a0": {
+   "origin": "analyzer",
+   "name": "FUN_100054a0",
+   "bytes": 30,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 5246,
+   "asmLast": 5259,
+   "line": 3493,
+   "last": 3504
+  },
+  "100054c0": {
+   "origin": "analyzer",
+   "name": "FUN_100054c0",
+   "bytes": 341,
+   "calls": [
+    "100054a0"
+   ],
+   "thunk": false,
+   "asmLine": 5261,
+   "asmLast": 5380,
+   "line": 3507,
+   "last": 3605
+  },
+  "10005620": {
+   "origin": "analyzer",
+   "name": "FUN_10005620",
+   "bytes": 63,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 5382,
+   "asmLast": 5400,
+   "line": 3608,
+   "last": 3620
+  },
+  "10005660": {
+   "origin": "analyzer",
+   "name": "FUN_10005660",
+   "bytes": 95,
+   "calls": [
+    "@free"
+   ],
+   "thunk": false,
+   "asmLine": 5402,
+   "asmLast": 5426,
+   "line": 3623,
+   "last": 3637
+  },
+  "100056c0": {
+   "name": "FUN_100056c0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005b98"
+   ],
+   "label": "sub_100056c0",
+   "bytes": 78,
+   "calls": [
+    "10001000",
+    "100010e0",
+    "100033b0"
+   ],
+   "thunk": false,
+   "asmLine": 5428,
+   "asmLast": 5448,
+   "line": 3640,
+   "last": 3656
+  },
+  "10005710": {
+   "name": "FUN_10005710",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005ba2"
+   ],
+   "label": "sub_10005710",
+   "bytes": 81,
+   "calls": [
+    "10001000",
+    "10001160",
+    "10003640"
+   ],
+   "thunk": false,
+   "asmLine": 5450,
+   "asmLast": 5468,
+   "line": 3659,
+   "last": 3675
+  },
+  "10005770": {
+   "name": "FUN_10005770",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bac"
+   ],
+   "label": "sub_10005770",
+   "bytes": 82,
+   "calls": [
+    "10001000",
+    "10001460",
+    "100036f0"
+   ],
+   "thunk": false,
+   "asmLine": 5470,
+   "asmLast": 5492,
+   "line": 3678,
+   "last": 3694
+  },
+  "100057d0": {
+   "name": "FUN_100057d0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bb6"
+   ],
+   "label": "sub_100057d0",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "10001180",
+    "10003840"
+   ],
+   "thunk": false,
+   "asmLine": 5494,
+   "asmLast": 5510,
+   "line": 3697,
+   "last": 3713
+  },
+  "10005820": {
+   "name": "FUN_10005820",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bc0"
+   ],
+   "label": "sub_10005820",
+   "bytes": 39,
+   "calls": [
+    "10004db0"
+   ],
+   "thunk": false,
+   "asmLine": 5512,
+   "asmLast": 5520,
+   "line": 3716,
+   "last": 3724
+  },
+  "10005850": {
+   "name": "FUN_10005850",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bca"
+   ],
+   "label": "sub_10005850",
+   "bytes": 76,
+   "calls": [
+    "10001000",
+    "10001430",
+    "10004e80"
+   ],
+   "thunk": false,
+   "asmLine": 5522,
+   "asmLast": 5540,
+   "line": 3727,
+   "last": 3744
+  },
+  "100058a0": {
+   "name": "FUN_100058a0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bd4"
+   ],
+   "label": "sub_100058a0",
+   "bytes": 92,
+   "calls": [
+    "10001000",
+    "10001460",
+    "10004ce0"
+   ],
+   "thunk": false,
+   "asmLine": 5542,
+   "asmLast": 5565,
+   "line": 3747,
+   "last": 3764
+  },
+  "10005900": {
+   "name": "FUN_10005900",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bde"
+   ],
+   "label": "sub_10005900",
+   "bytes": 72,
+   "calls": [
+    "10001000",
+    "10001470",
+    "10003ce0"
+   ],
+   "thunk": false,
+   "asmLine": 5567,
+   "asmLast": 5584,
+   "line": 3767,
+   "last": 3785
+  },
+  "10005950": {
+   "name": "FUN_10005950",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005be8"
+   ],
+   "label": "sub_10005950",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "100014d0",
+    "10005380"
+   ],
+   "thunk": false,
+   "asmLine": 5586,
+   "asmLast": 5602,
+   "line": 3788,
+   "last": 3804
+  },
+  "100059a0": {
+   "name": "FUN_100059a0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bf2"
+   ],
+   "label": "sub_100059a0",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "10001480",
+    "100053e0"
+   ],
+   "thunk": false,
+   "asmLine": 5604,
+   "asmLast": 5620,
+   "line": 3807,
+   "last": 3823
+  },
+  "100059f0": {
+   "name": "FUN_100059f0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005bfc"
+   ],
+   "label": "sub_100059f0",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "10001490",
+    "100051f0"
+   ],
+   "thunk": false,
+   "asmLine": 5622,
+   "asmLast": 5638,
+   "line": 3826,
+   "last": 3842
+  },
+  "10005a40": {
+   "name": "FUN_10005a40",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005c06"
+   ],
+   "label": "sub_10005a40",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "100014b0",
+    "10005440"
+   ],
+   "thunk": false,
+   "asmLine": 5640,
+   "asmLast": 5656,
+   "line": 3845,
+   "last": 3861
+  },
+  "10005a90": {
+   "name": "FUN_10005a90",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005c10"
+   ],
+   "label": "sub_10005a90",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "100014f0",
+    "100054c0"
+   ],
+   "thunk": false,
+   "asmLine": 5658,
+   "asmLast": 5674,
+   "line": 3864,
+   "last": 3880
+  },
+  "10005ae0": {
+   "name": "FUN_10005ae0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005c1a"
+   ],
+   "label": "sub_10005ae0",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "10001510",
+    "10005620"
+   ],
+   "thunk": false,
+   "asmLine": 5676,
+   "asmLast": 5692,
+   "line": 3883,
+   "last": 3899
+  },
+  "10005b30": {
+   "name": "FUN_10005b30",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005c24"
+   ],
+   "label": "sub_10005b30",
+   "bytes": 77,
+   "calls": [
+    "10001000",
+    "10001530",
+    "10005660"
+   ],
+   "thunk": false,
+   "asmLine": 5694,
+   "asmLast": 5710,
+   "line": 3902,
+   "last": 3918
+  },
+  "10005b80": {
+   "origin": "analyzer",
+   "name": "FUN_10005b80",
+   "bytes": 258,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 5712,
+   "asmLast": 5749,
+   "line": 3921,
+   "last": 3963,
+   "warnings": 1
+  },
+  "10005c90": {
+   "origin": "analyzer",
+   "name": "FUN_10005c90",
+   "bytes": 9,
+   "calls": [
+    "100010a0"
+   ],
+   "thunk": false,
+   "asmLine": 5751,
+   "asmLast": 5753,
+   "line": 3966,
+   "last": 3971
+  },
+  "10005ca0": {
+   "name": "FUN_10005ca0",
+   "origin": "code operand",
+   "codeOffsets": [
+    "10005c2e"
+   ],
+   "label": "sub_10005ca0",
+   "bytes": 12,
+   "calls": [
+    "10001000"
+   ],
+   "thunk": false,
+   "asmLine": 5755,
+   "asmLast": 5759,
+   "line": 3974,
+   "last": 3981
+  },
+  "10005cb0": {
+   "origin": "analyzer",
+   "name": "FUN_10005cb0",
+   "bytes": 205,
+   "calls": [
+    "10005e36",
+    "@free",
+    "@malloc"
+   ],
+   "thunk": false,
+   "asmLine": 5761,
+   "asmLast": 5820,
+   "line": 3984,
+   "last": 4026,
+   "warnings": 1
+  },
+  "10005d80": {
+   "origin": "analyzer",
+   "name": "entry",
+   "bytes": 173,
+   "calls": [
+    "10005cb0",
+    "10005e40"
+   ],
+   "thunk": false,
+   "asmLine": 5822,
+   "asmLast": 5905,
+   "line": 4029,
+   "last": 4064
+  },
+  "10005e30": {
+   "origin": "analyzer",
+   "name": "ftol",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 5907,
+   "asmLast": 5907,
+   "line": 4067,
+   "last": 4067
+  },
+  "10005e36": {
+   "origin": "analyzer",
+   "name": "initterm",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 5909,
+   "asmLast": 5909,
+   "line": 4070,
+   "last": 4070
+  },
+  "10005e40": {
+   "origin": "analyzer",
+   "name": "FUN_10005e40",
+   "bytes": 35,
+   "calls": [
+    "@DisableThreadLibraryCalls"
+   ],
+   "thunk": false,
+   "asmLine": 5911,
+   "asmLast": 5920,
+   "line": 4073,
+   "last": 4080
+  }
+ }
+}

@@ -1,0 +1,101 @@
+// SCL Place Vehicle
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  TERRAIN = 0
+   2  HOFFSET = 0
+   3  nX = 0
+   4  nZ = 0
+   5  nSpotHt = [0, 0]
+   6  VEHROT = 0.0
+   7  fTheta = 0.0
+   8  nSign = 0
+   9  DIRCTION = 0
+
+       // /*
+       // *  PROCEDURE TO POSITION A COUPLED VEHICLE SECTION ON TERRAIN
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Object number of vehicle
+       // *                          TERRAIN ... Object number of terrain tile
+       // *                          HOFFSET ... Offset in Z of coupling joint
+       // *                          VEHROT .... Initial vehicle rotation
+       // *                          DIRCTION .. Direction of vehicle motion
+       // *
+       // *  VARIABLES CALCULATED  : None
+       // *
+       // */
+00074  if first()
+00078      kill(me)
+00079  else
+00089      xrot(OBJECT) = 0
+           // /*-----------------------------------------------*
+           // *  Determine Direction of Vehicle X/Z Rotation  *
+           // *-----------------------------------------------*/
+00104      nSign = (1 - (2 * (VEHROT % 2)))
+00111      if (DIRCTION == 1)
+00124          nSign = (nSign * -1)
+           // /*----------------------------------------------*
+           // *  Calculate Spot Height Below Back of Object  *
+           // *----------------------------------------------*/
+00125      end block
+00132      if (DIRCTION == 0)
+00202          apos(((((VEHROT + 1) % 2) * (xsize(OBJECT) / 2)) + ((VEHROT % 2) * HOFFSET)), 0, ((((VEHROT + 1) % 2) * HOFFSET) + ((VEHROT % 2) * (zsize(OBJECT) / 2))), OBJECT, nX, null(), nZ)
+00204      else
+00288          apos(((((VEHROT + 1) % 2) * (xsize(OBJECT) / 2)) + ((VEHROT % 2) * (xsize(OBJECT) - HOFFSET))), 0, ((((VEHROT + 1) % 2) * (zsize(OBJECT) - HOFFSET)) + ((VEHROT % 2) * (xsize(OBJECT) / 2))), OBJECT, nX, null(), nZ)
+00290      end block
+00302      #983_SCL_Spot_Height.var[0] = TERRAIN
+00315      #983_SCL_Spot_Height.var[1] = nX
+00328      #983_SCL_Spot_Height.var[2] = nZ
+00332      call(#983_SCL_Spot_Height)
+00347      nSpotHt[0] = #983_SCL_Spot_Height.var[3]
+           // /*-----------------------------------------------*
+           // *  Calculate Spot Height Below Front of Object  *
+           // *-----------------------------------------------*/
+00354      if (DIRCTION == 0)
+00400          apos((xsize(OBJECT) / (1 + ((VEHROT + 1) % 2))), 0, (zsize(OBJECT) / (1 + (VEHROT % 2))), OBJECT, nX, null(), nZ)
+00402      else
+00448          apos((((VEHROT + 1) % 2) * (xsize(OBJECT) / 2)), 0, ((VEHROT % 2) * (zsize(OBJECT) / 2)), OBJECT, nX, null(), nZ)
+00450      end block
+00462      #983_SCL_Spot_Height.var[0] = TERRAIN
+00475      #983_SCL_Spot_Height.var[1] = nX
+00488      #983_SCL_Spot_Height.var[2] = nZ
+00492      call(#983_SCL_Spot_Height)
+00507      nSpotHt[1] = #983_SCL_Spot_Height.var[3]
+00514      if attr?(OBJECT, 31)
+00559          if !strcmp(OBJECT["VB DIALOGUE"], "Sloping Section")
+                   // /*--------------------------------------------------*
+                   // *  Object Slopes Up or Down - Adjust  Spot Height  *
+                   // *--------------------------------------------------*/
+00568              if (DIRCTION == 0)
+00603                  nSpotHt[1] -= OBJECT["SLOPE ADJUSTMENT"]
+00604              else
+00641                  nSpotHt[1] -= (OBJECT["SLOPE ADJUSTMENT"] / 2)
+00642              end block
+               // /*-------------------------------------------------*
+               // *  Place Centre of Rotation of Object on Terrain  *
+               // *-------------------------------------------------*/
+00643          end block
+00644      end block
+00657      ypos(OBJECT) = nSpotHt[0]
+00664      if (DIRCTION == 0)
+00762          ypos(OBJECT) += (((nSpotHt[1] - nSpotHt[0]) * ((((VEHROT + 1) % 2) * (zcent(OBJECT) - HOFFSET)) + ((VEHROT % 2) * (xcent(OBJECT) - HOFFSET)))) / ((((VEHROT + 1) % 2) * (zsize(OBJECT) - HOFFSET)) + ((VEHROT % 2) * (xsize(OBJECT) - HOFFSET))))
+00763      else
+00853          ypos(OBJECT) += (((nSpotHt[1] - nSpotHt[0]) * ((((VEHROT + 1) % 2) * zcent(OBJECT)) + ((VEHROT % 2) * xcent(OBJECT)))) / ((((VEHROT + 1) % 2) * (zsize(OBJECT) - HOFFSET)) + ((VEHROT % 2) * (xsize(OBJECT) - HOFFSET))))
+00854      end block
+00864      if (parent(OBJECT) <> #0_RootObject)
+00881          ypos(OBJECT) -= ypos(parent(OBJECT))
+00882      end block
+00940      fTheta = (((nSpotHt[1] - nSpotHt[0]) * 1.0) / ((((VEHROT + 1) % 2) * zsize(OBJECT)) + (((VEHROT % 2) * xsize(OBJECT)) - HOFFSET)))
+00949      if (fabs(fTheta) > 1)
+00967          fTheta = (fTheta / fabs(fTheta))
+00968      end block
+00995      xrot(OBJECT) = ((nSign * fasin(fTheta)) * ((VEHROT + 1) % 2))
+01020      zrot(OBJECT) = ((nSign * fasin(fTheta)) * (VEHROT % 2))
+01021  end block
+01022  end

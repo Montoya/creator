@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LEGO Creator</title>
+  <link rel="icon" type="image/png" href="./art/creator-icon.png">
+  <link rel="stylesheet" href="./src/game.css">
+ </head>
+ <body>
+  <main aria-label="LEGO Creator" hidden>
+   <div id="frame"></div>
+   <canvas id="world" width="475" height="354" aria-label="3D world"></canvas>
+   <div id="controls"></div>
+   <div id="tools"></div>
+   <div id="panel"></div>
+   <div id="overlay"></div>
+   <output aria-live="polite" hidden></output>
+  </main>
+  <div id="loading" role="status">Loading LEGO Creator…</div>
+  <dialog id="menu"></dialog>
+  <dialog id="confirmation" class="game-alert" aria-labelledby="reason" autofocus>
+   <img src="./art/ALERTBOX.png" alt="" width="250" height="200">
+   <p id="reason"></p>
+   <button type="button" aria-label="Cancel"><img src="./art/BUT_1024_NO.png" alt=""></button>
+   <button type="button" aria-label="OK"><img src="./art/BUT_1024_OK_OFF.png" alt=""></button>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+ </body>
+</html>

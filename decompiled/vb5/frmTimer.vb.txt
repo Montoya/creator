@@ -1,0 +1,16 @@
+' Creator.exe  /  frmTimer
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub tmr_elapsedtime_Timer()  ' @005d91a0
+  Read Opening.Iscompleted  ' @005d91fa
+  If Opening.Iscompleted = -1 Then  ' @005d921b
+    Call Module.sub_5AF7B0()  ' @005d921d
+    frmTimer.tmr_elapsedtime.Enabled = False  ' @005d923d
+  End If
+End Sub

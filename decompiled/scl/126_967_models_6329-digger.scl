@@ -1,0 +1,169 @@
+// models/6329-digger object 967
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = [0, 0]
+   4  v4 = [0, 0]
+   5  v5 = [0, 0]
+   6  v6 = 0
+   7  v7 = 928
+   8  v8 = 512
+   9  v9 = 0
+  10  v10 = [0, 0]
+  11  v11 = 0.0
+  12  v12 = 0.0
+  13  v13 = [0.0, 0.0]
+  14  v14 = 0.0
+  15  v15 = 0.0
+  16  v16 = [0.0, -90.0]
+  17  v17 = [0.0, 90.0]
+  18  v18 = 369.5
+  19  v19 = 62.87869644165039
+  20  v20 = 0
+  21  v21 = 0
+  22  v22 = 0
+
+00254  if (marker(1) == 1)
+00262      if (v2 <> 1)
+00272          v20 = #988
+00280          v21 = #973
+00294          v11 = yrot(child(v20))
+00301          if (v11 < 0)
+00311              v11 += 360
+00312          end block
+00329          v1 = ((v11 + 0.5) / 90)
+00345          ixpos(v21) = xpos(v21)
+00361          iypos(v21) = ypos(v21)
+00377          izpos(v21) = zpos(v21)
+00387          ixpos(me) = xpos(me)
+00397          iypos(me) = ypos(me)
+00407          izpos(me) = zpos(me)
+00417          ixsize(me) = xsize(me)
+00427          iysize(me) = ysize(me)
+00437          izsize(me) = zsize(me)
+00450          if ((v1 == 0) || (v1 == 3))
+00462              v14 = 1.0
+00474              v16[0] = -60.0
+00482              v17[0] = 0
+00483          else
+00495              v14 = -1.0
+00507              v16[0] = 0.0
+00519              v17[0] = 60.0
+00520          end block
+00529          v9 = ypos(me)
+00536          if (v9 > 0)
+00553              if ((ysize(me) + v9) > v7)
+00569                  v9 = (v7 - ysize(me))
+00570              end block
+00580              ypos(me) -= v9
+00584              repeat numchild(me)
+00599                  v22 = gsibling(child(me), (numchild(me) - inloop()))
+00612                  ypos(v22) += v9
+00613              next
+00625              ysize(me) += v9
+00626          end block
+00627      end block
+00635      if actchild(v20, 0)
+00643          v0 = mousey()
+00677          v12 = ((((v1 + 1) % 2) * xrot(v20)) + ((v1 % 2) * zrot(v20)))
+00711          v15 = ((((v1 + 1) % 2) * xrot(v21)) + ((v1 % 2) * zrot(v21)))
+00722          v13[0] = v12
+00723          do
+00726          while mouseb()
+00744              v11 = (v14 * (v0 - mousey()))
+00769              xrot(v20) = (((v1 + 1) % 2) * (v12 + v11))
+00792              zrot(v20) = ((v1 % 2) * (v12 + v11))
+00829              if (((((v1 + 1) % 2) * xrot(v20)) + ((v1 % 2) * zrot(v20))) > v17[0])
+00853                  xrot(v20) = (((v1 + 1) % 2) * v17[0])
+00873                  zrot(v20) = ((v1 % 2) * v17[0])
+00874              end block
+00911              if (((((v1 + 1) % 2) * xrot(v20)) + ((v1 % 2) * zrot(v20))) < v16[0])
+00935                  xrot(v20) = (((v1 + 1) % 2) * v16[0])
+00955                  zrot(v20) = ((v1 % 2) * v16[0])
+00956              end block
+00957              do
+00959              while 1
+00965                  switch v1
+00968                      case 0
+00988                      v3[0] = v3[1] = 0
+01010                      v4[0] = (ypos(v21) + ycent(v21))
+01056                      v4[1] = (ypos(v20) + (ycent(v20) - (v18 * fcos(((180 - v19) + xrot(v20))))))
+01078                      v5[0] = (zpos(v21) + zcent(v21))
+01107                      v5[1] = (72 + (v18 * fsin((v19 - xrot(v20)))))
+01108                      case 1
+01128                      v5[0] = v5[1] = 0
+01150                      v4[0] = (ypos(v21) + ycent(v21))
+01196                      v4[1] = (ypos(v20) + (ycent(v20) - (v18 * fcos(((180 - v19) - zrot(v20))))))
+01218                      v3[0] = (xpos(v21) + xcent(v21))
+01247                      v3[1] = (72 + (v18 * fsin((v19 + zrot(v20)))))
+01248                      case 2
+01268                      v3[0] = v3[1] = 0
+01290                      v4[0] = (ypos(v21) + ycent(v21))
+01336                      v4[1] = (ypos(v20) + (ycent(v20) - (v18 * fcos(((180 - v19) - xrot(v20))))))
+01358                      v5[0] = (zpos(v21) + zcent(v21))
+01392                      v5[1] = (zsize(me) - (72 + (v18 * fsin((v19 + xrot(v20))))))
+01393                      case 3
+01413                      v5[0] = v5[1] = 0
+01435                      v4[0] = (ypos(v21) + ycent(v21))
+01481                      v4[1] = (ypos(v20) + (ycent(v20) - (v18 * fcos(((180 - v19) + zrot(v20))))))
+01503                      v3[0] = (xpos(v21) + xcent(v21))
+01537                      v3[1] = (xsize(me) - (72 + (v18 * fsin((v19 - zrot(v20))))))
+01538                  end block
+01560                  xpos(v21) += (v3[1] - v3[0])
+01582                  ypos(v21) += (v4[1] - v4[0])
+01604                  zpos(v21) += (v5[1] - v5[0])
+01637                  xrot(v21) = (((v1 + 1) % 2) * (v15 + (xrot(v20) - v12)))
+01668                  zrot(v21) = ((v1 % 2) * (v15 + (zrot(v20) - v12)))
+01682                  v4[0] = ypos(v20)
+01696                  v4[1] = ypos(v21)
+01709                  ypos(v21) = -100000
+01722                  v10[0] = Intersct(v20)
+01737                  ypos(v21) = v4[1]
+01750                  ypos(v20) = -100000
+01763                  v10[1] = Intersct(v21)
+01778                  ypos(v20) = v4[0]
+01861                  if ((((v10[0] <> 0) && (v10[0] <> settype(v21, 0))) || ((v10[1] <> 0) && (v10[1] <> settype(v20, 0)))) && (((((v1 + 1) % 2) * xrot(v20)) + ((v1 % 2) * zrot(v20))) <> v13[0]))
+01885                      xrot(v20) = (((v1 + 1) % 2) * v13[0])
+01905                      zrot(v20) = ((v1 % 2) * v13[0])
+01906                  else
+01944                      v13[0] = ((((v1 + 1) % 2) * xrot(v20)) + ((v1 % 2) * zrot(v20)))
+01945                      exit
+01948                  end block
+01949              end while
+01952              waitf()
+01953          end while
+01956      end block
+01964      if actchild(v21, 0)
+01972          v0 = mousey()
+02006          v12 = ((((v1 + 1) % 2) * xrot(v21)) + ((v1 % 2) * zrot(v21)))
+02017          v13[1] = v12
+02018          do
+02021          while mouseb()
+02039              v11 = (v14 * (v0 - mousey()))
+02064              xrot(v21) = (((v1 + 1) % 2) * (v12 + v11))
+02087              zrot(v21) = ((v1 % 2) * (v12 + v11))
+02154              if (((((v1 + 1) % 2) * xrot(v21)) + ((v1 % 2) * zrot(v21))) > ((v17[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02208                  xrot(v21) = (((v1 + 1) % 2) * ((v17[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02258                  zrot(v21) = ((v1 % 2) * ((v17[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02259              end block
+02326              if (((((v1 + 1) % 2) * xrot(v21)) + ((v1 % 2) * zrot(v21))) < ((v16[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02380                  xrot(v21) = (((v1 + 1) % 2) * ((v16[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02430                  zrot(v21) = ((v1 % 2) * ((v16[1] + (((v1 + 1) % 2) * xrot(v20))) + ((v1 % 2) * zrot(v20))))
+02431              end block
+02445              v4[0] = ypos(v20)
+02458              ypos(v20) = -100000
+02471              v10[0] = Intersct(v21)
+02486              ypos(v20) = v4[0]
+02509              if ((v10[0] <> 0) && (v10[0] <> settype(v20, 0)))
+02533                  xrot(v21) = (((v1 + 1) % 2) * v13[1])
+02553                  zrot(v21) = ((v1 % 2) * v13[1])
+02554              else
+02592                  v13[1] = ((((v1 + 1) % 2) * xrot(v21)) + ((v1 % 2) * zrot(v21)))
+02593              end block
+02594              waitf()
+02595          end while
+02598      end block
+02599  end block
+02606  v2 = marker(1)
+02607  end

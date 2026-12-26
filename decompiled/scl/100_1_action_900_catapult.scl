@@ -1,0 +1,174 @@
+// Launcher
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  nX = [0, 0]
+   2  nY = [0, 0]
+   3  nZ = [0, 0]
+   4  nYInit = [0, 0, 0, 0]
+   5  EXTENTS = [336, 0]
+   6  nStep = 0
+   7  nStTime = 0
+   8  nSpeed = 0
+   9  fSpeed = 0.0
+  10  fForce = 0.0
+  11  fTime = 0.0
+  12  fXRot = 0.0
+  13  fYRot = 0.0
+  14  fZRot = 0.0
+  15  fMag = 0.0
+  16  PLATFORM = [0, 0]
+  17  oObj = 0
+  18  SPRING = 0
+  19  BRICK = 0
+  20  BRICKREP = 0
+  21  BRICKGRP = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL SPRINGY PLATFORM
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00216  if (marker(1) == 1)
+00224      if (nOldM1 <> 1)
+               // /*---------------------------------*
+               // * Define Platform Object Numbers  *
+               // *---------------------------------*/
+00236          PLATFORM[0] = #8
+00246          PLATFORM[1] = #7
+00254          SPRING = #10
+00262          BRICK = #2
+00270          BRICKGRP = #975
+00271      end block
+00277      if vis?(BRICK)
+00305          if ((actchild(PLATFORM[0], 0) || activate(PLATFORM[1], 0)) || activate(BRICK, 0))
+                   // /*--------------------------*
+                   // *  Get Mouse Co-ordinates  *
+                   // *--------------------------*/
+00318              oObj = PLATFORM[1]
+00339              Mouse3D(3, oObj, nX[0], nY[0], nZ[0])
+00355              nYInit[0] = ypos(PLATFORM[0])
+00371              nYInit[1] = ypos(PLATFORM[1])
+00385              nYInit[2] = ypos(SPRING)
+00400              nYInit[3] = ypos(BRICK)
+00401              do
+00404              while mouseb()
+00424                  if Mouse3D(1, null(), nX[0], nY[1], nZ[0])
+                           // /*-------------------------*
+                           // *  Drag Platform Up/Down  *
+                           // *-------------------------*/
+00455                      ypos(PLATFORM[0]) = (nYInit[0] + (nY[1] - nY[0]))
+00472                      if (ypos(PLATFORM[0]) > EXTENTS[0])
+00491                          ypos(PLATFORM[0]) = EXTENTS[0]
+00492                      end block
+00509                      if (ypos(PLATFORM[0]) < EXTENTS[1])
+00528                          ypos(PLATFORM[0]) = EXTENTS[1]
+00529                      end block
+00563                      ypos(PLATFORM[1]) = (nYInit[1] + (ypos(PLATFORM[0]) - nYInit[0]))
+                           // /*----------------------*
+                           // *  Set Brick Position  *
+                           // *----------------------*/
+00572                      if (BRICK == child(me))
+00607                          ypos(BRICK) = (nYInit[3] + (ypos(PLATFORM[0]) - nYInit[0]))
+                           // /*------------------------------*
+                           // *  Set Spring Position & Size  *
+                           // *------------------------------*/
+00608                      end block
+00640                      ypos(SPRING) = (nYInit[2] + (ypos(PLATFORM[0]) - nYInit[0]))
+00672                      ysize(SPRING) = (iysize(SPRING) + (iypos(SPRING) - ypos(SPRING)))
+00673                  end block
+00674                  waitf()
+00675              end while
+00694              if (ypos(PLATFORM[0]) <> nYInit[0])
+00718                  nSpeed = abs((ypos(PLATFORM[0]) - nYInit[0]))
+00724                  fSpeed = 0
+00731                  nStTime = vrtime()
+00732                  do
+00749                  while (ypos(PLATFORM[0]) <> nYInit[0])
+                           // /*---------------------------------------------*
+                           // *  Calculate Force on Platform Due to Spring  *
+                           // *---------------------------------------------*/
+00769                      fTime = ((vrtime() - nStTime) / 1000.0)
+00797                      fForce = (500 * ((nYInit[0] - ypos(PLATFORM[0])) + 100))
+00811                      fSpeed += (fForce * fTime)
+00826                      nStep = int((fSpeed * fTime))
+00848                      if (nStep > (nYInit[0] - ypos(PLATFORM[0])))
+00871                          nStep = (nYInit[0] - ypos(PLATFORM[0]))
+                           // /*-------------------------*
+                           // *  Move Platform Upwards  *
+                           // *-------------------------*/
+00872                      end block
+00887                      ypos(PLATFORM[0]) += nStep
+00902                      ypos(PLATFORM[1]) += nStep
+00915                      ypos(BRICK) += nStep
+00928                      ypos(SPRING) += nStep
+00941                      ysize(SPRING) -= nStep
+00942                      waitf()
+00943                  end while
+00946              end block
+00954              if (nSpeed > 50)
+00967                  sound(7, 64, -2000, 0)
+                       // /*------------------------*
+                       // *  Brick Launch Routine  *
+                       // *------------------------*/
+00978                  if (child(BRICKGRP) <> #0)
+00991                      BRICKREP = child(BRICKGRP)
+01001                      adopt(#0, BRICKREP)
+                           // /*---------------------------------------------*
+                           // *  Set Replacement Brick Position & Rotation  *
+                           // *---------------------------------------------*/
+01040                      apos(xcent(BRICK), ycent(BRICK), zcent(BRICK), BRICK, nX[0], nY[0], nZ[0])
+01055                      orient(BRICK, fXRot, fYRot, fZRot)
+01086                      xpos(BRICKREP) += (nX[0] - (xpos(BRICKREP) + xcent(BRICKREP)))
+01116                      ypos(BRICKREP) += (nY[0] - (ypos(BRICKREP) + ycent(BRICKREP)))
+01147                      zpos(BRICKREP) += (nZ[0] - (zpos(BRICKREP) + zcent(BRICKREP)))
+01159                      xrot(BRICKREP) = fXRot
+01171                      yrot(BRICKREP) = fYRot
+01183                      zrot(BRICKREP) = fZRot
+                           // /*--------------------------------------------------------------*
+                           // *  Calculate Relative Magnitudes of Brick Velocity Components  *
+                           // *--------------------------------------------------------------*/
+01225                      apos(xcent(BRICK), (ycent(BRICK) + 100), zcent(BRICK), BRICK, nX[1], nY[1], nZ[1])
+01278                      fMag = sqrt(((pow((nX[1] - nX[0]), 2) + pow((nY[1] - nY[0]), 2)) + pow((nZ[1] - nZ[0]), 2)))
+01312                      BRICKREP["X STEP"] = ((nX[1] - nX[0]) / fMag)
+01346                      BRICKREP["Y STEP"] = ((nY[1] - nY[0]) / fMag)
+01382                      BRICKREP["Z STEP"] = ((nZ[1] - nZ[0]) / fMag)
+                           // /*----------------------------*
+                           // *  Launch Replacement Brick  *
+                           // *----------------------------*/
+01401                      BRICKREP["LAUNCH"] = 1
+01428                      BRICKREP["SPEED"] = (nSpeed / 3.0)
+01451                      BRICKREP["CATAPULT"] = settype(me, 0)
+01456                      invis(BRICK)
+01457                  end block
+01458              end block
+01464              nSpeed = 0
+01465          end block
+01466      else
+               // /*--------------------------------*
+               // *  Check Whether to Reset Brick  *
+               // *--------------------------------*/
+01477          if (BRICKREP <> #0)
+01492              if (!vis?(BRICKREP) && dead?(BRICKREP))
+01499                  unkill(BRICKREP)
+01507                  BRICKREP = #0
+01512                  vis(BRICK)
+01513              end block
+01514          end block
+01515      end block
+01516  else
+01526      BRICK = #2
+01539      if ((nOldM1 == 1) || !vis?(BRICK))
+               // /*---------------*
+               // *  Reset Brick  *
+               // *---------------*/
+01549          BRICKREP = #0
+01554          vis(BRICK)
+01555      end block
+01556  end block
+01563  nOldM1 = marker(1)
+01564  end

@@ -1,0 +1,642 @@
+// Minifigure Fly
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nX = 0
+   1  nZ = 0
+   2  fTheta = 0.0
+   3  WHEEL = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   4  AIRCRAFT = 0
+   5  oTerrain = 0
+   6  ROTATOR = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   7  oTemp = 0
+   8  DIR = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   9  nActive = 0
+  10  nReset = 0
+  11  nControl = 0
+  12  CONTROL = 0
+  13  ILOOP = 0
+  14  JLOOP = 0
+  15  nTerrain = 0
+  16  nOldM1 = 0
+  17  AIRROT = 0
+  18  WHROT = 0
+  19  TURN = 0
+  20  SOUND = [0, 0, 0]
+  21  nGear = 0
+  22  nNumRot = 0
+  23  LENGTH = 0
+  24  WIDTH = 0
+  25  RADIUS = 0
+  26  nY = 0
+  27  nLength = 0
+  28  nL = 0
+  29  nLOld = 0
+  30  nDist = 0
+  31  nCentPos = [0, 0, 0]
+  32  nAirPos = [0, 0, 0]
+  33  nStPos = [0, 0, 0]
+  34  VRUNITS = 80
+  35  nStTime = 0
+  36  nXOld = 0
+  37  nYOld = 0
+  38  nZOld = 0
+  39  nSpotHt = [0, 0]
+  40  NUMWHEEL = 0
+  41  nStpDist = 0
+  42  nCrTime = 0
+  43  nHitObj = 0
+  44  nAxis = 0
+  45  nOldYPos = 0
+  46  nHandle = [0, 0]
+  47  nCents = 0
+  48  nIgnit = 0
+  49  DISTANCE = 0
+  50  PI = 3.14158296585083
+  51  ROTATION = 0.0
+  52  fTime = 0.0
+  53  fYRotOld = 0.0
+  54  fYRot = 0.0
+  55  fOldVel = 0.0
+  56  fTemp = 0.0
+  57  GRAVITY = 2000.0
+  58  CLIMB = 0.0020000000949949026
+  59  PITCH = 0.029999999329447746
+  60  MAXROLL = 60.0
+  61  THETA = 0.0
+  62  fPitch = 0.0
+
+       // /*
+       // *  ROUTINE TO CONTROL AIRCRAFT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00838  if (((marker(1) <> 1) && (nOldM1 == 1)) || (dflags(parent(me)) & 0x4000))
+           // /*-----------------------------*
+           // *  Reset Aircraft Parameters  *
+           // *-----------------------------*/
+00842      repeat 2
+00854          modvol(nHandle[(2 - inloop())], 0)
+00866          setloop(nHandle[(2 - inloop())], 0)
+00876          nHandle[(2 - inloop())] = -1
+00877      next
+00885      nActive = 0
+00896      if (dflags(parent(me)) & 0x4000)
+               // /*--------------------------------------------------------------------*
+               // *  Kill Exploding Minifigure (Remove UI Control Panel if Necessary)  *
+               // *--------------------------------------------------------------------*/
+00926          if (#1024_SCL_Viewpoint["ATTACHED"] == settype(child(gsibling(me, 1)), 0))
+00933              fireevnt(4, 6)
+00935          end block
+00954          dflags(parent(me)) = (dflags(parent(me)) & ~0x4000)
+00958          kill(parent(me))
+00959      end block
+00960  end block
+00972  if ((marker(1) == 1) && !dead?(parent(me)))
+00983      if (nOldM1 <> marker(1))
+               // /*-------------------------------*
+               // *  Find Aircraft Object Number  *
+               // *-------------------------------*/
+00997          AIRCRAFT = child(parent(parent(me)))
+01003          nControl = 1
+01009          ILOOP = 0
+01010          do
+01025          while (ILOOP < numsibs(child(parent(parent(me)))))
+01038              if (dflags(AIRCRAFT) & 0x40)
+                       // /*------------------------------------------------*
+                       // *  Chassis Found - Minifigure is not in Control  *
+                       // *------------------------------------------------*/
+01046                  nControl = 0
+01047                  exit
+01050              end block
+01061              AIRCRAFT = sibling(AIRCRAFT)
+01066              ILOOP++
+01067          end while
+01077          AIRCRAFT = parent(me)
+01078          do
+01089          while (parent(AIRCRAFT) <> #0_RootObject)
+01102              AIRCRAFT = parent(AIRCRAFT)
+01103          end while
+               // /*-----------------------------------------------------------*
+               // *  Check Whether Minifigure is In Control of Aircraft and   *
+               // *  if so that Aircraft Contains at Least One Other Brick    *
+               // *-----------------------------------------------------------*/
+01137          if (!((dflags(AIRCRAFT) & 0x8) && (dflags(parent(me)) & 0x80)) || (AIRCRAFT == parent(me)))
+01145              nControl = 0
+01146          else
+                   // /*----------------------------------*
+                   // *  Create List of Aircraft Wheels  *
+                   // *----------------------------------*/
+01158              #980_SCL_Find_Wheel_Sound_Bricks.var[0] = me
+01169              #980_SCL_Find_Wheel_Sound_Bricks.var[1] = 3
+01173              call(#980_SCL_Find_Wheel_Sound_Bricks)
+01186              NUMWHEEL = #980_SCL_Find_Wheel_Sound_Bricks.var[2]
+01193              if (NUMWHEEL > 0)
+01200                  repeat NUMWHEEL
+01227                      DIR[(NUMWHEEL - inloop())] = #980_SCL_Find_Wheel_Sound_Bricks.var[9][(NUMWHEEL - inloop())]
+01228                  next
+                   // /*----------------------------------*
+                   // *  Calculate Minifigure Direction  *
+                   // *----------------------------------*/
+01231              end block
+01258              fTemp = ((yrot(child(gsibling(child(parent(me)), 3))) + 360) % 360)
+01276              AIRROT = ((fTemp + 0.5) / 90)
+01284              SOUND[0] = -1
+01295              if (#980_SCL_Find_Wheel_Sound_Bricks.var[15] > 0)
+                       // /*-------------------------------------*
+                       // *  Copy First Sound Brick Properties  *
+                       // *-------------------------------------*/
+01312                  oTemp = #980_SCL_Find_Wheel_Sound_Bricks.var[14][0]
+01335                  SOUND[0] = oTemp["START"]
+01359                  SOUND[1] = oTemp["ENGINE"]
+01381                  SOUND[2] = oTemp["STOP"]
+01425                  parent(me)["ENGINE TYPE"] = oTemp["ENGINE TYPE"]
+01471                  parent(me)["IDLING PITCH"] = oTemp["IDLING PITCH"]
+01515                  parent(me)["PITCH RANGE"] = oTemp["PITCH RANGE"]
+                       // /*---------------------------------------*
+                       // *  Compile List of Propellors & Rotors  *
+                       // *---------------------------------------*/
+01521                  ILOOP = 0
+01527                  nNumRot = 0
+01528                  do
+01542                  while (ILOOP < #980_SCL_Find_Wheel_Sound_Bricks.var[15])
+01562                      oTemp = #980_SCL_Find_Wheel_Sound_Bricks.var[14][ILOOP]
+01597                      if (attr?(parent(oTemp), 31) && (oTemp["ENGINE TYPE"] <> 0))
+01635                          if !strcmp(parent(oTemp)["VB DIALOGUE"], "hinge")
+                                   // /*----------------------------------------------------*
+                                   // *  Get Object Number of Propellor/Rotor Hinge Group  *
+                                   // *----------------------------------------------------*/
+01653                              ROTATOR[nNumRot] = parent(oTemp)
+01675                              ROTATOR[nNumRot]["Mode"] = 0
+01680                              nNumRot++
+01681                          end block
+01682                      end block
+01687                      ILOOP++
+01688                  end while
+01691              end block
+01731              if ((#980_SCL_Find_Wheel_Sound_Bricks.var[8] == 1) && (((#980_SCL_Find_Wheel_Sound_Bricks.var[7] % 2) == (AIRROT % 2)) || (#980_SCL_Find_Wheel_Sound_Bricks.var[7] == -1)))
+                       // /*-----------------------------------------*
+                       // *  Check Wheel Alignment with Minifigure  *
+                       // *-----------------------------------------*/
+01755                  fTemp = ((yrot(WHEEL[0]) + 360) % 360)
+01773                  WHROT = ((fTemp + 0.5) / 90)
+01774              else
+01782                  nControl = 0
+01783              end block
+01784          end block
+01785      end block
+01792      if (nControl == 1)
+01803          if (nOldM1 <> marker(1))
+                   // /*-----------------------------------------*
+                   // *  Set Initial Automatic Path Parameters  *
+                   // *-----------------------------------------*/
+01836              LENGTH = (parent(me)["PATH LENGTH"] * VRUNITS)
+01866              WIDTH = (parent(me)["PATH WIDTH"] * VRUNITS)
+01899              RADIUS = (parent(me)["CORNER RADIUS"] * VRUNITS)
+01925              ROTATION = parent(me)["ORIENTATION"]
+01960              strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+02000              parent(me)["PHASE"] = parent(me)["START POSITION"]
+02017              parent(me)["SPEED"] = 0
+02054              parent(me)["REVERSE"] = parent(me)["DIRECTION"]
+02082              if (parent(me)["FIGURE-OF-EIGHT"] == 0)
+02110                  nLength = (2 * (((PI * RADIUS) + LENGTH) + WIDTH))
+02111              else
+02145                  nLength = ((RADIUS * ((3 * PI) + 4)) + (2 * (LENGTH + WIDTH)))
+02146              end block
+02180              nL = (parent(me)["START POSITION"] * nLength)
+02201              parent(me)["TOP SPEED"] = 0
+                   // /*-------------------------------------*
+                   // *  Calculate Axis Length of Aircraft  *
+                   // *-------------------------------------*/
+02206              switch AIRROT
+02209                  case 0
+02235                  nAxis = (zsize(AIRCRAFT) - zcent(AIRCRAFT))
+02236                  case 1
+02254                  nAxis = xcent(AIRCRAFT)
+02255                  case 2
+02273                  nAxis = zcent(AIRCRAFT)
+02274                  case 3
+02300                  nAxis = (xsize(AIRCRAFT) - xcent(AIRCRAFT))
+02301              end block
+02313              nOldYPos = ypos(AIRCRAFT)
+                   // /*---------------------------*
+                   // *  Clear Activation Buffer  *
+                   // *---------------------------*/
+02320              if actchild(parent(me), 0)
+02323              end block
+02339              nCrTime = ((vrtime() + 1000) + random(9000))
+02340          end block
+02347          if (nActive == 0)
+                   // /*----------------------------------------------------*
+                   // *  Calculate Path Centre Co-ordinates at Zero Phase  *
+                   // *----------------------------------------------------*/
+02380              apos(xcent(AIRCRAFT), 0, zcent(AIRCRAFT), AIRCRAFT, nAirPos[0], null(), nAirPos[2])
+02394              nCentPos[0] = nAirPos[0]
+02407              nCentPos[2] = nAirPos[2]
+02420              nStPos[0] = nAirPos[0]
+02433              nStPos[2] = nAirPos[2]
+02440              nStTime = vrtime()
+02446              nActive = 1
+02447          end block
+02452          if nActive
+02490              if !strcmp(parent(me)["CONTROLLER"], "AUTOMATIC")
+02498                  CONTROL = 0
+02499              else
+02507                  CONTROL = 1
+02508              end block
+02545              if ((parent(me)["TOP SPEED"] == 0) && ((vrtime() > nCrTime) || actchild(parent(me), 0)))
+02556                  if (SOUND[0] <> -1)
+02568                      if !sound?(nHandle[1])
+                               // /*---------------------------*
+                               // *  Play Engine Start Sound  *
+                               // *---------------------------*/
+02579                          if (SOUND[0] > 0)
+02602                              nHandle[0] = sound(SOUND[0], 64, -2000, 0)
+02612                              setloop(nHandle[0], 1)
+02651                              nIgnit = ((250 + random(250)) + (1000 * parent(me)["ENGINE TYPE"]))
+02658                              nStTime = vrtime()
+02659                              do
+02690                              while (((marker(1) == 1) && !(dflags(parent(me)) & 0x4000)) && ((vrtime() - nStTime) < nIgnit))
+02716                                  if (parent(me)["ENGINE TYPE"] == 1)
+                                           // /*---------------------------*
+                                           // *  Ramp Up Pitch of Engine  *
+                                           // *---------------------------*/
+02767                                      fPitch = ((parent(me)["IDLING PITCH"] - 20) + ((20.0 * (vrtime() - nStTime)) / nIgnit))
+02785                                      nCents = (100 * (fPitch - int(fPitch)))
+02808                                      modpitch(nHandle[0], (int(fPitch) + (nCents * 256)))
+02815                                      if (nNumRot > 0)
+                                               // /*-------------------------------*
+                                               // *  Start Rotor(s)/Propellor(s)  *
+                                               // *-------------------------------*/
+02823                                          ILOOP = 0
+02824                                          do
+02834                                          while (ILOOP < nNumRot)
+02859                                              ROTATOR[ILOOP]["Mode"] = 3
+02920                                              ROTATOR[ILOOP]["Period"] = (10000 - (pow((fPitch / parent(me)["IDLING PITCH"]), 2) * 10000))
+02925                                              ILOOP++
+02926                                          end while
+02929                                      end block
+02930                                  end block
+03016                                  modvol(nHandle[0], ((-150 - ((350 * fabs(parent(me)["SPEED"])) / parent(me)["MAXIMUM SPEED"])) - ((1 - parent(me)["ENGINE TYPE"]) * 1000)))
+03017                                  waitf()
+03018                              end while
+03021                          end block
+03030                          if (SOUND[1] > 0)
+                                   // /*---------------------*
+                                   // *  Start Engine Loop  *
+                                   // *---------------------*/
+03056                              if (parent(me)["ENGINE TYPE"] == 0)
+03099                                  nHandle[1] = sound(SOUND[1], parent(me)["IDLING PITCH"], -1000, 0)
+03109                                  setloop(nHandle[1], 1)
+03110                              else
+03125                                  nHandle[1] = nHandle[0]
+03133                                  nHandle[0] = -1
+03134                              end block
+03135                          end block
+03145                          modvol(nHandle[0], 0)
+03155                          setloop(nHandle[0], 0)
+03162                          nStTime = vrtime()
+                           // /*-------------------------*
+                           // *  Start Aircraft Moving  *
+                           // *-------------------------*/
+03163                      end block
+03164                  end block
+03181                  parent(me)["SPEED"] = 0
+03253                  parent(me)["TOP SPEED"] = (parent(me)["MAXIMUM SPEED"] * parent(me)["SPEED/ACCEL FACTOR"])
+03254              end block
+03274              fOldVel = parent(me)["SPEED"]
+                   // /*------------------------------------------*
+                   // *  Update Aircraft Speed & Turning Radius  *
+                   // *------------------------------------------*/
+03286              #978_SCL_Update_Speed.var[0] = parent(me)
+03299              #978_SCL_Update_Speed.var[1] = AIRCRAFT
+03321              #978_SCL_Update_Speed.var[2] = ((vrtime() - nStTime) / 1000.0)
+03331              #978_SCL_Update_Speed.var[3] = 1
+03335              call(#978_SCL_Update_Speed)
+03353              RADIUS = (#978_SCL_Update_Speed.var[4] * VRUNITS)
+03371              fTime = ((vrtime() - nStTime) / 1000.0)
+03378              nStTime = vrtime()
+                   // /*--------------------------------*
+                   // *  Update Engine Pitch & Volume  *
+                   // *--------------------------------*/
+03402              if (parent(me)["ENGINE TYPE"] == 0)
+03416                  #1133_SCL_Car_Engine_Pitch.var[0] = parent(me)
+03431                  #1133_SCL_Car_Engine_Pitch.var[1] = nHandle[1]
+03444                  #1133_SCL_Car_Engine_Pitch.var[2] = nGear
+03476                  #1133_SCL_Car_Engine_Pitch.var[5] = parent(me)["MAXIMUM SPEED"]
+03489                  #1133_SCL_Car_Engine_Pitch.var[6] = DISTANCE
+03493                  call(#1133_SCL_Car_Engine_Pitch)
+03506                  nGear = #1133_SCL_Car_Engine_Pitch.var[3]
+03519                  DISTANCE = #1133_SCL_Car_Engine_Pitch.var[6]
+03520              else
+03534                  #937_SCL_Jet_Engine_Pitch.var[0] = parent(me)
+03549                  #937_SCL_Jet_Engine_Pitch.var[1] = nHandle[1]
+03581                  #937_SCL_Jet_Engine_Pitch.var[3] = parent(me)["MAXIMUM SPEED"]
+03594                  #937_SCL_Jet_Engine_Pitch.var[4] = DISTANCE
+03598                  call(#937_SCL_Jet_Engine_Pitch)
+03611                  DISTANCE = #937_SCL_Jet_Engine_Pitch.var[4]
+03612              end block
+                   // /*---------------------------*
+                   // *  Calculate Distance Step  *
+                   // *---------------------------*/
+03635              fTemp = (abs((vdist(parent(me)) - 2000.0)) / 10000.0)
+03731              nStpDist = (parent(me)["DISTANCE STEP MAX"] - ((parent(me)["DISTANCE STEP MAX"] - parent(me)["DISTANCE STEP MIN"]) * exp(-fTemp)))
+03761              nDist = ((parent(me)["SPEED"] * VRUNITS) * fTime)
+03772              if (abs(nDist) > nStpDist)
+03794                  nDist = (nStpDist * (nDist / abs(nDist)))
+03795              end block
+03803              if (abs(nDist) > 0)
+03812                  if (CONTROL == 0)
+                           // /*---------------------*
+                           // *                     *
+                           // *  AUTOMATIC MOTION   *
+                           // *                     *
+                           // *---------------------*/
+03823                      nL += nDist
+03824                      do
+03834                      while (nL >= nLength)
+03845                          nL -= nLength
+03846                      end while
+03849                      do
+03856                      while (nL < 0)
+03867                          nL += nLength
+03868                      end while
+                           // /*------------------------------------------------------*
+                           // *  Convert Path Position to (X,Z) Position & Rotation  *
+                           // *------------------------------------------------------*/
+03883                      #982_SCL_Path_Position.var[0] = LENGTH
+03896                      #982_SCL_Path_Position.var[1] = WIDTH
+03909                      #982_SCL_Path_Position.var[2] = RADIUS
+03943                      #982_SCL_Path_Position.var[3] = parent(me)["FIGURE-OF-EIGHT"]
+03970                      #982_SCL_Path_Position.var[4] = parent(me)["AIRCRAFT"]
+03983                      #982_SCL_Path_Position.var[5] = nL
+03996                      #982_SCL_Path_Position.var[7] = AIRCRAFT
+04000                      call(#982_SCL_Path_Position)
+04052                      nX = (#982_SCL_Path_Position.var[8] - (((LENGTH / 2) - RADIUS) * (1 - parent(me)["FIGURE-OF-EIGHT"])))
+04064                      nZ = #982_SCL_Path_Position.var[9]
+04076                      fTheta = #982_SCL_Path_Position.var[10]
+04083                      if (nActive == 1)
+                               // /*---------------------------------*
+                               // * Calculate Aircraft Path Centre  *
+                               // *---------------------------------*/
+04095                          nCentPos[0] = nX
+04105                          nCentPos[2] = nZ
+04111                          nActive = 2
+04112                      end block
+04121                      yrot(AIRCRAFT) = 0
+04130                      if ((AIRROT + 1) % 2)
+04141                          xrot(AIRCRAFT) = 0
+04142                      else
+04153                          zrot(AIRCRAFT) = 0
+04154                      end block
+                           // /*-----------------------------*
+                           // *  Set New Aircraft Position  *
+                           // *-----------------------------*/
+04188                      xpos(AIRCRAFT) = (nStPos[0] + ((nX - nCentPos[0]) - xcent(AIRCRAFT)))
+04222                      zpos(AIRCRAFT) = (nStPos[2] + ((nZ - nCentPos[2]) - zcent(AIRCRAFT)))
+04244                      nAirPos[0] = (xpos(AIRCRAFT) + xcent(AIRCRAFT))
+04266                      nAirPos[2] = (zpos(AIRCRAFT) + zcent(AIRCRAFT))
+                           // /*-----------------------------------------------*
+                           // *  Apply Rotational Transformation to Aircraft  *
+                           // *-----------------------------------------------*/
+04283                      nX = (nAirPos[0] - nStPos[0])
+04300                      nZ = (nAirPos[2] - nStPos[2])
+04361                      xpos(AIRCRAFT) = (nStPos[0] + (((nX * fcos((ROTATION - (AIRROT * 90)))) - (nZ * fsin((ROTATION - (AIRROT * 90))))) - xcent(AIRCRAFT)))
+04422                      zpos(AIRCRAFT) = ((nStPos[2] + (nX * fsin((ROTATION - (AIRROT * 90))))) + ((nZ * fcos((ROTATION - (AIRROT * 90)))) - zcent(AIRCRAFT)))
+                           // /*--------------------------*
+                           // *  Set Aircraft Direction  *
+                           // *--------------------------*/
+04438                      yrot(AIRCRAFT) = (fTheta - ROTATION)
+04529                      if ((ypos(AIRCRAFT) <> parent(me)["CRUISING ALTITUDE"]) && ((ypos(AIRCRAFT) > 32) || (fabs(parent(me)["SPEED"]) > (0.5 * parent(me)["TOP SPEED"]))))
+                               // /*----------------------------------------*
+                               // *  Set Aircraft Pitch & Update Altitude  *
+                               // *----------------------------------------*/
+04540                          if ((AIRROT + 1) % 2)
+04558                              xrot(AIRCRAFT) = -xrot(AIRCRAFT)
+04626                              xrot(AIRCRAFT) -= ((1 - AIRROT) * ((CLIMB * (ypos(AIRCRAFT) - parent(me)["CRUISING ALTITUDE"])) - (xrot(AIRCRAFT) * PITCH)))
+04642                              xrot(AIRCRAFT) = -xrot(AIRCRAFT)
+04643                          else
+04661                              zrot(AIRCRAFT) = -zrot(AIRCRAFT)
+04729                              zrot(AIRCRAFT) -= ((AIRROT - 2) * ((CLIMB * (ypos(AIRCRAFT) - parent(me)["CRUISING ALTITUDE"])) - (zrot(AIRCRAFT) * PITCH)))
+04745                              zrot(AIRCRAFT) = -zrot(AIRCRAFT)
+04746                          end block
+04807                          ypos(AIRCRAFT) += (nDist * fsin((((((AIRROT + 1) % 2) * (1 - AIRROT)) * xrot(AIRCRAFT)) + (((AIRROT % 2) * (AIRROT - 2)) * zrot(AIRCRAFT)))))
+04808                      end block
+04809                  else
+                           // /*--------------------------*
+                           // *                          *
+                           // *  USER-CONTROLLED MOTION  *
+                           // *                          *
+                           // *--------------------------*/
+04876                      xpos(AIRCRAFT) += ((nDist * fcos(((((AIRROT + 1) % 2) * xrot(AIRCRAFT)) + ((AIRROT % 2) * zrot(AIRCRAFT))))) * fsin((yrot(AIRCRAFT) + (AIRROT * 90))))
+04937                      ypos(AIRCRAFT) += (nDist * fsin((((((AIRROT + 1) % 2) * (1 - AIRROT)) * xrot(AIRCRAFT)) + (((AIRROT % 2) * (AIRROT - 2)) * zrot(AIRCRAFT)))))
+05002                      zpos(AIRCRAFT) += ((nDist * fcos(((((AIRROT + 1) % 2) * xrot(AIRCRAFT)) + ((AIRROT % 2) * zrot(AIRCRAFT))))) * fcos((yrot(AIRCRAFT) + (AIRROT * 90))))
+05009                      if (RADIUS <> 0)
+                               // /*-----------------------------*
+                               // *  Update Aircraft Direction  *
+                               // *-----------------------------*/
+05039                          yrot(AIRCRAFT) -= (nDist * (180.0 / (PI * RADIUS)))
+                           // /*----------------------*
+                           // *  Set Aircraft Pitch  *
+                           // *----------------------*/
+05040                      end block
+05049                      if ((AIRROT + 1) % 2)
+05075                          fTemp = (((AIRROT - 1) * counter(12)) - xrot(AIRCRAFT))
+05084                          if (fTemp > 180)
+05094                              fTemp -= 360
+05095                          end block
+05104                          if (fTemp < -180)
+05114                              fTemp += 360
+05115                          end block
+05124                          if (fabs(fTemp) > 0)
+05141                              if (fabs(fTemp) > (5 * fTime))
+05169                                  xrot(AIRCRAFT) += ((5 * fTime) * (fTemp / abs(fTemp)))
+05170                              else
+05184                                  xrot(AIRCRAFT) += fTemp
+05185                              end block
+05186                          end block
+05187                      else
+05213                          fTemp = (((2 - AIRROT) * counter(12)) - zrot(AIRCRAFT))
+05222                          if (fTemp > 180)
+05232                              fTemp -= 360
+05233                          end block
+05242                          if (fTemp < -180)
+05252                              fTemp += 360
+05253                          end block
+05262                          if (fabs(fTemp) > 0)
+05279                              if (fabs(fTemp) > (5 * fTime))
+05307                                  zrot(AIRCRAFT) += ((5 * fTime) * (fTemp / abs(fTemp)))
+05308                              else
+05322                                  zrot(AIRCRAFT) += fTemp
+05323                              end block
+05324                          end block
+05325                      end block
+05326                  end block
+05363                  if ((ypos(AIRCRAFT) >= nOldYPos) && (ypos(AIRCRAFT) < (xsize(AIRCRAFT) + zsize(AIRCRAFT))))
+                           // /*---------------------------------------------------*
+                           // *  Raise Aircraft So That Tail Does Not Hit Ground  *
+                           // *---------------------------------------------------*/
+05374                      if ((AIRROT + 1) % 2)
+05389                          fYRot = abs(xrot(AIRCRAFT))
+05390                      else
+05405                          fYRot = abs(zrot(AIRCRAFT))
+05406                      end block
+05429                      if ((ypos(AIRCRAFT) - (nAxis * fsin(fYRot))) < 16)
+05454                          ypos(AIRCRAFT) = ((nAxis * fsin(fYRot)) + 16)
+05455                      end block
+05456                  end block
+05467                  if (ypos(AIRCRAFT) > 100)
+                           // /*-----------------------------------------*
+                           // *  Calculate Rate of Change of Direction  *
+                           // *-----------------------------------------*/
+05489                      fYRot = ((yrot(AIRCRAFT) + 360) % 360)
+05498                      fYRot -= fYRotOld
+05509                      if (fabs(fYRot) > 180)
+05531                          fYRot -= (360 * (fabs(fYRot) / fYRot))
+05532                      end block
+05546                      fYRot = (fYRot / fTime)
+                           // /*--------------------------------------------------*
+                           // *  Calculate Required Leaning Angle & Update Lean  *
+                           // *--------------------------------------------------*/
+05555                      if ((AIRROT + 1) % 2)
+05595                          fYRot = fatan2(((parent(me)["SPEED"] * fYRot) * (1 - AIRROT)), GRAVITY)
+05596                      else
+05636                          fYRot = fatan2(((parent(me)["SPEED"] * fYRot) * (2 - AIRROT)), GRAVITY)
+05637                      end block
+05649                      if (fabs(fYRot) > MAXROLL)
+05672                          fYRot = (MAXROLL * (fYRot / fabs(fYRot)))
+05673                      end block
+05686                      #793_SCL_Update_Rotation.var[0] = AIRCRAFT
+05695                      if ((AIRROT + 1) % 2)
+05707                          #793_SCL_Update_Rotation.var[1] = 2
+05708                      else
+05720                          #793_SCL_Update_Rotation.var[1] = 0
+05721                      end block
+05734                      #793_SCL_Update_Rotation.var[2] = fYRot
+05747                      #793_SCL_Update_Rotation.var[3] = fTime
+05751                      call(#793_SCL_Update_Rotation)
+05752                  end block
+05772                  fYRotOld = ((yrot(AIRCRAFT) + 360) % 360)
+                       // /*----------------------------------*
+                       // *  Update Pitch & Roll Properties  *
+                       // *----------------------------------*/
+05833                  parent(me)["PITCH"] = (((((AIRROT + 1) % 2) * (AIRROT - 1)) * xrot(AIRCRAFT)) + (((AIRROT % 2) * (2 - AIRROT)) * zrot(AIRCRAFT)))
+05893                  parent(me)["ROLL"] = (((((AIRROT + 1) % 2) * (1 - AIRROT)) * zrot(AIRCRAFT)) + (((AIRROT % 2) * (2 - AIRROT)) * xrot(AIRCRAFT)))
+                       // /*-----------------------------------------------------*
+                       // *  Check Whether Aircraft is Inside a Terrain Object  *
+                       // *-----------------------------------------------------*/
+05906                  #979_SCL_Terrain.var[0] = AIRCRAFT
+05910                  call(#979_SCL_Terrain)
+05923                  oTerrain = #979_SCL_Terrain.var[1]
+05932                  if (oTerrain <> #0_RootObject)
+                           // /*--------------------------------------------------------------------------------*
+                           // *  Check for Collision With Terrain (Allow some Leeway for Aircraft Taking Off)  *
+                           // *--------------------------------------------------------------------------------*/
+05956                      nAirPos[0] = (xpos(AIRCRAFT) + xcent(AIRCRAFT))
+05978                      nAirPos[2] = (zpos(AIRCRAFT) + zcent(AIRCRAFT))
+05991                      #983_SCL_Spot_Height.var[0] = oTerrain
+06006                      #983_SCL_Spot_Height.var[1] = nAirPos[0]
+06021                      #983_SCL_Spot_Height.var[2] = nAirPos[2]
+06025                      call(#983_SCL_Spot_Height)
+06045                      if (#983_SCL_Spot_Height.var[3] > (ypos(AIRCRAFT) + 20))
+                               // /*--------------------------------------------*
+                               // *  Collision Has Occured - Explode Aircraft  *
+                               // *--------------------------------------------*/
+06060                          #1225_SCL_Detonate_Bricks.var[0] = AIRCRAFT
+06064                          call(#1225_SCL_Detonate_Bricks)
+06069                          Explode(parent(me), 0)
+06094                          Explode(parent(me), (50 * fabs(parent(me)["SPEED"])))
+06096                      end block
+06097                  else
+                           // /*------------------------------*
+                           // *  Check for Aircraft Landing  *
+                           // *------------------------------*/
+06123                      if ((ypos(AIRCRAFT) < 100) && (ypos(AIRCRAFT) < nOldYPos))
+06157                          if ((fabs(xrot(AIRCRAFT)) < 5.0) && (fabs(zrot(AIRCRAFT)) < 5.0))
+                                   // /*-----------------*
+                                   // *  Land Aircraft  *
+                                   // *-----------------*/
+06170                              ypos(AIRCRAFT) = 16
+06179                              xrot(AIRCRAFT) = 0
+06188                              zrot(AIRCRAFT) = 0
+06262                              parent(me)["SPEED"] = ((-0.44999998807907104 * parent(me)["MAXIMUM SPEED"]) * parent(me)["SPEED/ACCEL FACTOR"])
+06269                              if (CONTROL == 0)
+06292                                  parent(me)["TOP SPEED"] = 0
+06293                              end block
+06294                          end block
+06295                      end block
+06296                  end block
+06308                  nOldYPos = ypos(AIRCRAFT)
+                       // /*------------------------------------------------*
+                       // *  Check for Aircraft Reaching Arena Boundaries  *
+                       // *------------------------------------------------*/
+06358                  if ((xpos(AIRCRAFT) + xcent(AIRCRAFT)) < (#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]))
+06410                      xpos(AIRCRAFT) = (#953_SCL_Set_Arena["Maximum X"] + (#953_SCL_Set_Arena["Gap"] - xcent(AIRCRAFT)))
+06411                  end block
+06461                  if ((xpos(AIRCRAFT) + xcent(AIRCRAFT)) > (#953_SCL_Set_Arena["Maximum X"] + #953_SCL_Set_Arena["Gap"]))
+06513                      xpos(AIRCRAFT) = ((#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]) - xcent(AIRCRAFT))
+06514                  end block
+06564                  if ((zpos(AIRCRAFT) + zcent(AIRCRAFT)) < (#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]))
+06616                      zpos(AIRCRAFT) = (#953_SCL_Set_Arena["Maximum Z"] + (#953_SCL_Set_Arena["Gap"] - zcent(AIRCRAFT)))
+06617                  end block
+06667                  if ((zpos(AIRCRAFT) + zcent(AIRCRAFT)) > (#953_SCL_Set_Arena["Maximum Z"] + #953_SCL_Set_Arena["Gap"]))
+06719                      zpos(AIRCRAFT) = ((#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]) - zcent(AIRCRAFT))
+06720                  end block
+06731                  if nHitObj = Intersct(AIRCRAFT)
+                           // /*---------------------------------------------*
+                           // *  Collision Has Occurred - Explode Aircraft  *
+                           // *---------------------------------------------*/
+06746                      #1225_SCL_Detonate_Bricks.var[0] = AIRCRAFT
+06750                      call(#1225_SCL_Detonate_Bricks)
+06755                      Explode(parent(me), 0)
+06780                      if ((ysize(object(nHitObj)) <> 0) && (ysize(object(nHitObj)) < 5000))
+06808                          Explode(object(nHitObj), (50 * fabs(parent(me)["SPEED"])))
+06810                      end block
+06811                  end block
+06838                  if (ypos(AIRCRAFT) < ((xsize(AIRCRAFT) + zsize(AIRCRAFT)) / 20))
+                           // /*-----------------------*
+                           // *  Set Wheel Rotations  *
+                           // *-----------------------*/
+06846                      JLOOP = 0
+06847                      do
+06857                      while (JLOOP < NUMWHEEL)
+06869                          if (WHROT == AIRROT)
+06922                              xrot(WHEEL[JLOOP]) -= (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP])))
+06923                          else
+06976                              xrot(WHEEL[JLOOP]) += (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP])))
+06977                          end block
+06982                          JLOOP++
+06983                      end while
+06986                  end block
+06987              end block
+06988          end block
+07021          if (#1024_SCL_Viewpoint["ATTACHED"] == settype(child(gsibling(child(parent(me)), 3)), 0))
+                   // /*--------------------------------------------------------------------------*
+                   // *  Viewpoint Attached to Minifigure - Check for Automatic or User Control  *
+                   // *--------------------------------------------------------------------------*/
+07055              if ((CONTROL == 0) && (#1024_SCL_Viewpoint["USER-CONTROL"] == 1))
+07088                  parent(me)["PHASE"] = (nL * (1.0 / nLength))
+07118                  strcpy(parent(me)["CONTROLLER"], "USER")
+07119              end block
+07151              if ((CONTROL == 1) && (#1024_SCL_Viewpoint["USER-CONTROL"] == 0))
+07188                  strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+07213                  nL = (parent(me)["PHASE"] * nLength)
+07219                  nActive = 0
+07220              end block
+07221          else
+07230              if (CONTROL == 1)
+                       // /*----------------------------------------------------------------*
+                       // *  Viewpoint Not Attached to Minifigure - Set Automatic Control  *
+                       // *----------------------------------------------------------------*/
+07267                  strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+07292                  nL = (parent(me)["PHASE"] * nLength)
+07298                  nActive = 0
+07299              end block
+07300          end block
+07301      end block
+07302  end block
+07310  nOldM1 = marker(1)
+07311  end

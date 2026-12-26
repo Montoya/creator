@@ -1,0 +1,98 @@
+// SCL Stud Display
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  t = [23, 22, 19, 17, 21, 20, 18, 16, 15]
+   1  o = 23
+   2  d = [100, 367, 600, 1067]
+   3  ns = 750
+   4  off = 0
+   5  nMode = 5
+   6  ILOOP = 4
+   7  MODE = [7, 5, 1, 0]
+   8  NUMMODES = 4
+   9  SPEED = [0, 25, 75, 90, 100]
+
+       // /*
+       // *  ROUTINE TO DISPLAY THREE-DIMENSIONAL STUDS
+       // *
+       // *  AUTHOR  : Chris Andrew
+       // *  VERSION : 0.2
+       // *  CREATED : 03.98
+       // *
+       // *  UPDATED : 18.05.98 (PAG) to adjust level of stud detail dynamically
+       // *
+       // */
+00157  if first()
+           // /*----------------------------------*
+           // *  Define Stud & Tube Shape Types  *
+           // *----------------------------------*/
+00168      t[0] = #23_stud20
+00177      t[1] = #22_stud16
+00186      t[2] = #19_stud12
+00196      t[3] = #17_stud8
+00206      t[4] = #21_tube20
+00216      t[5] = #20_tube16
+00226      t[6] = #18_tube12
+00236      t[7] = #16_tube8
+00246      t[8] = #15_StudGroup
+           // /*---------------------------------*
+           // *  Set Distance Levels for Studs  *
+           // *---------------------------------*/
+00255      d[0] = 300
+00264      d[1] = 500
+00273      d[2] = 800
+00283      d[3] = 1600
+           // /*-----------------------------------------*
+           // *  Set All Stud Objects to Standard Type  *
+           // *-----------------------------------------*/
+00292      o = child(parent(me))
+00298      ns = 0
+00299      do
+00307      while (o <> #0_RootObject)
+00459          if (((((((((type(o) == type(t[0])) || (type(o) == type(t[1]))) || (type(o) == type(t[2]))) || (type(o) == type(t[3]))) || (type(o) == type(t[4]))) || (type(o) == type(t[5]))) || (type(o) == type(t[6]))) || (type(o) == type(t[7]))) || (type(o) == type(t[8])))
+00466              ns++
+00467          end block
+00476          o = sibling(o)
+00477      end while
+00488      o = t[0]
+           // /*-------------------------------------------------------*
+           // *  Create Maximum Required Number of 3-D Studs & Tubes  *
+           // *-------------------------------------------------------*/
+00489      do
+00498      while (ns < 750)
+00509          o = dup(o)
+00518          xpos(o) = 0
+00527          ypos(o) = 0
+00536          zpos(o) = 0
+00553          type(o) = type(t[3])
+00558          ns++
+00559      end while
+00562  end block
+00569  if (first() || prpchng?(me))
+           // /*-----------------*
+           // *  Set Stud Mode  *
+           // *-----------------*/
+00577      ILOOP = 0
+00578      do
+00588      while (ILOOP < NUMMODES)
+00640          if ((me["SPEED"] >= SPEED[ILOOP]) && (me["SPEED"] <= SPEED[(ILOOP + 1)]))
+00656              nMode = MODE[ILOOP]
+00657          end block
+00662          ILOOP++
+00663      end while
+00686      if (me["SPEED"] < SPEED[2])
+               // /*-----------------------------------------*
+               // *  Change Stud Display Distancing Levels  *
+               // *-----------------------------------------*/
+00722          d[0] = (300 - ((300 * me["SPEED"]) / SPEED[2]))
+00756          d[1] = (500 - ((200 * me["SPEED"]) / SPEED[2]))
+00790          d[2] = (800 - ((300 * me["SPEED"]) / SPEED[2]))
+00825          d[3] = (1600 - ((800 * me["SPEED"]) / SPEED[2]))
+00826      end block
+00835      StudInit(4, t, d)
+00840      StudDisp(nMode)
+           // /*-----------------------*
+           // *  Adjust Detail Level  *
+           // *-----------------------*/
+00873      detail() = (10 - ((20 * me["SPEED"]) / SPEED[NUMMODES]))
+00874  end block
+00875  end

@@ -1,0 +1,58 @@
+// SCL Detonate Bricks
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  DESTRUCT = 0
+   2  oCurrent = 0
+   3  oStart = 0
+
+       // /*
+       // *  ROUTINE TO DETONATE DESTRUCTOR BRICKS IN A COLLIDING VEHICLE OR AIRCRAFT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 27.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT ...... Vehicle/aircraft outer group
+       // *
+       // *  VARIABLES CALCULATED  : HIT ......... Set to 1 if destructa-brick is found
+       // *
+       // */
+00025  if first()
+00029      kill(me)
+00030  else
+00037      DESTRUCT = 0
+00045      oStart = OBJECT
+00053      oCurrent = oStart
+00054      do
+00064      while (child(oCurrent) <> #0_RootObject)
+00075          oCurrent = child(oCurrent)
+00076      end while
+00079      do
+00088      while (oCurrent <> oStart)
+               // /*----------------------------------------------*
+               // *  Check Whether Object is a Destructor Brick  *
+               // *----------------------------------------------*/
+00097          if attr?(oCurrent, 31)
+00136              if !strcmp(oCurrent["VB DIALOGUE"], "destructa")
+00157                  oCurrent["EXPLODE"] = 2
+00162                  DESTRUCT = 1
+00163              end block
+00164          end block
+00174          if (sibling(oCurrent) <> #0_RootObject)
+                   // /*----------------------------*
+                   // *  Find Next Sibling/Parent  *
+                   // *----------------------------*/
+00185              oCurrent = sibling(oCurrent)
+00186              do
+00196              while (child(oCurrent) <> #0_RootObject)
+00207                  oCurrent = child(oCurrent)
+00208              end while
+00211          else
+00222              oCurrent = parent(oCurrent)
+00223          end block
+00224      end while
+00227  end block
+00228  end

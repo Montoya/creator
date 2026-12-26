@@ -1,0 +1,5838 @@
+{
+ "frmdestructa": {
+  "descriptor": 4241752,
+  "info": 4209720,
+  "methods": {
+   "Blast_Radius_Slider_Click": {
+    "control": "Blast_radius_slider",
+    "eventIndex": 9,
+    "eventPointer": 4210104,
+    "slot": 1788,
+    "stub": 4210408,
+    "adjustment": 55,
+    "jump": 4210416,
+    "destination": 5586064,
+    "namePointer": 4244600,
+    "storedName": true,
+    "methodPointer": 4210012,
+    "callers": []
+   },
+   "Blast_radius_slider_LostFocus": {
+    "control": "Blast_radius_slider",
+    "eventIndex": 1,
+    "eventPointer": 4210072,
+    "slot": 1792,
+    "stub": 4210421,
+    "adjustment": 55,
+    "jump": 4210429,
+    "destination": 5586272,
+    "namePointer": 4244640,
+    "storedName": true,
+    "methodPointer": 4210016,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4210180,
+    "slot": 1796,
+    "stub": 4210434,
+    "adjustment": 59,
+    "jump": 4210442,
+    "destination": 5586384,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4210020,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4210156,
+    "slot": 1800,
+    "stub": 4210447,
+    "adjustment": 59,
+    "jump": 4210455,
+    "destination": 5586496,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4210024,
+    "callers": []
+   },
+   "Blast_radius_slider_Cursormoved": {
+    "control": "Blast_radius_slider",
+    "eventIndex": 8,
+    "eventPointer": 4210100,
+    "slot": 1804,
+    "stub": 4210460,
+    "adjustment": 55,
+    "jump": 4210468,
+    "destination": 5590640,
+    "namePointer": 4244696,
+    "storedName": true,
+    "methodPointer": 4210028,
+    "callers": []
+   },
+   "But_Exit_Click": {
+    "control": "But_exit",
+    "eventIndex": 0,
+    "eventPointer": 4210356,
+    "slot": 1808,
+    "stub": 4210473,
+    "adjustment": 67,
+    "jump": 4210481,
+    "destination": 5593520,
+    "namePointer": 4244728,
+    "storedName": true,
+    "methodPointer": 4210032,
+    "callers": []
+   },
+   "But_exit_MouseDown": {
+    "control": "But_exit",
+    "eventIndex": 4,
+    "eventPointer": 4210372,
+    "slot": 1812,
+    "stub": 4210486,
+    "adjustment": 67,
+    "jump": 4210494,
+    "destination": 5594048,
+    "namePointer": 4244744,
+    "storedName": true,
+    "methodPointer": 4210036,
+    "callers": []
+   },
+   "But_exit_MouseUp": {
+    "control": "But_exit",
+    "eventIndex": 6,
+    "eventPointer": 4210380,
+    "slot": 1816,
+    "stub": 4210499,
+    "adjustment": 67,
+    "jump": 4210507,
+    "destination": 5594544,
+    "namePointer": 4244764,
+    "storedName": true,
+    "methodPointer": 4210040,
+    "callers": []
+   },
+   "Show_the_destructa_form": {
+    "slot": 1784,
+    "stub": 4210512,
+    "adjustment": 65535,
+    "jump": 4210520,
+    "destination": 5595040,
+    "namePointer": 4244784,
+    "storedName": true,
+    "methodPointer": 4210008,
+    "callers": [
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5859883
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Blast_radius_slider": {
+    "descriptor": 4209848,
+    "table": 4210044,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "Blast_radius_slider"
+    ]
+   },
+   "Form": {
+    "descriptor": 4209888,
+    "table": 4210108,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "explosion": {
+    "descriptor": 4209928,
+    "table": 4210256,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "explosion"
+    ]
+   },
+   "But_exit": {
+    "descriptor": 4209968,
+    "table": 4210332,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_exit"
+    ]
+   }
+  }
+ },
+ "frmblankscreen": {
+  "descriptor": 4241800,
+  "info": 4206812,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4207148,
+    "slot": 1784,
+    "stub": 4207248,
+    "adjustment": 55,
+    "jump": 4207256,
+    "destination": 5596512,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4207020,
+    "callers": []
+   }
+  },
+  "controls": {
+   "imgBackdrop": {
+    "descriptor": 4206940,
+    "table": 4207024,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "ImgBackdrop"
+    ]
+   },
+   "Form": {
+    "descriptor": 4206980,
+    "table": 4207100,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmBuildinstructs": {
+  "descriptor": 4241848,
+  "info": 4211556,
+  "methods": {
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4212456,
+    "slot": 1784,
+    "stub": 4212656,
+    "adjustment": 75,
+    "jump": 4212664,
+    "destination": 5598048,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4211964,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4212432,
+    "slot": 1788,
+    "stub": 4212669,
+    "adjustment": 75,
+    "jump": 4212677,
+    "destination": 5598160,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4211968,
+    "callers": []
+   },
+   "PicPrint_Click": {
+    "control": "PicPrint",
+    "eventIndex": 1,
+    "eventPointer": 4212212,
+    "slot": 1792,
+    "stub": 4212682,
+    "adjustment": 67,
+    "jump": 4212690,
+    "destination": 5605152,
+    "namePointer": 4250024,
+    "storedName": true,
+    "methodPointer": 4211972,
+    "callers": []
+   },
+   "Quitmode_Click": {
+    "control": "Quitmode",
+    "eventIndex": 0,
+    "eventPointer": 4212332,
+    "slot": 1796,
+    "stub": 4212695,
+    "adjustment": 71,
+    "jump": 4212703,
+    "destination": 5605680,
+    "namePointer": 4250040,
+    "storedName": true,
+    "methodPointer": 4211976,
+    "callers": []
+   },
+   "Quitmode_MouseDown": {
+    "control": "Quitmode",
+    "eventIndex": 4,
+    "eventPointer": 4212348,
+    "slot": 1800,
+    "stub": 4212708,
+    "adjustment": 71,
+    "jump": 4212716,
+    "destination": 5606576,
+    "namePointer": 4250056,
+    "storedName": true,
+    "methodPointer": 4211980,
+    "callers": []
+   },
+   "Quitmode_MouseUp": {
+    "control": "Quitmode",
+    "eventIndex": 6,
+    "eventPointer": 4212356,
+    "slot": 1804,
+    "stub": 4212721,
+    "adjustment": 71,
+    "jump": 4212729,
+    "destination": 5607072,
+    "namePointer": 4250076,
+    "storedName": true,
+    "methodPointer": 4211984,
+    "callers": []
+   },
+   "But_step_MouseDown": {
+    "control": "But_step",
+    "eventIndex": 13,
+    "eventPointer": 4212608,
+    "slot": 1808,
+    "stub": 4212734,
+    "adjustment": 79,
+    "jump": 4212742,
+    "destination": 5607568,
+    "namePointer": 4250096,
+    "storedName": true,
+    "methodPointer": 4211988,
+    "callers": []
+   },
+   "But_step_MouseUp": {
+    "control": "But_step",
+    "eventIndex": 15,
+    "eventPointer": 4212616,
+    "slot": 1812,
+    "stub": 4212747,
+    "adjustment": 79,
+    "jump": 4212755,
+    "destination": 5608864,
+    "namePointer": 4250116,
+    "storedName": true,
+    "methodPointer": 4211992,
+    "callers": []
+   },
+   "tmr_undo_Timer": {
+    "control": "tmr_undo",
+    "eventIndex": 0,
+    "eventPointer": 4212056,
+    "slot": 1816,
+    "stub": 4212760,
+    "adjustment": 59,
+    "jump": 4212768,
+    "destination": 5609792,
+    "namePointer": 4250136,
+    "storedName": true,
+    "methodPointer": 4211996,
+    "callers": []
+   },
+   "tmr_redo_Timer": {
+    "control": "tmr_redo",
+    "eventIndex": 0,
+    "eventPointer": 4212028,
+    "slot": 1820,
+    "stub": 4212773,
+    "adjustment": 55,
+    "jump": 4212781,
+    "destination": 5610064,
+    "namePointer": 4250152,
+    "storedName": true,
+    "methodPointer": 4212000,
+    "callers": []
+   }
+  },
+  "controls": {
+   "tmr_redo": {
+    "descriptor": 4211684,
+    "table": 4212004,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_redo"
+    ]
+   },
+   "tmr_undo": {
+    "descriptor": 4211724,
+    "table": 4212032,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_undo"
+    ]
+   },
+   "BuildInstrPane": {
+    "descriptor": 4211764,
+    "table": 4212060,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "BuildInstrPane"
+    ]
+   },
+   "PicPrint": {
+    "descriptor": 4211804,
+    "table": 4212184,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "PicPrint"
+    ]
+   },
+   "Quitmode": {
+    "descriptor": 4211844,
+    "table": 4212308,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Quitmode"
+    ]
+   },
+   "Form": {
+    "descriptor": 4211884,
+    "table": 4212384,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "But_step": {
+    "descriptor": 4211924,
+    "table": 4212532,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "But_step(0)",
+     "But_step(1)"
+    ]
+   }
+  }
+ },
+ "frmButsEd": {
+  "descriptor": 4241896,
+  "info": 4235780,
+  "methods": {
+   "But_buildinstr_Click": {
+    "control": "But_buildinstr",
+    "eventIndex": 0,
+    "eventPointer": 4239652,
+    "slot": 1796,
+    "stub": 4241002,
+    "adjustment": 155,
+    "jump": 4241010,
+    "destination": 5610336,
+    "namePointer": 4250920,
+    "storedName": true,
+    "methodPointer": 4237680,
+    "callers": []
+   },
+   "But_buildinstr_MouseMove": {
+    "control": "But_buildinstr",
+    "eventIndex": 5,
+    "eventPointer": 4239672,
+    "slot": 1800,
+    "stub": 4241015,
+    "adjustment": 155,
+    "jump": 4241023,
+    "destination": 5611040,
+    "namePointer": 4250944,
+    "storedName": true,
+    "methodPointer": 4237684,
+    "callers": []
+   },
+   "But_Playquit_Click": {
+    "control": "But_Playquit",
+    "eventIndex": 1,
+    "eventPointer": 4239428,
+    "slot": 1804,
+    "stub": 4241028,
+    "adjustment": 143,
+    "jump": 4241036,
+    "destination": 5611360,
+    "namePointer": 4250972,
+    "storedName": true,
+    "methodPointer": 4237688,
+    "callers": []
+   },
+   "But_Playquit_MouseMove": {
+    "control": "But_Playquit",
+    "eventIndex": 14,
+    "eventPointer": 4239480,
+    "slot": 1808,
+    "stub": 4241041,
+    "adjustment": 143,
+    "jump": 4241049,
+    "destination": 5613600,
+    "namePointer": 4250992,
+    "storedName": true,
+    "methodPointer": 4237692,
+    "callers": []
+   },
+   "EditButtons_Click": {
+    "control": "EditButtons",
+    "eventIndex": 1,
+    "eventPointer": 4240324,
+    "slot": 1812,
+    "stub": 4241054,
+    "adjustment": 207,
+    "jump": 4241062,
+    "destination": 5613920,
+    "namePointer": 4251016,
+    "storedName": true,
+    "methodPointer": 4237696,
+    "callers": []
+   },
+   "EditButtons_MouseMove": {
+    "control": "EditButtons",
+    "eventIndex": 14,
+    "eventPointer": 4240376,
+    "slot": 1816,
+    "stub": 4241067,
+    "adjustment": 207,
+    "jump": 4241075,
+    "destination": 5614032,
+    "namePointer": 4251036,
+    "storedName": true,
+    "methodPointer": 4237700,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4240192,
+    "slot": 1820,
+    "stub": 4241080,
+    "adjustment": 199,
+    "jump": 4241088,
+    "destination": 5614160,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4237704,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4240168,
+    "slot": 1824,
+    "stub": 4241093,
+    "adjustment": 199,
+    "jump": 4241101,
+    "destination": 5614272,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4237708,
+    "callers": []
+   },
+   "advanced_select_Click": {
+    "control": "advanced_select",
+    "eventIndex": 1,
+    "eventPointer": 4240876,
+    "slot": 1828,
+    "stub": 4241106,
+    "adjustment": 235,
+    "jump": 4241114,
+    "destination": 5652112,
+    "namePointer": 4251060,
+    "storedName": true,
+    "methodPointer": 4237712,
+    "callers": []
+   },
+   "but_bin_Click": {
+    "control": "but_bin",
+    "eventIndex": 0,
+    "eventPointer": 4239196,
+    "slot": 1832,
+    "stub": 4241119,
+    "adjustment": 131,
+    "jump": 4241127,
+    "destination": 5654768,
+    "namePointer": 4251084,
+    "storedName": true,
+    "methodPointer": 4237716,
+    "callers": []
+   },
+   "but_bin_MouseMove": {
+    "control": "but_bin",
+    "eventIndex": 5,
+    "eventPointer": 4239216,
+    "slot": 1836,
+    "stub": 4241132,
+    "adjustment": 131,
+    "jump": 4241140,
+    "destination": 5655376,
+    "namePointer": 4251100,
+    "storedName": true,
+    "methodPointer": 4237720,
+    "callers": []
+   },
+   "but_copy_Click": {
+    "control": "but_copy",
+    "eventIndex": 0,
+    "eventPointer": 4238540,
+    "slot": 1840,
+    "stub": 4241145,
+    "adjustment": 99,
+    "jump": 4241153,
+    "destination": 5655696,
+    "namePointer": 4251120,
+    "storedName": true,
+    "methodPointer": 4237724,
+    "callers": []
+   },
+   "but_copy_MouseMove": {
+    "control": "but_copy",
+    "eventIndex": 5,
+    "eventPointer": 4238560,
+    "slot": 1844,
+    "stub": 4241158,
+    "adjustment": 99,
+    "jump": 4241166,
+    "destination": 5656256,
+    "namePointer": 4251136,
+    "storedName": true,
+    "methodPointer": 4237728,
+    "callers": []
+   },
+   "but_redo_Click": {
+    "control": "but_redo",
+    "eventIndex": 0,
+    "eventPointer": 4238692,
+    "slot": 1848,
+    "stub": 4241171,
+    "adjustment": 107,
+    "jump": 4241179,
+    "destination": 5656576,
+    "namePointer": 4251156,
+    "storedName": true,
+    "methodPointer": 4237732,
+    "callers": []
+   },
+   "but_redo_MouseMove": {
+    "control": "but_redo",
+    "eventIndex": 5,
+    "eventPointer": 4238712,
+    "slot": 1852,
+    "stub": 4241184,
+    "adjustment": 107,
+    "jump": 4241192,
+    "destination": 5657136,
+    "namePointer": 4251172,
+    "storedName": true,
+    "methodPointer": 4237736,
+    "callers": []
+   },
+   "but_rotate_Click": {
+    "control": "but_rotate",
+    "eventIndex": 0,
+    "eventPointer": 4238616,
+    "slot": 1856,
+    "stub": 4241197,
+    "adjustment": 103,
+    "jump": 4241205,
+    "destination": 5657456,
+    "namePointer": 4251192,
+    "storedName": true,
+    "methodPointer": 4237740,
+    "callers": []
+   },
+   "but_rotate_MouseMove": {
+    "control": "but_rotate",
+    "eventIndex": 5,
+    "eventPointer": 4238636,
+    "slot": 1860,
+    "stub": 4241210,
+    "adjustment": 103,
+    "jump": 4241218,
+    "destination": 5658000,
+    "namePointer": 4251212,
+    "storedName": true,
+    "methodPointer": 4237744,
+    "callers": []
+   },
+   "but_select_Click": {
+    "control": "But_select",
+    "eventIndex": 0,
+    "eventPointer": 4238436,
+    "slot": 1864,
+    "stub": 4241223,
+    "adjustment": 91,
+    "jump": 4241231,
+    "destination": 5658320,
+    "namePointer": 4251236,
+    "storedName": true,
+    "methodPointer": 4237748,
+    "callers": []
+   },
+   "Select_Flip": {
+    "slot": 1792,
+    "stub": 4241236,
+    "adjustment": 65535,
+    "jump": 4241244,
+    "destination": 5658864,
+    "namePointer": 4251256,
+    "storedName": true,
+    "methodPointer": 4237676,
+    "callers": [
+     {
+      "owner": "frmButsEd.tmr_select_Timer",
+      "address": 5680299
+     },
+     {
+      "owner": "Module.sub_5C0AF0",
+      "address": 6033301
+     }
+    ]
+   },
+   "but_select_MouseDown": {
+    "control": "But_select",
+    "eventIndex": 4,
+    "eventPointer": 4238452,
+    "slot": 1868,
+    "stub": 4241249,
+    "adjustment": 91,
+    "jump": 4241257,
+    "destination": 5660528,
+    "namePointer": 4251268,
+    "storedName": true,
+    "methodPointer": 4237752,
+    "callers": []
+   },
+   "but_select_MouseMove": {
+    "control": "But_select",
+    "eventIndex": 5,
+    "eventPointer": 4238456,
+    "slot": 1872,
+    "stub": 4241262,
+    "adjustment": 91,
+    "jump": 4241270,
+    "destination": 5661952,
+    "namePointer": 4251292,
+    "storedName": true,
+    "methodPointer": 4237756,
+    "callers": []
+   },
+   "but_undo_Click": {
+    "control": "but_undo",
+    "eventIndex": 0,
+    "eventPointer": 4238768,
+    "slot": 1876,
+    "stub": 4241275,
+    "adjustment": 111,
+    "jump": 4241283,
+    "destination": 5662272,
+    "namePointer": 4251316,
+    "storedName": true,
+    "methodPointer": 4237760,
+    "callers": []
+   },
+   "but_undo_MouseMove": {
+    "control": "but_undo",
+    "eventIndex": 5,
+    "eventPointer": 4238788,
+    "slot": 1880,
+    "stub": 4241288,
+    "adjustment": 111,
+    "jump": 4241296,
+    "destination": 5662816,
+    "namePointer": 4251348,
+    "storedName": true,
+    "methodPointer": 4237764,
+    "callers": []
+   },
+   "Form_MouseMove": {
+    "control": "Form",
+    "eventIndex": 20,
+    "eventPointer": 4240224,
+    "slot": 1884,
+    "stub": 4241301,
+    "adjustment": 199,
+    "jump": 4241309,
+    "destination": 5663136,
+    "namePointer": 4251368,
+    "storedName": true,
+    "methodPointer": 4237768,
+    "callers": []
+   },
+   "Gotowebbutton_Click": {
+    "control": "Gotowebbutton",
+    "eventIndex": 0,
+    "eventPointer": 4240596,
+    "slot": 1888,
+    "stub": 4241314,
+    "adjustment": 219,
+    "jump": 4241322,
+    "destination": 5663264,
+    "namePointer": 4251384,
+    "storedName": true,
+    "methodPointer": 4237772,
+    "callers": [
+     {
+      "owner": "frmButsEd.Gotowebbutton2_Click",
+      "address": 5665171
+     }
+    ]
+   },
+   "Gotowebbutton_MouseMove": {
+    "control": "Gotowebbutton",
+    "eventIndex": 5,
+    "eventPointer": 4240616,
+    "slot": 1892,
+    "stub": 4241327,
+    "adjustment": 219,
+    "jump": 4241335,
+    "destination": 5664784,
+    "namePointer": 4251404,
+    "storedName": true,
+    "methodPointer": 4237776,
+    "callers": []
+   },
+   "Gotowebbutton2_Click": {
+    "control": "Gotowebbutton2",
+    "eventIndex": 0,
+    "eventPointer": 4240796,
+    "slot": 1896,
+    "stub": 4241340,
+    "adjustment": 231,
+    "jump": 4241348,
+    "destination": 5665104,
+    "namePointer": 4251428,
+    "storedName": true,
+    "methodPointer": 4237780,
+    "callers": []
+   },
+   "Gotowebbutton2_MouseMove": {
+    "control": "Gotowebbutton2",
+    "eventIndex": 5,
+    "eventPointer": 4240816,
+    "slot": 1900,
+    "stub": 4241353,
+    "adjustment": 231,
+    "jump": 4241361,
+    "destination": 5665248,
+    "namePointer": 4251452,
+    "storedName": true,
+    "methodPointer": 4237784,
+    "callers": []
+   },
+   "Playbuttons_Click": {
+    "control": "Playbuttons",
+    "eventIndex": 1,
+    "eventPointer": 4240448,
+    "slot": 1904,
+    "stub": 4241366,
+    "adjustment": 211,
+    "jump": 4241374,
+    "destination": 5665568,
+    "namePointer": 4251480,
+    "storedName": true,
+    "methodPointer": 4237788,
+    "callers": []
+   },
+   "Playbuttons_MouseMove": {
+    "control": "Playbuttons",
+    "eventIndex": 14,
+    "eventPointer": 4240500,
+    "slot": 1908,
+    "stub": 4241379,
+    "adjustment": 211,
+    "jump": 4241387,
+    "destination": 5665680,
+    "namePointer": 4251500,
+    "storedName": true,
+    "methodPointer": 4237792,
+    "callers": []
+   },
+   "tmr_bin_Timer": {
+    "control": "tmr_bin",
+    "eventIndex": 0,
+    "eventPointer": 4239992,
+    "slot": 1912,
+    "stub": 4241392,
+    "adjustment": 187,
+    "jump": 4241400,
+    "destination": 5665808,
+    "namePointer": 4251524,
+    "storedName": true,
+    "methodPointer": 4237796,
+    "callers": []
+   },
+   "tmr_copy_Timer": {
+    "control": "tmr_copy",
+    "eventIndex": 0,
+    "eventPointer": 4239880,
+    "slot": 1916,
+    "stub": 4241405,
+    "adjustment": 171,
+    "jump": 4241413,
+    "destination": 5668864,
+    "namePointer": 4251540,
+    "storedName": true,
+    "methodPointer": 4237800,
+    "callers": []
+   },
+   "tmr_playquit_Timer": {
+    "control": "tmr_playquit",
+    "eventIndex": 0,
+    "eventPointer": 4240292,
+    "slot": 1920,
+    "stub": 4241418,
+    "adjustment": 203,
+    "jump": 4241426,
+    "destination": 5671424,
+    "namePointer": 4251556,
+    "storedName": true,
+    "methodPointer": 4237804,
+    "callers": []
+   },
+   "tmr_redo_Timer": {
+    "control": "tmr_redo",
+    "eventIndex": 0,
+    "eventPointer": 4239852,
+    "slot": 1924,
+    "stub": 4241431,
+    "adjustment": 167,
+    "jump": 4241439,
+    "destination": 5674384,
+    "namePointer": 4250152,
+    "storedName": true,
+    "methodPointer": 4237808,
+    "callers": []
+   },
+   "tmr_rotate_Timer": {
+    "control": "tmr_rotate",
+    "eventIndex": 0,
+    "eventPointer": 4239908,
+    "slot": 1928,
+    "stub": 4241444,
+    "adjustment": 175,
+    "jump": 4241452,
+    "destination": 5677216,
+    "namePointer": 4251576,
+    "storedName": true,
+    "methodPointer": 4237812,
+    "callers": []
+   },
+   "tmr_select_Timer": {
+    "control": "tmr_select",
+    "eventIndex": 0,
+    "eventPointer": 4239936,
+    "slot": 1932,
+    "stub": 4241457,
+    "adjustment": 179,
+    "jump": 4241465,
+    "destination": 5679616,
+    "namePointer": 4251596,
+    "storedName": true,
+    "methodPointer": 4237816,
+    "callers": []
+   },
+   "tmr_Steps_Timer": {
+    "control": "tmr_Steps",
+    "eventIndex": 0,
+    "eventPointer": 4239964,
+    "slot": 1936,
+    "stub": 4241470,
+    "adjustment": 183,
+    "jump": 4241478,
+    "destination": 5681696,
+    "namePointer": 4251616,
+    "storedName": true,
+    "methodPointer": 4237820,
+    "callers": []
+   },
+   "tmr_undo_Timer": {
+    "control": "tmr_undo",
+    "eventIndex": 0,
+    "eventPointer": 4239824,
+    "slot": 1940,
+    "stub": 4241483,
+    "adjustment": 163,
+    "jump": 4241491,
+    "destination": 5684736,
+    "namePointer": 4250136,
+    "storedName": true,
+    "methodPointer": 4237824,
+    "callers": []
+   },
+   "But_quit_Click": {
+    "control": "but_quit",
+    "eventIndex": 1,
+    "eventPointer": 4238848,
+    "slot": 1944,
+    "stub": 4241496,
+    "adjustment": 115,
+    "jump": 4241504,
+    "destination": 5687568,
+    "namePointer": 4251632,
+    "storedName": true,
+    "methodPointer": 4237828,
+    "callers": []
+   },
+   "But_Quit_MouseMove": {
+    "control": "but_quit",
+    "eventIndex": 14,
+    "eventPointer": 4238900,
+    "slot": 1948,
+    "stub": 4241509,
+    "adjustment": 115,
+    "jump": 4241517,
+    "destination": 5689584,
+    "namePointer": 4251648,
+    "storedName": true,
+    "methodPointer": 4237832,
+    "callers": []
+   },
+   "unknown_40": {
+    "slot": 1952,
+    "stub": 4241522,
+    "adjustment": 65535,
+    "jump": 4241530,
+    "destination": 5689904,
+    "namePointer": 85,
+    "storedName": false,
+    "methodPointer": 4237836,
+    "callers": [
+     {
+      "owner": "frmButsEd.tmr_select_Timer",
+      "address": 5680290
+     },
+     {
+      "owner": "frmButsEd.tmr_select_Timer",
+      "address": 5680925
+     }
+    ]
+   },
+   "But_clock_Click": {
+    "control": "But_clock",
+    "eventIndex": 0,
+    "eventPointer": 4238968,
+    "slot": 1956,
+    "stub": 4241535,
+    "adjustment": 119,
+    "jump": 4241543,
+    "destination": 5691392,
+    "namePointer": 4251668,
+    "storedName": true,
+    "methodPointer": 4237840,
+    "callers": []
+   },
+   "But_clock_MouseMove": {
+    "control": "But_clock",
+    "eventIndex": 5,
+    "eventPointer": 4238988,
+    "slot": 1960,
+    "stub": 4241548,
+    "adjustment": 119,
+    "jump": 4241556,
+    "destination": 5694368,
+    "namePointer": 4251684,
+    "storedName": true,
+    "methodPointer": 4237844,
+    "callers": []
+   },
+   "But_explode_Click": {
+    "control": "But_explode",
+    "eventIndex": 0,
+    "eventPointer": 4239120,
+    "slot": 1964,
+    "stub": 4241561,
+    "adjustment": 127,
+    "jump": 4241569,
+    "destination": 5695888,
+    "namePointer": 4251704,
+    "storedName": true,
+    "methodPointer": 4237848,
+    "callers": []
+   },
+   "But_explode_MouseMove": {
+    "control": "But_explode",
+    "eventIndex": 5,
+    "eventPointer": 4239140,
+    "slot": 1968,
+    "stub": 4241574,
+    "adjustment": 127,
+    "jump": 4241582,
+    "destination": 5696496,
+    "namePointer": 4251724,
+    "storedName": true,
+    "methodPointer": 4237852,
+    "callers": []
+   },
+   "But_photo_Click": {
+    "control": "But_photo",
+    "eventIndex": 0,
+    "eventPointer": 4239044,
+    "slot": 1972,
+    "stub": 4241587,
+    "adjustment": 123,
+    "jump": 4241595,
+    "destination": 5696816,
+    "namePointer": 4251748,
+    "storedName": true,
+    "methodPointer": 4237856,
+    "callers": []
+   },
+   "But_photo_MouseMove": {
+    "control": "But_photo",
+    "eventIndex": 5,
+    "eventPointer": 4239064,
+    "slot": 1976,
+    "stub": 4241600,
+    "adjustment": 123,
+    "jump": 4241608,
+    "destination": 5697344,
+    "namePointer": 4251764,
+    "storedName": true,
+    "methodPointer": 4237860,
+    "callers": []
+   },
+   "tmr_explode_Timer": {
+    "control": "tmr_explode",
+    "eventIndex": 0,
+    "eventPointer": 4240116,
+    "slot": 1980,
+    "stub": 4241613,
+    "adjustment": 195,
+    "jump": 4241621,
+    "destination": 5697664,
+    "namePointer": 4251784,
+    "storedName": true,
+    "methodPointer": 4237864,
+    "callers": []
+   },
+   "tmr_photo_Timer": {
+    "control": "tmr_photo",
+    "eventIndex": 0,
+    "eventPointer": 4239624,
+    "slot": 1984,
+    "stub": 4241626,
+    "adjustment": 151,
+    "jump": 4241634,
+    "destination": 5700304,
+    "namePointer": 4251804,
+    "storedName": true,
+    "methodPointer": 4237868,
+    "callers": []
+   },
+   "tmr_quit_Timer": {
+    "control": "tmr_quit",
+    "eventIndex": 0,
+    "eventPointer": 4238512,
+    "slot": 1988,
+    "stub": 4241639,
+    "adjustment": 95,
+    "jump": 4241647,
+    "destination": 5702816,
+    "namePointer": 4251820,
+    "storedName": true,
+    "methodPointer": 4237872,
+    "callers": []
+   },
+   "tmr_web_Timer": {
+    "control": "tmr_web",
+    "eventIndex": 0,
+    "eventPointer": 4240568,
+    "slot": 1992,
+    "stub": 4241652,
+    "adjustment": 215,
+    "jump": 4241660,
+    "destination": 5705776,
+    "namePointer": 4251836,
+    "storedName": true,
+    "methodPointer": 4237876,
+    "callers": []
+   }
+  },
+  "controls": {
+   "led_select": {
+    "descriptor": 4235908,
+    "table": 4237880,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_select"
+    ]
+   },
+   "led_rotate": {
+    "descriptor": 4235948,
+    "table": 4237956,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_rotate"
+    ]
+   },
+   "led_copy": {
+    "descriptor": 4235988,
+    "table": 4238032,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_copy"
+    ]
+   },
+   "Led_undo": {
+    "descriptor": 4236028,
+    "table": 4238108,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Led_undo"
+    ]
+   },
+   "led_redo": {
+    "descriptor": 4236068,
+    "table": 4238184,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_redo"
+    ]
+   },
+   "led_bin": {
+    "descriptor": 4236108,
+    "table": 4238260,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_bin"
+    ]
+   },
+   "led_steps": {
+    "descriptor": 4236148,
+    "table": 4238336,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_steps"
+    ]
+   },
+   "But_select": {
+    "descriptor": 4236188,
+    "table": 4238412,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_select"
+    ]
+   },
+   "tmr_quit": {
+    "descriptor": 4236228,
+    "table": 4238488,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_quit"
+    ]
+   },
+   "but_copy": {
+    "descriptor": 4236268,
+    "table": 4238516,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_copy"
+    ]
+   },
+   "but_rotate": {
+    "descriptor": 4236308,
+    "table": 4238592,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_rotate"
+    ]
+   },
+   "but_redo": {
+    "descriptor": 4236348,
+    "table": 4238668,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_redo"
+    ]
+   },
+   "but_undo": {
+    "descriptor": 4236388,
+    "table": 4238744,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_undo"
+    ]
+   },
+   "but_quit": {
+    "descriptor": 4236428,
+    "table": 4238820,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "but_quit"
+    ]
+   },
+   "But_clock": {
+    "descriptor": 4236468,
+    "table": 4238944,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_clock"
+    ]
+   },
+   "But_photo": {
+    "descriptor": 4236508,
+    "table": 4239020,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_photo"
+    ]
+   },
+   "But_explode": {
+    "descriptor": 4236548,
+    "table": 4239096,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_explode"
+    ]
+   },
+   "but_bin": {
+    "descriptor": 4236588,
+    "table": 4239172,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_bin"
+    ]
+   },
+   "led_clock": {
+    "descriptor": 4236628,
+    "table": 4239248,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_clock"
+    ]
+   },
+   "led_photo": {
+    "descriptor": 4236668,
+    "table": 4239324,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_photo"
+    ]
+   },
+   "But_Playquit": {
+    "descriptor": 4236708,
+    "table": 4239400,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "But_Playquit"
+    ]
+   },
+   "led_explode": {
+    "descriptor": 4236748,
+    "table": 4239524,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_explode"
+    ]
+   },
+   "tmr_photo": {
+    "descriptor": 4236788,
+    "table": 4239600,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_photo"
+    ]
+   },
+   "But_buildinstr": {
+    "descriptor": 4236828,
+    "table": 4239628,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_buildinstr"
+    ]
+   },
+   "Advanced_select_holder": {
+    "descriptor": 4236868,
+    "table": 4239704,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "Advanced_select_holder"
+    ]
+   },
+   "tmr_undo": {
+    "descriptor": 4236908,
+    "table": 4239800,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_undo"
+    ]
+   },
+   "tmr_redo": {
+    "descriptor": 4236948,
+    "table": 4239828,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_redo"
+    ]
+   },
+   "tmr_copy": {
+    "descriptor": 4236988,
+    "table": 4239856,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_copy"
+    ]
+   },
+   "tmr_rotate": {
+    "descriptor": 4237028,
+    "table": 4239884,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_rotate"
+    ]
+   },
+   "tmr_select": {
+    "descriptor": 4237068,
+    "table": 4239912,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_select"
+    ]
+   },
+   "tmr_Steps": {
+    "descriptor": 4237108,
+    "table": 4239940,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_Steps"
+    ]
+   },
+   "tmr_bin": {
+    "descriptor": 4237148,
+    "table": 4239968,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_bin"
+    ]
+   },
+   "Basic_select_holder": {
+    "descriptor": 4237188,
+    "table": 4239996,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "Basic_select_holder"
+    ]
+   },
+   "tmr_explode": {
+    "descriptor": 4237228,
+    "table": 4240092,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_explode"
+    ]
+   },
+   "Form": {
+    "descriptor": 4237268,
+    "table": 4240120,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "tmr_playquit": {
+    "descriptor": 4237308,
+    "table": 4240268,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_playquit"
+    ]
+   },
+   "EditButtons": {
+    "descriptor": 4237348,
+    "table": 4240296,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "EditButtons"
+    ]
+   },
+   "Playbuttons": {
+    "descriptor": 4237388,
+    "table": 4240420,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Playbuttons"
+    ]
+   },
+   "tmr_web": {
+    "descriptor": 4237428,
+    "table": 4240544,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_web"
+    ]
+   },
+   "Gotowebbutton": {
+    "descriptor": 4237468,
+    "table": 4240572,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Gotowebbutton"
+    ]
+   },
+   "Selectmode_holder": {
+    "descriptor": 4237508,
+    "table": 4240648,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "Selectmode_holder"
+    ]
+   },
+   "tmr_daylight": {
+    "descriptor": 4237548,
+    "table": 4240744,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_daylight"
+    ]
+   },
+   "Gotowebbutton2": {
+    "descriptor": 4237588,
+    "table": 4240772,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Gotowebbutton2"
+    ]
+   },
+   "advanced_select": {
+    "descriptor": 4237628,
+    "table": 4240848,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "advanced_select(2)",
+     "advanced_select(6)",
+     "advanced_select(1)",
+     "advanced_select(4)",
+     "advanced_select(3)"
+    ]
+   }
+  }
+ },
+ "frmError": {
+  "descriptor": 4241944,
+  "info": 4208444,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4208828,
+    "slot": 1784,
+    "stub": 4209024,
+    "adjustment": 55,
+    "jump": 4209032,
+    "destination": 5707968,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4208692,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4208852,
+    "slot": 1788,
+    "stub": 4209037,
+    "adjustment": 55,
+    "jump": 4209045,
+    "destination": 5710128,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4208696,
+    "callers": []
+   },
+   "ImgRetry_Click": {
+    "control": "ImgRetry",
+    "eventIndex": 0,
+    "eventPointer": 4208728,
+    "slot": 1792,
+    "stub": 4209050,
+    "adjustment": 51,
+    "jump": 4209058,
+    "destination": 5710240,
+    "namePointer": 4254524,
+    "storedName": true,
+    "methodPointer": 4208700,
+    "callers": []
+   }
+  },
+  "controls": {
+   "ImgRetry": {
+    "descriptor": 4208572,
+    "table": 4208704,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "ImgRetry(1)",
+     "ImgRetry(0)"
+    ]
+   },
+   "Form": {
+    "descriptor": 4208612,
+    "table": 4208780,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "lblReason": {
+    "descriptor": 4208652,
+    "table": 4208928,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lblReason"
+    ]
+   }
+  }
+ },
+ "frmExit": {
+  "descriptor": 4241992,
+  "info": 4209064,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4209380,
+    "slot": 1792,
+    "stub": 4209652,
+    "adjustment": 51,
+    "jump": 4209660,
+    "destination": 5710656,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4209320,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4209404,
+    "slot": 1796,
+    "stub": 4209665,
+    "adjustment": 51,
+    "jump": 4209673,
+    "destination": 5713984,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4209324,
+    "callers": []
+   },
+   "Image1_Click": {
+    "control": "Image1",
+    "eventIndex": 0,
+    "eventPointer": 4209600,
+    "slot": 1800,
+    "stub": 4209678,
+    "adjustment": 59,
+    "jump": 4209686,
+    "destination": 5714096,
+    "namePointer": 4252072,
+    "storedName": true,
+    "methodPointer": 4209328,
+    "callers": []
+   },
+   "abort": {
+    "slot": 1784,
+    "stub": 4209691,
+    "adjustment": 65535,
+    "jump": 4209699,
+    "destination": 5719424,
+    "namePointer": 4252088,
+    "storedName": true,
+    "methodPointer": 4209312,
+    "callers": [
+     {
+      "owner": "Module.sub_5ADEA0",
+      "address": 5956758
+     }
+    ]
+   },
+   "Centreexitform": {
+    "slot": 1788,
+    "stub": 4209704,
+    "adjustment": 65535,
+    "jump": 4209712,
+    "destination": 5720640,
+    "namePointer": 4252096,
+    "storedName": true,
+    "methodPointer": 4209316,
+    "callers": [
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5717631
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4209192,
+    "table": 4209332,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "lblReason": {
+    "descriptor": 4209232,
+    "table": 4209480,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lblReason"
+    ]
+   },
+   "Image1": {
+    "descriptor": 4209272,
+    "table": 4209576,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Image1(1)",
+     "Image1(0)"
+    ]
+   }
+  }
+ },
+ "frmHinge": {
+  "descriptor": 4242040,
+  "info": 4221304,
+  "methods": {
+   "But_Hinge_exit_MouseDown": {
+    "control": "But_Hinge_exit",
+    "eventIndex": 4,
+    "eventPointer": 4222716,
+    "slot": 1792,
+    "stub": 4223920,
+    "adjustment": 163,
+    "jump": 4223928,
+    "destination": 5722208,
+    "namePointer": 4256236,
+    "storedName": true,
+    "methodPointer": 4222200,
+    "callers": []
+   },
+   "But_Hinge_exit_MouseUp": {
+    "control": "But_Hinge_exit",
+    "eventIndex": 6,
+    "eventPointer": 4222724,
+    "slot": 1796,
+    "stub": 4223933,
+    "adjustment": 163,
+    "jump": 4223941,
+    "destination": 5722736,
+    "namePointer": 4256264,
+    "storedName": true,
+    "methodPointer": 4222204,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4222348,
+    "slot": 1800,
+    "stub": 4223946,
+    "adjustment": 147,
+    "jump": 4223954,
+    "destination": 5723264,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4222208,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4222324,
+    "slot": 1804,
+    "stub": 4223959,
+    "adjustment": 147,
+    "jump": 4223967,
+    "destination": 5723376,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4222212,
+    "callers": []
+   },
+   "But_Hinge_Mode_Click": {
+    "control": "But_Hinge_Mode",
+    "eventIndex": 0,
+    "eventPointer": 4223160,
+    "slot": 1808,
+    "stub": 4223972,
+    "adjustment": 183,
+    "jump": 4223980,
+    "destination": 5733024,
+    "namePointer": 4256288,
+    "storedName": true,
+    "methodPointer": 4222216,
+    "callers": [
+     {
+      "owner": "frmHinge.But_Hinge_Mode_Click",
+      "address": 5739726
+     },
+     {
+      "owner": "frmHinge.Show_the_Hinge_form",
+      "address": 5752547
+     }
+    ]
+   },
+   "But_Mode_Click": {
+    "control": "But_Mode",
+    "eventIndex": 0,
+    "eventPointer": 4223744,
+    "slot": 1812,
+    "stub": 4223985,
+    "adjustment": 215,
+    "jump": 4223993,
+    "destination": 5739888,
+    "namePointer": 4256312,
+    "storedName": true,
+    "methodPointer": 4222220,
+    "callers": []
+   },
+   "MaxAngslider_Click": {
+    "control": "MaxAngslider",
+    "eventIndex": 9,
+    "eventPointer": 4223716,
+    "slot": 1816,
+    "stub": 4223998,
+    "adjustment": 211,
+    "jump": 4224006,
+    "destination": 5742032,
+    "namePointer": 4256328,
+    "storedName": true,
+    "methodPointer": 4222224,
+    "callers": []
+   },
+   "MaxAngslider_LostFocus": {
+    "control": "MaxAngslider",
+    "eventIndex": 1,
+    "eventPointer": 4223684,
+    "slot": 1820,
+    "stub": 4224011,
+    "adjustment": 211,
+    "jump": 4224019,
+    "destination": 5742240,
+    "namePointer": 4256348,
+    "storedName": true,
+    "methodPointer": 4222228,
+    "callers": []
+   },
+   "MinAngslider_Click": {
+    "control": "MinAngslider",
+    "eventIndex": 9,
+    "eventPointer": 4223576,
+    "slot": 1824,
+    "stub": 4224024,
+    "adjustment": 203,
+    "jump": 4224032,
+    "destination": 5742352,
+    "namePointer": 4256372,
+    "storedName": true,
+    "methodPointer": 4222232,
+    "callers": []
+   },
+   "MinAngslider_Cursormoved": {
+    "control": "MinAngslider",
+    "eventIndex": 8,
+    "eventPointer": 4223572,
+    "slot": 1828,
+    "stub": 4224037,
+    "adjustment": 203,
+    "jump": 4224045,
+    "destination": 5742560,
+    "namePointer": 4256392,
+    "storedName": true,
+    "methodPointer": 4222236,
+    "callers": []
+   },
+   "MaxAngslider_Cursormoved": {
+    "control": "MaxAngslider",
+    "eventIndex": 8,
+    "eventPointer": 4223712,
+    "slot": 1832,
+    "stub": 4224050,
+    "adjustment": 211,
+    "jump": 4224058,
+    "destination": 5744144,
+    "namePointer": 4256420,
+    "storedName": true,
+    "methodPointer": 4222240,
+    "callers": []
+   },
+   "MinAngslider_LostFocus": {
+    "control": "MinAngslider",
+    "eventIndex": 1,
+    "eventPointer": 4223544,
+    "slot": 1836,
+    "stub": 4224063,
+    "adjustment": 203,
+    "jump": 4224071,
+    "destination": 5745376,
+    "namePointer": 4256448,
+    "storedName": true,
+    "methodPointer": 4222244,
+    "callers": []
+   },
+   "speedslider_Click": {
+    "control": "speedslider",
+    "eventIndex": 9,
+    "eventPointer": 4222672,
+    "slot": 1840,
+    "stub": 4224076,
+    "adjustment": 159,
+    "jump": 4224084,
+    "destination": 5745488,
+    "namePointer": 4247372,
+    "storedName": true,
+    "methodPointer": 4222248,
+    "callers": []
+   },
+   "speedslider_Cursormoved": {
+    "control": "speedslider",
+    "eventIndex": 8,
+    "eventPointer": 4222668,
+    "slot": 1844,
+    "stub": 4224089,
+    "adjustment": 159,
+    "jump": 4224097,
+    "destination": 5745696,
+    "namePointer": 4247392,
+    "storedName": true,
+    "methodPointer": 4222252,
+    "callers": []
+   },
+   "speedslider_LostFocus": {
+    "control": "speedslider",
+    "eventIndex": 1,
+    "eventPointer": 4222640,
+    "slot": 1848,
+    "stub": 4224102,
+    "adjustment": 159,
+    "jump": 4224110,
+    "destination": 5746592,
+    "namePointer": 4247416,
+    "storedName": true,
+    "methodPointer": 4222256,
+    "callers": []
+   },
+   "Startslider_Click": {
+    "control": "startslider",
+    "eventIndex": 9,
+    "eventPointer": 4222484,
+    "slot": 1852,
+    "stub": 4224115,
+    "adjustment": 151,
+    "jump": 4224123,
+    "destination": 5746704,
+    "namePointer": 4256472,
+    "storedName": true,
+    "methodPointer": 4222260,
+    "callers": []
+   },
+   "Startslider_Cursormoved": {
+    "control": "startslider",
+    "eventIndex": 8,
+    "eventPointer": 4222480,
+    "slot": 1856,
+    "stub": 4224128,
+    "adjustment": 151,
+    "jump": 4224136,
+    "destination": 5746912,
+    "namePointer": 4256492,
+    "storedName": true,
+    "methodPointer": 4222264,
+    "callers": []
+   },
+   "But_Hinge_exit_Click": {
+    "control": "But_Hinge_exit",
+    "eventIndex": 0,
+    "eventPointer": 4222700,
+    "slot": 1860,
+    "stub": 4224141,
+    "adjustment": 163,
+    "jump": 4224149,
+    "destination": 5747648,
+    "namePointer": 4256516,
+    "storedName": true,
+    "methodPointer": 4222268,
+    "callers": []
+   },
+   "Show_labels": {
+    "slot": 1784,
+    "stub": 4224154,
+    "adjustment": 65535,
+    "jump": 4224162,
+    "destination": 5748256,
+    "namePointer": 4256540,
+    "storedName": true,
+    "methodPointer": 4222192,
+    "callers": [
+     {
+      "owner": "frmHinge.But_Hinge_Mode_Click",
+      "address": 5736751
+     },
+     {
+      "owner": "frmHinge.But_Hinge_Mode_Click",
+      "address": 5738143
+     }
+    ]
+   },
+   "Startslider_LostFocus": {
+    "control": "startslider",
+    "eventIndex": 1,
+    "eventPointer": 4222452,
+    "slot": 1864,
+    "stub": 4224167,
+    "adjustment": 151,
+    "jump": 4224175,
+    "destination": 5748848,
+    "namePointer": 4256564,
+    "storedName": true,
+    "methodPointer": 4222272,
+    "callers": []
+   },
+   "Show_the_Hinge_form": {
+    "slot": 1788,
+    "stub": 4224180,
+    "adjustment": 65535,
+    "jump": 4224188,
+    "destination": 5748960,
+    "namePointer": 4256588,
+    "storedName": true,
+    "methodPointer": 4222196,
+    "callers": [
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5859604
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4221432,
+    "table": 4222276,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "startslider": {
+    "descriptor": 4221472,
+    "table": 4222424,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "startslider"
+    ]
+   },
+   "BasicPanel": {
+    "descriptor": 4221512,
+    "table": 4222488,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "BasicPanel"
+    ]
+   },
+   "speedslider": {
+    "descriptor": 4221552,
+    "table": 4222612,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "speedslider"
+    ]
+   },
+   "But_Hinge_exit": {
+    "descriptor": 4221592,
+    "table": 4222676,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Hinge_exit"
+    ]
+   },
+   "lbl_start": {
+    "descriptor": 4221632,
+    "table": 4222752,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lbl_start"
+    ]
+   },
+   "lbl_maxang": {
+    "descriptor": 4221672,
+    "table": 4222848,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lbl_maxang"
+    ]
+   },
+   "lbl_minang": {
+    "descriptor": 4221712,
+    "table": 4222944,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lbl_minang"
+    ]
+   },
+   "lbl_speed": {
+    "descriptor": 4221752,
+    "table": 4223040,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lbl_speed"
+    ]
+   },
+   "But_Hinge_Mode": {
+    "descriptor": 4221792,
+    "table": 4223136,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Hinge_Mode(3)",
+     "But_Hinge_Mode(2)",
+     "But_Hinge_Mode(0)"
+    ]
+   },
+   "Led_manual": {
+    "descriptor": 4221832,
+    "table": 4223212,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Led_manual"
+    ]
+   },
+   "Led_flap": {
+    "descriptor": 4221872,
+    "table": 4223288,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Led_flap"
+    ]
+   },
+   "Led_spin": {
+    "descriptor": 4221912,
+    "table": 4223364,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Led_spin"
+    ]
+   },
+   "Led_mode": {
+    "descriptor": 4221952,
+    "table": 4223440,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Led_mode(0)",
+     "Led_mode(1)"
+    ]
+   },
+   "MinAngslider": {
+    "descriptor": 4221992,
+    "table": 4223516,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "MinAngslider"
+    ]
+   },
+   "Imgspeed": {
+    "descriptor": 4222032,
+    "table": 4223580,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Imgspeed"
+    ]
+   },
+   "MaxAngslider": {
+    "descriptor": 4222072,
+    "table": 4223656,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "MaxAngslider"
+    ]
+   },
+   "But_Mode": {
+    "descriptor": 4222112,
+    "table": 4223720,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Mode(0)",
+     "But_Mode(1)"
+    ]
+   },
+   "Advancedpanel": {
+    "descriptor": 4222152,
+    "table": 4223796,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Advancedpanel"
+    ]
+   }
+  }
+ },
+ "frmMinifig": {
+  "descriptor": 4242088,
+  "info": 4224196,
+  "methods": {
+   "But_Minifig_pane_MouseDown": {
+    "control": "But_Minifig_pane",
+    "eventIndex": 4,
+    "eventPointer": 4225228,
+    "slot": 1804,
+    "stub": 4226648,
+    "adjustment": 211,
+    "jump": 4226656,
+    "destination": 5753344,
+    "namePointer": 4257664,
+    "storedName": true,
+    "methodPointer": 4225064,
+    "callers": []
+   },
+   "But_Minifig_pane_MouseUp": {
+    "control": "But_Minifig_pane",
+    "eventIndex": 6,
+    "eventPointer": 4225236,
+    "slot": 1808,
+    "stub": 4226661,
+    "adjustment": 211,
+    "jump": 4226669,
+    "destination": 5754224,
+    "namePointer": 4257692,
+    "storedName": true,
+    "methodPointer": 4225068,
+    "callers": []
+   },
+   "but_minifig_sound_MouseDown": {
+    "control": "but_minifig_sound",
+    "eventIndex": 4,
+    "eventPointer": 4225304,
+    "slot": 1812,
+    "stub": 4226674,
+    "adjustment": 215,
+    "jump": 4226682,
+    "destination": 5755104,
+    "namePointer": 4257720,
+    "storedName": true,
+    "methodPointer": 4225072,
+    "callers": []
+   },
+   "but_minifig_sound_MouseUp": {
+    "control": "but_minifig_sound",
+    "eventIndex": 6,
+    "eventPointer": 4225312,
+    "slot": 1816,
+    "stub": 4226687,
+    "adjustment": 215,
+    "jump": 4226695,
+    "destination": 5755664,
+    "namePointer": 4257748,
+    "storedName": true,
+    "methodPointer": 4225076,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4226496,
+    "slot": 1820,
+    "stub": 4226700,
+    "adjustment": 275,
+    "jump": 4226708,
+    "destination": 5756192,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4225080,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4226472,
+    "slot": 1824,
+    "stub": 4226713,
+    "adjustment": 275,
+    "jump": 4226721,
+    "destination": 5756304,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4225084,
+    "callers": []
+   },
+   "But_Exit_Click": {
+    "control": "But_exit",
+    "eventIndex": 0,
+    "eventPointer": 4226012,
+    "slot": 1828,
+    "stub": 4226726,
+    "adjustment": 247,
+    "jump": 4226734,
+    "destination": 5778928,
+    "namePointer": 4244728,
+    "storedName": true,
+    "methodPointer": 4225088,
+    "callers": []
+   },
+   "But_exit_MouseDown": {
+    "control": "But_exit",
+    "eventIndex": 4,
+    "eventPointer": 4226028,
+    "slot": 1832,
+    "stub": 4226739,
+    "adjustment": 247,
+    "jump": 4226747,
+    "destination": 5779152,
+    "namePointer": 4244744,
+    "storedName": true,
+    "methodPointer": 4225092,
+    "callers": []
+   },
+   "But_exit_MouseUp": {
+    "control": "But_exit",
+    "eventIndex": 6,
+    "eventPointer": 4226036,
+    "slot": 1836,
+    "stub": 4226752,
+    "adjustment": 247,
+    "jump": 4226760,
+    "destination": 5779648,
+    "namePointer": 4244764,
+    "storedName": true,
+    "methodPointer": 4225096,
+    "callers": []
+   },
+   "But_minifig_form_MouseDown": {
+    "control": "But_minifig_form",
+    "eventIndex": 4,
+    "eventPointer": 4226360,
+    "slot": 1840,
+    "stub": 4226765,
+    "adjustment": 267,
+    "jump": 4226773,
+    "destination": 5780144,
+    "namePointer": 4257776,
+    "storedName": true,
+    "methodPointer": 4225100,
+    "callers": []
+   },
+   "But_minifig_form_MouseUp": {
+    "control": "But_minifig_form",
+    "eventIndex": 6,
+    "eventPointer": 4226368,
+    "slot": 1844,
+    "stub": 4226778,
+    "adjustment": 267,
+    "jump": 4226786,
+    "destination": 5780752,
+    "namePointer": 4257804,
+    "storedName": true,
+    "methodPointer": 4225104,
+    "callers": []
+   },
+   "But_Minifig_type_Click": {
+    "control": "But_Minifig_type",
+    "eventIndex": 0,
+    "eventPointer": 4225860,
+    "slot": 1848,
+    "stub": 4226791,
+    "adjustment": 239,
+    "jump": 4226799,
+    "destination": 5781360,
+    "namePointer": 4257832,
+    "storedName": true,
+    "methodPointer": 4225108,
+    "callers": []
+   },
+   "But_minifig_form_Click": {
+    "control": "But_minifig_form",
+    "eventIndex": 0,
+    "eventPointer": 4226344,
+    "slot": 1852,
+    "stub": 4226804,
+    "adjustment": 267,
+    "jump": 4226812,
+    "destination": 5788816,
+    "namePointer": 4257856,
+    "storedName": true,
+    "methodPointer": 4225112,
+    "callers": []
+   },
+   "but_minifig_pathtype_Click": {
+    "control": "But_Minifig_pathtype",
+    "eventIndex": 0,
+    "eventPointer": 4225936,
+    "slot": 1856,
+    "stub": 4226817,
+    "adjustment": 243,
+    "jump": 4226825,
+    "destination": 5793984,
+    "namePointer": 4257880,
+    "storedName": true,
+    "methodPointer": 4225116,
+    "callers": []
+   },
+   "But_Minifig_pane_Click": {
+    "control": "But_Minifig_pane",
+    "eventIndex": 0,
+    "eventPointer": 4225212,
+    "slot": 1860,
+    "stub": 4226830,
+    "adjustment": 211,
+    "jump": 4226838,
+    "destination": 5798576,
+    "namePointer": 4257908,
+    "storedName": true,
+    "methodPointer": 4225120,
+    "callers": []
+   },
+   "But_Minifig_seated_Click": {
+    "control": "But_Minifig_seated",
+    "eventIndex": 0,
+    "eventPointer": 4225784,
+    "slot": 1864,
+    "stub": 4226843,
+    "adjustment": 235,
+    "jump": 4226851,
+    "destination": 5799584,
+    "namePointer": 4257932,
+    "storedName": true,
+    "methodPointer": 4225124,
+    "callers": []
+   },
+   "Showstate": {
+    "slot": 1784,
+    "stub": 4226856,
+    "adjustment": 65535,
+    "jump": 4226864,
+    "destination": 5804192,
+    "namePointer": 4257960,
+    "storedName": true,
+    "methodPointer": 4225044,
+    "callers": [
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5858428
+     },
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5858731
+     },
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5859037
+     },
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5859325
+     }
+    ]
+   },
+   "but_minifig_sound_Click": {
+    "control": "but_minifig_sound",
+    "eventIndex": 0,
+    "eventPointer": 4225288,
+    "slot": 1868,
+    "stub": 4226869,
+    "adjustment": 215,
+    "jump": 4226877,
+    "destination": 5810992,
+    "namePointer": 4257972,
+    "storedName": true,
+    "methodPointer": 4225128,
+    "callers": []
+   },
+   "Pathlength_Click": {
+    "control": "Pathlength",
+    "eventIndex": 9,
+    "eventPointer": 4226124,
+    "slot": 1872,
+    "stub": 4226882,
+    "adjustment": 251,
+    "jump": 4226890,
+    "destination": 5814448,
+    "namePointer": 4257996,
+    "storedName": true,
+    "methodPointer": 4225132,
+    "callers": []
+   },
+   "Pathlength_LostFocus": {
+    "control": "Pathlength",
+    "eventIndex": 1,
+    "eventPointer": 4226092,
+    "slot": 1876,
+    "stub": 4226895,
+    "adjustment": 251,
+    "jump": 4226903,
+    "destination": 5814656,
+    "namePointer": 4258016,
+    "storedName": true,
+    "methodPointer": 4225136,
+    "callers": []
+   },
+   "Pathradius_Click": {
+    "control": "Pathradius",
+    "eventIndex": 9,
+    "eventPointer": 4226252,
+    "slot": 1880,
+    "stub": 4226908,
+    "adjustment": 259,
+    "jump": 4226916,
+    "destination": 5814768,
+    "namePointer": 4258040,
+    "storedName": true,
+    "methodPointer": 4225140,
+    "callers": []
+   },
+   "Pathradius_Cursormoved": {
+    "control": "Pathradius",
+    "eventIndex": 8,
+    "eventPointer": 4226248,
+    "slot": 1884,
+    "stub": 4226921,
+    "adjustment": 259,
+    "jump": 4226929,
+    "destination": 5814976,
+    "namePointer": 4258060,
+    "storedName": true,
+    "methodPointer": 4225144,
+    "callers": []
+   },
+   "Pathradius_LostFocus": {
+    "control": "Pathradius",
+    "eventIndex": 1,
+    "eventPointer": 4226220,
+    "slot": 1888,
+    "stub": 4226934,
+    "adjustment": 259,
+    "jump": 4226942,
+    "destination": 5815632,
+    "namePointer": 4258084,
+    "storedName": true,
+    "methodPointer": 4225148,
+    "callers": []
+   },
+   "Pathswivel_Click": {
+    "control": "Pathswivel",
+    "eventIndex": 9,
+    "eventPointer": 4226316,
+    "slot": 1892,
+    "stub": 4226947,
+    "adjustment": 263,
+    "jump": 4226955,
+    "destination": 5815744,
+    "namePointer": 4258108,
+    "storedName": true,
+    "methodPointer": 4225152,
+    "callers": []
+   },
+   "Pathswivel_Cursormoved": {
+    "control": "Pathswivel",
+    "eventIndex": 8,
+    "eventPointer": 4226312,
+    "slot": 1896,
+    "stub": 4226960,
+    "adjustment": 263,
+    "jump": 4226968,
+    "destination": 5815952,
+    "namePointer": 4258128,
+    "storedName": true,
+    "methodPointer": 4225156,
+    "callers": []
+   },
+   "Pathswivel_LostFocus": {
+    "control": "Pathswivel",
+    "eventIndex": 1,
+    "eventPointer": 4226284,
+    "slot": 1900,
+    "stub": 4226973,
+    "adjustment": 263,
+    "jump": 4226981,
+    "destination": 5816624,
+    "namePointer": 4258152,
+    "storedName": true,
+    "methodPointer": 4225160,
+    "callers": []
+   },
+   "Pathwidth_Click": {
+    "control": "Pathwidth",
+    "eventIndex": 9,
+    "eventPointer": 4226188,
+    "slot": 1904,
+    "stub": 4226986,
+    "adjustment": 255,
+    "jump": 4226994,
+    "destination": 5816736,
+    "namePointer": 4258176,
+    "storedName": true,
+    "methodPointer": 4225164,
+    "callers": []
+   },
+   "Pathwidth_Cursormoved": {
+    "control": "Pathwidth",
+    "eventIndex": 8,
+    "eventPointer": 4226184,
+    "slot": 1908,
+    "stub": 4226999,
+    "adjustment": 255,
+    "jump": 4227007,
+    "destination": 5816944,
+    "namePointer": 4258192,
+    "storedName": true,
+    "methodPointer": 4225168,
+    "callers": []
+   },
+   "Pathlength_Cursormoved": {
+    "control": "Pathlength",
+    "eventIndex": 8,
+    "eventPointer": 4226120,
+    "slot": 1912,
+    "stub": 4227012,
+    "adjustment": 251,
+    "jump": 4227020,
+    "destination": 5817600,
+    "namePointer": 4258216,
+    "storedName": true,
+    "methodPointer": 4225172,
+    "callers": []
+   },
+   "Pathwidth_LostFocus": {
+    "control": "Pathwidth",
+    "eventIndex": 1,
+    "eventPointer": 4226156,
+    "slot": 1916,
+    "stub": 4227025,
+    "adjustment": 255,
+    "jump": 4227033,
+    "destination": 5818256,
+    "namePointer": 4258240,
+    "storedName": true,
+    "methodPointer": 4225176,
+    "callers": []
+   },
+   "tmr_soundselect_Timer": {
+    "control": "tmr_soundselect",
+    "eventIndex": 0,
+    "eventPointer": 4226420,
+    "slot": 1920,
+    "stub": 4227038,
+    "adjustment": 271,
+    "jump": 4227046,
+    "destination": 5818368,
+    "namePointer": 4258260,
+    "storedName": true,
+    "methodPointer": 4225180,
+    "callers": []
+   },
+   "unknown_31": {
+    "slot": 1924,
+    "stub": 4227051,
+    "adjustment": 65535,
+    "jump": 4227059,
+    "destination": 5818848,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4225184,
+    "callers": [
+     {
+      "owner": "frmMinifig.But_Exit_Click",
+      "address": 5779074
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_pane_Click",
+      "address": 5799264
+     }
+    ]
+   },
+   "updateminifigsounds": {
+    "slot": 1788,
+    "stub": 4227064,
+    "adjustment": 65535,
+    "jump": 4227072,
+    "destination": 5819840,
+    "namePointer": 4258284,
+    "storedName": true,
+    "methodPointer": 4225048,
+    "callers": [
+     {
+      "owner": "frmMinifig.Showstate",
+      "address": 5810534
+     }
+    ]
+   },
+   "updateminifigleds": {
+    "slot": 1792,
+    "stub": 4227077,
+    "adjustment": 65535,
+    "jump": 4227085,
+    "destination": 5821824,
+    "namePointer": 4258304,
+    "storedName": true,
+    "methodPointer": 4225052,
+    "callers": [
+     {
+      "owner": "frmMinifig.Showstate",
+      "address": 5810480
+     }
+    ]
+   },
+   "updateminifigpaths": {
+    "slot": 1796,
+    "stub": 4227090,
+    "adjustment": 65535,
+    "jump": 4227098,
+    "destination": 5826608,
+    "namePointer": 4258324,
+    "storedName": true,
+    "methodPointer": 4225056,
+    "callers": [
+     {
+      "owner": "frmMinifig.Showstate",
+      "address": 5810507
+     }
+    ]
+   },
+   "getminifigpaths": {
+    "slot": 1800,
+    "stub": 4227103,
+    "adjustment": 65535,
+    "jump": 4227111,
+    "destination": 5829872,
+    "namePointer": 4258344,
+    "storedName": true,
+    "methodPointer": 4225060,
+    "callers": [
+     {
+      "owner": "frmMinifig.Showstate",
+      "address": 5804433
+     }
+    ]
+   }
+  },
+  "controls": {
+   "But_Minifig_pane": {
+    "descriptor": 4224324,
+    "table": 4225188,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Minifig_pane(3)",
+     "But_Minifig_pane(2)",
+     "But_Minifig_pane(1)",
+     "But_Minifig_pane(0)"
+    ]
+   },
+   "but_minifig_sound": {
+    "descriptor": 4224364,
+    "table": 4225264,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "but_minifig_sound(2)",
+     "but_minifig_sound(0)",
+     "but_minifig_sound(1)",
+     "but_minifig_sound(3)",
+     "but_minifig_sound(4)",
+     "but_minifig_sound(5)"
+    ]
+   },
+   "minifig_soundlabel": {
+    "descriptor": 4224404,
+    "table": 4225340,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "minifig_soundlabel(2)",
+     "minifig_soundlabel(1)",
+     "minifig_soundlabel(0)"
+    ]
+   },
+   "Image1": {
+    "descriptor": 4224444,
+    "table": 4225436,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Image1(1)",
+     "Image1(0)",
+     "Image1(2)"
+    ]
+   },
+   "minifig_soundpane": {
+    "descriptor": 4224484,
+    "table": 4225512,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "minifig_soundpane"
+    ]
+   },
+   "minifig_pathpane": {
+    "descriptor": 4224524,
+    "table": 4225636,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "minifig_pathpane"
+    ]
+   },
+   "But_Minifig_seated": {
+    "descriptor": 4224564,
+    "table": 4225760,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Minifig_seated(0)",
+     "But_Minifig_seated(1)"
+    ]
+   },
+   "But_Minifig_type": {
+    "descriptor": 4224604,
+    "table": 4225836,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Minifig_type(2)",
+     "But_Minifig_type(3)",
+     "But_Minifig_type(1)"
+    ]
+   },
+   "But_Minifig_pathtype": {
+    "descriptor": 4224644,
+    "table": 4225912,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Minifig_pathtype(0)",
+     "But_Minifig_pathtype(1)",
+     "But_Minifig_pathtype(2)"
+    ]
+   },
+   "But_exit": {
+    "descriptor": 4224684,
+    "table": 4225988,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Exit"
+    ]
+   },
+   "Pathlength": {
+    "descriptor": 4224724,
+    "table": 4226064,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "Pathlength"
+    ]
+   },
+   "Pathwidth": {
+    "descriptor": 4224764,
+    "table": 4226128,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "Pathwidth"
+    ]
+   },
+   "Pathradius": {
+    "descriptor": 4224804,
+    "table": 4226192,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "Pathradius"
+    ]
+   },
+   "Pathswivel": {
+    "descriptor": 4224844,
+    "table": 4226256,
+    "count": 10,
+    "kind": "LegoSlider.YellowPercentSlider",
+    "design": [
+     "Pathswivel"
+    ]
+   },
+   "But_minifig_form": {
+    "descriptor": 4224884,
+    "table": 4226320,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_minifig_form(5)",
+     "But_minifig_form(4)",
+     "But_minifig_form(3)",
+     "But_minifig_form(2)",
+     "But_minifig_form(1)",
+     "But_minifig_form(0)",
+     "But_minifig_form(6)"
+    ]
+   },
+   "tmr_soundselect": {
+    "descriptor": 4224924,
+    "table": 4226396,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_soundselect"
+    ]
+   },
+   "Form": {
+    "descriptor": 4224964,
+    "table": 4226424,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "Minifig_led": {
+    "descriptor": 4225004,
+    "table": 4226572,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Minifig_led(6)",
+     "Minifig_led(7)",
+     "Minifig_led(3)",
+     "Minifig_led(4)",
+     "Minifig_led(5)",
+     "Minifig_led(0)",
+     "Minifig_led(2)",
+     "Minifig_led(1)"
+    ]
+   }
+  }
+ },
+ "frmPDAEditmain": {
+  "descriptor": 4242136,
+  "info": 4227116,
+  "methods": {
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4228544,
+    "slot": 1796,
+    "stub": 4231090,
+    "adjustment": 55,
+    "jump": 4231098,
+    "destination": 5831360,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4228376,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4228520,
+    "slot": 1800,
+    "stub": 4231103,
+    "adjustment": 55,
+    "jump": 4231111,
+    "destination": 5831472,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4228380,
+    "callers": []
+   },
+   "But_LEGOBOX_Click": {
+    "control": "But_LEGOBOX",
+    "eventIndex": 0,
+    "eventPointer": 4231008,
+    "slot": 1804,
+    "stub": 4231116,
+    "adjustment": 163,
+    "jump": 4231124,
+    "destination": 5856496,
+    "namePointer": 4248472,
+    "storedName": true,
+    "methodPointer": 4228384,
+    "callers": []
+   },
+   "BUT_MYLEGO_Click": {
+    "control": "BUT_MYLEGO",
+    "eventIndex": 0,
+    "eventPointer": 4228720,
+    "slot": 1808,
+    "stub": 4231129,
+    "adjustment": 63,
+    "jump": 4231137,
+    "destination": 5857184,
+    "namePointer": 4248492,
+    "storedName": true,
+    "methodPointer": 4228388,
+    "callers": []
+   },
+   "But_Propchange_Click": {
+    "control": "But_PropChange",
+    "eventIndex": 1,
+    "eventPointer": 4229336,
+    "slot": 1812,
+    "stub": 4231142,
+    "adjustment": 91,
+    "jump": 4231150,
+    "destination": 5857632,
+    "namePointer": 4248512,
+    "storedName": true,
+    "methodPointer": 4228392,
+    "callers": []
+   },
+   "But_Tools_Click": {
+    "control": "But_Tools",
+    "eventIndex": 0,
+    "eventPointer": 4228644,
+    "slot": 1816,
+    "stub": 4231155,
+    "adjustment": 59,
+    "jump": 4231163,
+    "destination": 5860000,
+    "namePointer": 4248536,
+    "storedName": true,
+    "methodPointer": 4228396,
+    "callers": []
+   },
+   "But_Topicscroll_Click": {
+    "control": "But_Topicscroll",
+    "eventIndex": 0,
+    "eventPointer": 4228872,
+    "slot": 1820,
+    "stub": 4231168,
+    "adjustment": 71,
+    "jump": 4231176,
+    "destination": 5860112,
+    "namePointer": 4248552,
+    "storedName": true,
+    "methodPointer": 4228400,
+    "callers": []
+   },
+   "But_Topicscroll_MouseDown": {
+    "control": "But_Topicscroll",
+    "eventIndex": 4,
+    "eventPointer": 4228888,
+    "slot": 1824,
+    "stub": 4231181,
+    "adjustment": 71,
+    "jump": 4231189,
+    "destination": 5860496,
+    "namePointer": 4248576,
+    "storedName": true,
+    "methodPointer": 4228404,
+    "callers": []
+   },
+   "But_tutor_Click": {
+    "control": "But_tutor",
+    "eventIndex": 0,
+    "eventPointer": 4229560,
+    "slot": 1828,
+    "stub": 4231194,
+    "adjustment": 103,
+    "jump": 4231202,
+    "destination": 5860720,
+    "namePointer": 4248604,
+    "storedName": true,
+    "methodPointer": 4228408,
+    "callers": []
+   },
+   "But_warescroll_MouseDown": {
+    "control": "But_warescroll",
+    "eventIndex": 13,
+    "eventPointer": 4229936,
+    "slot": 1832,
+    "stub": 4231207,
+    "adjustment": 115,
+    "jump": 4231215,
+    "destination": 5861136,
+    "namePointer": 4248620,
+    "storedName": true,
+    "methodPointer": 4228412,
+    "callers": []
+   },
+   "But_warescroll_MouseUp": {
+    "control": "But_warescroll",
+    "eventIndex": 15,
+    "eventPointer": 4229944,
+    "slot": 1836,
+    "stub": 4231220,
+    "adjustment": 115,
+    "jump": 4231228,
+    "destination": 5861664,
+    "namePointer": 4248648,
+    "storedName": true,
+    "methodPointer": 4228416,
+    "callers": []
+   },
+   "Label1_Click": {
+    "control": "Label1",
+    "eventIndex": 1,
+    "eventPointer": 4230288,
+    "slot": 1840,
+    "stub": 4231233,
+    "adjustment": 131,
+    "jump": 4231241,
+    "destination": 5861968,
+    "namePointer": 4248672,
+    "storedName": true,
+    "methodPointer": 4228420,
+    "callers": []
+   },
+   "PdaEditpane_Click": {
+    "control": "PdaEditPane",
+    "eventIndex": 0,
+    "eventPointer": 4230008,
+    "slot": 1844,
+    "stub": 4231246,
+    "adjustment": 119,
+    "jump": 4231254,
+    "destination": 5862160,
+    "namePointer": 4248688,
+    "storedName": true,
+    "methodPointer": 4228424,
+    "callers": []
+   },
+   "unknown_13": {
+    "slot": 1848,
+    "stub": 4231259,
+    "adjustment": 65535,
+    "jump": 4231267,
+    "destination": 5862416,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4228428,
+    "callers": []
+   },
+   "tmr_warescroll_Timer": {
+    "control": "tmr_warescroll",
+    "eventIndex": 0,
+    "eventPointer": 4230532,
+    "slot": 1852,
+    "stub": 4231272,
+    "adjustment": 143,
+    "jump": 4231280,
+    "destination": 5862672,
+    "namePointer": 4248708,
+    "storedName": true,
+    "methodPointer": 4228432,
+    "callers": []
+   },
+   "TopicSelector_Click": {
+    "control": "TopicSelector",
+    "eventIndex": 1,
+    "eventPointer": 4229060,
+    "slot": 1792,
+    "stub": 4231285,
+    "adjustment": 79,
+    "jump": 4231293,
+    "destination": 5863264,
+    "namePointer": 4248732,
+    "storedName": true,
+    "methodPointer": 4228372,
+    "callers": []
+   },
+   "TopicSelector_MouseDown": {
+    "control": "TopicSelector",
+    "eventIndex": 13,
+    "eventPointer": 4229108,
+    "slot": 1856,
+    "stub": 4231298,
+    "adjustment": 79,
+    "jump": 4231306,
+    "destination": 5865104,
+    "namePointer": 4248752,
+    "storedName": true,
+    "methodPointer": 4228436,
+    "callers": []
+   },
+   "TopicSelector_MouseUp": {
+    "control": "TopicSelector",
+    "eventIndex": 15,
+    "eventPointer": 4229116,
+    "slot": 1860,
+    "stub": 4231311,
+    "adjustment": 79,
+    "jump": 4231319,
+    "destination": 5866256,
+    "namePointer": 4248776,
+    "storedName": true,
+    "methodPointer": 4228440,
+    "callers": []
+   },
+   "Warepane_Click": {
+    "control": "Warepane",
+    "eventIndex": 1,
+    "eventPointer": 4230688,
+    "slot": 1864,
+    "stub": 4231324,
+    "adjustment": 151,
+    "jump": 4231332,
+    "destination": 5867408,
+    "namePointer": 4248800,
+    "storedName": true,
+    "methodPointer": 4228444,
+    "callers": []
+   },
+   "warescroller_Mousemove": {
+    "control": "Warescroller",
+    "eventIndex": 14,
+    "eventPointer": 4230140,
+    "slot": 1868,
+    "stub": 4231337,
+    "adjustment": 123,
+    "jump": 4231345,
+    "destination": 5867520,
+    "namePointer": 4248816,
+    "storedName": true,
+    "methodPointer": 4228448,
+    "callers": []
+   },
+   "WarePicture_Click": {
+    "control": "Warepicture",
+    "eventIndex": 1,
+    "eventPointer": 4229640,
+    "slot": 1872,
+    "stub": 4231350,
+    "adjustment": 107,
+    "jump": 4231358,
+    "destination": 5868032,
+    "namePointer": 4248840,
+    "storedName": true,
+    "methodPointer": 4228452,
+    "callers": []
+   },
+   "PdaMainIcon_Click": {
+    "control": "PDAmainIcon",
+    "eventIndex": 0,
+    "eventPointer": 4228796,
+    "slot": 1876,
+    "stub": 4231363,
+    "adjustment": 67,
+    "jump": 4231371,
+    "destination": 5869664,
+    "namePointer": 4248860,
+    "storedName": true,
+    "methodPointer": 4228456,
+    "callers": []
+   },
+   "tmr_propertybutton_Timer": {
+    "control": "tmr_propertybutton",
+    "eventIndex": 0,
+    "eventPointer": 4229456,
+    "slot": 1880,
+    "stub": 4231376,
+    "adjustment": 95,
+    "jump": 4231384,
+    "destination": 5870736,
+    "namePointer": 4248880,
+    "storedName": true,
+    "methodPointer": 4228460,
+    "callers": []
+   },
+   "Playpdabut_Click": {
+    "control": "Playpdabut",
+    "eventIndex": 0,
+    "eventPointer": 4230932,
+    "slot": 1884,
+    "stub": 4231389,
+    "adjustment": 159,
+    "jump": 4231397,
+    "destination": 5871392,
+    "namePointer": 4248924,
+    "storedName": true,
+    "methodPointer": 4228464,
+    "callers": []
+   },
+   "unknown_24": {
+    "slot": 1888,
+    "stub": 4231402,
+    "adjustment": 65535,
+    "jump": 4231410,
+    "destination": 5872832,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4228468,
+    "callers": [
+     {
+      "owner": "frmPDAEditmain.But_tutor_Click",
+      "address": 5861068
+     },
+     {
+      "owner": "frmPDAEditmain.Playpdabut_Click",
+      "address": 5871781
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4227244,
+    "table": 4228472,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "But_Tools": {
+    "descriptor": 4227284,
+    "table": 4228620,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Tools"
+    ]
+   },
+   "BUT_MYLEGO": {
+    "descriptor": 4227324,
+    "table": 4228696,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "BUT_MYLEGO"
+    ]
+   },
+   "PDAmainIcon": {
+    "descriptor": 4227364,
+    "table": 4228772,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "PDAmainIcon"
+    ]
+   },
+   "But_Topicscroll": {
+    "descriptor": 4227404,
+    "table": 4228848,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_Topicscroll(1)",
+     "But_Topicscroll(0)"
+    ]
+   },
+   "Warelist": {
+    "descriptor": 4227444,
+    "table": 4228924,
+    "count": 21,
+    "kind": "FileListBox",
+    "design": [
+     "Warelist"
+    ]
+   },
+   "TopicSelector": {
+    "descriptor": 4227484,
+    "table": 4229032,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "TopicSelector(0)",
+     "TopicSelector(3)",
+     "TopicSelector(2)",
+     "TopicSelector(1)"
+    ]
+   },
+   "Prop_off": {
+    "descriptor": 4227524,
+    "table": 4229156,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Prop_off"
+    ]
+   },
+   "prop_on": {
+    "descriptor": 4227564,
+    "table": 4229232,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "prop_on"
+    ]
+   },
+   "But_PropChange": {
+    "descriptor": 4227604,
+    "table": 4229308,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "But_PropChange"
+    ]
+   },
+   "tmr_propertybutton": {
+    "descriptor": 4227644,
+    "table": 4229432,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_propertybutton"
+    ]
+   },
+   "Blankimages": {
+    "descriptor": 4227684,
+    "table": 4229460,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Blankimages"
+    ]
+   },
+   "But_tutor": {
+    "descriptor": 4227724,
+    "table": 4229536,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_tutor"
+    ]
+   },
+   "Warepicture": {
+    "descriptor": 4227764,
+    "table": 4229612,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Warepicture(3)",
+     "Warepicture(2)",
+     "Warepicture(1)",
+     "Warepicture(0)"
+    ]
+   },
+   "Scrollbackgrnd": {
+    "descriptor": 4227804,
+    "table": 4229736,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Scrollbackgrnd"
+    ]
+   },
+   "But_warescroll": {
+    "descriptor": 4227844,
+    "table": 4229860,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "But_warescroll(1)",
+     "But_warescroll(0)"
+    ]
+   },
+   "PdaEditPane": {
+    "descriptor": 4227884,
+    "table": 4229984,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "PdaEditPane"
+    ]
+   },
+   "Warescroller": {
+    "descriptor": 4227924,
+    "table": 4230060,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Warescroller"
+    ]
+   },
+   "Image_painticon": {
+    "descriptor": 4227964,
+    "table": 4230184,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Image_painticon"
+    ]
+   },
+   "Label1": {
+    "descriptor": 4228004,
+    "table": 4230260,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "Label1(5)",
+     "Label1(4)",
+     "Label1(1)"
+    ]
+   },
+   "warehouse": {
+    "descriptor": 4228044,
+    "table": 4230356,
+    "count": 13,
+    "kind": "Frame",
+    "design": [
+     "warehouse"
+    ]
+   },
+   "legomedia": {
+    "descriptor": 4228084,
+    "table": 4230432,
+    "count": 13,
+    "kind": "Frame",
+    "design": [
+     "legomedia"
+    ]
+   },
+   "tmr_warescroll": {
+    "descriptor": 4228124,
+    "table": 4230508,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_warescroll"
+    ]
+   },
+   "PlayPDA": {
+    "descriptor": 4228164,
+    "table": 4230536,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "PlayPDA"
+    ]
+   },
+   "Warepane": {
+    "descriptor": 4228204,
+    "table": 4230660,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Warepane"
+    ]
+   },
+   "Playmenu": {
+    "descriptor": 4228244,
+    "table": 4230784,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Playmenu"
+    ]
+   },
+   "Playpdabut": {
+    "descriptor": 4228284,
+    "table": 4230908,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Playpdabut(0)",
+     "Playpdabut(2)",
+     "Playpdabut(1)"
+    ]
+   },
+   "But_LEGOBOX": {
+    "descriptor": 4228324,
+    "table": 4230984,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_LEGOBOX"
+    ]
+   }
+  }
+ },
+ "frmSound": {
+  "descriptor": 4242184,
+  "info": 4205932,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4206248,
+    "slot": 1784,
+    "stub": 4206348,
+    "adjustment": 55,
+    "jump": 4206356,
+    "destination": 5874176,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4206140,
+    "callers": []
+   }
+  },
+  "controls": {
+   "Audio": {
+    "descriptor": 4206060,
+    "table": 4206144,
+    "count": 8,
+    "kind": "TEGODSLib.TegoDS",
+    "design": [
+     "Audio"
+    ]
+   },
+   "Form": {
+    "descriptor": 4206100,
+    "table": 4206200,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmTutlauncher": {
+  "descriptor": 4242232,
+  "info": 4212788,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4213884,
+    "slot": 1792,
+    "stub": 4214180,
+    "adjustment": 79,
+    "jump": 4214188,
+    "destination": 5874288,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4213284,
+    "callers": []
+   },
+   "DisableControls": {
+    "slot": 1784,
+    "stub": 4214193,
+    "adjustment": 65535,
+    "jump": 4214201,
+    "destination": 5877552,
+    "namePointer": 4262452,
+    "storedName": true,
+    "methodPointer": 4213276,
+    "callers": []
+   },
+   "ImgRetry_Click": {
+    "control": "ImgRetry",
+    "eventIndex": 0,
+    "eventPointer": 4213784,
+    "slot": 1796,
+    "stub": 4214206,
+    "adjustment": 75,
+    "jump": 4214214,
+    "destination": 5878592,
+    "namePointer": 4254524,
+    "storedName": true,
+    "methodPointer": 4213288,
+    "callers": []
+   },
+   "Findtutorials": {
+    "slot": 1788,
+    "stub": 4214219,
+    "adjustment": 65535,
+    "jump": 4214227,
+    "destination": 5879168,
+    "namePointer": 4262468,
+    "storedName": true,
+    "methodPointer": 4213280,
+    "callers": [
+     {
+      "owner": "frmPDAEditmain.unknown_24",
+      "address": 5874091
+     },
+     {
+      "owner": "frmTutlauncher.ImgRetry_Click",
+      "address": 5878988
+     }
+    ]
+   }
+  },
+  "controls": {
+   "File1": {
+    "descriptor": 4212916,
+    "table": 4213292,
+    "count": 21,
+    "kind": "FileListBox",
+    "design": [
+     "File1"
+    ]
+   },
+   "Drive1": {
+    "descriptor": 4212956,
+    "table": 4213400,
+    "count": 15,
+    "kind": "DriveListBox",
+    "design": [
+     "Drive1"
+    ]
+   },
+   "imgBackdrop": {
+    "descriptor": 4212996,
+    "table": 4213484,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "imgBackdrop"
+    ]
+   },
+   "tmr_retry": {
+    "descriptor": 4213036,
+    "table": 4213608,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_retry"
+    ]
+   },
+   "PicAlertbox": {
+    "descriptor": 4213076,
+    "table": 4213636,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "PicAlertbox"
+    ]
+   },
+   "ImgRetry": {
+    "descriptor": 4213116,
+    "table": 4213760,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "ImgRetry(0)",
+     "ImgRetry(1)"
+    ]
+   },
+   "Form": {
+    "descriptor": 4213156,
+    "table": 4213836,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "lblReason": {
+    "descriptor": 4213196,
+    "table": 4213984,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "lblReason"
+    ]
+   },
+   "Dir1": {
+    "descriptor": 4213236,
+    "table": 4214080,
+    "count": 19,
+    "kind": "DirListBox",
+    "design": [
+     "Dir1"
+    ]
+   }
+  }
+ },
+ "frmTutorialhandler": {
+  "descriptor": 4242280,
+  "info": 4207836,
+  "methods": {
+   "tmr_tutorials_Timer": {
+    "control": "tmr_tutorials",
+    "eventIndex": 0,
+    "eventPointer": 4208152,
+    "slot": 1784,
+    "stub": 4208428,
+    "adjustment": 51,
+    "jump": 4208436,
+    "destination": 5888368,
+    "namePointer": 4263624,
+    "storedName": true,
+    "methodPointer": 4208124,
+    "callers": []
+   }
+  },
+  "controls": {
+   "tmr_tutorials": {
+    "descriptor": 4207964,
+    "table": 4208128,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_tutorials"
+    ]
+   },
+   "Comment": {
+    "descriptor": 4208004,
+    "table": 4208156,
+    "count": 18,
+    "kind": "Label",
+    "design": [
+     "Comment"
+    ]
+   },
+   "tmr_release": {
+    "descriptor": 4208044,
+    "table": 4208252,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_release"
+    ]
+   },
+   "Form": {
+    "descriptor": 4208084,
+    "table": 4208280,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmWalker": {
+  "descriptor": 4242328,
+  "info": 4219144,
+  "methods": {
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4220176,
+    "slot": 1792,
+    "stub": 4221186,
+    "adjustment": 227,
+    "jump": 4221194,
+    "destination": 5890304,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4219840,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4220152,
+    "slot": 1796,
+    "stub": 4221199,
+    "adjustment": 227,
+    "jump": 4221207,
+    "destination": 5890416,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4219844,
+    "callers": []
+   },
+   "but_playpda2_Click": {
+    "control": "but_playpda2",
+    "eventIndex": 1,
+    "eventPointer": 4220280,
+    "slot": 1800,
+    "stub": 4221212,
+    "adjustment": 231,
+    "jump": 4221220,
+    "destination": 5908720,
+    "namePointer": 4264256,
+    "storedName": true,
+    "methodPointer": 4219848,
+    "callers": []
+   },
+   "unknown_3": {
+    "slot": 1804,
+    "stub": 4221225,
+    "adjustment": 65535,
+    "jump": 4221233,
+    "destination": 5910016,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4219852,
+    "callers": []
+   },
+   "But_viewpoints_Click": {
+    "control": "But_viewpoints",
+    "eventIndex": 0,
+    "eventPointer": 4221104,
+    "slot": 1808,
+    "stub": 4221238,
+    "adjustment": 267,
+    "jump": 4221246,
+    "destination": 5910240,
+    "namePointer": 4264276,
+    "storedName": true,
+    "methodPointer": 4219856,
+    "callers": []
+   },
+   "viewcontrol_Click": {
+    "control": "viewcontrol",
+    "eventIndex": 0,
+    "eventPointer": 4220904,
+    "slot": 1812,
+    "stub": 4221251,
+    "adjustment": 259,
+    "jump": 4221259,
+    "destination": 5913456,
+    "namePointer": 4264300,
+    "storedName": true,
+    "methodPointer": 4219860,
+    "callers": []
+   },
+   "tmr_pilot_Timer": {
+    "control": "tmr_pilot",
+    "eventIndex": 0,
+    "eventPointer": 4219976,
+    "slot": 1816,
+    "stub": 4221264,
+    "adjustment": 219,
+    "jump": 4221272,
+    "destination": 5916496,
+    "namePointer": 4264320,
+    "storedName": true,
+    "methodPointer": 4219864,
+    "callers": []
+   },
+   "tmr_dials_Timer": {
+    "control": "tmr_dials",
+    "eventIndex": 0,
+    "eventPointer": 4220848,
+    "slot": 1820,
+    "stub": 4221277,
+    "adjustment": 251,
+    "jump": 4221285,
+    "destination": 5923152,
+    "namePointer": 4264336,
+    "storedName": true,
+    "methodPointer": 4219868,
+    "callers": []
+   },
+   "tmr_compass_Timer": {
+    "control": "tmr_compass",
+    "eventIndex": 0,
+    "eventPointer": 4220876,
+    "slot": 1824,
+    "stub": 4221290,
+    "adjustment": 255,
+    "jump": 4221298,
+    "destination": 5926736,
+    "namePointer": 4264352,
+    "storedName": true,
+    "methodPointer": 4219872,
+    "callers": []
+   }
+  },
+  "controls": {
+   "led_radio": {
+    "descriptor": 4219272,
+    "table": 4219876,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_radio(1)",
+     "led_radio(0)"
+    ]
+   },
+   "tmr_pilot": {
+    "descriptor": 4219312,
+    "table": 4219952,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_pilot"
+    ]
+   },
+   "glassAH": {
+    "descriptor": 4219352,
+    "table": 4219980,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "glassAH"
+    ]
+   },
+   "Form": {
+    "descriptor": 4219392,
+    "table": 4220104,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "but_playpda2": {
+    "descriptor": 4219432,
+    "table": 4220252,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "but_playpda2"
+    ]
+   },
+   "picboxCompass": {
+    "descriptor": 4219472,
+    "table": 4220376,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "picboxCompass"
+    ]
+   },
+   "picboxDashboard": {
+    "descriptor": 4219512,
+    "table": 4220500,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "picboxDashboard"
+    ]
+   },
+   "flightdeck": {
+    "descriptor": 4219552,
+    "table": 4220624,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "flightdeck"
+    ]
+   },
+   "ImgSLRview": {
+    "descriptor": 4219592,
+    "table": 4220748,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "ImgSLRview"
+    ]
+   },
+   "tmr_dials": {
+    "descriptor": 4219632,
+    "table": 4220824,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_dials"
+    ]
+   },
+   "tmr_compass": {
+    "descriptor": 4219672,
+    "table": 4220852,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_compass"
+    ]
+   },
+   "viewcontrol": {
+    "descriptor": 4219712,
+    "table": 4220880,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "viewcontrol(1)",
+     "viewcontrol(0)"
+    ]
+   },
+   "artificialhorizon2": {
+    "descriptor": 4219752,
+    "table": 4220956,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "artificialhorizon2"
+    ]
+   },
+   "But_viewpoints": {
+    "descriptor": 4219792,
+    "table": 4221080,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_viewpoints(2)",
+     "But_viewpoints(0)",
+     "But_viewpoints(1)"
+    ]
+   }
+  }
+ },
+ "frmWiz": {
+  "descriptor": 4242376,
+  "info": 4210528,
+  "methods": {
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4211188,
+    "slot": 1800,
+    "stub": 4211476,
+    "adjustment": 79,
+    "jump": 4211484,
+    "destination": 5928608,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4210912,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4211164,
+    "slot": 1804,
+    "stub": 4211489,
+    "adjustment": 79,
+    "jump": 4211497,
+    "destination": 5928720,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4210916,
+    "callers": []
+   },
+   "modeswitch_MouseDown": {
+    "control": "modeswitch",
+    "eventIndex": 13,
+    "eventPointer": 4211012,
+    "slot": 1808,
+    "stub": 4211502,
+    "adjustment": 67,
+    "jump": 4211510,
+    "destination": 5934400,
+    "namePointer": 4249352,
+    "storedName": true,
+    "methodPointer": 4210920,
+    "callers": []
+   },
+   "modeswitch_Click": {
+    "control": "modeswitch",
+    "eventIndex": 1,
+    "eventPointer": 4210964,
+    "slot": 1812,
+    "stub": 4211515,
+    "adjustment": 67,
+    "jump": 4211523,
+    "destination": 5934800,
+    "namePointer": 4249756,
+    "storedName": true,
+    "methodPointer": 4210924,
+    "callers": []
+   },
+   "Wizard_Click": {
+    "control": "Wizard",
+    "eventIndex": 0,
+    "eventPointer": 4211288,
+    "slot": 1816,
+    "stub": 4211528,
+    "adjustment": 83,
+    "jump": 4211536,
+    "destination": 5935648,
+    "namePointer": 4249776,
+    "storedName": true,
+    "methodPointer": 4210928,
+    "callers": []
+   },
+   "wizardtimer_Timer": {
+    "control": "wizardtimer",
+    "eventIndex": 0,
+    "eventPointer": 4211112,
+    "slot": 1820,
+    "stub": 4211541,
+    "adjustment": 75,
+    "jump": 4211549,
+    "destination": 5936992,
+    "namePointer": 4249792,
+    "storedName": true,
+    "methodPointer": 4210932,
+    "callers": []
+   }
+  },
+  "controls": {
+   "modeswitch": {
+    "descriptor": 4210656,
+    "table": 4210936,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "modeswitch"
+    ]
+   },
+   "tmr_playhelp": {
+    "descriptor": 4210696,
+    "table": 4211060,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_playhelp"
+    ]
+   },
+   "wizardtimer": {
+    "descriptor": 4210736,
+    "table": 4211088,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "wizardtimer"
+    ]
+   },
+   "Form": {
+    "descriptor": 4210776,
+    "table": 4211116,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "Wizard": {
+    "descriptor": 4210816,
+    "table": 4211264,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Wizard"
+    ]
+   },
+   "Image_Wand": {
+    "descriptor": 4210856,
+    "table": 4211340,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Image_Wand"
+    ]
+   }
+  }
+ },
+ "frmButsounds": {
+  "descriptor": 4242664,
+  "info": 4206364,
+  "methods": {
+   "CreateSounds": {
+    "slot": 1784,
+    "stub": 4206784,
+    "adjustment": 65535,
+    "jump": 4206792,
+    "destination": 6034784,
+    "namePointer": 4246600,
+    "storedName": true,
+    "methodPointer": 4206572,
+    "callers": [
+     {
+      "owner": "frmTutlauncher.ImgRetry_Click",
+      "address": 5878759
+     },
+     {
+      "owner": "frmTutorialhandler.tmr_tutorials_Timer",
+      "address": 5889338
+     },
+     {
+      "owner": "frmViz.Viz_SCLEvent",
+      "address": 6099999
+     }
+    ]
+   },
+   "Play": {
+    "slot": 1788,
+    "stub": 4206797,
+    "adjustment": 65535,
+    "jump": 4206805,
+    "destination": 6039936,
+    "namePointer": 4246616,
+    "storedName": true,
+    "methodPointer": 4206576,
+    "callers": [
+     {
+      "owner": "frmdestructa.Blast_radius_slider_Cursormoved",
+      "address": 5590846
+     },
+     {
+      "owner": "frmdestructa.But_Exit_Click",
+      "address": 5593738
+     },
+     {
+      "owner": "frmBuildinstructs.PicPrint_Click",
+      "address": 5605429
+     },
+     {
+      "owner": "frmBuildinstructs.Quitmode_Click",
+      "address": 5605886
+     },
+     {
+      "owner": "frmBuildinstructs.But_step_MouseDown",
+      "address": 5608018
+     },
+     {
+      "owner": "frmButsEd.But_buildinstr_Click",
+      "address": 5610615
+     },
+     {
+      "owner": "frmButsEd.But_Playquit_Click",
+      "address": 5612495
+     },
+     {
+      "owner": "frmButsEd.but_bin_Click",
+      "address": 5655054
+     },
+     {
+      "owner": "frmButsEd.but_copy_Click",
+      "address": 5656006
+     },
+     {
+      "owner": "frmButsEd.but_redo_Click",
+      "address": 5656886
+     },
+     {
+      "owner": "frmButsEd.but_rotate_Click",
+      "address": 5657742
+     },
+     {
+      "owner": "frmButsEd.but_select_Click",
+      "address": 5658599
+     },
+     {
+      "owner": "frmButsEd.but_undo_Click",
+      "address": 5662558
+     },
+     {
+      "owner": "frmButsEd.Gotowebbutton_Click",
+      "address": 5663765
+     },
+     {
+      "owner": "frmButsEd.But_quit_Click",
+      "address": 5687983
+     },
+     {
+      "owner": "frmButsEd.But_quit_Click",
+      "address": 5688687
+     },
+     {
+      "owner": "frmButsEd.But_clock_Click",
+      "address": 5691740
+     },
+     {
+      "owner": "frmButsEd.But_clock_Click",
+      "address": 5692580
+     },
+     {
+      "owner": "frmButsEd.But_clock_Click",
+      "address": 5693342
+     },
+     {
+      "owner": "frmButsEd.But_explode_Click",
+      "address": 5696243
+     },
+     {
+      "owner": "frmButsEd.But_photo_Click",
+      "address": 5697090
+     },
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5714339
+     },
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5715537
+     },
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5716416
+     },
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5717320
+     },
+     {
+      "owner": "frmExit.Image1_Click",
+      "address": 5717784
+     },
+     {
+      "owner": "frmHinge.But_Hinge_Mode_Click",
+      "address": 5733363
+     },
+     {
+      "owner": "frmHinge.But_Mode_Click",
+      "address": 5740165
+     },
+     {
+      "owner": "frmHinge.MaxAngslider_Cursormoved",
+      "address": 5744348
+     },
+     {
+      "owner": "frmHinge.speedslider_Cursormoved",
+      "address": 5745909
+     },
+     {
+      "owner": "frmHinge.Startslider_Cursormoved",
+      "address": 5747104
+     },
+     {
+      "owner": "frmHinge.But_Hinge_exit_Click",
+      "address": 5747948
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_type_Click",
+      "address": 5782110
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_type_Click",
+      "address": 5784404
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_type_Click",
+      "address": 5786577
+     },
+     {
+      "owner": "frmMinifig.But_minifig_form_Click",
+      "address": 5789175
+     },
+     {
+      "owner": "frmMinifig.but_minifig_pathtype_Click",
+      "address": 5794239
+     },
+     {
+      "owner": "frmMinifig.but_minifig_pathtype_Click",
+      "address": 5795396
+     },
+     {
+      "owner": "frmMinifig.but_minifig_pathtype_Click",
+      "address": 5796954
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_pane_Click",
+      "address": 5798798
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_pane_Click",
+      "address": 5798972
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_pane_Click",
+      "address": 5799173
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_pane_Click",
+      "address": 5799393
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_seated_Click",
+      "address": 5799838
+     },
+     {
+      "owner": "frmMinifig.But_Minifig_seated_Click",
+      "address": 5801978
+     },
+     {
+      "owner": "frmMinifig.but_minifig_sound_Click",
+      "address": 5812108
+     },
+     {
+      "owner": "frmMinifig.Pathradius_Cursormoved",
+      "address": 5815161
+     },
+     {
+      "owner": "frmMinifig.Pathswivel_Cursormoved",
+      "address": 5816137
+     },
+     {
+      "owner": "frmMinifig.Pathwidth_Cursormoved",
+      "address": 5817129
+     },
+     {
+      "owner": "frmMinifig.Pathlength_Cursormoved",
+      "address": 5817785
+     },
+     {
+      "owner": "frmMinifig.unknown_31",
+      "address": 5819069
+     },
+     {
+      "owner": "frmPDAEditmain.But_LEGOBOX_Click",
+      "address": 5856707
+     },
+     {
+      "owner": "frmPDAEditmain.BUT_MYLEGO_Click",
+      "address": 5857386
+     },
+     {
+      "owner": "frmPDAEditmain.But_Propchange_Click",
+      "address": 5858014
+     },
+     {
+      "owner": "frmPDAEditmain.But_Topicscroll_Click",
+      "address": 5860312
+     },
+     {
+      "owner": "frmPDAEditmain.But_warescroll_MouseDown",
+      "address": 5861547
+     },
+     {
+      "owner": "frmPDAEditmain.TopicSelector_Click",
+      "address": 5864180
+     },
+     {
+      "owner": "frmPDAEditmain.TopicSelector_Click",
+      "address": 5864621
+     },
+     {
+      "owner": "frmPDAEditmain.TopicSelector_Click",
+      "address": 5864731
+     },
+     {
+      "owner": "frmPDAEditmain.warescroller_Mousemove",
+      "address": 5867918
+     },
+     {
+      "owner": "frmPDAEditmain.WarePicture_Click",
+      "address": 5868632
+     },
+     {
+      "owner": "frmPDAEditmain.PdaMainIcon_Click",
+      "address": 5869961
+     },
+     {
+      "owner": "frmPDAEditmain.Playpdabut_Click",
+      "address": 5871988
+     },
+     {
+      "owner": "frmPDAEditmain.unknown_24",
+      "address": 5873007
+     },
+     {
+      "owner": "frmWalker.but_playpda2_Click",
+      "address": 5908926
+     },
+     {
+      "owner": "frmWalker.But_viewpoints_Click",
+      "address": 5910563
+     },
+     {
+      "owner": "frmWalker.viewcontrol_Click",
+      "address": 5913841
+     },
+     {
+      "owner": "frmWalker.viewcontrol_Click",
+      "address": 5915526
+     },
+     {
+      "owner": "frmWiz.modeswitch_Click",
+      "address": 5935520
+     },
+     {
+      "owner": "frmViz.but_examine_MouseDown",
+      "address": 6070207
+     },
+     {
+      "owner": "frmViz.Detailslider_Cursormoved",
+      "address": 6070854
+     },
+     {
+      "owner": "frmViz.speedslider_Cursormoved",
+      "address": 6072776
+     },
+     {
+      "owner": "frmViz.cycledisplay_Click",
+      "address": 6104937
+     },
+     {
+      "owner": "frmViz.But_selector_Click",
+      "address": 6106775
+     },
+     {
+      "owner": "frmViz.HomeButton_Click",
+      "address": 6110891
+     },
+     {
+      "owner": "frmViz.Pan_MouseDown",
+      "address": 6111427
+     },
+     {
+      "owner": "frmViz.Pic_Centre_Click",
+      "address": 6114773
+     },
+     {
+      "owner": "frmViz.pic_Zoom_MouseDown",
+      "address": 6115499
+     },
+     {
+      "owner": "frmViz.pic_Zoom_MouseDown",
+      "address": 6116084
+     },
+     {
+      "owner": "frmDetonators.det_Click",
+      "address": 6145022
+     },
+     {
+      "owner": "frmDetonators.expl_bang_Click",
+      "address": 6145779
+     },
+     {
+      "owner": "frmDetonators.expl_clock_Click",
+      "address": 6147568
+     },
+     {
+      "owner": "frmDetonators.But_Exit_Click",
+      "address": 6154660
+     },
+     {
+      "owner": "Module.sub_5B5DD0",
+      "address": 5987994
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Butsnder": {
+    "descriptor": 4206492,
+    "table": 4206580,
+    "count": 8,
+    "kind": "TEGODSLib.TegoDS",
+    "design": [
+     "Butsnder"
+    ]
+   },
+   "Form": {
+    "descriptor": 4206532,
+    "table": 4206636,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmViz": {
+  "descriptor": 4242712,
+  "info": 4231416,
+  "methods": {
+   "Console_Click": {
+    "control": "Console",
+    "eventIndex": 1,
+    "eventPointer": 4233492,
+    "slot": 1916,
+    "stub": 4235257,
+    "adjustment": 427,
+    "jump": 4235265,
+    "destination": 6040192,
+    "namePointer": 4247184,
+    "storedName": true,
+    "methodPointer": 4232596,
+    "callers": []
+   },
+   "Detailslider_Click": {
+    "control": "detailslider",
+    "eventIndex": 9,
+    "eventPointer": 4234788,
+    "slot": 1920,
+    "stub": 4235270,
+    "adjustment": 483,
+    "jump": 4235278,
+    "destination": 6040432,
+    "namePointer": 4247200,
+    "storedName": true,
+    "methodPointer": 4232600,
+    "callers": []
+   },
+   "detailslider_LostFocus": {
+    "control": "detailslider",
+    "eventIndex": 1,
+    "eventPointer": 4234756,
+    "slot": 1924,
+    "stub": 4235283,
+    "adjustment": 483,
+    "jump": 4235291,
+    "destination": 6040640,
+    "namePointer": 4247220,
+    "storedName": true,
+    "methodPointer": 4232604,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4232820,
+    "slot": 1928,
+    "stub": 4235296,
+    "adjustment": 395,
+    "jump": 4235304,
+    "destination": 6040752,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4232608,
+    "callers": []
+   },
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4232796,
+    "slot": 1932,
+    "stub": 4235309,
+    "adjustment": 395,
+    "jump": 4235317,
+    "destination": 6040864,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4232612,
+    "callers": []
+   },
+   "but_examine_MouseDown": {
+    "control": "but_examine",
+    "eventIndex": 13,
+    "eventPointer": 4234168,
+    "slot": 1936,
+    "stub": 4235322,
+    "adjustment": 455,
+    "jump": 4235330,
+    "destination": 6069808,
+    "namePointer": 4247256,
+    "storedName": true,
+    "methodPointer": 4232616,
+    "callers": []
+   },
+   "but_examine_MouseUp": {
+    "control": "but_examine",
+    "eventIndex": 15,
+    "eventPointer": 4234176,
+    "slot": 1940,
+    "stub": 4235335,
+    "adjustment": 455,
+    "jump": 4235343,
+    "destination": 6070560,
+    "namePointer": 4247280,
+    "storedName": true,
+    "methodPointer": 4232620,
+    "callers": []
+   },
+   "Detailslider_Cursormoved": {
+    "control": "detailslider",
+    "eventIndex": 8,
+    "eventPointer": 4234784,
+    "slot": 1944,
+    "stub": 4235348,
+    "adjustment": 483,
+    "jump": 4235356,
+    "destination": 6070672,
+    "namePointer": 4247300,
+    "storedName": true,
+    "methodPointer": 4232624,
+    "callers": []
+   },
+   "HomeButton_MouseDown": {
+    "control": "HomeButton",
+    "eventIndex": 4,
+    "eventPointer": 4233828,
+    "slot": 1948,
+    "stub": 4235361,
+    "adjustment": 439,
+    "jump": 4235369,
+    "destination": 6071248,
+    "namePointer": 4247328,
+    "storedName": true,
+    "methodPointer": 4232628,
+    "callers": []
+   },
+   "HomeButton_MouseUp": {
+    "control": "HomeButton",
+    "eventIndex": 6,
+    "eventPointer": 4233836,
+    "slot": 1952,
+    "stub": 4235374,
+    "adjustment": 439,
+    "jump": 4235382,
+    "destination": 6071904,
+    "namePointer": 4247352,
+    "storedName": true,
+    "methodPointer": 4232632,
+    "callers": []
+   },
+   "speedslider_Click": {
+    "control": "speedslider",
+    "eventIndex": 9,
+    "eventPointer": 4233032,
+    "slot": 1956,
+    "stub": 4235387,
+    "adjustment": 403,
+    "jump": 4235395,
+    "destination": 6072368,
+    "namePointer": 4247372,
+    "storedName": true,
+    "methodPointer": 4232636,
+    "callers": []
+   },
+   "speedslider_Cursormoved": {
+    "control": "speedslider",
+    "eventIndex": 8,
+    "eventPointer": 4233028,
+    "slot": 1960,
+    "stub": 4235400,
+    "adjustment": 403,
+    "jump": 4235408,
+    "destination": 6072576,
+    "namePointer": 4247392,
+    "storedName": true,
+    "methodPointer": 4232640,
+    "callers": []
+   },
+   "speedslider_LostFocus": {
+    "control": "speedslider",
+    "eventIndex": 1,
+    "eventPointer": 4233000,
+    "slot": 1964,
+    "stub": 4235413,
+    "adjustment": 403,
+    "jump": 4235421,
+    "destination": 6073520,
+    "namePointer": 4247416,
+    "storedName": true,
+    "methodPointer": 4232644,
+    "callers": []
+   },
+   "unknown_13": {
+    "slot": 1968,
+    "stub": 4235426,
+    "adjustment": 65535,
+    "jump": 4235434,
+    "destination": 6073632,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4232648,
+    "callers": []
+   },
+   "unknown_14": {
+    "slot": 1972,
+    "stub": 4235439,
+    "adjustment": 65535,
+    "jump": 4235447,
+    "destination": 6073968,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4232652,
+    "callers": []
+   },
+   "tmr_target_Timer": {
+    "control": "tmr_target",
+    "eventIndex": 0,
+    "eventPointer": 4233336,
+    "slot": 1976,
+    "stub": 4235452,
+    "adjustment": 419,
+    "jump": 4235460,
+    "destination": 6074832,
+    "namePointer": 4247440,
+    "storedName": true,
+    "methodPointer": 4232656,
+    "callers": []
+   },
+   "Viz_BeforeFirstFrame": {
+    "control": "Viz",
+    "eventIndex": 9,
+    "eventPointer": 4234704,
+    "slot": 1980,
+    "stub": 4235465,
+    "adjustment": 479,
+    "jump": 4235473,
+    "destination": 6075872,
+    "namePointer": 4247460,
+    "storedName": true,
+    "methodPointer": 4232660,
+    "callers": []
+   },
+   "Viz_MouseEnter": {
+    "control": "Viz",
+    "eventIndex": 13,
+    "eventPointer": 4234720,
+    "slot": 1984,
+    "stub": 4235478,
+    "adjustment": 479,
+    "jump": 4235486,
+    "destination": 6080816,
+    "namePointer": 4247484,
+    "storedName": true,
+    "methodPointer": 4232664,
+    "callers": []
+   },
+   "Viz_SCLEvent": {
+    "control": "Viz",
+    "eventIndex": 11,
+    "eventPointer": 4234712,
+    "slot": 1988,
+    "stub": 4235491,
+    "adjustment": 479,
+    "jump": 4235499,
+    "destination": 6082144,
+    "namePointer": 4247500,
+    "storedName": true,
+    "methodPointer": 4232668,
+    "callers": []
+   },
+   "Viz_GetMovementValues": {
+    "control": "Viz",
+    "eventIndex": 12,
+    "eventPointer": 4234716,
+    "slot": 1992,
+    "stub": 4235504,
+    "adjustment": 479,
+    "jump": 4235512,
+    "destination": 6104304,
+    "namePointer": 4247516,
+    "storedName": true,
+    "methodPointer": 4232672,
+    "callers": []
+   },
+   "cycledisplay_Click": {
+    "control": "Cycledisplay",
+    "eventIndex": 0,
+    "eventPointer": 4233060,
+    "slot": 1996,
+    "stub": 4235517,
+    "adjustment": 407,
+    "jump": 4235525,
+    "destination": 6104704,
+    "namePointer": 4247540,
+    "storedName": true,
+    "methodPointer": 4232676,
+    "callers": []
+   },
+   "But_selector_Click": {
+    "control": "But_selector",
+    "eventIndex": 0,
+    "eventPointer": 4233136,
+    "slot": 2000,
+    "stub": 4235530,
+    "adjustment": 411,
+    "jump": 4235538,
+    "destination": 6106496,
+    "namePointer": 4247560,
+    "storedName": true,
+    "methodPointer": 4232680,
+    "callers": []
+   },
+   "tmr_examine_Timer": {
+    "control": "tmr_examine",
+    "eventIndex": 0,
+    "eventPointer": 4234640,
+    "slot": 2004,
+    "stub": 4235543,
+    "adjustment": 475,
+    "jump": 4235551,
+    "destination": 6107584,
+    "namePointer": 4247580,
+    "storedName": true,
+    "methodPointer": 4232684,
+    "callers": []
+   },
+   "unknown_23": {
+    "slot": 2008,
+    "stub": 4235556,
+    "adjustment": 65535,
+    "jump": 4235564,
+    "destination": 6109120,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4232688,
+    "callers": []
+   },
+   "HomeButton_Click": {
+    "control": "HomeButton",
+    "eventIndex": 0,
+    "eventPointer": 4233812,
+    "slot": 2012,
+    "stub": 4235569,
+    "adjustment": 439,
+    "jump": 4235577,
+    "destination": 6110688,
+    "namePointer": 4247600,
+    "storedName": true,
+    "methodPointer": 4232692,
+    "callers": []
+   },
+   "Pan_MouseDown": {
+    "control": "Pan",
+    "eventIndex": 4,
+    "eventPointer": 4233752,
+    "slot": 2016,
+    "stub": 4235582,
+    "adjustment": 435,
+    "jump": 4235590,
+    "destination": 6111200,
+    "namePointer": 4247620,
+    "storedName": true,
+    "methodPointer": 4232696,
+    "callers": []
+   },
+   "Pan_MouseUp": {
+    "control": "Pan",
+    "eventIndex": 6,
+    "eventPointer": 4233760,
+    "slot": 2020,
+    "stub": 4235595,
+    "adjustment": 435,
+    "jump": 4235603,
+    "destination": 6113200,
+    "namePointer": 4247636,
+    "storedName": true,
+    "methodPointer": 4232700,
+    "callers": []
+   },
+   "Pic_Centre_Click": {
+    "control": "Pic_Centre",
+    "eventIndex": 0,
+    "eventPointer": 4234364,
+    "slot": 2024,
+    "stub": 4235608,
+    "adjustment": 463,
+    "jump": 4235616,
+    "destination": 6114496,
+    "namePointer": 4247648,
+    "storedName": true,
+    "methodPointer": 4232704,
+    "callers": []
+   },
+   "pic_Zoom_MouseDown": {
+    "control": "pic_Zoom",
+    "eventIndex": 4,
+    "eventPointer": 4233904,
+    "slot": 2028,
+    "stub": 4235621,
+    "adjustment": 443,
+    "jump": 4235629,
+    "destination": 6115088,
+    "namePointer": 4247684,
+    "storedName": true,
+    "methodPointer": 4232708,
+    "callers": []
+   },
+   "pic_Zoom_MouseUp": {
+    "control": "pic_Zoom",
+    "eventIndex": 6,
+    "eventPointer": 4233912,
+    "slot": 2032,
+    "stub": 4235634,
+    "adjustment": 443,
+    "jump": 4235642,
+    "destination": 6116672,
+    "namePointer": 4247704,
+    "storedName": true,
+    "methodPointer": 4232712,
+    "callers": []
+   },
+   "console_MouseDown": {
+    "control": "Console",
+    "eventIndex": 13,
+    "eventPointer": 4233540,
+    "slot": 2036,
+    "stub": 4235647,
+    "adjustment": 427,
+    "jump": 4235655,
+    "destination": 6117472,
+    "namePointer": 4247724,
+    "storedName": true,
+    "methodPointer": 4232716,
+    "callers": []
+   },
+   "console_MouseUp": {
+    "control": "Console",
+    "eventIndex": 15,
+    "eventPointer": 4233548,
+    "slot": 2040,
+    "stub": 4235660,
+    "adjustment": 427,
+    "jump": 4235668,
+    "destination": 6119712,
+    "namePointer": 4247744,
+    "storedName": true,
+    "methodPointer": 4232720,
+    "callers": []
+   },
+   "console_MouseMove": {
+    "control": "Console",
+    "eventIndex": 14,
+    "eventPointer": 4233544,
+    "slot": 2044,
+    "stub": 4235673,
+    "adjustment": 427,
+    "jump": 4235681,
+    "destination": 6120928,
+    "namePointer": 4247760,
+    "storedName": true,
+    "methodPointer": 4232724,
+    "callers": []
+   },
+   "unknown_33": {
+    "slot": 2048,
+    "stub": 4235686,
+    "adjustment": 65535,
+    "jump": 4235694,
+    "destination": 6121424,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4232728,
+    "callers": [
+     {
+      "owner": "frmViz.console_MouseDown",
+      "address": 6118881
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120180
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120390
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120555
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120668
+     },
+     {
+      "owner": "frmViz.console_MouseMove",
+      "address": 6121338
+     }
+    ]
+   },
+   "unknown_34": {
+    "slot": 2052,
+    "stub": 4235699,
+    "adjustment": 65535,
+    "jump": 4235707,
+    "destination": 6123376,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4232732,
+    "callers": [
+     {
+      "owner": "frmViz.console_MouseDown",
+      "address": 6119512
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120211
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120429
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120594
+     },
+     {
+      "owner": "frmViz.console_MouseUp",
+      "address": 6120707
+     },
+     {
+      "owner": "frmViz.console_MouseMove",
+      "address": 6121199
+     }
+    ]
+   },
+   "imgPitch_MouseDown": {
+    "control": "imgPitch",
+    "eventIndex": 13,
+    "eventPointer": 4233664,
+    "slot": 2056,
+    "stub": 4235712,
+    "adjustment": 431,
+    "jump": 4235720,
+    "destination": 6125488,
+    "namePointer": 4247780,
+    "storedName": true,
+    "methodPointer": 4232736,
+    "callers": []
+   },
+   "imgPitch_MouseMove": {
+    "control": "imgPitch",
+    "eventIndex": 14,
+    "eventPointer": 4233668,
+    "slot": 2060,
+    "stub": 4235725,
+    "adjustment": 431,
+    "jump": 4235733,
+    "destination": 6125920,
+    "namePointer": 4247800,
+    "storedName": true,
+    "methodPointer": 4232740,
+    "callers": []
+   },
+   "imgPitch_MouseUp": {
+    "control": "imgPitch",
+    "eventIndex": 15,
+    "eventPointer": 4233672,
+    "slot": 2064,
+    "stub": 4235738,
+    "adjustment": 431,
+    "jump": 4235746,
+    "destination": 6127280,
+    "namePointer": 4247820,
+    "storedName": true,
+    "methodPointer": 4232744,
+    "callers": []
+   },
+   "setnavball": {
+    "slot": 1908,
+    "stub": 4235751,
+    "adjustment": 65535,
+    "jump": 4235759,
+    "destination": 6129088,
+    "namePointer": 4247840,
+    "storedName": true,
+    "methodPointer": 4232588,
+    "callers": [
+     {
+      "owner": "frmViz.Console_Click",
+      "address": 6040338
+     },
+     {
+      "owner": "frmViz.Form_Load",
+      "address": 6065409
+     },
+     {
+      "owner": "frmViz.console_MouseDown",
+      "address": 6117684
+     },
+     {
+      "owner": "frmViz.console_MouseDown",
+      "address": 6119556
+     }
+    ]
+   },
+   "settiltbar": {
+    "slot": 1912,
+    "stub": 4235764,
+    "adjustment": 65535,
+    "jump": 4235772,
+    "destination": 6129888,
+    "namePointer": 4247852,
+    "storedName": true,
+    "methodPointer": 4232592,
+    "callers": [
+     {
+      "owner": "frmViz.Form_Load",
+      "address": 6065378
+     }
+    ]
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4231544,
+    "table": 4232748,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "SpeedImage": {
+    "descriptor": 4231584,
+    "table": 4232896,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "SpeedImage"
+    ]
+   },
+   "speedslider": {
+    "descriptor": 4231624,
+    "table": 4232972,
+    "count": 10,
+    "kind": "LegoSlider.BluePercentSlider",
+    "design": [
+     "speedslider"
+    ]
+   },
+   "Cycledisplay": {
+    "descriptor": 4231664,
+    "table": 4233036,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Cycledisplay"
+    ]
+   },
+   "But_selector": {
+    "descriptor": 4231704,
+    "table": 4233112,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_selector(4)"
+    ]
+   },
+   "Tiltbar": {
+    "descriptor": 4231744,
+    "table": 4233188,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Tiltbar"
+    ]
+   },
+   "tmr_target": {
+    "descriptor": 4231784,
+    "table": 4233312,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_target"
+    ]
+   },
+   "Navwindow_old": {
+    "descriptor": 4231824,
+    "table": 4233340,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Navwindow_old"
+    ]
+   },
+   "Console": {
+    "descriptor": 4231864,
+    "table": 4233464,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Console"
+    ]
+   },
+   "imgPitch": {
+    "descriptor": 4231904,
+    "table": 4233588,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "imgPitch"
+    ]
+   },
+   "Pan": {
+    "descriptor": 4231944,
+    "table": 4233712,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Pan(3)",
+     "Pan(1)",
+     "Pan(0)",
+     "Pan(2)"
+    ]
+   },
+   "HomeButton": {
+    "descriptor": 4231984,
+    "table": 4233788,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "HomeButton"
+    ]
+   },
+   "pic_Zoom": {
+    "descriptor": 4232024,
+    "table": 4233864,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "pic_Zoom(1)",
+     "pic_Zoom(0)"
+    ]
+   },
+   "tmr_config": {
+    "descriptor": 4232064,
+    "table": 4233940,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_config"
+    ]
+   },
+   "setupmain": {
+    "descriptor": 4232104,
+    "table": 4233968,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "setupmain"
+    ]
+   },
+   "but_examine": {
+    "descriptor": 4232144,
+    "table": 4234092,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "but_examine"
+    ]
+   },
+   "Tutorial_backdrop": {
+    "descriptor": 4232184,
+    "table": 4234216,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "Tutorial_backdrop"
+    ]
+   },
+   "Pic_Centre": {
+    "descriptor": 4232224,
+    "table": 4234340,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Pic_Centre"
+    ]
+   },
+   "Image1": {
+    "descriptor": 4232264,
+    "table": 4234416,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "Image1"
+    ]
+   },
+   "but_settings": {
+    "descriptor": 4232304,
+    "table": 4234492,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "but_settings"
+    ]
+   },
+   "tmr_examine": {
+    "descriptor": 4232344,
+    "table": 4234616,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_examine"
+    ]
+   },
+   "Viz": {
+    "descriptor": 4232384,
+    "table": 4234644,
+    "count": 15,
+    "kind": "SuperscapeLego3DControlLib.SuperscapeLego3DControl",
+    "design": [
+     "Viz"
+    ]
+   },
+   "detailslider": {
+    "descriptor": 4232424,
+    "table": 4234728,
+    "count": 10,
+    "kind": "LegoSlider.BluePercentSlider",
+    "design": [
+     "detailslider"
+    ]
+   }
+  }
+ },
+ "frmstart": {
+  "descriptor": 4242760,
+  "info": 4205192,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4205412,
+    "slot": 1784,
+    "stub": 4205512,
+    "adjustment": 51,
+    "jump": 4205520,
+    "destination": 6131712,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4205360,
+    "callers": []
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4205320,
+    "table": 4205364,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmTimer": {
+  "descriptor": 4242808,
+  "info": 4205528,
+  "methods": {
+   "tmr_elapsedtime_Timer": {
+    "control": "tmr_elapsedtime",
+    "eventIndex": 0,
+    "eventPointer": 4205764,
+    "slot": 1784,
+    "stub": 4205916,
+    "adjustment": 51,
+    "jump": 4205924,
+    "destination": 6132128,
+    "namePointer": 4267224,
+    "storedName": true,
+    "methodPointer": 4205736,
+    "callers": []
+   }
+  },
+  "controls": {
+   "tmr_elapsedtime": {
+    "descriptor": 4205656,
+    "table": 4205740,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_elapsedtime"
+    ]
+   },
+   "Form": {
+    "descriptor": 4205696,
+    "table": 4205768,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   }
+  }
+ },
+ "frmDetonators": {
+  "descriptor": 4242856,
+  "info": 4215752,
+  "methods": {
+   "Form_Load": {
+    "control": "Form",
+    "eventIndex": 6,
+    "eventPointer": 4216380,
+    "slot": 1788,
+    "stub": 4217116,
+    "adjustment": 51,
+    "jump": 4217124,
+    "destination": 6132384,
+    "namePointer": 4244684,
+    "storedName": true,
+    "methodPointer": 4216284,
+    "callers": []
+   },
+   "Set_detonators": {
+    "slot": 1784,
+    "stub": 4217129,
+    "adjustment": 65535,
+    "jump": 4217137,
+    "destination": 6140352,
+    "namePointer": 4255064,
+    "storedName": true,
+    "methodPointer": 4216280,
+    "callers": [
+     {
+      "owner": "frmButsEd.But_explode_Click",
+      "address": 5696089
+     }
+    ]
+   },
+   "But_exit_MouseDown": {
+    "control": "But_exit",
+    "eventIndex": 4,
+    "eventPointer": 4216700,
+    "slot": 1792,
+    "stub": 4217142,
+    "adjustment": 67,
+    "jump": 4217150,
+    "destination": 6142848,
+    "namePointer": 4244744,
+    "storedName": true,
+    "methodPointer": 4216288,
+    "callers": []
+   },
+   "But_exit_MouseUp": {
+    "control": "But_exit",
+    "eventIndex": 6,
+    "eventPointer": 4216708,
+    "slot": 1796,
+    "stub": 4217155,
+    "adjustment": 67,
+    "jump": 4217163,
+    "destination": 6143344,
+    "namePointer": 4244764,
+    "storedName": true,
+    "methodPointer": 4216292,
+    "callers": []
+   },
+   "explodecolor_Click": {
+    "control": "explodecolor",
+    "eventIndex": 0,
+    "eventPointer": 4216760,
+    "slot": 1800,
+    "stub": 4217168,
+    "adjustment": 71,
+    "jump": 4217176,
+    "destination": 6143840,
+    "namePointer": 4255080,
+    "storedName": true,
+    "methodPointer": 4216296,
+    "callers": []
+   },
+   "Form_Click": {
+    "control": "Form",
+    "eventIndex": 12,
+    "eventPointer": 4216404,
+    "slot": 1804,
+    "stub": 4217181,
+    "adjustment": 51,
+    "jump": 4217189,
+    "destination": 6144048,
+    "namePointer": 4244672,
+    "storedName": true,
+    "methodPointer": 4216300,
+    "callers": []
+   },
+   "unknown_6": {
+    "slot": 1808,
+    "stub": 4217194,
+    "adjustment": 65535,
+    "jump": 4217202,
+    "destination": 6144160,
+    "namePointer": 0,
+    "storedName": false,
+    "methodPointer": 4216304,
+    "callers": []
+   },
+   "det_Click": {
+    "control": "det",
+    "eventIndex": 0,
+    "eventPointer": 4217064,
+    "slot": 1812,
+    "stub": 4217207,
+    "adjustment": 87,
+    "jump": 4217215,
+    "destination": 6144816,
+    "namePointer": 4255100,
+    "storedName": true,
+    "methodPointer": 4216308,
+    "callers": [
+     {
+      "owner": "frmDetonators.tmr_expl_clock_Timer",
+      "address": 6150316
+     }
+    ]
+   },
+   "expl_bang_Click": {
+    "control": "expl_bang",
+    "eventIndex": 0,
+    "eventPointer": 4216988,
+    "slot": 1816,
+    "stub": 4217220,
+    "adjustment": 83,
+    "jump": 4217228,
+    "destination": 6145552,
+    "namePointer": 4255112,
+    "storedName": true,
+    "methodPointer": 4216312,
+    "callers": []
+   },
+   "expl_clock_Click": {
+    "control": "expl_clock",
+    "eventIndex": 0,
+    "eventPointer": 4216912,
+    "slot": 1820,
+    "stub": 4217233,
+    "adjustment": 79,
+    "jump": 4217241,
+    "destination": 6147344,
+    "namePointer": 4255128,
+    "storedName": true,
+    "methodPointer": 4216316,
+    "callers": []
+   },
+   "tmr_expl_clock_Timer": {
+    "control": "tmr_expl_clock",
+    "eventIndex": 0,
+    "eventPointer": 4216532,
+    "slot": 1824,
+    "stub": 4217246,
+    "adjustment": 59,
+    "jump": 4217254,
+    "destination": 6148880,
+    "namePointer": 4255148,
+    "storedName": true,
+    "methodPointer": 4216320,
+    "callers": []
+   },
+   "But_Exit_Click": {
+    "control": "But_exit",
+    "eventIndex": 0,
+    "eventPointer": 4216684,
+    "slot": 1828,
+    "stub": 4217259,
+    "adjustment": 67,
+    "jump": 4217267,
+    "destination": 6154352,
+    "namePointer": 4244728,
+    "storedName": true,
+    "methodPointer": 4216324,
+    "callers": []
+   },
+   "tmr_random_Timer": {
+    "control": "tmr_random",
+    "eventIndex": 0,
+    "eventPointer": 4216504,
+    "slot": 1832,
+    "stub": 4217272,
+    "adjustment": 55,
+    "jump": 4217280,
+    "destination": 6154816,
+    "namePointer": 4253864,
+    "storedName": true,
+    "methodPointer": 4216328,
+    "callers": []
+   }
+  },
+  "controls": {
+   "Form": {
+    "descriptor": 4215880,
+    "table": 4216332,
+    "count": 31,
+    "kind": "Form",
+    "design": []
+   },
+   "tmr_random": {
+    "descriptor": 4215920,
+    "table": 4216480,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_random"
+    ]
+   },
+   "tmr_expl_clock": {
+    "descriptor": 4215960,
+    "table": 4216508,
+    "count": 1,
+    "kind": "Timer",
+    "design": [
+     "tmr_expl_clock"
+    ]
+   },
+   "explosivepanel": {
+    "descriptor": 4216000,
+    "table": 4216536,
+    "count": 25,
+    "kind": "PictureBox",
+    "design": [
+     "explosivepanel(8)",
+     "explosivepanel(7)",
+     "explosivepanel(6)",
+     "explosivepanel(5)",
+     "explosivepanel(4)",
+     "explosivepanel(3)",
+     "explosivepanel(2)",
+     "explosivepanel(1)"
+    ]
+   },
+   "But_exit": {
+    "descriptor": 4216040,
+    "table": 4216660,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "But_exit"
+    ]
+   },
+   "explodecolor": {
+    "descriptor": 4216080,
+    "table": 4216736,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "explodecolor(7)",
+     "explodecolor(6)",
+     "explodecolor(5)",
+     "explodecolor(4)",
+     "explodecolor(3)",
+     "explodecolor(2)",
+     "explodecolor(1)",
+     "explodecolor(0)"
+    ]
+   },
+   "led_explpane": {
+    "descriptor": 4216120,
+    "table": 4216812,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "led_explpane"
+    ]
+   },
+   "expl_clock": {
+    "descriptor": 4216160,
+    "table": 4216888,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "expl_clock(8)",
+     "expl_clock(7)",
+     "expl_clock(6)",
+     "expl_clock(5)",
+     "expl_clock(4)",
+     "expl_clock(3)",
+     "expl_clock(2)",
+     "expl_clock(1)"
+    ]
+   },
+   "expl_bang": {
+    "descriptor": 4216200,
+    "table": 4216964,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "expl_bang(8)",
+     "expl_bang(7)",
+     "expl_bang(6)",
+     "expl_bang(5)",
+     "expl_bang(4)",
+     "expl_bang(3)",
+     "expl_bang(2)",
+     "expl_bang(1)"
+    ]
+   },
+   "det": {
+    "descriptor": 4216240,
+    "table": 4217040,
+    "count": 13,
+    "kind": "Image",
+    "design": [
+     "det(8)",
+     "det(7)",
+     "det(6)",
+     "det(5)",
+     "det(4)",
+     "det(3)",
+     "det(2)",
+     "det(1)"
+    ]
+   }
+  }
+ }
+}

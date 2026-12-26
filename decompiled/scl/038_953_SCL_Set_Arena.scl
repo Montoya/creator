@@ -1,0 +1,19 @@
+// SCL Set Arena
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  Temp = 0
+
+       // /*
+       // *  ROUTINE TO SET ARENA SIZE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.06.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00011  if first()
+00082      SetArena(me["Minimum X"], me["Minimum Z"], me["Maximum X"], me["Maximum Z"])
+00084  end block
+00085  end

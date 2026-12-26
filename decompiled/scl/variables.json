@@ -1,0 +1,1041 @@
+{
+  "Moving Floor Group": {
+    "OFFSET": 2000,
+    "GRIDSIZE": 80
+  },
+  "Select": {
+    "CurSel": 0,
+    "SelMode": 0
+  },
+  "Rotate": {
+    "CurSel": 0,
+    "rotOK": 0,
+    "rotcnt": 0,
+    "ox": 0,
+    "oz": 0,
+    "InUndo": 0,
+    "nTime": 0
+  },
+  "Master Controller": {
+    "o": 0,
+    "o1": 0,
+    "o2": 0,
+    "o3": 860,
+    "x": -91,
+    "y": 0,
+    "z": 0,
+    "gx": 0,
+    "gy": 0,
+    "gz": 0,
+    "ox": 0,
+    "oy": 0,
+    "oz": 0,
+    "ox1": 0,
+    "oy1": 0,
+    "oz1": 0,
+    "StudMode": 0,
+    "f": 0,
+    "mx": 0,
+    "my": 0,
+    "mb": 0,
+    "DragMode": 0,
+    "fname": 0,
+    "p": 59,
+    "shad": 3,
+    "legomode": 0,
+    "stage": 0,
+    "maxstage": 0,
+    "lchan": 8,
+    "rchan": 9,
+    "collide": 0,
+    "nWin": [
+      800,
+      468
+    ],
+    "nSave": 0,
+    "nOldM1": 0,
+    "nTime": 0,
+    "nNum": [
+      0,
+      0
+    ]
+  },
+  "Colour": {
+    "col": 0,
+    "colmode": 0,
+    "colobj": 0,
+    "coldelta": 1,
+    "i": 0,
+    "InUndo": 0,
+    "NEWBRICK": 0,
+    "nTime": 0,
+    "nOldCol": 0
+  },
+  "Copy Collisions": {
+    "OBJECT1": 0,
+    "OBJECT2": 0,
+    "ROTATION": 0.0
+  },
+  "Place Vehicle": {
+    "OBJECT": 0,
+    "TERRAIN": 0,
+    "HOFFSET": 0,
+    "nX": 0,
+    "nZ": 0,
+    "nSpotHt": [
+      0,
+      0
+    ],
+    "VEHROT": 0.0,
+    "fTheta": 0.0,
+    "nSign": 0,
+    "DIRCTION": 0
+  },
+  "Couple": {
+    "OBJECT1": 0,
+    "OBJECT2": 0,
+    "TERRAIN": 0,
+    "HOFFSET": 0,
+    "LENGTH": 0,
+    "VEHROT": 0,
+    "FRONT": 0,
+    "nX": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nY": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nZ": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nDist": 0,
+    "fTemp": 0.0,
+    "fTheta": 0.0,
+    "fPhi": 0.0
+  },
+  "Angle": {
+    "OBJECT1": 0,
+    "OBJECT2": 0,
+    "AXIS": 0,
+    "ANGLE": 0.0,
+    "fTheta": [
+      0.0,
+      0.0
+    ]
+  },
+  "Update Speed": {
+    "CONTROL": 0,
+    "VEHICLE": 0,
+    "TIME": 0.0,
+    "VEHTYPE": 0,
+    "RADIUS": 0,
+    "nJoy": [
+      0,
+      0,
+      0
+    ],
+    "GRAVITY": 5.0,
+    "PI": 3.1415929794311523,
+    "nTemp": 0,
+    "REVERSE": 0,
+    "VEHROT": 0,
+    "FLIP": 0,
+    "GRAVDIR": 1,
+    "fGravity": 0.0,
+    "FORCE": 0.0
+  },
+  "Terrain": {
+    "OBJECT": 0,
+    "TERRAIN": 0,
+    "oTerrObj": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nNumObj": 0,
+    "ILOOP": 0,
+    "MAXOBJ": 10,
+    "nX": [
+      0,
+      0
+    ],
+    "nZ": [
+      0,
+      0
+    ],
+    "nXObj": 0,
+    "nZObj": 0
+  },
+  "Find Wheel/Sound Bricks": {
+    "OBJECT": 0,
+    "LOCATION": 0,
+    "NUMWHEEL": 0,
+    "MAXWHEEL": 100,
+    "HEIGHT": 32,
+    "nY": 0,
+    "nRot": 0,
+    "PREFDIR": 0,
+    "VALID": 0,
+    "fRot": 0.0,
+    "oStart": 0,
+    "oCurrent": 0,
+    "oObj": 0,
+    "SOUND": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "NUMSOUND": 0,
+    "MAXSOUND": 10
+  },
+  "Path Position": {
+    "LENGTH": 0,
+    "WIDTH": 0,
+    "RADIUS": 0,
+    "PATHTYPE": 0,
+    "VEHTYPE": 0,
+    "DISTANCE": 0,
+    "TURN": 0,
+    "OBJECT": 0,
+    "XPOS": 0,
+    "ZPOS": 0,
+    "THETA": 0.0,
+    "PI": 3.1415929794311523,
+    "fYRot": 0.0,
+    "nLength": 0,
+    "DIR": 0
+  },
+  "Spot Height": {
+    "TERRAIN": 0,
+    "XPOS": 0,
+    "ZPOS": 0,
+    "SPOTHT": 0,
+    "nX": 0,
+    "nY": [
+      0,
+      0,
+      0
+    ],
+    "nZ": 0,
+    "nSpotHt": [
+      0,
+      0
+    ],
+    "FACET_X": 0,
+    "FACET_Z": 0,
+    "nXOrigin": 0,
+    "nZOrigin": 0,
+    "STARTPT": 8,
+    "nNearPnt": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "NUMPTS_X": 11,
+    "NUMPTS_Z": 11,
+    "STUDHT": 16,
+    "fGrad": 0.0
+  },
+  "Wrap": {
+    "GROUP": 0,
+    "ILOOP": 0,
+    "JLOOP": 0,
+    "nExtent": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nY": [
+      0,
+      0
+    ],
+    "LARGE": 100000000,
+    "nPos": [
+      0,
+      0,
+      0
+    ],
+    "oChild": 0
+  },
+  "Stud Link": {
+    "PinObj": 0,
+    "o": 0,
+    "o1": 0,
+    "mb": 0,
+    "dir": 0,
+    "ok": 0,
+    "waslk": 0,
+    "Pinr": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "ox": 0,
+    "oy": 0,
+    "oz": 0,
+    "Pinx": 0,
+    "Piny": 0,
+    "Pinz": 0,
+    "Pinh": 0
+  },
+  "Delete": {
+    "OBJECT": 0,
+    "BIN": 821
+  },
+  "Search for Properties": {
+    "ILOOP": 0,
+    "JLOOP": 0,
+    "nOldNum": 40,
+    "nNumObj": 0,
+    "PROPERTY": 31,
+    "oSelect": 0,
+    "oOldSel": 0,
+    "oObj": 0,
+    "oPropObj": 0,
+    "nOldM1": 0
+  },
+  "Standard Path": {
+    "OBJECT": 0,
+    "ROTATION": 0.0,
+    "PI": 3.1415929794311523,
+    "PATH": 998,
+    "LINE": 1122,
+    "CORNER": [
+      1000,
+      1002,
+      1006,
+      1004
+    ],
+    "HORIZ": [
+      1001,
+      1005
+    ],
+    "VERT": [
+      999,
+      1003
+    ],
+    "oCurrent": 0,
+    "oOld": 0,
+    "LENGTH": 0,
+    "nLength": 0,
+    "nL": 0,
+    "nWidth": 0,
+    "nRadius": 0,
+    "nX": [
+      0,
+      0
+    ],
+    "nY": [
+      0,
+      0
+    ],
+    "nZ": [
+      0,
+      0
+    ],
+    "VRUNITS": 80,
+    "nHeight": 0
+  },
+  "Figure-of-Eight Path": {
+    "OBJECT": 0,
+    "ROTATION": 0.0,
+    "PI": 3.1415929794311523,
+    "PATH": 1007,
+    "LINE": 1121,
+    "CORNER": [
+      1011,
+      1014,
+      1017,
+      1012,
+      1010,
+      1018
+    ],
+    "HORIZ": [
+      1015,
+      1008,
+      1020,
+      1019
+    ],
+    "VERT": [
+      1013,
+      1009,
+      1016,
+      1022
+    ],
+    "XROAD": 1021,
+    "oCurrent": 0,
+    "oOld": 0,
+    "LENGTH": 0,
+    "nHeight": 0,
+    "nLength": 0,
+    "nL": 0,
+    "nWidth": 0,
+    "nRadius": 0,
+    "nX": [
+      0,
+      0
+    ],
+    "nY": [
+      0,
+      0
+    ],
+    "nZ": [
+      0,
+      0
+    ],
+    "VRUNITS": 80
+  },
+  "Viewpoint": {
+    "STDVPT": 1,
+    "nInit": 1,
+    "VTYPE": [
+      39,
+      35
+    ],
+    "nOldM1": 0,
+    "nOldType": 1,
+    "ILOOP": 0,
+    "nOldPos": [
+      2005969,
+      4176,
+      2004905
+    ],
+    "nX": [
+      0,
+      0
+    ],
+    "nY": [
+      0,
+      0
+    ],
+    "nZ": [
+      0,
+      0
+    ],
+    "DISTANCE": 2500,
+    "nDist": 0,
+    "nVPPos": [
+      0,
+      0,
+      0
+    ],
+    "fXRot": 0.0,
+    "fYRot": 0.0,
+    "fZRot": 0.0,
+    "fTheta": 0.0,
+    "fPhi": 0.0,
+    "fOldRot": [
+      24.9993896484375,
+      0.0
+    ],
+    "ABOVE": 25.0,
+    "fOldVRot": 0.0,
+    "ATTACHED": 0,
+    "oVPObj": 0,
+    "oAttach": 0,
+    "VIEWPNT": 1024,
+    "oObj": 0,
+    "nUser": 0,
+    "nVis": 0
+  },
+  "Change Palette": {
+    "nChange": 0,
+    "nStep": 0,
+    "MINLEVEL": 200,
+    "nHours": 0,
+    "nMinutes": 0,
+    "nOldM1": 0,
+    "nCamera": 0,
+    "nPalette": 0,
+    "nLower": 1,
+    "nPerCent": 0,
+    "nFade": 0,
+    "nLevel": 0,
+    "FADETIME": 10000,
+    "nTime": 0,
+    "nStart": 0,
+    "nLight": 0,
+    "nOldAtt": 0,
+    "nOldType": 1,
+    "fTheta": 0.0,
+    "oObj": 0
+  },
+  "Change Graphics Mode": {
+    "nGrName": "Enhanced",
+    "nGrCfg": "Direct3D HAL",
+    "nNumMode": 6,
+    "ILOOP": 4,
+    "nHMode": 4,
+    "nMode": 0
+  },
+  "Move Object Down": {
+    "OBJECT": 0,
+    "DISTANCE": 0,
+    "nY": 0,
+    "nDist": 0,
+    "nIDist": 0,
+    "nYInit": 0,
+    "nHitObj": 0,
+    "nSteps": 0,
+    "STEPSIZE": 32,
+    "ILOOP": 0,
+    "SOUND": 0
+  },
+  "Wrap Minifigure": {
+    "OBJECT": 0,
+    "oChild": 0,
+    "CHANGE": 0
+  },
+  "Stud Display": {
+    "t": [
+      23,
+      22,
+      19,
+      17,
+      21,
+      20,
+      18,
+      16,
+      15
+    ],
+    "o": 23,
+    "d": [
+      100,
+      367,
+      600,
+      1067
+    ],
+    "ns": 750,
+    "off": 0,
+    "nMode": 5,
+    "ILOOP": 4,
+    "MODE": [
+      7,
+      5,
+      1,
+      0
+    ],
+    "NUMMODES": 4,
+    "SPEED": [
+      0,
+      25,
+      75,
+      90,
+      100
+    ]
+  },
+  "Police Vehicles": {
+    "OBJECT": 0,
+    "CHASE": 0,
+    "MODE": 0,
+    "MAXOBJ": 99,
+    "ILOOP": 0,
+    "nNumObj": 0
+  },
+  "Find Driver": {
+    "OBJECT": 0,
+    "MINIFIG": 0,
+    "oStart": 0,
+    "oCurrent": 0,
+    "ROTATION": 0,
+    "fRot": 0.0,
+    "fTime": 0.0,
+    "RATIO": 1.6094532012939453
+  },
+  "Hinge Control": {
+    "oldM1": 0,
+    "Mode": 0,
+    "Axis": 0,
+    "Rot": 0,
+    "RMin": 0,
+    "RRange": 0,
+    "ARMin": 0,
+    "ARRange": 0,
+    "Period": 0.0,
+    "Phase": 0.0,
+    "Time": 0
+  },
+  "Undo": {
+    "DO": 0,
+    "REDO": 1,
+    "FLUSH": 2,
+    "START": 3,
+    "END": 4,
+    "ABORT": 5,
+    "INUNDO": 6,
+    "nTime": 0
+  },
+  "Create Filename": {
+    "MODE": 0,
+    "nPath": "",
+    "nDate": "",
+    "nTime": "",
+    "nTemp": "",
+    "nFName": "",
+    "DD": 0,
+    "MM": 0,
+    "YYYY": 0,
+    "HH": 0,
+    "SS": 0,
+    "nHandle": 0,
+    "MMOld": 0
+  },
+  "Minifigure/Camera List": {
+    "MAXNUM": 100,
+    "nNumMF": 0,
+    "nNumCam": 0,
+    "nOldM1": 0,
+    "nStartVP": 0,
+    "NUMWIN": 6,
+    "ILOOP": 0,
+    "nIndex": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nVPType": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nX": 0,
+    "nY": 0,
+    "nZ": 0,
+    "fTheta": 0.0,
+    "oCurrent": 0,
+    "oStart": 0,
+    "oVPObj": 0,
+    "oPropObj": 0,
+    "IMAGE": [
+      265,
+      266,
+      273
+    ],
+    "INSTR": 21,
+    "nType": 0,
+    "nRemoved": 0,
+    "JLOOP": 0,
+    "nDestCol": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nOldWin": 1,
+    "nCol": 0,
+    "nColour": 0,
+    "nTime": 0,
+    "oMinifig": 0,
+    "oParent": 0,
+    "nConsole": 0
+  },
+  "Face Target Vehicle": {
+    "OBJECT": 0,
+    "TARGET": 0,
+    "MAXROT": 0.0,
+    "VEHROT": 0.0,
+    "fPhi": [
+      0.0,
+      0.0
+    ]
+  },
+  "Detonate Bricks": {
+    "OBJECT": 0,
+    "DESTRUCT": 0,
+    "oCurrent": 0,
+    "oStart": 0
+  },
+  "Load User Sounds": {
+    "ILOOP": 0,
+    "NUMFILES": 5,
+    "nLoad": 0,
+    "nFName": "",
+    "nNum": "",
+    "p": 6,
+    "DONE": 0
+  },
+  "Set Arena": {
+    "Temp": 0
+  },
+  "Car Engine Pitch": {
+    "OBJECT": 0,
+    "HANDLE": 0,
+    "GEAR": 0,
+    "nGear": 0,
+    "nPitch": 0,
+    "TOPSPEED": 0.0,
+    "DISTANCE": 0,
+    "nRevs": 0,
+    "nCents": 0,
+    "nDist": 0,
+    "VRUNITS": 80,
+    "RATIO": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "VEHROT": 0.0,
+    "fPitch": 0.0,
+    "fSpeed": 0.0,
+    "fDoppler": 0.0,
+    "PITCHOBJ": 1133,
+    "VIEWPNT": 1024
+  },
+  "Track": {
+    "XPos": 0,
+    "ZPos": 0,
+    "Vel": 0,
+    "MaxVel": -1,
+    "YRot": 0,
+    "Road": 0,
+    "Path": 0,
+    "PathFilt": -1,
+    "vtarg": 0,
+    "w": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "x1": 0,
+    "z1": 0,
+    "dmin": 0,
+    "maxcapt": 0,
+    "paths": 0,
+    "r": 0,
+    "nOldM1": 0,
+    "ILOOP": 0,
+    "dir": 0.0,
+    "o": 0
+  },
+  "Path": {
+    "pathnum": 0,
+    "road": 0,
+    "vx": 0,
+    "vz": 0,
+    "dir": 0.0,
+    "px": 805306368,
+    "pz": 0,
+    "dist": -805306368,
+    "u": 268435455,
+    "v": 536870911,
+    "w": 1073741823,
+    "x": 1073741823,
+    "z": 1073741823,
+    "k1": 1.2000000476837158,
+    "k2": 0.20000004768371582
+  },
+  "Hinge Path": {
+    "SHOW": 0,
+    "nTop": 0,
+    "nSwap": 0,
+    "INVIS": 0,
+    "FACCOL": 9,
+    "LINECOL": 11,
+    "nMin": 0,
+    "nRange": 0,
+    "nStart": 0,
+    "nSwing": 0,
+    "NUMSEG": 360,
+    "nOldM1": 0,
+    "nOldM12": 0,
+    "nAxis": 0,
+    "nMode": 0,
+    "YROT": 0,
+    "nX": 0,
+    "nY": 0,
+    "nZ": 0,
+    "nRotOff": 0,
+    "nSize": 0,
+    "nStTime": 0,
+    "fYRot": 0.0,
+    "fPhase": 0.0,
+    "fPeriod": 0.0,
+    "fCycle": 0.0,
+    "oSelect": 0,
+    "PATH": 922,
+    "DISC": 930,
+    "START": 931,
+    "SPEED": 1
+  },
+  "Navigation Control": {
+    "nCursor": 274,
+    "OKIMG": 274,
+    "NOTOKIMG": 275,
+    "nX": 2006019,
+    "nY": 0,
+    "nZ": 2014019,
+    "nXSize": 0,
+    "nYSize": 0,
+    "nZSize": 0,
+    "nXView": 0,
+    "nYView": 0,
+    "nZView": 0,
+    "nDist": 10000,
+    "DIST": 1000,
+    "nFinish": [
+      2006019,
+      4226,
+      2004955
+    ],
+    "nStart": [
+      2006019,
+      4226,
+      2004955
+    ],
+    "ZOOMTIME": 1000,
+    "nStTime": 1000,
+    "nDelay": 0,
+    "HOMEPOS": [
+      2006019,
+      0,
+      2014019
+    ],
+    "HOMEDIST": 10000,
+    "ROTTIME": 500,
+    "nXOld": 2005969,
+    "nYOld": 4176,
+    "nZOld": 2004905,
+    "nOldXYZ": [
+      2006019,
+      0,
+      2014019
+    ],
+    "fPhi": 25.0,
+    "PHILIM": [
+      25.0,
+      55.0
+    ],
+    "fTheta": 0.0,
+    "fExp": 0.9999472498893738,
+    "fXRot": [
+      24.9993896484375,
+      -0.0006103515625
+    ],
+    "fYRot": [
+      0.0,
+      0.0
+    ],
+    "ZOOMRATE": 0.0005000000237487257,
+    "ROTSTEP": 45.0,
+    "MOVERATE": 0.00019999999494757503,
+    "fRot": 0.0,
+    "fOldPhi": 0.0,
+    "PI": 3.1415929794311523,
+    "fRotStep": 0.0,
+    "fRotOld": 0.0,
+    "D_PHI": 1.0,
+    "fOldTh": 0.0,
+    "oObj": 0,
+    "oVPObj": 1023,
+    "nOldDist": 0,
+    "nOldX": 0,
+    "nOldY": 0,
+    "nOldZ": 0,
+    "nFirst": 1
+  },
+  "Jet Engine Pitch": {
+    "OBJECT": 0,
+    "HANDLE": 0,
+    "nPitch": 0,
+    "TOPSPEED": 0.0,
+    "DISTANCE": 0,
+    "nCents": 0,
+    "nDist": 0,
+    "VRUNITS": 80,
+    "VEHROT": 0.0,
+    "fPitch": 0.0,
+    "fSpeed": 0.0,
+    "fDoppler": 0.0,
+    "PITCHOBJ": 937,
+    "VIEWPNT": 1024
+  },
+  "Step Movement": {
+    "nX": 0,
+    "nY": 0,
+    "nZ": 0,
+    "GRIDXZ": 80,
+    "GRIDY": 32,
+    "nOldX": 0,
+    "nOldY": 0,
+    "nOldZ": 0,
+    "nXObj": 0,
+    "nZObj": 0,
+    "nDelay": 0,
+    "nStTime": 0,
+    "nTemp": 0,
+    "fTheta": 0.0,
+    "ANGLE": 45.0,
+    "VIEWPT": 1024
+  },
+  "Active Movie": {
+    "nSwitch": 0,
+    "oSource": 0,
+    "nHandle": 0,
+    "nQuery": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nRefCnt": 0,
+    "nFName": "",
+    "p": 6,
+    "DONE": 0
+  },
+  "Import Brick File": {
+    "BUFSIZE": 5000,
+    "HEADSIZE": 8,
+    "ILOOP": 253,
+    "nValid": 1,
+    "nHandle": [
+      0,
+      1
+    ],
+    "nSize": 1262403,
+    "nLength": 379,
+    "nTotal": 19718,
+    "nVersion": 1000,
+    "DIRLEN": 512,
+    "nHeader": "19718",
+    "nTempVCA": "c:\\windows\\TEMP\\TEMP.VCA",
+    "nChar": 0,
+    "BACKSLSH": 92,
+    "LOAD": 300
+  },
+  "Export Brick File": {
+    "BUFSIZE": 5000,
+    "HEADSIZE": 8,
+    "ILOOP": 0,
+    "nValid": 0,
+    "nHandle": [
+      0,
+      0
+    ],
+    "nSize": 0,
+    "nLength": 16,
+    "nTotal": 0,
+    "VERSION": 1000,
+    "DIRLEN": 512,
+    "nBuffer": "",
+    "nHeader": "",
+    "nTempVCA": "",
+    "HEADER": "LEGO",
+    "nChar": 0,
+    "BACKSLSH": 92,
+    "SAVE": 786
+  },
+  "Paint Mode Cursor": {
+    "OK": 0,
+    "TEMP": 0,
+    "BRUSH": 277,
+    "nX": 0,
+    "nY": 0,
+    "nZ": 0,
+    "nCols": 0,
+    "oObj": 0,
+    "oBrick": 0
+  },
+  "Enable User Interface": {
+    "nOldM12": 0,
+    "nUndo": 0,
+    "nUndoOld": 0,
+    "oInitSel": 0
+  },
+  "Update Rotation": {
+    "OBJECT": 0,
+    "AXIS": 0,
+    "ROTATION": 0.0,
+    "TIME": 0.0,
+    "fTheta": 0.0,
+    "MINDIFF": 3.5,
+    "ROTATE": 793
+  },
+  "Mouse in Window": {},
+  "Tilt Horizon": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "dy": 0,
+    "horz": 0,
+    "sy": 0,
+    "sy1": 0,
+    "wy": 0.0,
+    "wz": 0.0,
+    "f": 0.0,
+    "MARGIN": 120
+  },
+  "Cursor Key Control": {
+    "DELAY": 250,
+    "nTime": 0,
+    "MAXSTEER": 14,
+    "MAXDRIVE": 120,
+    "DRV_TIME": 4000,
+    "STR_TIME": 750,
+    "nInitC10": 0,
+    "nInitC11": 0,
+    "nInitC12": 0,
+    "RET_TIME": 1000
+  },
+  "Reset SCL": {
+    "SCL": 6,
+    "OBJECT": 0,
+    "oStart": 0,
+    "oCurrent": 0
+  },
+  "Count Objects": {
+    "OBJECT": 0,
+    "oStart": 0,
+    "oCurrent": 0,
+    "nNum": 0
+  }
+}

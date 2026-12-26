@@ -1,0 +1,470 @@
+' Creator.exe  /  frmHinge
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub But_Hinge_exit_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00575060
+  If HelpMode <> 1 Then  ' @005750da
+    LoadResPicture("But_{width}_OK_ON")  ' @00575188
+    frmHinge.But_Hinge_exit.Picture = LoadResPicture("But_{width}_OK_ON")  ' @005751b5
+  End If
+End Sub
+
+Sub But_Hinge_exit_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00575270
+  If HelpMode <> 1 Then  ' @005752ea
+    LoadResPicture("But_{width}_OK_OFF")  ' @00575398
+    frmHinge.But_Hinge_exit.Picture = LoadResPicture("But_{width}_OK_OFF")  ' @005753c5
+  End If
+End Sub
+
+Sub Form_Click()  ' @00575480
+  Call Module.sub_5B0A20()  ' @005754c0
+End Sub
+
+Sub Form_Load()  ' @005754f0
+  If DisplayWidth <> -1 Then  ' @00575597
+    LoadResString(103)  ' @005755de
+    frmHinge.lbl_start.Caption = LoadResString(103)  ' @00575601
+    LoadResString(102)  ' @00575667
+    frmHinge.lbl_maxang.Caption = LoadResString(102)  ' @00575684
+    LoadResString(101)  ' @005756ea
+    frmHinge.lbl_minang.Caption = LoadResString(101)  ' @00575707
+    LoadResString(104)  ' @0057576d
+    frmHinge.lbl_speed.Caption = LoadResString(104)  ' @0057578a
+    If DisplayWidth >= 1024 Then  ' @005757bc
+      Call frmHinge.ScaleY((DesktopTop + 180), 3, 1)  ' @00575853
+      Call frmHinge.ScaleX((0 + DesktopLeft), 3, 1)  ' @00575910
+      Call frmHinge.ScaleX(350, 3, 1)  ' @005759a7
+      Call frmHinge.ScaleY(459, 3, 1)  ' @00575a3a
+      v_00575d0c_t1C = CInt(frmHinge.ScaleY((DesktopTop + 180), 3, 1))  ' @00575a42
+      v_00575d0c_t38 = CInt(frmHinge.ScaleX(350, 3, 1))  ' @00575a42
+      v_00575d0c_tE8 = frmHinge.ScaleY(459, 3, 1)  ' @00575a42
+      If HRESULT_00575a3a < 0 Then  ' @00575a42
+        CheckHRESULT Me  ' @00575a54
+        v_00575d29_t1C = CInt(frmHinge.ScaleY((DesktopTop + 180), 3, 1))  ' @00575a69
+        v_00575d29_t20 = CInt(frmHinge.ScaleY(459, 3, 1))  ' @00575a69
+        v_00575d29_t24 = CInt(frmHinge.ScaleX((0 + DesktopLeft), 3, 1))  ' @00575a69
+        v_00575d29_t38 = CInt(frmHinge.ScaleX(350, 3, 1))  ' @00575a69
+      Else
+L_00575d0c:
+        v_00575d29_t1C = v_00575d0c_t1C  ' @00575d1b
+        v_00575d29_t20 = CInt(v_00575d0c_tE8)  ' @00575d1b
+        v_00575d29_t24 = CInt(frmHinge.ScaleX((0 + DesktopLeft), 3, 1))  ' @00575d1b
+        v_00575d29_t38 = v_00575d0c_t38  ' @00575d1b
+      End If
+    Else
+      If DisplayWidth = 800 Then  ' @00575a72
+        Call frmHinge.ScaleY((DesktopTop + 140), 3, 1)  ' @00575b09
+        Call frmHinge.ScaleX((0 + DesktopLeft), 3, 1)  ' @00575bc6
+        Call frmHinge.ScaleX(273, 3, 1)  ' @00575c5d
+        Call frmHinge.ScaleY(359, 3, 1)  ' @00575cf0
+        v_00575d0c_t1C = CInt(frmHinge.ScaleY((DesktopTop + 140), 3, 1))  ' @00575cf8
+        v_00575d0c_t38 = CInt(frmHinge.ScaleX(273, 3, 1))  ' @00575cf8
+        v_00575d0c_tE8 = frmHinge.ScaleY(359, 3, 1)  ' @00575cf8
+        GoTo L_00575d0c
+      Else
+        v_00575d29_t1C = 0  ' @00575d23
+        v_00575d29_t20 = 0  ' @00575d23
+        v_00575d29_t24 = 0  ' @00575d23
+        v_00575d29_t38 = 0  ' @00575d23
+      End If
+    End If
+    Call frmHinge.Move(v_00575d29_t24, v_00575d29_t1C, v_00575d29_t38, v_00575d29_t20)  ' @00575dda
+    Call Module.sub_5ACAB0(t74, Me)  ' @00575e1f
+    Read Screen.TwipsPerPixelX  ' @00575e7d
+    If Screen.TwipsPerPixelX <> 15 Then  ' @00575eb8
+      Read Screen.TwipsPerPixelX  ' @00575f05
+      Read frmHinge.lbl_start.Font  ' @00575f3a
+      Read frmHinge.lbl_start.Font  ' @00575fda
+      frmHinge.lbl_start.Font.Size = CInt(((frmHinge.lbl_start.Font.Size * 12) / Screen.TwipsPerPixelX))  ' @00576020
+      Read Screen.TwipsPerPixelX  ' @00576095
+      Read frmHinge.lbl_maxang.Font  ' @005760ca
+      Read frmHinge.lbl_maxang.Font  ' @0057616a
+      frmHinge.lbl_maxang.Font.Size = CInt(((frmHinge.lbl_maxang.Font.Size * 12) / Screen.TwipsPerPixelX))  ' @005761b0
+      Read Screen.TwipsPerPixelX  ' @00576225
+      Read frmHinge.lbl_minang.Font  ' @0057625a
+      Read frmHinge.lbl_minang.Font  ' @005762fa
+      frmHinge.lbl_minang.Font.Size = CInt(((frmHinge.lbl_minang.Font.Size * 12) / Screen.TwipsPerPixelX))  ' @00576340
+      Read Screen.TwipsPerPixelX  ' @005763b5
+      Read frmHinge.lbl_speed.Font  ' @005763ea
+      Read frmHinge.lbl_speed.Font  ' @0057648a
+      frmHinge.lbl_speed.Font.Size = CInt(((frmHinge.lbl_speed.Font.Size * 12) / Screen.TwipsPerPixelX))  ' @005764d0
+    End If
+    LoadResPicture("BACKGROUND_PDA2_{width}")  ' @00576595
+    frmHinge.Picture = LoadResPicture("BACKGROUND_PDA2_{width}")  ' @005765c4
+    LoadResPicture("LED_{width}_RADIO_BIG-OFF")  ' @005766a0
+    frmHinge.Imagelist_leds.ListImages()  ' @005766c2
+    frmHinge.Imagelist_leds.ListImages.Add(1, Missing, LoadResPicture("LED_{width}_RADIO_BIG-OFF"))  ' @00576754
+    LoadResPicture("LED_{width}_RADIO_BIG-ON")  ' @00576875
+    frmHinge.Imagelist_leds.ListImages()  ' @00576897
+    frmHinge.Imagelist_leds.ListImages.Add(2, Missing, LoadResPicture("LED_{width}_RADIO_BIG-ON"))  ' @00576926
+    LoadResPicture("BUT_{width}_HINGE_MANUAL")  ' @00576a85
+    frmHinge.But_Hinge_Mode(0).Picture = LoadResPicture("BUT_{width}_HINGE_MANUAL")  ' @00576acc
+    LoadResPicture("BUT_{width}_HINGE_FLAP")  ' @00576bf7
+    frmHinge.But_Hinge_Mode(2).Picture = LoadResPicture("BUT_{width}_HINGE_FLAP")  ' @00576c3e
+    LoadResPicture("BUT_{width}_HINGE_SPIN")  ' @00576d6a
+    frmHinge.But_Hinge_Mode(3).Picture = LoadResPicture("BUT_{width}_HINGE_SPIN")  ' @00576db1
+    LoadResPicture("BUT_{width}_OK_OFF")  ' @00576eb9
+    frmHinge.But_Hinge_exit.Picture = LoadResPicture("BUT_{width}_OK_OFF")  ' @00576f00
+    LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @00577004
+    frmHinge.Led_manual.Picture = LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @0057704b
+    LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @0057714f
+    frmHinge.Led_flap.Picture = LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @00577196
+    LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @0057729a
+    frmHinge.Led_spin.Picture = LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @005772e1
+    LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @00577409
+    frmHinge.Led_mode(1).Picture = LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @00577450
+    LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @0057757c
+    frmHinge.Led_mode(0).Picture = LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @005775c3
+    LoadResPicture("BUT_{width}_HINGE_REMEMBERS")  ' @005776ef
+    frmHinge.But_Mode(1).Picture = LoadResPicture("BUT_{width}_HINGE_REMEMBERS")  ' @00577736
+    LoadResPicture("BUT_{width}_HINGE_FORGETS")  ' @00577862
+    frmHinge.But_Mode(0).Picture = LoadResPicture("BUT_{width}_HINGE_FORGETS")  ' @005778a9
+    LoadResPicture("SPEEDGRADE_{width}")  ' @00577982
+    frmHinge.Imgspeed.Picture = LoadResPicture("SPEEDGRADE_{width}")  ' @005779b1
+  End If
+End Sub
+
+Sub But_Hinge_Mode_Click(ByRef Index As Integer)  ' @00577aa0
+  If HelpMode = 1 Then  ' @00577b2c
+    If Index <> 0 Then  ' @00577b3a
+      If Index <> 2 Then  ' @00577b3f
+        If (Index - 2) = 1 Then  ' @00577b42
+          Call Module.sub_5B0550("10095")  ' @00577b5a
+        End If
+      Else
+        Call Module.sub_5B0550("10094")  ' @00577b7f
+      End If
+    Else
+      Call Module.sub_5B0550("10093")  ' @00577ba4
+    End If
+  Else
+    If Me.field_90 = 0 Then  ' @00577bbe
+      Call frmButsounds.Play(Sound_I0030)  ' @00577bf3
+    End If
+    Select Case Index  ' @00577c27
+      Case 0
+        frmHinge.BasicPanel.Visible = True  ' @00577c52
+        frmHinge.Advancedpanel.Visible = False  ' @00577c91
+        frmHinge.Imagelist_leds.ListImages()  ' @00577cd8
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @00577d3b
+        frmHinge.Led_manual.Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @00577d7e
+        frmHinge.Imagelist_leds.ListImages()  ' @00577de8
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00577e4e
+        frmHinge.Led_flap.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00577e91
+        frmHinge.Imagelist_leds.ListImages()  ' @00577efb
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00577f61
+        frmHinge.Led_spin.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00577fa4
+        frmHinge.Imagelist_leds.ListImages()  ' @00578032
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @00578095
+        frmHinge.Led_mode(0).Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005780d8
+        frmHinge.Imagelist_leds.ListImages()  ' @00578164
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @005781ca
+        frmHinge.Led_mode(1).Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @005781f5
+        Read frmViz.field_A8  ' @00578267
+        v_00579411_esi = 0  ' @005782a4
+L_00579411:
+        v_00579434_esi = v_00579411_esi  ' @0057941d
+L_00579434:
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "Mode", v_00579434_esi)  ' @00579489
+      Case 1
+        frmHinge.BasicPanel.Visible = True  ' @005782c7
+        frmHinge.Advancedpanel.Visible = False  ' @00578306
+        frmHinge.Imagelist_leds.ListImages()  ' @0057834d
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @005783b0
+        frmHinge.Led_manual.Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005783f3
+        frmHinge.Imagelist_leds.ListImages()  ' @0057845d
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @005784c3
+        frmHinge.Led_flap.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00578506
+        frmHinge.Imagelist_leds.ListImages()  ' @00578570
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @005785d6
+        frmHinge.Led_spin.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00578619
+        frmHinge.Imagelist_leds.ListImages()  ' @005786a7
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @0057870d
+        frmHinge.Led_mode(0).Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00578750
+        frmHinge.Imagelist_leds.ListImages()  ' @005787dc
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @0057883f
+        frmHinge.Led_mode(1).Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @0057886a
+        Read frmViz.field_A8  ' @005788dc
+        v_00578e7e_esi = 1  ' @0057891c
+L_00578e7e:
+        v_00579434_esi = v_00578e7e_esi  ' @00578e8a
+        GoTo L_00579434
+      Case 2
+        Call frmHinge.Show_labels(-1)  ' @0057892f
+        frmHinge.BasicPanel.Visible = False  ' @00578964
+        frmHinge.Advancedpanel.Visible = True  ' @005789a3
+        frmHinge.Imagelist_leds.ListImages()  ' @005789ea
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00578a50
+        frmHinge.Led_manual.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00578a93
+        frmHinge.Imagelist_leds.ListImages()  ' @00578afd
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @00578b60
+        frmHinge.Led_flap.Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @00578ba3
+        frmHinge.Imagelist_leds.ListImages()  ' @00578c0d
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00578c73
+        frmHinge.Led_spin.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00578cb6
+        frmHinge.speedslider.Visible = True  ' @00578d2a
+        frmHinge.MinAngslider.Visible = True  ' @00578d75
+        frmHinge.MaxAngslider.Visible = True  ' @00578dba
+        frmHinge.startslider.Visible = True  ' @00578dff
+        Read frmViz.field_A8  ' @00578e3e
+        v_00578e7e_esi = 2  ' @00578e79
+        GoTo L_00578e7e
+      Case 3
+        Call frmHinge.Show_labels(0)  ' @00578e9f
+        If Me.field_64 = 360 Then  ' @00578ed6
+          frmHinge.BasicPanel.Visible = False  ' @00578ef9
+          frmHinge.Advancedpanel.Visible = True  ' @00578f38
+          frmHinge.Imagelist_leds.ListImages()  ' @00578f7f
+          Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00578fe5
+          frmHinge.Led_manual.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00579028
+          frmHinge.Imagelist_leds.ListImages()  ' @00579092
+          Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @005790f8
+          frmHinge.Led_flap.Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @0057913b
+          frmHinge.Imagelist_leds.ListImages()  ' @005791a5
+          Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @00579208
+          frmHinge.Led_spin.Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @0057924b
+          frmHinge.speedslider.Visible = True  ' @005792bf
+          frmHinge.MinAngslider.Visible = False  ' @00579309
+          frmHinge.MaxAngslider.Visible = False  ' @0057934d
+          frmHinge.startslider.Visible = True  ' @00579392
+          Read frmViz.field_A8  ' @005793d1
+          v_00579411_esi = 3  ' @0057940c
+          GoTo L_00579411
+        Else
+          Call frmHinge.But_Hinge_Mode_Click(2)  ' @005794ce
+        End If
+      Case Else
+    End Select
+  End If
+End Sub
+
+Sub But_Mode_Click(ByRef Index As Integer)  ' @00579570
+  If HelpMode = 1 Then  ' @005795f9
+    If Index = 0 Then  ' @00579601
+      Call Module.sub_5B0550("10096")  ' @00579615
+    End If
+    If Index = 1 Then  ' @00579627
+      Call Module.sub_5B0550("10097")  ' @0057963f
+    End If
+  Else
+    Call frmButsounds.Play(Sound_I0030)  ' @00579685
+    If Index <> 0 Then  ' @005796b2
+      If Index = 1 Then  ' @005796b9
+        Read frmViz.field_A8  ' @005796e4
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "Mode", 1)  ' @0057979c
+        frmHinge.Imagelist_leds.ListImages()  ' @0057981b
+        Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00579881
+        frmHinge.Led_mode(0).Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @005798c4
+        frmHinge.Imagelist_leds.ListImages()  ' @00579950
+        Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @005799b3
+        frmHinge.Led_mode(1).Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005799de
+      End If
+    Else
+      Read frmViz.field_A8  ' @00579a13
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "Mode", 0)  ' @00579ac6
+      frmHinge.Imagelist_leds.ListImages()  ' @00579b45
+      Read frmHinge.Imagelist_leds.ListImages(2).Picture  ' @00579ba8
+      frmHinge.Led_mode(0).Picture = frmHinge.Imagelist_leds.ListImages(2).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @00579beb
+      frmHinge.Imagelist_leds.ListImages()  ' @00579c77
+      Read frmHinge.Imagelist_leds.ListImages(1).Picture  ' @00579cdd
+      frmHinge.Led_mode(1).Picture = frmHinge.Imagelist_leds.ListImages(1).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @00579d08
+    End If
+  End If
+End Sub
+
+Sub MaxAngslider_Click()  ' @00579dd0
+  If HelpMode = 1 Then  ' @00579e3b
+    Call Module.sub_5B0550("10101")  ' @00579e4f
+  End If
+End Sub
+
+Sub MaxAngslider_LostFocus()  ' @00579ea0
+  Me.field_92 = 0  ' @00579ee2
+End Sub
+
+Sub MinAngslider_Click()  ' @00579f10
+  If HelpMode = 1 Then  ' @00579f7b
+    Call Module.sub_5B0550("10099")  ' @00579f8f
+  End If
+End Sub
+
+Sub MinAngslider_Cursormoved()  ' @00579fe0
+  If HelpMode <> 1 Then  ' @0057a05d
+    If Me.field_90 = 0 Then  ' @0057a06a
+      frmHinge.MaxAngslider.Value()  ' @0057a079
+      frmHinge.MinAngslider.Value()  ' @0057a0b4
+      If (frmHinge.MaxAngslider.Value() < frmHinge.MinAngslider.Value()) And (Me.field_64 < 360) Then  ' @0057a15e
+        frmHinge.MinAngslider.Value()  ' @0057a16e
+        frmHinge.MaxAngslider.Value = frmHinge.MinAngslider.Value()  ' @0057a1bf
+      End If
+      frmHinge.MinAngslider.Value()  ' @0057a201
+      Me.field_44 = (Me.field_54 + ((frmHinge.MinAngslider.Value() * Me.field_64) / 100))  ' @0057a279
+      frmHinge.MaxAngslider.Value()  ' @0057a2a5
+      frmHinge.MinAngslider.Value()  ' @0057a2d0
+      Me.field_74 = (((frmHinge.MaxAngslider.Value() - frmHinge.MinAngslider.Value()) * Me.field_64) / 100)  ' @0057a33c
+      Read frmViz.field_A8  ' @0057a38e
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "AutoRMin", Me.field_44)  ' @0057a459
+      Read frmViz.field_A8  ' @0057a4b2
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "AutoRRange", Me.field_74)  ' @0057a577
+    End If
+  End If
+End Sub
+
+Sub MaxAngslider_Cursormoved()  ' @0057a610
+  If HelpMode <> 1 Then  ' @0057a68d
+    If Me.field_90 = 0 Then  ' @0057a69a
+      If Me.field_92 = 0 Then  ' @0057a6a7
+        Call frmButsounds.Play(Sound_I0034)  ' @0057a6dc
+      End If
+      Me.field_92 = -1  ' @0057a70a
+      frmHinge.MinAngslider.Value()  ' @0057a713
+      frmHinge.MaxAngslider.Value()  ' @0057a74e
+      If (frmHinge.MinAngslider.Value() > frmHinge.MaxAngslider.Value()) And (Me.field_64 < 360) Then  ' @0057a7f8
+        frmHinge.MaxAngslider.Value()  ' @0057a808
+        frmHinge.MinAngslider.Value = frmHinge.MaxAngslider.Value()  ' @0057a857
+      End If
+      frmHinge.MaxAngslider.Value()  ' @0057a891
+      frmHinge.MinAngslider.Value()  ' @0057a8c0
+      Me.field_74 = (((frmHinge.MaxAngslider.Value() - frmHinge.MinAngslider.Value()) * Me.field_64) / 100)  ' @0057a92c
+      Read frmViz.field_A8  ' @0057a97c
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "AutoRRange", Me.field_74)  ' @0057aa41
+    End If
+  End If
+End Sub
+
+Sub MinAngslider_LostFocus()  ' @0057aae0
+  Me.field_92 = 0  ' @0057ab22
+End Sub
+
+Sub speedslider_Click()  ' @0057ab50
+  If HelpMode = 1 Then  ' @0057abbb
+    Call Module.sub_5B0550("10098")  ' @0057abcf
+  End If
+End Sub
+
+Sub speedslider_Cursormoved()  ' @0057ac20
+  If HelpMode <> 1 Then  ' @0057aca6
+    If Me.field_90 = 0 Then  ' @0057acb3
+      If Me.field_92 = 0 Then  ' @0057acc0
+        Call frmButsounds.Play(Sound_I0034)  ' @0057acf5
+      End If
+      Me.field_92 = -1  ' @0057ad23
+      frmHinge.speedslider.Value()  ' @0057ad2c
+      Me.field_84 = ((10250 - Abs((100 * ((frmHinge.speedslider.Value() * 2) - 100)))) * Sgn(((frmHinge.speedslider.Value() * 2) - 100)))  ' @0057ae12
+      Read frmViz.field_A8  ' @0057ae3e
+      frmViz.Viz.SetFloatProperty(frmViz.field_A8, "Period", Me.field_84)  ' @0057af0b
+    End If
+  End If
+End Sub
+
+Sub speedslider_LostFocus()  ' @0057afa0
+  Me.field_92 = 0  ' @0057afe2
+End Sub
+
+Sub Startslider_Click()  ' @0057b010
+  If HelpMode = 1 Then  ' @0057b07b
+    Call Module.sub_5B0550("10100")  ' @0057b08f
+  End If
+End Sub
+
+Sub Startslider_Cursormoved()  ' @0057b0e0
+  If HelpMode <> 1 Then  ' @0057b151
+    If Me.field_90 = 0 Then  ' @0057b15e
+      If Me.field_92 = 0 Then  ' @0057b16b
+        Call frmButsounds.Play(Sound_I0034)  ' @0057b1a0
+      End If
+      Me.field_92 = -1  ' @0057b1d0
+      frmHinge.startslider.Value()  ' @0057b1d9
+      Me.field_88 = (frmHinge.startslider.Value() / 100)  ' @0057b22f
+      Read frmViz.field_A8  ' @0057b273
+      frmViz.Viz.SetFloatProperty(frmViz.field_A8, "Phase", Me.field_88)  ' @0057b332
+    End If
+  End If
+End Sub
+
+Sub But_Hinge_exit_Click()  ' @0057b3c0
+  If HelpMode = 1 Then  ' @0057b434
+    Call Module.sub_5B0550("10102")  ' @0057b448
+  Else
+    frmWiz.modeswitch.Enabled = True  ' @0057b494
+    Call frmButsounds.Play(Sound_I0025)  ' @0057b4ec
+    Call Module.sub_5B20F0(0)  ' @0057b518
+    frmViz.Viz.SetMarker(12, 0)  ' @0057b589
+    frmHinge.Visible = False  ' @0057b5b2
+  End If
+End Sub
+
+Sub Show_labels(Arg1)  ' @0057b620
+  If Arg1 = -1 Then  ' @0057b664
+    frmHinge.lbl_start.Visible = True  ' @0057b684
+    frmHinge.lbl_maxang.Visible = True  ' @0057b6c0
+    frmHinge.lbl_minang.Visible = True  ' @0057b6fc
+    frmHinge.lbl_speed.Visible = True  ' @0057b73a
+  Else
+    frmHinge.lbl_start.Visible = True  ' @0057b767
+    frmHinge.lbl_maxang.Visible = False  ' @0057b7a3
+    frmHinge.lbl_minang.Visible = False  ' @0057b7df
+    frmHinge.lbl_speed.Visible = True  ' @0057b81d
+  End If
+End Sub
+
+Sub Startslider_LostFocus()  ' @0057b870
+  Me.field_92 = 0  ' @0057b8b2
+End Sub
+
+Sub Show_the_Hinge_form()  ' @0057b8e0
+  frmHinge.Enabled = True  ' @0057b96a
+  Read frmViz.field_A8  ' @0057b9ab
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "Mode")  ' @0057ba55
+  Me.field_34 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "Mode")  ' @0057ba98
+  Read frmViz.field_A8  ' @0057bae9
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "PhysRMin")  ' @0057bb99
+  Me.field_54 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "PhysRMin")  ' @0057bbd0
+  Read frmViz.field_A8  ' @0057bc21
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "PhysRRange")  ' @0057bcd1
+  Me.field_64 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "PhysRRange")  ' @0057bd08
+  Read frmViz.field_A8  ' @0057bd59
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "AutoRRange")  ' @0057be09
+  Me.field_74 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "AutoRRange")  ' @0057be40
+  Read frmViz.field_A8  ' @0057be91
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "Phase")  ' @0057bf41
+  Me.field_88 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "Phase")  ' @0057bf5f
+  Read frmViz.field_A8  ' @0057bfb0
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "Period")  ' @0057c060
+  Me.field_84 = CLng(frmViz.Viz.GetFloatProperty(frmViz.field_A8, "Period"))  ' @0057c087
+  Read frmViz.field_A8  ' @0057c0d5
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "AutoRMin")  ' @0057c185
+  Me.field_44 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "AutoRMin")  ' @0057c1be
+  Me.field_90 = -1  ' @0057c1ef
+  If Me.field_64 > 0 Then  ' @0057c215
+    Me.field_92 = -1  ' @0057c22b
+    frmHinge.MinAngslider.Value = Int(((100 * (Me.field_44 - Me.field_54)) / Me.field_64))  ' @0057c2b8
+    Me.field_92 = -1  ' @0057c2df
+    frmHinge.MinAngslider.Value()  ' @0057c2e8
+    frmHinge.MaxAngslider.Value = Int((frmHinge.MinAngslider.Value() + ((100 * Me.field_74) / Me.field_64)))  ' @0057c3a2
+  End If
+  Me.field_92 = -1  ' @0057c3ea
+  frmHinge.startslider.Value = CInt((Me.field_88 * 100))  ' @0057c445
+  Me.field_92 = -1  ' @0057c468
+  frmHinge.startslider.Value = CInt((((10250 - Abs(Me.field_84)) / 100) * Sgn(Me.field_84)))  ' @0057c547
+  Me.field_92 = -1  ' @0057c643
+  frmHinge.speedslider.Value = (((((10250 - Abs(Me.field_84)) / 100) * Sgn(Me.field_84)) + 100) / 2)  ' @0057c6a7
+  Call frmHinge.But_Hinge_Mode_Click(Me.field_34)  ' @0057c6e3
+  If Me.field_64 <> 360 Then  ' @0057c727
+    frmHinge.But_Hinge_Mode(3).Visible = False  ' @0057c768
+    frmHinge.Led_spin.Visible = False  ' @0057c7ae
+  Else
+    frmHinge.But_Hinge_Mode(3).Visible = True  ' @0057c7fc
+    frmHinge.Led_spin.Visible = True  ' @0057c842
+  End If
+  Me.field_90 = 0  ' @0057c867
+  Call frmHinge.Show()  ' @0057c8f8
+  Me.field_92 = 0  ' @0057c914
+  Call frmPDAEditmain.Hide()  ' @0057c93f
+  Call Module.sub_5B50F0("Arrow")  ' @0057c96d
+End Sub

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Creator · Windows comparison</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 44 38" width="41" height="35" aria-hidden="true">
+    <path d="M2 15 22 5 42 15v12L22 37 2 27Z" fill="#ffbf27"/>
+    <path d="M22 25 42 15v12L22 37Z" fill="#ed8315"/>
+    <path d="M2 15 22 5 42 15 22 25Z" fill="#ffdc64"/>
+    <g fill="#f39914" stroke="#f39914" stroke-width="3">
+      <path d="M19 7h6M9 12h6M29 12h6M19 17h6"/>
+    </g>
+    <g fill="#fff1a0">
+      <ellipse cx="22" cy="5" rx="4.5" ry="2.2"/><ellipse cx="12" cy="10" rx="4.5" ry="2.2"/>
+      <ellipse cx="32" cy="10" rx="4.5" ry="2.2"/><ellipse cx="22" cy="15" rx="4.5" ry="2.2"/>
+    </g>
+  </svg>
+  <strong>Creator</strong><span>Windows comparison</span>
+  <a href="decompiled/index.html">Source browser <span aria-hidden="true">↗</span></a>
+</header>
+<div class="workspace">
+  <nav aria-label="Scenes">
+    <div class="filter">
+      <label for="search">Find a scene <kbd>/</kbd></label>
+      <input id="search" placeholder="Try flight, camera or truck" type="search" spellcheck="false" autocomplete="off">
+      <div class="cluster">
+        <select id="size" aria-label="Resolution">
+          <option value="">Both sizes</option>
+          <option value="800">800 × 600</option>
+          <option value="1024">1024 × 768</option>
+        </select>
+        <select id="scope" aria-label="Compared area">
+          <option value="">All checks</option><option value="full">Full screen</option><option value="panel">Controls only</option>
+        </select>
+      </div>
+    </div>
+    <p id="count" role="status"></p>
+    <div id="scenes"></div>
+    <div class="summary"><div id="totals"></div>
+      <button id="about" type="button">How were these checked?</button>
+    </div>
+  </nav>
+  <main>
+    <div class="row">
+      <div class="heading"><p id="scene"></p><h1 id="title"></h1></div>
+      <div class="cluster steps">
+        <button id="back" aria-label="Previous frame" title="Previous frame (left arrow)">←</button>
+        <span id="position"></span>
+        <button id="next" aria-label="Next frame" title="Next frame (right arrow)">→</button>
+      </div>
+    </div>
+    <div id="viewer">
+      <div class="tools">
+        <div id="modes" role="group" aria-label="View">
+          <button data-mode="windows">Windows</button>
+          <button data-mode="split" aria-pressed="true">Split</button>
+          <button data-mode="web">Browser</button>
+        </div>
+        <select id="engine" aria-label="Browser engine"></select>
+      </div>
+      <div id="frame">
+        <img id="browser" draggable="false" alt="Web port">
+        <img id="guest" draggable="false" alt="Original Windows game">
+        <div id="exclude" hidden></div>
+        <div id="split" role="slider" aria-label="Windows share of screen" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+          <div aria-hidden="true">‹ ›</div>
+        </div>
+      </div>
+      <div class="readout">
+        <div id="result" role="status"></div>
+        <div class="raw"><a id="cd" target="_blank" rel="noopener">Windows PNG</a><a id="port" target="_blank" rel="noopener">Browser PNG</a></div>
+      </div>
+    </div>
+    <p id="tip">Drag the divider to compare. Use the arrow keys to step through captures.</p>
+  </main>
+</div>
+<dialog>
+  <form method="dialog"><button aria-label="Close" title="Close">×</button></form>
+  <h2>Reading the comparison</h2>
+  <p>The left side shows the Windows version installed from the CD and run in BoxedWine. The right side shows the web port. Both images are scaled together. Open either PNG to see the original pixels.</p>
+  <p id="report"></p>
+  <p>A full-screen check compares every red, green and blue value. In a controls-only check the dashed box marks the moving 3D area left out of the count. Instruments count in both checks.</p>
+  <p>Each controls-only pair links to another run at the same size with the same buttons selected. That run compares the entire scene at a known time. Instrument readings can change between runs. Each browser image matches its own Windows reference.</p>
+  <p>Some animations use timing reconstructed from Windows captures. These samples show how closely those frames agree. They cannot establish identical behaviour for every input or frame interval.</p>
+  <p id="date"></p>
+</dialog>
+<script id="data" type="application/json">/* REPORT */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>

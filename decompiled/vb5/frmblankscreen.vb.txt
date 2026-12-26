@@ -1,0 +1,32 @@
+' Creator.exe  /  frmblankscreen
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @00556560
+  frmblankscreen.ScaleMode = 3  ' @005565d4
+  Read frmWiz.modeswitch.Tag  ' @00556667
+  LoadPicture(((((InstallPath & "\wav\iface\bg") & frmWiz.modeswitch.Tag) & DisplayWidth) & ".bmp"))  ' @0055670a
+  frmblankscreen.ImgBackdrop.Picture = LoadPicture(((((InstallPath & "\wav\iface\bg") & frmWiz.modeswitch.Tag) & DisplayWidth) & ".bmp"))  ' @00556753
+  Read frmblankscreen.ImgBackdrop.Height  ' @005567d7
+  frmblankscreen.ImgBackdrop.Height = (frmblankscreen.ImgBackdrop.Height - 2)  ' @0055680d
+  frmblankscreen.ImgBackdrop.Top = DesktopTop  ' @0055685e
+  frmblankscreen.ImgBackdrop.Left = DesktopLeft  ' @005568a1
+  If DisplayWidth = 1024 Then  ' @005568d3
+    TutorialLeft = ((DesktopLeft + 362) + 66)  ' @00556922
+    v_00556994_ecx = ((DesktopTop + 40) + 50)  ' @00556949
+  Else
+    TutorialLeft = (DesktopLeft + 278)  ' @00556980
+    v_00556994_ecx = (DesktopTop + 31)  ' @00556991
+  End If
+  TutorialTop = v_00556994_ecx  ' @005569a8
+  Read Screen.Width  ' @005569ee
+  frmblankscreen.Width = Screen.Width  ' @00556a0d
+  Read Screen.Height  ' @00556a72
+  frmblankscreen.Height = Screen.Height  ' @00556a8b
+  frmblankscreen.Enabled = False  ' @00556ab1
+End Sub

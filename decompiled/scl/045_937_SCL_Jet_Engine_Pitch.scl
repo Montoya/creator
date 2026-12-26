@@ -1,0 +1,66 @@
+// SCL Jet Engine Pitch
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  HANDLE = 0
+   2  nPitch = 0
+   3  TOPSPEED = 0.0
+   4  DISTANCE = 0
+   5  nCents = 0
+   6  nDist = 0
+   7  VRUNITS = 80
+   8  VEHROT = 0.0
+   9  fPitch = 0.0
+  10  fSpeed = 0.0
+  11  fDoppler = 0.0
+  12  PITCHOBJ = 937
+  13  VIEWPNT = 1024
+
+       // /*
+       // *  ROUTINE TO SET JET ENGINE/PROPELLOR PITCH
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.06.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT ...... Controlling object
+       // *                          HANDLE ...... Sound handle
+       // *                          TOPSPEED .... Vehicle maximum speed
+       // *                          VEHROT ...... Vehicle rotation in build mode
+       // *                          DISTANCE .... Distance of engine from viewpoint
+       // *
+       // *  VARIABLES CALCULATED  : DISTANCE .... Distance of engine from viewpoint
+       // */
+00106  if first()
+00114      PITCHOBJ = me
+00122      VIEWPNT = #1024_SCL_Viewpoint
+00124      kill(me)
+00125  else
+           // /*--------------------------*
+           // *  Calculate Engine Pitch  *
+           // *--------------------------*/
+00205      fPitch = (OBJECT["IDLING PITCH"] + (((1.0 * fabs(OBJECT["SPEED"])) * OBJECT["PITCH RANGE"]) / TOPSPEED))
+           // /*---------------------------*
+           // *  Calculate Doppler Shift  *
+           // *---------------------------*/
+00215      nDist = vdist(OBJECT)
+00222      if (DISTANCE <> 0)
+00245          fSpeed = ((DISTANCE - nDist) * (frmrate() / VRUNITS))
+00279          if (abs(fSpeed) > (#913_SCL_Master_Controller["Speed of Sound"] / 10))
+00324              fSpeed = ((#913_SCL_Master_Controller["Speed of Sound"] / 10) * (fSpeed / abs(fSpeed)))
+00325          end block
+00384          fDoppler = (#913_SCL_Master_Controller["Speed of Sound"] / (#913_SCL_Master_Controller["Speed of Sound"] - fSpeed))
+00398          fPitch += (log(fDoppler) * 5)
+00399      end block
+00408      DISTANCE = nDist
+00426      nCents = (100 * (fPitch - int(fPitch)))
+           // /*--------------------------------*
+           // *  Adjust Engine Pitch & Volume  *
+           // *--------------------------------*/
+00446      modpitch(HANDLE, (int(fPitch) + (nCents * 256)))
+00482      modvol(HANDLE, (-150 - ((350 * fabs(OBJECT["SPEED"])) / TOPSPEED)))
+00483  end block
+00484  end

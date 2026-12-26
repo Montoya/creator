@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Creator · Source browser</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 44 38" width="41" height="35" aria-hidden="true">
+    <path d="M2 15 22 5 42 15v12L22 37 2 27Z" fill="#ffbf27"/>
+    <path d="M22 25 42 15v12L22 37Z" fill="#ed8315"/>
+    <path d="M2 15 22 5 42 15 22 25Z" fill="#ffdc64"/>
+    <g fill="#f39914" stroke="#f39914" stroke-width="3">
+      <path d="M19 7h6M9 12h6M29 12h6M19 17h6"/>
+    </g>
+    <g fill="#fff1a0">
+      <ellipse cx="22" cy="5" rx="4.5" ry="2.2"/><ellipse cx="12" cy="10" rx="4.5" ry="2.2"/>
+      <ellipse cx="32" cy="10" rx="4.5" ry="2.2"/><ellipse cx="22" cy="15" rx="4.5" ry="2.2"/>
+    </g>
+  </svg>
+  <strong>Creator</strong><span>Source browser</span>
+  <div id="stats">Opening local index…</div>
+  <a id="key-map" href="#keys/viewer">Keyboard</a>
+  <!-- CONTROL MAP -->
+</header>
+<div class="workspace">
+<nav aria-label="Source index">
+  <div class="filters">
+    <label for="query">Find in sources <kbd>/</kbd></label>
+    <input id="query" type="search" placeholder="Name, address or 003:00159" title="Search by name, file, address or script number and byte offset" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <select id="group" aria-label="Source module"><option value="">All modules</option></select>
+  </div>
+  <div class="number" id="count" aria-live="polite"></div>
+  <div id="results"></div>
+</nav>
+<main>
+  <section class="identity" aria-label="Selected source">
+    <div id="context"></div>
+    <h1 id="title">Reading local sources…</h1>
+    <div id="location"></div>
+    <p id="detail"></p>
+  </section>
+  <div class="strip">
+    <div id="tabs" aria-label="Views"></div>
+    <button id="copy" title="Copy the current view">Copy</button>
+  </div>
+  <pre tabindex="0" id="code" aria-label="Code"><code></code></pre>
+</main>
+<aside aria-label="Cross-references"><h2>Cross-references</h2><div id="refs"></div></aside>
+</div>
+<footer><b>Local analysis</b><span>Names, types and control flow are inferred. Check the assembly for exact behavior.</span></footer>
+<script type="application/json" id="payload"><!-- SOURCES --></script>
+<script>/* APPLICATION */</script>
+</body>
+</html>

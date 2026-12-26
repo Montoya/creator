@@ -1,0 +1,21 @@
+// world/world_008 object 854
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+
+00014  if (marker(1) == 1)
+00022      if (v0 <> 1)
+00027          repeat 7
+00037              cyoff(me, inloop()) = -1000
+00045              cysize(me, inloop()) = 0
+00046          next
+00049      end block
+00050  else
+00058      if (v0 == 1)
+00063          repeat 7
+00075              cyoff(me, inloop()) = icyoff(me, inloop())
+00087              cysize(me, inloop()) = icysize(me, inloop())
+00088          next
+00091      end block
+00092  end block
+00099  v0 = marker(1)
+00100  end

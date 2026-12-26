@@ -1,0 +1,64 @@
+// Camera Eyepiece Brick
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nDir = 0
+   1  nOldM1 = 0
+   2  nSteps = 0
+   3  ILOOP = 0
+   4  nTime = 0
+   5  fRot = 0.0
+   6  ROTSPEED = 30.0
+   7  fTime = 0.0
+   8  ROTSTEP = 5.0
+   9  fOldRot = 0.0
+  10  MAXROT = 45.0
+
+       // /*
+       // *  ROUTINE TO SPIN CAMERA
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00098  if (marker(1) == 1)
+00106      if (nOldM1 <> 1)
+               // /*----------------------------------*
+               // *  Set Initial Rotation Direction  *
+               // *----------------------------------*/
+00115          nTime = vrtime()
+00120          nDir = 1
+00121      end block
+00139      fTime = ((vrtime() - nTime) / 1000.0)
+00146      nTime = vrtime()
+           // /*---------------------------------*
+           // *  Calculate Total Rotation Step  *
+           // *---------------------------------*/
+00160      fRot = (fTime * ROTSPEED)
+00176      nSteps = (1 + int((fRot / ROTSTEP)))
+00182      ILOOP = 0
+00183      do
+00198      while ((ILOOP < nSteps) && (marker(1) == 1))
+               // /*-----------------------------------------*
+               // *  Store Current Rotation & Rotate Radar  *
+               // *-----------------------------------------*/
+00209          fOldRot = yrot(me)
+00220          if (ILOOP < (nSteps - 1))
+00235              yrot(me) += (nDir * ROTSTEP)
+00236          else
+00256              yrot(me) += (nDir * (fRot % ROTSTEP))
+00257          end block
+00273          if (Intersct(me) || (fabs(yrot(me)) > MAXROT))
+                   // /*-------------------------------------------------------------------------*
+                   // *  Collision Has Occured - Restore Previous Rotation & Reverse Direction  *
+                   // *-------------------------------------------------------------------------*/
+00284              yrot(me) = fOldRot
+00292              nDir = -nDir
+00293              exit
+00296          end block
+00301          ILOOP++
+00302      end while
+00305  end block
+00312  nOldM1 = marker(1)
+00313  end

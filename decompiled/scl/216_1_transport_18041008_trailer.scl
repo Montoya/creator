@@ -1,0 +1,698 @@
+// Trailer
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nX = 0
+   1  nZ = 0
+   2  fTheta = 0.0
+   3  WHEEL = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   4  VEHICLE = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   5  oTerrain = 0
+   6  oRoadSeg = 0
+   7  nActive = 0
+   8  nReset = 0
+   9  nFront = 0
+  10  nVehNum = [0, 0]
+  11  JACKNIFE = 0
+  12  nControl = 0
+  13  PLAY = 0
+  14  CONTROL = 0
+  15  ILOOP = 0
+  16  NUMCOUP = 1
+  17  JLOOP = 0
+  18  nTerrain = 0
+  19  nOldM1 = 0
+  20  VEHROT = [0, 0]
+  21  nLimit = 0
+  22  nGear = 0
+  23  nFrontU = 0
+  24  DIR = 0
+  25  LENGTH = 0
+  26  WIDTH = 0
+  27  RADIUS = 0
+  28  nLength = 0
+  29  nL = 0
+  30  nLOld = 0
+  31  nDist = 0
+  32  nCentPos = [0, 0, 0]
+  33  nVehPos = [0, 0, 0]
+  34  nTemp = [0, 0, 0]
+  35  nStPos = [0, 0, 0]
+  36  WHBASE = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  37  HOFFSET = 28
+  38  VRUNITS = 80
+  39  nStTime = 0
+  40  nXOld = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  41  nYOld = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  42  nZOld = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  43  nSpotHt = [0, 0]
+  44  NUMWHEEL = 0
+  45  nStpDist = 0
+  46  LDIFF = 0
+  47  nHandle = [0, 0]
+  48  nPathNum = 0
+  49  nRdSpeed = 0
+  50  nHitObj = 0
+  51  nY = 0
+  52  DISTANCE = 0
+  53  PI = 3.14158296585083
+  54  ROTATION = 0.0
+  55  fTime = 0.0
+  56  fPhi = [0.0, 0.0]
+  57  fXRotOld = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  58  fYRotOld = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  59  fZRotOld = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  60  fOldVel = 0.0
+  61  fTemp = 0.0
+  62  TOPSPEED = 0.0
+
+       // /*
+       // *  ROUTINE TO CONTROL AUTOMATIC COUPLED VEHICLE MOTION
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00999  if (((marker(1) <> 1) && (PLAY == 1)) || (dflags(me) & 0x4000))
+           // /*--------------------------------------------------*
+           // *  Stop Vehicle Sounds & Reset Vehicle Parameters  *
+           // *--------------------------------------------------*/
+01003      repeat 2
+01015          modvol(nHandle[(2 - inloop())], 0)
+01027          setloop(nHandle[(2 - inloop())], 0)
+01037          nHandle[(2 - inloop())] = -1
+01038      next
+01046      nActive = 0
+01055      if (dflags(me) & 0x4000)
+               // /*--------------------------*
+               // *  Kill Exploding Vehicle  *
+               // *--------------------------*/
+01072          dflags(me) = (dflags(me) & ~0x4000)
+01074          kill(me)
+01075      end block
+01081      PLAY = 0
+01082  end block
+01092  if ((marker(1) == 1) && !dead?(me))
+01103      if (nOldM1 <> marker(1))
+01111          PLAY = 1
+               // /*------------------------------*
+               // *  Store Vehicle Initial Size  *
+               // *------------------------------*/
+01121          ixsize(me) = xsize(me)
+01131          izsize(me) = zsize(me)
+               // /*---------------------------------*
+               // *  Define Vehicle Object Numbers  *
+               // *---------------------------------*/
+01141          VEHICLE[0] = #18
+01151          VEHICLE[1] = #2
+               // /*----------------------------------*
+               // *  Ensure Vehicle Flag is Enabled  *
+               // *----------------------------------*/
+01157          nControl = 1
+01165          if (dflags(me) & 0x8)
+                   // /*---------------------------------*
+                   // *  Calculate Vehicle Orientation  *
+                   // *---------------------------------*/
+01186              fTemp = ((yrot(#33) + 360) % 360)
+01206              VEHROT[0] = ((fTemp + 0.5) / 90)
+                   // /*-----------------------------------------------------------*
+                   // *  Find Controlling Minifigure Object Number & Orientation  *
+                   // *-----------------------------------------------------------*/
+01216              #1143.var[0] = me
+01220              call(#1143)
+01263              fTemp = ((yrot(child(gsibling(child(object(me["MINIFIGURE"])), 3))) + 360) % 360)
+01283              VEHROT[1] = ((fTemp + 0.5) / 90)
+01296              if (#1143.var[1] <> #0)
+                       // /*---------------------------------*
+                       // *  Create List of Vehicle Wheels  *
+                       // *---------------------------------*/
+01308                  #980.var[0] = me
+01319                  #980.var[1] = 3
+01323                  call(#980)
+01336                  NUMWHEEL = #980.var[2]
+                       // /*-----------------------------------------*
+                       // *  Check Wheel Alignment with Minifigure  *
+                       // *-----------------------------------------*/
+01380                  if (((#980.var[7] <> -1) && (#980.var[8] == 1)) && ((#980.var[7] % 2) == (#1143.var[4] % 2)))
+01400                      if (#980.var[7] == #1143.var[4])
+                               // /*--------------------------------------*
+                               // *  Minifigure Must be in Rear Section  *
+                               // *--------------------------------------*/
+01429                          if inside?(object(me["MINIFIGURE"]), VEHICLE[0])
+01437                              nControl = 0
+01438                          else
+01457                              me["REVERSE"] = 1
+01463                              nFrontU = 1
+01464                          end block
+01465                      else
+                               // /*---------------------------------------*
+                               // *  Minifigure Must be in Front Section  *
+                               // *---------------------------------------*/
+01497                          if inside?(object(me["MINIFIGURE"]), VEHICLE[NUMCOUP])
+01505                              nControl = 0
+01506                          else
+01525                              me["REVERSE"] = 0
+01531                              nFrontU = 0
+01532                          end block
+01533                      end block
+01534                  else
+01542                      nControl = 0
+01543                  end block
+01544              else
+01552                  nControl = 0
+01553              end block
+01554          else
+01562              nControl = 0
+01563          end block
+01564      end block
+01571      if (nControl == 1)
+01582          if (nOldM1 <> marker(1))
+                   // /*-----------------------------------------------------------*
+                   // *  Calculate Distance Between Rear & Front Steering Points  *
+                   // *-----------------------------------------------------------*/
+01680              LDIFF = ((((VEHROT[0] + 1) % 2) * (zcent(VEHICLE[0]) + (zsize(VEHICLE[NUMCOUP]) - zcent(VEHICLE[NUMCOUP])))) + ((VEHROT[0] % 2) * (xcent(VEHICLE[0]) + (xsize(VEHICLE[NUMCOUP]) - xcent(VEHICLE[NUMCOUP])))))
+01686              ILOOP = 1
+01687              do
+01697              while (ILOOP < NUMCOUP)
+01749                  LDIFF += ((((VEHROT[0] + 1) % 2) * zsize(VEHICLE[ILOOP])) + ((VEHROT[0] % 2) * xsize(VEHICLE[ILOOP])))
+01754                  ILOOP++
+01755              end while
+                   // /*-----------------------------------------*
+                   // *  Set Initial Automatic Path Parameters  *
+                   // *-----------------------------------------*/
+01786              LENGTH = (me["PATH LENGTH"] * VRUNITS)
+01814              WIDTH = (me["PATH WIDTH"] * VRUNITS)
+01845              RADIUS = (me["CORNER RADIUS"] * VRUNITS)
+01869              ROTATION = me["ORIENTATION"]
+01909              if ((me["FIGURE-OF-EIGHT"] == 0) && (VEHROT[0] <> VEHROT[1]))
+01917                  DIR = 1
+01918              else
+01926                  DIR = 0
+01927              end block
+01944              if ((ROTATION > 90) && (ROTATION < 270))
+01963                  ROTATION = ((ROTATION + 180) % 360)
+01996                  me["REVERSE"] = (1 - me["REVERSE"])
+02022                  if (me["FIGURE-OF-EIGHT"] == 0)
+02035                      DIR = (1 - DIR)
+02036                  end block
+02037              end block
+02070              strcpy(me["CONTROLLER"], "AUTOMATIC")
+02106              me["PHASE"] = me["START POSITION"]
+02121              me["SPEED"] = 0
+02147              if (me["FIGURE-OF-EIGHT"] == 0)
+02175                  nLength = (2 * (((PI * RADIUS) + LENGTH) + WIDTH))
+02176              else
+02210                  nLength = ((RADIUS * ((3 * PI) + 4)) + (2 * (LENGTH + WIDTH)))
+02211              end block
+02234              JACKNIFE = me["JACK-KNIFE"]
+02254              me["JACK-KNIFE"] = 0
+02279              nFront = (me["REVERSE"] * NUMCOUP)
+02302              nL = (me["PHASE"] * nLength)
+02324              TOPSPEED = me["TOP SPEED"]
+02343              me["TOP SPEED"] = 0
+                   // /*-----------------------------------------*
+                   // *  Calculate Coupled Vehicle Wheel Bases  *
+                   // *-----------------------------------------*/
+02349              ILOOP = 0
+02350              do
+02360              while (ILOOP <= NUMCOUP)
+02427                  WHBASE[ILOOP] = ((((VEHROT[0] + 1) % 2) * (zsize(VEHICLE[ILOOP]) - HOFFSET)) + ((VEHROT[0] % 2) * (xsize(VEHICLE[ILOOP]) - HOFFSET)))
+02432                  ILOOP++
+02433              end while
+02436          end block
+02443          if (nActive == 0)
+                   // /*----------------------------------------------------*
+                   // *  Calculate Path Centre Co-ordinates at Zero Phase  *
+                   // *----------------------------------------------------*/
+02491              apos(xcent(VEHICLE[nFront]), 0, zcent(VEHICLE[nFront]), VEHICLE[nFront], nVehPos[0], null(), nVehPos[2])
+02505              nStPos[0] = nVehPos[0]
+02518              nStPos[2] = nVehPos[2]
+02531              nCentPos[0] = nVehPos[0]
+02544              nCentPos[2] = nVehPos[2]
+02550              JLOOP = 0
+02551              do
+02561              while (JLOOP <= NUMCOUP)
+02603                  nXOld[JLOOP] = ((xcent(VEHICLE[JLOOP]) + xpos(VEHICLE[JLOOP])) + xpos(me))
+02643                  nYOld[JLOOP] = ((ycent(VEHICLE[JLOOP]) + ypos(VEHICLE[JLOOP])) + ypos(me))
+02683                  nZOld[JLOOP] = ((zcent(VEHICLE[JLOOP]) + zpos(VEHICLE[JLOOP])) + zpos(me))
+02705                  fXRotOld[JLOOP] = xrot(VEHICLE[JLOOP])
+02727                  fYRotOld[JLOOP] = yrot(VEHICLE[JLOOP])
+02749                  fZRotOld[JLOOP] = zrot(VEHICLE[JLOOP])
+02754                  JLOOP++
+02755              end while
+02764              nStTime = vrtime()
+02770              nActive = 1
+02771          end block
+02776          if nActive
+02812              if !strcmp(me["CONTROLLER"], "AUTOMATIC")
+02820                  CONTROL = 0
+02821              else
+02829                  CONTROL = 1
+02830              end block
+02881              if ((me["TOP SPEED"] == 0) && ((random((10 * frmrate())) == 1) || actchild(object(me["MINIFIGURE"]), 0)))
+                       // /*--------------------------------------------------------*
+                       // *  Play Engine Start Sound & Start Looping Engine Sound  *
+                       // *--------------------------------------------------------*/
+02893                  if !sound?(nHandle[1])
+02912                      nHandle[0] = sound(42, 64, -2000, 0)
+02922                      setloop(nHandle[0], 1)
+02937                      nTemp[0] = (370 + random(800))
+02944                      nStTime = vrtime()
+02945                      do
+02976                      while (((marker(1) == 1) && !(dflags(me) & 0x4000)) && ((vrtime() - nStTime) < nTemp[0]))
+02979                          waitf()
+02980                      end while
+02999                      nHandle[1] = sound(43, 60, -1000, 0)
+03009                      setloop(nHandle[1], 1)
+03019                      modvol(nHandle[0], 0)
+03029                      setloop(nHandle[0], 0)
+03030                  end block
+03052                  me["TOP SPEED"] = TOPSPEED
+03053              end block
+03071              fOldVel = me["SPEED"]
+                   // /*-----------------------------------------*
+                   // *  Update Vehicle Speed & Turning Radius  *
+                   // *-----------------------------------------*/
+03081              #978.var[0] = me
+03099              #978.var[1] = VEHICLE[nFront]
+03121              #978.var[2] = ((vrtime() - nStTime) / 1000.0)
+03146              #978.var[3] = me["AIRCRAFT"]
+03189              if (!strcmp(me["CONTROLLER"], "USER") && (VEHROT[0] == VEHROT[1]))
+03201                  #978.var[11] = 1
+03202              end block
+03220              if ((VEHROT[0] == 1) || (VEHROT[0] == 2))
+03232                  #978.var[12] = -1
+03233              end block
+03237              call(#978)
+03255              RADIUS = (#978.var[4] * VRUNITS)
+03285              if ((CONTROL == 0) && (me["FOLLOW ROADS"] == 1))
+                       // /*---------------------------------------------*
+                       // *  Vehicle Following Roads - Update Position  *
+                       // *---------------------------------------------*/
+03305                  if (fabs(me["SPEED"]) > 1)
+03341                      nX = ((xcent(VEHICLE[nFront]) + xpos(VEHICLE[nFront])) + xpos(me))
+03375                      nZ = ((zcent(VEHICLE[nFront]) + zpos(VEHICLE[nFront])) + zpos(me))
+03387                      #1138.var[0] = nX
+03399                      #1138.var[1] = nZ
+03429                      #1138.var[2] = ((VRUNITS * abs(me["SPEED"])) / frmrate())
+03464                      if (#1138.var[2] > me["DISTANCE STEP MAX"])
+03500                          #1138.var[2] = me["DISTANCE STEP MAX"]
+03501                      end block
+03552                      #1138.var[4] = ((yrot(VEHICLE[nFront]) + (90 * VEHROT[0])) + (180 * me["REVERSE"]))
+03565                      #1138.var[5] = oRoadSeg
+03578                      #1138.var[6] = nPathNum
+03611                      #1138.var[3] = ((VRUNITS * me["TOP SPEED"]) / frmrate())
+03646                      if (#1138.var[3] > me["DISTANCE STEP MAX"])
+03682                          #1138.var[3] = me["DISTANCE STEP MAX"]
+03683                      end block
+03687                      call(#1138)
+                           // /*-----------------------------------*
+                           // *  Update Vehicle Rotation & Speed  *
+                           // *-----------------------------------*/
+03700                      oRoadSeg = #1138.var[5]
+03713                      nPathNum = #1138.var[6]
+03744                      yrot(VEHICLE[nFront]) = (#1138.var[4] - (90 * VEHROT[0]))
+03764                      nRdSpeed = ((#1138.var[2] * frmrate()) / VRUNITS)
+03782                      if (me["REVERSE"] == 1)
+03794                          nRdSpeed = -nRdSpeed
+03810                          yrot(VEHICLE[nFront]) += 180
+03811                      end block
+03832                      if (abs(nRdSpeed) < abs(me["SPEED"]))
+03869                          me["SPEED"] += ((nRdSpeed - me["SPEED"]) / 10)
+03870                      else
+03907                          me["SPEED"] += ((nRdSpeed - me["SPEED"]) / 100)
+03908                      end block
+                       // /*--------------------------------*
+                       // *  Update Engine Pitch & Volume  *
+                       // *--------------------------------*/
+03909                  end block
+03910              end block
+03920              #1133.var[0] = me
+03935              #1133.var[1] = nHandle[1]
+03948              #1133.var[2] = nGear
+03978              #1133.var[5] = me["MAXIMUM SPEED"]
+03991              #1133.var[6] = DISTANCE
+03995              call(#1133)
+04008              nGear = #1133.var[3]
+04021              DISTANCE = #1133.var[6]
+                   // /*-----------------------------------*
+                   // *  Check for Instantaneous Braking  *
+                   // *-----------------------------------*/
+04071              if ((me["HIT BRAKES"] == 1) && !strcmp(me["CONTROLLER"], "USER"))
+04084                  sound(44, 64, -2500, 0)
+04085              end block
+04105              me["HIT BRAKES"] = 0
+04143              if (fabs(me["SPEED"]) > #1142["SPEED LIMIT"])
+04152                  if (nLimit == 0)
+                           // /*--------------------------------------------*
+                           // *  Add Vehicle to List of Speeding Vehicles  *
+                           // *--------------------------------------------*/
+04164                      #1142.var[0] = me
+04174                      #1142.var[2] = 0
+04178                      call(#1142)
+04184                      nLimit = 1
+04185                  end block
+04186              else
+04195                  if (nLimit == 1)
+                           // /*-------------------------------------------------*
+                           // *  Remove Vehicle From List of Speeding Vehicles  *
+                           // *-------------------------------------------------*/
+04207                      #1142.var[0] = me
+04217                      #1142.var[2] = 2
+04221                      call(#1142)
+04227                      nLimit = 0
+04228                  end block
+04229              end block
+04296              if ((CONTROL == 1) && ((((fOldVel > 0) && (me["SPEED"] < 0)) && (counter(10) < 0)) || (((fOldVel < 0) && (me["SPEED"] >= 0)) && (counter(10) > 0))))
+                       // /*--------------------------*
+                       // *  Toggle Forward-Reverse  *
+                       // *--------------------------*/
+04305                  nStTime = vrtime()
+04306                  do
+04359                  while (((marker(1) == 1) && !(dflags(me) & 0x4000)) && ((vrtime() - nStTime) < (me["GEAR-CHANGE TIME"] * 1000)))
+04362                      waitf()
+04363                  end while
+04372                  nStTime = vrtime()
+04387                  me["SPEED"] = 0
+04420                  me["REVERSE"] = (1 - me["REVERSE"])
+04426                  counter(10) = 0
+04427              end block
+04445              fTime = ((vrtime() - nStTime) / 1000.0)
+04452              nStTime = vrtime()
+                   // /*---------------------------*
+                   // *  Calculate Distance Step  *
+                   // *---------------------------*/
+04473              fTemp = (abs((vdist(me) - 2000.0)) / 10000.0)
+04563              nStpDist = (me["DISTANCE STEP MAX"] - ((me["DISTANCE STEP MAX"] - me["DISTANCE STEP MIN"]) * exp(-fTemp)))
+04591              nDist = ((me["SPEED"] * VRUNITS) * fTime)
+04602              if (abs(nDist) > nStpDist)
+04624                  nDist = (nStpDist * (nDist / abs(nDist)))
+04625              end block
+04633              if (abs(nDist) > 0)
+04642                  if (CONTROL == 0)
+                           // /*--------------------*
+                           // *                    *
+                           // *  AUTOMATIC MOTION  *
+                           // *                    *
+                           // *--------------------*/
+04667                      if (me["FOLLOW ROADS"] == 0)
+                               // /*-------------------------------*
+                               // *  Calculate New Path Position  *
+                               // *-------------------------------*/
+04678                          nL += nDist
+04679                          do
+04689                          while (nL >= nLength)
+04700                              nL -= nLength
+04701                          end while
+04704                          do
+04711                          while (nL < 0)
+04722                              nL += nLength
+04723                          end while
+                               // /*------------------------------------------------------*
+                               // *  Convert Path Position to (X,Z) Position & Rotation  *
+                               // *------------------------------------------------------*/
+04738                          #982.var[0] = LENGTH
+04751                          #982.var[1] = WIDTH
+04764                          #982.var[2] = RADIUS
+04796                          #982.var[3] = me["FIGURE-OF-EIGHT"]
+04821                          #982.var[4] = me["AIRCRAFT"]
+04834                          #982.var[5] = nL
+04844                          #982.var[7] = me
+04857                          #982.var[14] = DIR
+04861                          call(#982)
+04911                          nX = (#982.var[8] - (((LENGTH / 2) - RADIUS) * (1 - me["FIGURE-OF-EIGHT"])))
+04923                          nZ = #982.var[9]
+04935                          fTheta = #982.var[10]
+04942                          if (nActive == 1)
+                                   // /*--------------------------------------*
+                                   // * Calculate Front Section Path Centre  *
+                                   // *--------------------------------------*/
+04954                              nCentPos[0] = nX
+04964                              nCentPos[2] = nZ
+04970                              nActive = 2
+04971                          end block
+04997                          yrot(VEHICLE[nFront]) = xrot(VEHICLE[nFront]) = 0
+                               // /*----------------------------------*
+                               // *  Set New Front Section Position  *
+                               // *----------------------------------*/
+05056                          xpos(VEHICLE[nFront]) = (nStPos[0] + (((nX - nCentPos[0]) - xcent(VEHICLE[nFront])) - xpos(parent(VEHICLE[nFront]))))
+05115                          zpos(VEHICLE[nFront]) = (nStPos[2] + (((nZ - nCentPos[2]) - zcent(VEHICLE[nFront])) - zpos(parent(VEHICLE[nFront]))))
+05152                          nVehPos[0] = ((xcent(VEHICLE[nFront]) + xpos(VEHICLE[nFront])) + xpos(me))
+05189                          nVehPos[2] = ((zcent(VEHICLE[nFront]) + zpos(VEHICLE[nFront])) + zpos(me))
+                               // /*----------------------------------------------------*
+                               // *  Apply Rotational Transformation to Front Section  *
+                               // *----------------------------------------------------*/
+05206                          nX = (nVehPos[0] - nStPos[0])
+05223                          nZ = (nVehPos[2] - nStPos[2])
+05313                          xpos(VEHICLE[nFront]) = (nStPos[0] + ((((nX * fcos((ROTATION - (VEHROT[0] * 90)))) - (nZ * fsin((ROTATION - (VEHROT[0] * 90))))) - xcent(VEHICLE[nFront])) - xpos(parent(VEHICLE[nFront]))))
+05403                          zpos(VEHICLE[nFront]) = ((nStPos[2] + (nX * fsin((ROTATION - (VEHROT[0] * 90))))) + (((nZ * fcos((ROTATION - (VEHROT[0] * 90)))) - zcent(VEHICLE[nFront])) - zpos(parent(VEHICLE[nFront]))))
+                               // /*-------------------------------*
+                               // *  Set Front Section Direction  *
+                               // *-------------------------------*/
+05424                          yrot(VEHICLE[nFront]) = (fTheta - ROTATION)
+05425                      else
+                               // /*------------------------------------------------------------*
+                               // *  Vehicle Following Roads - Set New Front Section Position  *
+                               // *------------------------------------------------------------*/
+05470                          xpos(VEHICLE[nFront]) += (nDist * fsin((yrot(VEHICLE[nFront]) + (VEHROT[0] * 90))))
+05513                          zpos(VEHICLE[nFront]) += (nDist * fcos((yrot(VEHICLE[nFront]) + (VEHROT[0] * 90))))
+05514                      end block
+05515                  else
+                           // /*--------------------------*
+                           // *                          *
+                           // *  USER-CONTROLLED MOTION  *
+                           // *                          *
+                           // *--------------------------*/
+05560                      xpos(VEHICLE[nFront]) += (nDist * fsin((yrot(VEHICLE[nFront]) + (VEHROT[0] * 90))))
+05603                      zpos(VEHICLE[nFront]) += (nDist * fcos((yrot(VEHICLE[nFront]) + (VEHROT[0] * 90))))
+05610                      if (RADIUS <> 0)
+05645                          yrot(VEHICLE[nFront]) += (nDist * (180.0 / (PI * RADIUS)))
+05646                      end block
+05647                  end block
+                       // /*----------------------------------------------------------*
+                       // *  Check Whether Front Section is Inside a Terrain Object  *
+                       // *----------------------------------------------------------*/
+05665                  #979.var[0] = VEHICLE[nFront]
+05669                  call(#979)
+05682                  oTerrain = #979.var[1]
+                       // /*----------------------------------*
+                       // *  Place Front Section on Terrain  *
+                       // *----------------------------------*/
+05700                  #971.var[0] = VEHICLE[nFront]
+05713                  #971.var[1] = oTerrain
+05726                  #971.var[2] = HOFFSET
+05741                  #971.var[6] = VEHROT[0]
+05759                  #971.var[9] = (nFront / NUMCOUP)
+05763                  call(#971)
+05768                  repeat NUMCOUP
+                           // /*--------------------------------------*
+                           // *  Calculate Next Two Section Indices  *
+                           // *--------------------------------------*/
+05775                      if (nFront == 0)
+05790                          nVehNum[0] = (NUMCOUP - inloop())
+05791                      else
+05801                          nVehNum[0] = inloop()
+05802                      end block
+05809                      if (nFront == 0)
+05826                          nVehNum[1] = (nVehNum[0] + 1)
+05827                      else
+05844                          nVehNum[1] = (nVehNum[0] - 1)
+05845                      end block
+                           // /*-----------------------------------------------------------------*
+                           // *  Calculate Terrain Objec tin Which Either or Both Sections lie  *
+                           // *-----------------------------------------------------------------*/
+05865                      #979.var[0] = VEHICLE[nVehNum[0]]
+05869                      call(#979)
+05882                      oTerrain = #979.var[1]
+05891                      if (oTerrain == #0)
+05913                          #979.var[0] = VEHICLE[nVehNum[1]]
+05917                          call(#979)
+05930                          oTerrain = #979.var[1]
+                           // /*----------------------------*
+                           // *  Couple Sections Together  *
+                           // *----------------------------*/
+05931                      end block
+05951                      #976.var[0] = VEHICLE[nVehNum[0]]
+05971                      #976.var[1] = VEHICLE[nVehNum[1]]
+05984                      #976.var[2] = oTerrain
+05997                      #976.var[3] = HOFFSET
+06017                      #976.var[4] = WHBASE[nVehNum[1]]
+06032                      #976.var[5] = VEHROT[0]
+06045                      #976.var[6] = nFront
+06049                      call(#976)
+06050                  next
+06098                  if (((me["SPEED"] < 0) && (nFront == 0)) || ((me["SPEED"] > 0) && (nFront > 0)))
+                           // /*--------------------------*
+                           // *  Check for Jack-Knifing  *
+                           // *--------------------------*/
+06106                      ILOOP = 0
+06107                      do
+06117                      while (ILOOP < NUMCOUP)
+06137                          #977.var[0] = VEHICLE[ILOOP]
+06157                          #977.var[1] = VEHICLE[(ILOOP + 1)]
+06167                          #977.var[2] = 1
+06171                          call(#977)
+06210                          if (#977.var[3] > me["JACK-KNIFE HORIZONTAL"])
+                                   // /*---------------------------*
+                                   // *  Vehicle Has Jack-Knifed  *
+                                   // *---------------------------*/
+06227                              me["SPEED"] = 0
+06234                              if (CONTROL == 1)
+06242                                  counter(10) = 0
+06243                              end block
+06249                              nReset = 1
+06250                              exit
+06253                          end block
+06258                          ILOOP++
+06259                      end while
+                       // /*------------------------------------------------*
+                       // *  Check for Vehicle Reaching Arena Boundaries  *
+                       // *------------------------------------------------*/
+06262                  end block
+06308                  if ((xpos(me) + (xsize(me) / 2)) < (#953["Minimum X"] - #953["Gap"]))
+06356                      xpos(me) = (#953["Maximum X"] + (#953["Gap"] - (xsize(me) / 2)))
+06357                  end block
+06403                  if ((xpos(me) + (xsize(me) / 2)) > (#953["Maximum X"] + #953["Gap"]))
+06451                      xpos(me) = ((#953["Minimum X"] - #953["Gap"]) - (xsize(me) / 2))
+06452                  end block
+06498                  if ((zpos(me) + (zsize(me) / 2)) < (#953["Minimum Z"] - #953["Gap"]))
+06546                      zpos(me) = (#953["Maximum Z"] + (#953["Gap"] - (zsize(me) / 2)))
+06547                  end block
+06593                  if ((zpos(me) + (zsize(me) / 2)) > (#953["Maximum Z"] + #953["Gap"]))
+06641                      zpos(me) = ((#953["Minimum Z"] - #953["Gap"]) - (zsize(me) / 2))
+                       // /*--------------------------------------*
+                       // *  Wrap Group Around Coupled Sections  *
+                       // *--------------------------------------*/
+06642                  end block
+06644                  Wrap(me)
+06655                  if (nHitObj = Intersct(me) > 0)
+                           // /*---------------------------------------------*
+                           // *  Find Destructa Bricks (if any) in Vehicle  *
+                           // *---------------------------------------------*/
+06667                      #1225.var[0] = me
+06671                      call(#1225)
+06680                      if attr?(object(nHitObj), 31)
+06721                          if !strcmp(object(nHitObj)["VB DIALOGUE"], "destructa")
+06744                              object(nHitObj)["EXPLODE"] = 2
+06745                          end block
+06746                      end block
+06765                      if (fabs(me["SPEED"]) > 5)
+06794                          sound(41, 64, (-250 * fabs(me["SPEED"])), 0)
+                           // /*-------------------------------------------------------------------------*
+                           // *  Collision Has Occurred - Reverse Vehicle Speed (Applying Restitution)  *
+                           // *-------------------------------------------------------------------------*/
+06795                      end block
+06802                      if (CONTROL == 0)
+06823                          me["TOP SPEED"] = 0
+06824                      end block
+06872                      me["SPEED"] = (-me["RESTITUTION"] * me["SPEED"])
+06890                      fOldVel = me["SPEED"]
+06914                      if ((CONTROL == 0) && (me["POLICE"] == 0))
+06949                          me["REVERSE"] = (1 - me["REVERSE"])
+06955                          nActive = 0
+06956                      else
+06964                          counter(10) = 0
+06965                      end block
+06971                      nReset = 1
+06972                  end block
+06979                  if (nReset == 1)
+                           // /*--------------------------------------------------------------------------*
+                           // *  Collision has Occured - Restore Previous Section Positions & Rotations  *
+                           // *--------------------------------------------------------------------------*/
+06987                      JLOOP = 0
+06988                      do
+06998                      while (JLOOP <= NUMCOUP)
+07026                          xrot(VEHICLE[JLOOP]) = yrot(VEHICLE[JLOOP]) = 0
+07060                          nX = ((xcent(VEHICLE[JLOOP]) + xpos(VEHICLE[JLOOP])) + xpos(me))
+07095                          nY = ((ycent(VEHICLE[JLOOP]) + ypos(VEHICLE[JLOOP])) + ypos(me))
+07129                          nZ = ((zcent(VEHICLE[JLOOP]) + zpos(VEHICLE[JLOOP])) + zpos(me))
+07156                          xpos(VEHICLE[JLOOP]) += (nXOld[JLOOP] - nX)
+07184                          ypos(VEHICLE[JLOOP]) += (nYOld[JLOOP] - nY)
+07211                          zpos(VEHICLE[JLOOP]) += (nZOld[JLOOP] - nZ)
+07233                          yrot(VEHICLE[JLOOP]) = fYRotOld[JLOOP]
+07255                          xrot(VEHICLE[JLOOP]) = fXRotOld[JLOOP]
+07277                          zrot(VEHICLE[JLOOP]) = fZRotOld[JLOOP]
+07282                          JLOOP++
+07283                      end while
+07294                      nL = nLOld
+07296                      Wrap(me)
+07298                  end block
+07304                  JLOOP = 0
+                       // /*------------------------------------------------*
+                       // *  Record Coupled Section Positions & Rotations  *
+                       // *------------------------------------------------*/
+07305                  do
+07315                  while (JLOOP <= NUMCOUP)
+07357                      nXOld[JLOOP] = ((xcent(VEHICLE[JLOOP]) + xpos(VEHICLE[JLOOP])) + xpos(me))
+07397                      nYOld[JLOOP] = ((ycent(VEHICLE[JLOOP]) + ypos(VEHICLE[JLOOP])) + ypos(me))
+07437                      nZOld[JLOOP] = ((zcent(VEHICLE[JLOOP]) + zpos(VEHICLE[JLOOP])) + zpos(me))
+07459                      fXRotOld[JLOOP] = xrot(VEHICLE[JLOOP])
+07481                      fYRotOld[JLOOP] = yrot(VEHICLE[JLOOP])
+07503                      fZRotOld[JLOOP] = zrot(VEHICLE[JLOOP])
+07508                      JLOOP++
+07509                  end while
+07520                  nLOld = nL
+07591                  if ((((me["REVERSE"] == 1) && (me["JACK-KNIFE"] == 0)) && (nFront == 0)) || ((me["REVERSE"] == 0) && (nFront > 0)))
+                           // /*------------------------------*
+                           // *  Change Controlling Vehicle  *
+                           // *------------------------------*/
+07600                      if (nDist < 0)
+07611                          nL += LDIFF
+07612                      else
+07623                          nL -= LDIFF
+07624                      end block
+07638                      nFront = (NUMCOUP - nFront)
+07639                  end block
+07646                  if (nReset == 0)
+                           // /*-----------------------*
+                           // *  Set Wheel Rotations  *
+                           // *-----------------------*/
+07654                      JLOOP = 0
+07655                      do
+07665                      while (JLOOP < NUMWHEEL)
+07708                          xrot(WHEEL[JLOOP]) -= ((nDist * 360.0) / (PI * ysize(WHEEL[JLOOP])))
+07713                          JLOOP++
+07714                      end while
+07717                  else
+07725                      nReset = 0
+07726                  end block
+07727              end block
+07728          end block
+07777          if (#1024["ATTACHED"] == settype(child(gsibling(child(object(me["MINIFIGURE"])), 3)), 0))
+                   // /*--------------------------------------------------------------------------*
+                   // *  Viewpoint Attached to Minifigure - Check for Automatic or User Control  *
+                   // *--------------------------------------------------------------------------*/
+07811              if ((CONTROL == 0) && (#1024["USER-CONTROL"] == 1))
+07842                  me["PHASE"] = (nL * (1.0 / nLength))
+07870                  strcpy(me["CONTROLLER"], "USER")
+07891                  settrig(0, object(me["MINIFIGURE"]))
+07897                  marker(10) = 1
+07898              end block
+07930              if ((CONTROL == 1) && (#1024["USER-CONTROL"] == 0))
+07965                  strcpy(me["CONTROLLER"], "AUTOMATIC")
+07988                  nL = (me["PHASE"] * nLength)
+08007                  me["TOP SPEED"] = 0
+08013                  nActive = 0
+08014              end block
+08015          else
+08024              if (CONTROL == 1)
+                       // /*----------------------------------------------------------------*
+                       // *  Viewpoint Not Attached to Minifigure - Set Automatic Control  *
+                       // *----------------------------------------------------------------*/
+08059                  strcpy(me["CONTROLLER"], "AUTOMATIC")
+08082                  nL = (me["PHASE"] * nLength)
+08101                  me["TOP SPEED"] = 0
+08107                  nActive = 0
+08108              end block
+08109          end block
+08110      end block
+08111  else
+           // /*---------------------------*
+           // *  Clear Activation Buffer  *
+           // *---------------------------*/
+08118      if actchild(me, 0)
+08121      end block
+08122  end block
+08130  nOldM1 = marker(1)
+08131  end

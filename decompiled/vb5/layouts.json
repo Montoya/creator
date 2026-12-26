@@ -1,0 +1,4305 @@
+{
+  "frmdestructa": [
+    {
+      "key": "Blast_radius_slider",
+      "name": "Blast_radius_slider",
+      "slot": "0x304",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x4307ab",
+      "parent": null,
+      "rect": [
+        1725,
+        3180,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "explodeimages",
+      "name": "explodeimages",
+      "slot": "0x308",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x430847",
+      "parent": null
+    },
+    {
+      "key": "But_exit",
+      "name": "But_exit",
+      "slot": "0x2fc",
+      "type": "Image",
+      "pc": "0x4308d4",
+      "parent": null,
+      "picture": "0x4308ea",
+      "rect": [
+        915,
+        5385,
+        1050,
+        1080
+      ]
+    },
+    {
+      "key": "explosion",
+      "name": "explosion",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x432177",
+      "parent": null,
+      "picture": "0x43218e",
+      "rect": [
+        1665,
+        945,
+        2715,
+        2325
+      ]
+    }
+  ],
+  "frmblankscreen": [
+    {
+      "key": "ImgBackdrop",
+      "name": "ImgBackdrop",
+      "slot": "0x2fc",
+      "type": "Image",
+      "pc": "0x4136dc",
+      "parent": null,
+      "rect": [
+        4305,
+        1395,
+        3960,
+        3270
+      ]
+    }
+  ],
+  "frmBuildinstructs": [
+    {
+      "key": "tmr_redo",
+      "name": "tmr_redo",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x413b10",
+      "parent": null,
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_undo",
+      "name": "tmr_undo",
+      "slot": "0x300",
+      "type": "Timer",
+      "pc": "0x413b34",
+      "parent": null,
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "But_step(0)",
+      "name": "But_step",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x413b58",
+      "parent": null,
+      "rect": [
+        1065,
+        1755,
+        1440,
+        1260
+      ]
+    },
+    {
+      "key": "BuildInstrPane",
+      "name": "BuildInstrPane",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x413b8f",
+      "parent": null,
+      "rect": [
+        885,
+        1245,
+        4155,
+        1950
+      ]
+    },
+    {
+      "key": "But_step(1)",
+      "name": "But_step",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x413bc5",
+      "parent": "BuildInstrPane",
+      "rect": [
+        2550,
+        525,
+        1410,
+        1245
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "PicPrint",
+      "name": "PicPrint",
+      "slot": "0x30c",
+      "type": "PictureBox",
+      "pc": "0x413bfe",
+      "parent": "BuildInstrPane",
+      "rect": [
+        1620,
+        540,
+        960,
+        1050
+      ]
+    },
+    {
+      "key": "list_instruct",
+      "name": "list_instruct",
+      "slot": "0x314",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x413c31",
+      "parent": null
+    },
+    {
+      "key": "Quitmode",
+      "name": "Quitmode",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x413cbe",
+      "parent": null,
+      "rect": [
+        945,
+        5415,
+        1050,
+        1080
+      ]
+    }
+  ],
+  "frmButsEd": [
+    {
+      "key": "tmr_quit",
+      "name": "tmr_quit",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x448df3",
+      "parent": null,
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "but_quit",
+      "name": "but_quit",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x448e17",
+      "parent": null,
+      "rect": [
+        13560,
+        240,
+        1500,
+        1410
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "EditButtons",
+      "name": "EditButtons",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x448e4b",
+      "parent": null,
+      "picture": "0x448e69",
+      "rect": [
+        -15,
+        0,
+        15360,
+        1935
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "advanced_select(2)",
+      "name": "advanced_select",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x4696be",
+      "parent": "EditButtons",
+      "rect": [
+        2220,
+        780,
+        255,
+        285
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "tmr_Steps",
+      "name": "tmr_Steps",
+      "slot": "0x30c",
+      "type": "Timer",
+      "pc": "0x469700",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "tmr_web",
+      "name": "tmr_web",
+      "slot": "0x310",
+      "type": "Timer",
+      "pc": "0x46972a",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "tmr_bin",
+      "name": "tmr_bin",
+      "slot": "0x314",
+      "type": "Timer",
+      "pc": "0x469752",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_redo",
+      "name": "tmr_redo",
+      "slot": "0x318",
+      "type": "Timer",
+      "pc": "0x469775",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_undo",
+      "name": "tmr_undo",
+      "slot": "0x31c",
+      "type": "Timer",
+      "pc": "0x469799",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_copy",
+      "name": "tmr_copy",
+      "slot": "0x320",
+      "type": "Timer",
+      "pc": "0x4697bd",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_select",
+      "name": "tmr_select",
+      "slot": "0x324",
+      "type": "Timer",
+      "pc": "0x4697e1",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 10
+    },
+    {
+      "key": "tmr_rotate",
+      "name": "tmr_rotate",
+      "slot": "0x328",
+      "type": "Timer",
+      "pc": "0x46980c",
+      "parent": "EditButtons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "advanced_select(6)",
+      "name": "advanced_select",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x469832",
+      "parent": "EditButtons",
+      "rect": [
+        2370,
+        1050,
+        315,
+        315
+      ]
+    },
+    {
+      "key": "advanced_select(1)",
+      "name": "advanced_select",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x469872",
+      "parent": "EditButtons",
+      "rect": [
+        2160,
+        555,
+        255,
+        240
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "advanced_select(4)",
+      "name": "advanced_select",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x4698b4",
+      "parent": "EditButtons",
+      "rect": [
+        2265,
+        315,
+        255,
+        240
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "advanced_select(3)",
+      "name": "advanced_select",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x4698f6",
+      "parent": "EditButtons",
+      "rect": [
+        2415,
+        75,
+        255,
+        240
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "led_steps",
+      "name": "led_steps",
+      "slot": "0x32c",
+      "type": "Image",
+      "pc": "0x469938",
+      "parent": "EditButtons",
+      "rect": [
+        11520,
+        1365,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "But_buildinstr",
+      "name": "But_buildinstr",
+      "slot": "0x330",
+      "type": "Image",
+      "pc": "0x469955",
+      "parent": "EditButtons",
+      "rect": [
+        11505,
+        0,
+        1305,
+        1275
+      ]
+    },
+    {
+      "key": "listSteps",
+      "name": "listSteps",
+      "slot": "0x3a8",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46997b",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "webpiclist",
+      "name": "webpiclist",
+      "slot": "0x3ac",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x469a04",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "Gotowebbutton",
+      "name": "Gotowebbutton",
+      "slot": "0x334",
+      "type": "Image",
+      "pc": "0x469a8e",
+      "parent": "EditButtons",
+      "rect": [
+        300,
+        225,
+        1545,
+        1455
+      ]
+    },
+    {
+      "key": "ledlist",
+      "name": "ledlist",
+      "slot": "0x3b0",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x469ab9",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "bin_list",
+      "name": "bin_list",
+      "slot": "0x3b4",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c446",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "but_bin",
+      "name": "but_bin",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x46c4ce",
+      "parent": "EditButtons",
+      "rect": [
+        9930,
+        0,
+        1515,
+        1275
+      ]
+    },
+    {
+      "key": "Redo_list",
+      "name": "Redo_list",
+      "slot": "0x3b8",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c4ef",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "but_redo",
+      "name": "but_redo",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x46c578",
+      "parent": "EditButtons",
+      "rect": [
+        8490,
+        -15,
+        1515,
+        1275
+      ]
+    },
+    {
+      "key": "Undo_list",
+      "name": "Undo_list",
+      "slot": "0x3bc",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c596",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "but_undo",
+      "name": "but_undo",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x46c61f",
+      "parent": "EditButtons",
+      "rect": [
+        7035,
+        0,
+        1515,
+        1275
+      ]
+    },
+    {
+      "key": "Copy_list",
+      "name": "Copy_list",
+      "slot": "0x3c0",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c63d",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "but_copy",
+      "name": "but_copy",
+      "slot": "0x344",
+      "type": "Image",
+      "pc": "0x46c6c6",
+      "parent": "EditButtons",
+      "rect": [
+        5505,
+        0,
+        1485,
+        1275
+      ]
+    },
+    {
+      "key": "Select_list",
+      "name": "Select_list",
+      "slot": "0x3c4",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c6e4",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "Rotate_list",
+      "name": "Rotate_list",
+      "slot": "0x3c8",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46c76f",
+      "parent": "EditButtons"
+    },
+    {
+      "key": "but_rotate",
+      "name": "but_rotate",
+      "slot": "0x348",
+      "type": "Image",
+      "pc": "0x46c7fa",
+      "parent": "EditButtons",
+      "rect": [
+        3975,
+        0,
+        1485,
+        1275
+      ]
+    },
+    {
+      "key": "But_select",
+      "name": "But_select",
+      "slot": "0x34c",
+      "type": "Image",
+      "pc": "0x46c81c",
+      "parent": "EditButtons",
+      "rect": [
+        2640,
+        0,
+        1515,
+        1275
+      ]
+    },
+    {
+      "key": "led_bin",
+      "name": "led_bin",
+      "slot": "0x350",
+      "type": "Image",
+      "pc": "0x46c83f",
+      "parent": "EditButtons",
+      "rect": [
+        10065,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_redo",
+      "name": "led_redo",
+      "slot": "0x354",
+      "type": "Image",
+      "pc": "0x46c85a",
+      "parent": "EditButtons",
+      "rect": [
+        8610,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "Led_undo",
+      "name": "Led_undo",
+      "slot": "0x358",
+      "type": "Image",
+      "pc": "0x46c876",
+      "parent": "EditButtons",
+      "rect": [
+        7110,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_copy",
+      "name": "led_copy",
+      "slot": "0x35c",
+      "type": "Image",
+      "pc": "0x46c892",
+      "parent": "EditButtons",
+      "rect": [
+        5580,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_rotate",
+      "name": "led_rotate",
+      "slot": "0x360",
+      "type": "Image",
+      "pc": "0x46c8ae",
+      "parent": "EditButtons",
+      "rect": [
+        4095,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_select",
+      "name": "led_select",
+      "slot": "0x364",
+      "type": "Image",
+      "pc": "0x46c8cc",
+      "parent": "EditButtons",
+      "picture": "0x46c8e4",
+      "rect": [
+        2655,
+        1380,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "Playbuttons",
+      "name": "Playbuttons",
+      "slot": "0x368",
+      "type": "PictureBox",
+      "pc": "0x46d8f7",
+      "parent": null,
+      "rect": [
+        30,
+        1980,
+        15360,
+        1935
+      ]
+    },
+    {
+      "key": "But_Playquit",
+      "name": "But_Playquit",
+      "slot": "0x36c",
+      "type": "PictureBox",
+      "pc": "0x46d92c",
+      "parent": "Playbuttons",
+      "rect": [
+        13590,
+        255,
+        1500,
+        1410
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "tmr_playquit",
+      "name": "tmr_playquit",
+      "slot": "0x370",
+      "type": "Timer",
+      "pc": "0x46d964",
+      "parent": "But_Playquit",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_daylight",
+      "name": "tmr_daylight",
+      "slot": "0x374",
+      "type": "Timer",
+      "pc": "0x46d98d",
+      "parent": "Playbuttons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_explode",
+      "name": "tmr_explode",
+      "slot": "0x378",
+      "type": "Timer",
+      "pc": "0x46d9b5",
+      "parent": "Playbuttons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_photo",
+      "name": "tmr_photo",
+      "slot": "0x37c",
+      "type": "Timer",
+      "pc": "0x46d9dc",
+      "parent": "Playbuttons",
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "Gotowebbutton2",
+      "name": "Gotowebbutton2",
+      "slot": "0x380",
+      "type": "Image",
+      "pc": "0x46da01",
+      "parent": "Playbuttons",
+      "rect": [
+        300,
+        225,
+        1545,
+        1455
+      ]
+    },
+    {
+      "key": "led_explode",
+      "name": "led_explode",
+      "slot": "0x384",
+      "type": "Image",
+      "pc": "0x46da2d",
+      "parent": "Playbuttons",
+      "rect": [
+        7020,
+        1365,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_clock",
+      "name": "led_clock",
+      "slot": "0x388",
+      "type": "Image",
+      "pc": "0x46da4c",
+      "parent": "Playbuttons",
+      "rect": [
+        5280,
+        1365,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "led_photo",
+      "name": "led_photo",
+      "slot": "0x38c",
+      "type": "Image",
+      "pc": "0x46da69",
+      "parent": "Playbuttons",
+      "rect": [
+        8745,
+        1365,
+        1275,
+        570
+      ]
+    },
+    {
+      "key": "Explode_list",
+      "name": "Explode_list",
+      "slot": "0x3cc",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46da86",
+      "parent": "Playbuttons"
+    },
+    {
+      "key": "But_explode",
+      "name": "But_explode",
+      "slot": "0x390",
+      "type": "Image",
+      "pc": "0x46db12",
+      "parent": "Playbuttons",
+      "rect": [
+        6945,
+        15,
+        1440,
+        1350
+      ]
+    },
+    {
+      "key": "Time_list",
+      "name": "Time_list",
+      "slot": "0x3d0",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46db33",
+      "parent": "Playbuttons"
+    },
+    {
+      "key": "But_clock",
+      "name": "But_clock",
+      "slot": "0x394",
+      "type": "Image",
+      "pc": "0x46dbbc",
+      "parent": "Playbuttons",
+      "rect": [
+        5145,
+        15,
+        1485,
+        1275
+      ]
+    },
+    {
+      "key": "Photo_list",
+      "name": "Photo_list",
+      "slot": "0x3d4",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46dbe2",
+      "parent": "Playbuttons"
+    },
+    {
+      "key": "But_photo",
+      "name": "But_photo",
+      "slot": "0x398",
+      "type": "Image",
+      "pc": "0x46dc6c",
+      "parent": "Playbuttons",
+      "rect": [
+        8655,
+        15,
+        1515,
+        1275
+      ]
+    },
+    {
+      "key": "Selectmode_holder",
+      "name": "Selectmode_holder",
+      "slot": "0x39c",
+      "type": "Label",
+      "pc": "0x46dc8a",
+      "parent": null,
+      "caption": "Selectmode",
+      "rect": [
+        2505,
+        2070,
+        915,
+        240
+      ]
+    },
+    {
+      "key": "quit_list",
+      "name": "quit_list",
+      "slot": "0x3d8",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x46dcc7",
+      "parent": null
+    },
+    {
+      "key": "Advanced_select_holder",
+      "name": "Advanced_select_holder",
+      "slot": "0x3a0",
+      "type": "Label",
+      "pc": "0x46dd50",
+      "parent": null,
+      "caption": "Advanced",
+      "rect": [
+        2475,
+        2625,
+        915,
+        240
+      ]
+    },
+    {
+      "key": "Basic_select_holder",
+      "name": "Basic_select_holder",
+      "slot": "0x3a4",
+      "type": "Label",
+      "pc": "0x46dd90",
+      "parent": null,
+      "caption": "Basic",
+      "rect": [
+        2475,
+        2355,
+        915,
+        240
+      ]
+    }
+  ],
+  "frmError": [
+    {
+      "key": "lblReason",
+      "name": "lblReason",
+      "slot": "0x2fc",
+      "type": "Label",
+      "pc": "0x445e56",
+      "parent": null,
+      "rect": [
+        360,
+        360,
+        3045,
+        1140
+      ]
+    },
+    {
+      "key": "ImgRetry(1)",
+      "name": "ImgRetry",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x445e96",
+      "parent": null,
+      "picture": "0x445eb1",
+      "rect": [
+        270,
+        1710,
+        1035,
+        1005
+      ]
+    },
+    {
+      "key": "ImgRetry(0)",
+      "name": "ImgRetry",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x447494",
+      "parent": null,
+      "picture": "0x4474af",
+      "rect": [
+        2070,
+        1710,
+        1050,
+        1080
+      ]
+    }
+  ],
+  "frmExit": [
+    {
+      "key": "listexitpics",
+      "name": "listexitpics",
+      "slot": "0x304",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x421f48",
+      "parent": null
+    },
+    {
+      "key": "lblReason",
+      "name": "lblReason",
+      "slot": "0x2fc",
+      "type": "Label",
+      "pc": "0x4250da",
+      "parent": null,
+      "caption": "You have not saved your world..are you sure you want to quit?",
+      "rect": [
+        450,
+        360,
+        2625,
+        1170
+      ]
+    },
+    {
+      "key": "Image1(1)",
+      "name": "Image1",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x425159",
+      "parent": null,
+      "picture": "0x425172",
+      "rect": [
+        855,
+        1785,
+        1035,
+        1005
+      ]
+    },
+    {
+      "key": "Image1(0)",
+      "name": "Image1",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x426755",
+      "parent": null,
+      "picture": "0x42676e",
+      "rect": [
+        2025,
+        1695,
+        1050,
+        1080
+      ]
+    }
+  ],
+  "frmHinge": [
+    {
+      "key": "BasicPanel",
+      "name": "BasicPanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x414611",
+      "parent": null,
+      "rect": [
+        2805,
+        1275,
+        1695,
+        3825
+      ]
+    },
+    {
+      "key": "Led_mode(0)",
+      "name": "Led_mode",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x41464a",
+      "parent": "BasicPanel",
+      "rect": [
+        1335,
+        3060,
+        300,
+        285
+      ]
+    },
+    {
+      "key": "Led_mode(1)",
+      "name": "Led_mode",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x41466b",
+      "parent": "BasicPanel",
+      "rect": [
+        1335,
+        1170,
+        300,
+        285
+      ]
+    },
+    {
+      "key": "But_Mode(0)",
+      "name": "But_Mode",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x41468c",
+      "parent": "BasicPanel",
+      "rect": [
+        120,
+        1875,
+        1305,
+        1260
+      ]
+    },
+    {
+      "key": "But_Mode(1)",
+      "name": "But_Mode",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x4146ad",
+      "parent": "BasicPanel",
+      "rect": [
+        150,
+        0,
+        1290,
+        1260
+      ]
+    },
+    {
+      "key": "Advancedpanel",
+      "name": "Advancedpanel",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x4146cf",
+      "parent": null,
+      "rect": [
+        2070,
+        390,
+        2985,
+        5700
+      ]
+    },
+    {
+      "key": "startslider",
+      "name": "startslider",
+      "slot": "0x334",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x414706",
+      "parent": "Advancedpanel",
+      "rect": [
+        135,
+        4890,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "MaxAngslider",
+      "name": "MaxAngslider",
+      "slot": "0x338",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x41479a",
+      "parent": "Advancedpanel",
+      "rect": [
+        135,
+        3570,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "MinAngslider",
+      "name": "MinAngslider",
+      "slot": "0x33c",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x41482f",
+      "parent": "Advancedpanel",
+      "rect": [
+        135,
+        2205,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "speedslider",
+      "name": "speedslider",
+      "slot": "0x340",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x4148c4",
+      "parent": "Advancedpanel",
+      "rect": [
+        120,
+        990,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "lbl_start",
+      "name": "lbl_start",
+      "slot": "0x30c",
+      "type": "Label",
+      "pc": "0x414958",
+      "parent": "Advancedpanel",
+      "caption": "start position",
+      "rect": [
+        105,
+        4260,
+        2835,
+        600
+      ]
+    },
+    {
+      "key": "lbl_maxang",
+      "name": "lbl_maxang",
+      "slot": "0x310",
+      "type": "Label",
+      "pc": "0x4149aa",
+      "parent": "Advancedpanel",
+      "caption": "maximum angle",
+      "rect": [
+        105,
+        2970,
+        2730,
+        525
+      ]
+    },
+    {
+      "key": "lbl_minang",
+      "name": "lbl_minang",
+      "slot": "0x314",
+      "type": "Label",
+      "pc": "0x414a01",
+      "parent": "Advancedpanel",
+      "caption": "minimum angle",
+      "rect": [
+        75,
+        1620,
+        2835,
+        510
+      ]
+    },
+    {
+      "key": "lbl_speed",
+      "name": "lbl_speed",
+      "slot": "0x318",
+      "type": "Label",
+      "pc": "0x414a58",
+      "parent": "Advancedpanel",
+      "caption": "speed",
+      "rect": [
+        75,
+        120,
+        2835,
+        480
+      ]
+    },
+    {
+      "key": "Imgspeed",
+      "name": "Imgspeed",
+      "slot": "0x31c",
+      "type": "Image",
+      "pc": "0x414aa1",
+      "parent": "Advancedpanel",
+      "picture": "0x414ab7",
+      "rect": [
+        165,
+        675,
+        2580,
+        195
+      ]
+    },
+    {
+      "key": "Led_spin",
+      "name": "Led_spin",
+      "slot": "0x320",
+      "type": "Image",
+      "pc": "0x415757",
+      "parent": null,
+      "rect": [
+        1575,
+        4335,
+        300,
+        285
+      ]
+    },
+    {
+      "key": "But_Hinge_Mode(3)",
+      "name": "But_Hinge_Mode",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x415773",
+      "parent": null,
+      "rect": [
+        825,
+        3210,
+        1065,
+        1020
+      ]
+    },
+    {
+      "key": "Imagelist_leds",
+      "name": "Imagelist_leds",
+      "slot": "0x344",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x41579a",
+      "parent": null
+    },
+    {
+      "key": "Led_flap",
+      "name": "Led_flap",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x415828",
+      "parent": null,
+      "rect": [
+        1545,
+        2700,
+        300,
+        285
+      ]
+    },
+    {
+      "key": "Led_manual",
+      "name": "Led_manual",
+      "slot": "0x32c",
+      "type": "Image",
+      "pc": "0x415844",
+      "parent": null,
+      "rect": [
+        1560,
+        1260,
+        300,
+        285
+      ]
+    },
+    {
+      "key": "But_Hinge_Mode(2)",
+      "name": "But_Hinge_Mode",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x415862",
+      "parent": null,
+      "rect": [
+        795,
+        1605,
+        1050,
+        1095
+      ]
+    },
+    {
+      "key": "But_Hinge_Mode(0)",
+      "name": "But_Hinge_Mode",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x415889",
+      "parent": null,
+      "rect": [
+        825,
+        240,
+        1050,
+        1020
+      ]
+    },
+    {
+      "key": "But_Hinge_exit",
+      "name": "But_Hinge_exit",
+      "slot": "0x330",
+      "type": "Image",
+      "pc": "0x4158b0",
+      "parent": null,
+      "rect": [
+        825,
+        5505,
+        1050,
+        1080
+      ]
+    }
+  ],
+  "frmMinifig": [
+    {
+      "key": "minifig_soundpane",
+      "name": "minifig_soundpane",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x4189fe",
+      "parent": null,
+      "rect": [
+        6360,
+        -120,
+        5250,
+        6885
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "tmr_soundselect",
+      "name": "tmr_soundselect",
+      "slot": "0x300",
+      "type": "Timer",
+      "pc": "0x418a2f",
+      "parent": "minifig_soundpane",
+      "enabled": true,
+      "ms": 100
+    },
+    {
+      "key": "minifig_soundlabel(2)",
+      "name": "minifig_soundlabel",
+      "slot": "0x304",
+      "type": "Label",
+      "pc": "0x418a58",
+      "parent": "minifig_soundpane",
+      "caption": "LEGO",
+      "rect": [
+        4395,
+        3045,
+        555,
+        345
+      ]
+    },
+    {
+      "key": "minifig_soundlabel(1)",
+      "name": "minifig_soundlabel",
+      "slot": "0x304",
+      "type": "Label",
+      "pc": "0x418aa8",
+      "parent": "minifig_soundpane",
+      "caption": "LEGO",
+      "rect": [
+        4395,
+        4710,
+        555,
+        345
+      ]
+    },
+    {
+      "key": "Image1(1)",
+      "name": "Image1",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x418afd",
+      "parent": "minifig_soundpane",
+      "picture": "0x418b16",
+      "rect": [
+        4320,
+        2925,
+        645,
+        450
+      ]
+    },
+    {
+      "key": "minifig_soundlabel(0)",
+      "name": "minifig_soundlabel",
+      "slot": "0x304",
+      "type": "Label",
+      "pc": "0x4190ae",
+      "parent": "minifig_soundpane",
+      "caption": "LEGO",
+      "rect": [
+        4440,
+        1290,
+        555,
+        330
+      ]
+    },
+    {
+      "key": "But_Minifig_pane(3)",
+      "name": "But_Minifig_pane",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x419103",
+      "parent": "minifig_soundpane",
+      "rect": [
+        810,
+        5490,
+        1035,
+        1050
+      ]
+    },
+    {
+      "key": "but_minifig_sound(2)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x419130",
+      "parent": "minifig_soundpane",
+      "rect": [
+        3270,
+        2595,
+        1050,
+        1020
+      ],
+      "help": 10072
+    },
+    {
+      "key": "but_minifig_sound(0)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x41915f",
+      "parent": "minifig_soundpane",
+      "rect": [
+        3285,
+        855,
+        1050,
+        1020
+      ],
+      "help": 10071
+    },
+    {
+      "key": "but_minifig_sound(1)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x41918e",
+      "parent": "minifig_soundpane",
+      "rect": [
+        3270,
+        4305,
+        1050,
+        1020
+      ],
+      "help": 10073
+    },
+    {
+      "key": "but_minifig_sound(3)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x4191bd",
+      "parent": "minifig_soundpane",
+      "rect": [
+        2115,
+        855,
+        1170,
+        1065
+      ],
+      "help": 10071
+    },
+    {
+      "key": "but_minifig_sound(4)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x4191ec",
+      "parent": "minifig_soundpane",
+      "rect": [
+        2100,
+        4305,
+        1170,
+        1065
+      ],
+      "help": 10073
+    },
+    {
+      "key": "but_minifig_sound(5)",
+      "name": "but_minifig_sound",
+      "slot": "0x310",
+      "type": "Image",
+      "pc": "0x41921b",
+      "parent": "minifig_soundpane",
+      "rect": [
+        2115,
+        2610,
+        1170,
+        1080
+      ],
+      "help": 10072
+    },
+    {
+      "key": "Image1(0)",
+      "name": "Image1",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x41924a",
+      "parent": "minifig_soundpane",
+      "picture": "0x419263",
+      "rect": [
+        4365,
+        1170,
+        645,
+        450
+      ]
+    },
+    {
+      "key": "Image1(2)",
+      "name": "Image1",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x4197fb",
+      "parent": "minifig_soundpane",
+      "picture": "0x419814",
+      "rect": [
+        4320,
+        4590,
+        645,
+        450
+      ]
+    },
+    {
+      "key": "minifig_pathpane",
+      "name": "minifig_pathpane",
+      "slot": "0x314",
+      "type": "PictureBox",
+      "pc": "0x419dad",
+      "parent": null,
+      "rect": [
+        6240,
+        -75,
+        5250,
+        6885
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "Pathswivel",
+      "name": "Pathswivel",
+      "slot": "0x330",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x419ddd",
+      "parent": "minifig_pathpane",
+      "rect": [
+        2130,
+        6060,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "Pathradius",
+      "name": "Pathradius",
+      "slot": "0x334",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x419e70",
+      "parent": "minifig_pathpane",
+      "rect": [
+        2130,
+        4560,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "Pathlength",
+      "name": "Pathlength",
+      "slot": "0x338",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x419f03",
+      "parent": "minifig_pathpane",
+      "rect": [
+        2130,
+        2925,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "Pathwidth",
+      "name": "Pathwidth",
+      "slot": "0x33c",
+      "type": "LegoSlider.YellowPercentSlider",
+      "pc": "0x419f96",
+      "parent": "minifig_pathpane",
+      "rect": [
+        2130,
+        1260,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "soundimagelist",
+      "name": "soundimagelist",
+      "slot": "0x340",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x41a028",
+      "parent": "minifig_pathpane"
+    },
+    {
+      "key": "Minifig_led(6)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41a0b6",
+      "parent": "minifig_pathpane",
+      "picture": "0x41a0d4",
+      "rect": [
+        1635,
+        1980,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "Minifig_led(7)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41a611",
+      "parent": "minifig_pathpane",
+      "picture": "0x41a62f",
+      "rect": [
+        1650,
+        3030,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "Minifig_led(3)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41ab6c",
+      "parent": "minifig_pathpane",
+      "picture": "0x41ab8a",
+      "rect": [
+        1605,
+        5295,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "But_Minifig_type(2)",
+      "name": "But_Minifig_type",
+      "slot": "0x31c",
+      "type": "Image",
+      "pc": "0x41b0c7",
+      "parent": "minifig_pathpane",
+      "rect": [
+        960,
+        4650,
+        810,
+        720
+      ]
+    },
+    {
+      "key": "Minifig_led(4)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41b0f2",
+      "parent": "minifig_pathpane",
+      "picture": "0x41b110",
+      "rect": [
+        1605,
+        4440,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "But_Minifig_type(3)",
+      "name": "But_Minifig_type",
+      "slot": "0x31c",
+      "type": "Image",
+      "pc": "0x41b64d",
+      "parent": "minifig_pathpane",
+      "rect": [
+        960,
+        3750,
+        810,
+        735
+      ]
+    },
+    {
+      "key": "But_Minifig_pane(2)",
+      "name": "But_Minifig_pane",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x41b678",
+      "parent": "minifig_pathpane",
+      "rect": [
+        810,
+        5535,
+        1035,
+        1050
+      ]
+    },
+    {
+      "key": "Minifig_led(5)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41b6a5",
+      "parent": "minifig_pathpane",
+      "picture": "0x41b6c3",
+      "rect": [
+        1635,
+        1005,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "But_Minifig_pathtype(0)",
+      "name": "But_Minifig_pathtype",
+      "slot": "0x320",
+      "type": "Image",
+      "pc": "0x41bc00",
+      "parent": "minifig_pathpane",
+      "rect": [
+        840,
+        120,
+        990,
+        885
+      ]
+    },
+    {
+      "key": "But_Minifig_pathtype(1)",
+      "name": "But_Minifig_pathtype",
+      "slot": "0x320",
+      "type": "Image",
+      "pc": "0x41bc2f",
+      "parent": "minifig_pathpane",
+      "rect": [
+        870,
+        1140,
+        975,
+        870
+      ]
+    },
+    {
+      "key": "But_Minifig_pathtype(2)",
+      "name": "But_Minifig_pathtype",
+      "slot": "0x320",
+      "type": "Image",
+      "pc": "0x41bc5e",
+      "parent": "minifig_pathpane",
+      "rect": [
+        870,
+        2190,
+        915,
+        900
+      ]
+    },
+    {
+      "key": "But_Minifig_type(1)",
+      "name": "But_Minifig_type",
+      "slot": "0x31c",
+      "type": "Image",
+      "pc": "0x41bc8e",
+      "parent": null,
+      "rect": [
+        4155,
+        4905,
+        795,
+        705
+      ]
+    },
+    {
+      "key": "list_images",
+      "name": "list_images",
+      "slot": "0x344",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x41bcb9",
+      "parent": null
+    },
+    {
+      "key": "But_Minifig_seated(0)",
+      "name": "But_Minifig_seated",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x41bd44",
+      "parent": null,
+      "rect": [
+        2160,
+        4860,
+        795,
+        720
+      ]
+    },
+    {
+      "key": "But_Minifig_pane(1)",
+      "name": "But_Minifig_pane",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x41bd71",
+      "parent": null,
+      "rect": [
+        810,
+        1170,
+        1035,
+        930
+      ]
+    },
+    {
+      "key": "But_Minifig_pane(0)",
+      "name": "But_Minifig_pane",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x41bd9c",
+      "parent": null,
+      "rect": [
+        840,
+        240,
+        1035,
+        930
+      ]
+    },
+    {
+      "key": "Minifig_led(0)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41bdc7",
+      "parent": null,
+      "picture": "0x41bde5",
+      "rect": [
+        2835,
+        5625,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "But_minifig_form(5)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c320",
+      "parent": null,
+      "rect": [
+        4170,
+        435,
+        780,
+        1110
+      ]
+    },
+    {
+      "key": "But_minifig_form(4)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c34b",
+      "parent": null,
+      "rect": [
+        2115,
+        1755,
+        735,
+        1020
+      ]
+    },
+    {
+      "key": "But_minifig_form(3)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c376",
+      "parent": null,
+      "rect": [
+        4170,
+        1740,
+        735,
+        1035
+      ]
+    },
+    {
+      "key": "But_minifig_form(2)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c3a1",
+      "parent": null,
+      "rect": [
+        2985,
+        2880,
+        1050,
+        1215
+      ]
+    },
+    {
+      "key": "But_minifig_form(1)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c3cc",
+      "parent": null,
+      "rect": [
+        2805,
+        1800,
+        1410,
+        945
+      ]
+    },
+    {
+      "key": "But_minifig_form(0)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41c3f7",
+      "parent": null,
+      "rect": [
+        3135,
+        960,
+        780,
+        765
+      ]
+    },
+    {
+      "key": "Minifig_led(2)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41c422",
+      "parent": null,
+      "picture": "0x41c440",
+      "rect": [
+        4770,
+        5625,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "Minifig_led(1)",
+      "name": "Minifig_led",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x41c97b",
+      "parent": null,
+      "picture": "0x41c999",
+      "rect": [
+        3780,
+        5625,
+        225,
+        225
+      ]
+    },
+    {
+      "key": "But_minifig_form(6)",
+      "name": "But_minifig_form",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x41ced4",
+      "parent": null,
+      "rect": [
+        3015,
+        315,
+        990,
+        555
+      ]
+    },
+    {
+      "key": "But_Minifig_seated(1)",
+      "name": "But_Minifig_seated",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x41ceff",
+      "parent": null,
+      "rect": [
+        3105,
+        4860,
+        810,
+        705
+      ]
+    },
+    {
+      "key": "But_Exit",
+      "name": "But_Exit",
+      "slot": "0x32c",
+      "type": "Image",
+      "pc": "0x41cf2c",
+      "parent": null,
+      "rect": [
+        810,
+        5490,
+        1050,
+        1080
+      ]
+    }
+  ],
+  "frmPDAEditmain": [
+    {
+      "key": "PlayPDA",
+      "name": "PlayPDA",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x4c8f30",
+      "parent": null,
+      "rect": [
+        870,
+        225,
+        4155,
+        6270
+      ]
+    },
+    {
+      "key": "Playmenu",
+      "name": "Playmenu",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x4c8f63",
+      "parent": "PlayPDA",
+      "picture": "0x4c8f7e",
+      "rect": [
+        0,
+        645,
+        4140,
+        4035
+      ]
+    },
+    {
+      "key": "Playpdabut(0)",
+      "name": "Playpdabut",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x4db5dc",
+      "parent": "Playmenu",
+      "picture": "0x4db5f9",
+      "rect": [
+        1515,
+        375,
+        1185,
+        1080
+      ]
+    },
+    {
+      "key": "Playpdabut(2)",
+      "name": "Playpdabut",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x4df9c2",
+      "parent": "Playmenu",
+      "picture": "0x4df9df",
+      "rect": [
+        2610,
+        1485,
+        1230,
+        1215
+      ]
+    },
+    {
+      "key": "Playpdabut(1)",
+      "name": "Playpdabut",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x4e48a2",
+      "parent": "Playmenu",
+      "picture": "0x4e48bf",
+      "rect": [
+        405,
+        1500,
+        1230,
+        1185
+      ]
+    },
+    {
+      "key": "warehouse",
+      "name": "warehouse",
+      "slot": "0x308",
+      "type": "Frame",
+      "pc": "0x4e9594",
+      "parent": null,
+      "caption": "Frame1",
+      "rect": [
+        4050,
+        7335,
+        600,
+        420
+      ]
+    },
+    {
+      "key": "Warepane",
+      "name": "Warepane",
+      "slot": "0x30c",
+      "type": "PictureBox",
+      "pc": "0x4e95d7",
+      "parent": null,
+      "picture": "0x4e95f2",
+      "rect": [
+        5205,
+        210,
+        5250,
+        6885
+      ]
+    },
+    {
+      "key": "legomedia",
+      "name": "legomedia",
+      "slot": "0x310",
+      "type": "Frame",
+      "pc": "0x51116e",
+      "parent": "Warepane",
+      "rect": [
+        825,
+        225,
+        4200,
+        6390
+      ]
+    },
+    {
+      "key": "Label1(5)",
+      "name": "Label1",
+      "slot": "0x314",
+      "type": "Label",
+      "pc": "0x511195",
+      "parent": "legomedia",
+      "caption": "7 September ,1998",
+      "rect": [
+        570,
+        5490,
+        2910,
+        480
+      ]
+    },
+    {
+      "key": "Label1(4)",
+      "name": "Label1",
+      "slot": "0x314",
+      "type": "Label",
+      "pc": "0x5111f1",
+      "parent": "legomedia",
+      "caption": "LEGO CREATOR V04.5",
+      "rect": [
+        150,
+        165,
+        3810,
+        645
+      ]
+    },
+    {
+      "key": "Label1(1)",
+      "name": "Label1",
+      "slot": "0x314",
+      "type": "Label",
+      "pc": "0x51124e",
+      "parent": "legomedia",
+      "caption": "THE PROPERTY OF  LEGO MEDIA INTERNATIONAL LTD",
+      "rect": [
+        45,
+        1800,
+        4095,
+        1665
+      ]
+    },
+    {
+      "key": "tmr_propertybutton",
+      "name": "tmr_propertybutton",
+      "slot": "0x318",
+      "type": "Timer",
+      "pc": "0x5112c7",
+      "parent": "Warepane",
+      "enabled": true,
+      "ms": 500
+    },
+    {
+      "key": "Warepicture(3)",
+      "name": "Warepicture",
+      "slot": "0x31c",
+      "type": "PictureBox",
+      "pc": "0x5112f3",
+      "parent": "Warepane",
+      "rect": [
+        2400,
+        4635,
+        1470,
+        990
+      ]
+    },
+    {
+      "key": "Warepicture(2)",
+      "name": "Warepicture",
+      "slot": "0x31c",
+      "type": "PictureBox",
+      "pc": "0x51132d",
+      "parent": "Warepane",
+      "rect": [
+        2415,
+        3420,
+        1455,
+        1020
+      ]
+    },
+    {
+      "key": "Warepicture(1)",
+      "name": "Warepicture",
+      "slot": "0x31c",
+      "type": "PictureBox",
+      "pc": "0x511367",
+      "parent": "Warepane",
+      "rect": [
+        2400,
+        2250,
+        1455,
+        1020
+      ]
+    },
+    {
+      "key": "TopicSelector(0)",
+      "name": "TopicSelector",
+      "slot": "0x320",
+      "type": "PictureBox",
+      "pc": "0x5113a9",
+      "parent": "Warepane",
+      "picture": "0x5113ce",
+      "rect": [
+        825,
+        900,
+        1020,
+        990
+      ]
+    },
+    {
+      "key": "Warepicture(0)",
+      "name": "Warepicture",
+      "slot": "0x31c",
+      "type": "PictureBox",
+      "pc": "0x512adf",
+      "parent": "Warepane",
+      "rect": [
+        2400,
+        975,
+        1455,
+        1020
+      ]
+    },
+    {
+      "key": "But_PropChange",
+      "name": "But_PropChange",
+      "slot": "0x324",
+      "type": "PictureBox",
+      "pc": "0x512b19",
+      "parent": "Warepane",
+      "picture": "0x512b3a",
+      "rect": [
+        4095,
+        5655,
+        975,
+        870
+      ]
+    },
+    {
+      "key": "Scrollbackgrnd",
+      "name": "Scrollbackgrnd",
+      "slot": "0x328",
+      "type": "PictureBox",
+      "pc": "0x513efe",
+      "parent": "Warepane",
+      "picture": "0x513f1f",
+      "rect": [
+        4080,
+        960,
+        915,
+        4725
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "Warescroller",
+      "name": "Warescroller",
+      "slot": "0x32c",
+      "type": "PictureBox",
+      "pc": "0x51923b",
+      "parent": "Scrollbackgrnd",
+      "picture": "0x51925a",
+      "rect": [
+        0,
+        615,
+        855,
+        3510
+      ]
+    },
+    {
+      "key": "But_warescroll(1)",
+      "name": "But_warescroll",
+      "slot": "0x330",
+      "type": "PictureBox",
+      "pc": "0x522d04",
+      "parent": "Scrollbackgrnd",
+      "picture": "0x522d2a",
+      "rect": [
+        0,
+        4140,
+        915,
+        555
+      ]
+    },
+    {
+      "key": "But_warescroll(0)",
+      "name": "But_warescroll",
+      "slot": "0x330",
+      "type": "PictureBox",
+      "pc": "0x523ac4",
+      "parent": "Scrollbackgrnd",
+      "picture": "0x523aea",
+      "rect": [
+        0,
+        0,
+        915,
+        615
+      ]
+    },
+    {
+      "key": "tmr_warescroll",
+      "name": "tmr_warescroll",
+      "slot": "0x334",
+      "type": "Timer",
+      "pc": "0x524984",
+      "parent": "Scrollbackgrnd",
+      "enabled": false,
+      "ms": 1
+    },
+    {
+      "key": "TopicSelector(3)",
+      "name": "TopicSelector",
+      "slot": "0x320",
+      "type": "PictureBox",
+      "pc": "0x5249af",
+      "parent": "Warepane",
+      "picture": "0x5249d4",
+      "rect": [
+        825,
+        4800,
+        1020,
+        1005
+      ]
+    },
+    {
+      "key": "TopicSelector(2)",
+      "name": "TopicSelector",
+      "slot": "0x320",
+      "type": "PictureBox",
+      "pc": "0x5260cd",
+      "parent": "Warepane",
+      "picture": "0x5260f2",
+      "rect": [
+        825,
+        3435,
+        1035,
+        1125
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "TopicSelector(1)",
+      "name": "TopicSelector",
+      "slot": "0x320",
+      "type": "PictureBox",
+      "pc": "0x527a75",
+      "parent": "Warepane",
+      "picture": "0x527a9a",
+      "rect": [
+        825,
+        2265,
+        1035,
+        990
+      ]
+    },
+    {
+      "key": "Topic_but_list",
+      "name": "Topic_but_list",
+      "slot": "0x36c",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x52908b",
+      "parent": "Warepane"
+    },
+    {
+      "key": "hilite",
+      "name": "hilite",
+      "slot": "0x338",
+      "type": "Shape",
+      "pc": "0x529119",
+      "parent": "Warepane",
+      "rect": [
+        2325,
+        900,
+        1635,
+        1185
+      ]
+    },
+    {
+      "key": "PDAmainIcon",
+      "name": "PDAmainIcon",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x52913c",
+      "parent": "Warepane",
+      "picture": "0x529155",
+      "rect": [
+        4170,
+        165,
+        675,
+        660
+      ]
+    },
+    {
+      "key": "But_Topicscroll(1)",
+      "name": "But_Topicscroll",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x529dde",
+      "parent": "Warepane",
+      "rect": [
+        1065,
+        5895,
+        525,
+        555
+      ]
+    },
+    {
+      "key": "But_Topicscroll(0)",
+      "name": "But_Topicscroll",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x529e08",
+      "parent": "Warepane",
+      "rect": [
+        1065,
+        270,
+        525,
+        525
+      ]
+    },
+    {
+      "key": "Blankimages",
+      "name": "Blankimages",
+      "slot": "0x344",
+      "type": "Image",
+      "pc": "0x529e32",
+      "parent": "Warepane",
+      "picture": "0x529e4b",
+      "rect": [
+        2145,
+        495,
+        1455,
+        4665
+      ]
+    },
+    {
+      "key": "Warelist",
+      "name": "Warelist",
+      "slot": "0x348",
+      "type": "FileListBox",
+      "pc": "0x53185f",
+      "parent": null,
+      "rect": [
+        945,
+        7110,
+        1200,
+        1260
+      ]
+    },
+    {
+      "key": "Scrollerclip",
+      "name": "Scrollerclip",
+      "slot": "0x370",
+      "type": "PicClip.PictureClip",
+      "pc": "0x531885",
+      "parent": null
+    },
+    {
+      "key": "BUT_MYLEGO",
+      "name": "BUT_MYLEGO",
+      "slot": "0x34c",
+      "type": "Image",
+      "pc": "0x5318e9",
+      "parent": null,
+      "picture": "0x531901",
+      "rect": [
+        2460,
+        3705,
+        945,
+        1245
+      ]
+    },
+    {
+      "key": "But_LEGOBOX",
+      "name": "But_LEGOBOX",
+      "slot": "0x350",
+      "type": "Image",
+      "pc": "0x5330c8",
+      "parent": null,
+      "picture": "0x5330e1",
+      "rect": [
+        2505,
+        2070,
+        855,
+        975
+      ]
+    },
+    {
+      "key": "But_tutor",
+      "name": "But_tutor",
+      "slot": "0x354",
+      "type": "Image",
+      "pc": "0x53423c",
+      "parent": null,
+      "picture": "0x534253",
+      "rect": [
+        1275,
+        2805,
+        1230,
+        1185
+      ]
+    },
+    {
+      "key": "But_Tools",
+      "name": "But_Tools",
+      "slot": "0x358",
+      "type": "Image",
+      "pc": "0x538f26",
+      "parent": null,
+      "picture": "0x538f3d",
+      "rect": [
+        3480,
+        2790,
+        1230,
+        1215
+      ]
+    },
+    {
+      "key": "Image_painticon",
+      "name": "Image_painticon",
+      "slot": "0x35c",
+      "type": "Image",
+      "pc": "0x53de00",
+      "parent": null,
+      "picture": "0x53de1d",
+      "rect": [
+        645,
+        255,
+        480,
+        480
+      ]
+    },
+    {
+      "key": "prop_on",
+      "name": "prop_on",
+      "slot": "0x360",
+      "type": "Image",
+      "pc": "0x53e139",
+      "parent": null,
+      "rect": [
+        8130,
+        6930,
+        930,
+        915
+      ]
+    },
+    {
+      "key": "Prop_off",
+      "name": "Prop_off",
+      "slot": "0x364",
+      "type": "Image",
+      "pc": "0x53e156",
+      "parent": null,
+      "rect": [
+        7080,
+        6930,
+        930,
+        915
+      ]
+    },
+    {
+      "key": "PdaEditPane",
+      "name": "PdaEditPane",
+      "slot": "0x368",
+      "type": "Image",
+      "pc": "0x53e174",
+      "parent": null,
+      "picture": "0x53e18d",
+      "rect": [
+        870,
+        1305,
+        4140,
+        4035
+      ]
+    }
+  ],
+  "frmSound": [
+    {
+      "key": "Audio",
+      "name": "Audio",
+      "slot": "0x2fc",
+      "type": "TEGODSLib.TegoDS",
+      "pc": "0x413890",
+      "parent": null,
+      "rect": [
+        405,
+        480,
+        615,
+        570
+      ]
+    }
+  ],
+  "frmTutlauncher": [
+    {
+      "key": "tmr_retry",
+      "name": "tmr_retry",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x415985",
+      "parent": null,
+      "enabled": false,
+      "ms": 1000
+    },
+    {
+      "key": "imgBackdrop",
+      "name": "imgBackdrop",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x4159aa",
+      "parent": null,
+      "rect": [
+        2100,
+        60,
+        12000,
+        9000
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "PicAlertbox",
+      "name": "PicAlertbox",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x4159e1",
+      "parent": "imgBackdrop",
+      "rect": [
+        6030,
+        1620,
+        3750,
+        3000
+      ]
+    },
+    {
+      "key": "ImgRetry(0)",
+      "name": "ImgRetry",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x415a18",
+      "parent": "PicAlertbox",
+      "picture": "0x415a33",
+      "rect": [
+        2475,
+        1695,
+        1050,
+        1080
+      ]
+    },
+    {
+      "key": "ImgRetry(1)",
+      "name": "ImgRetry",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x4172bc",
+      "parent": "PicAlertbox",
+      "picture": "0x4172d7",
+      "rect": [
+        300,
+        1740,
+        1035,
+        1005
+      ]
+    },
+    {
+      "key": "lblReason",
+      "name": "lblReason",
+      "slot": "0x30c",
+      "type": "Label",
+      "pc": "0x4188ba",
+      "parent": "PicAlertbox",
+      "rect": [
+        570,
+        375,
+        2625,
+        1170
+      ]
+    },
+    {
+      "key": "File1",
+      "name": "File1",
+      "slot": "0x310",
+      "type": "FileListBox",
+      "pc": "0x4188fc",
+      "parent": null,
+      "rect": [
+        4275,
+        540,
+        1440,
+        1455
+      ]
+    },
+    {
+      "key": "Drive1",
+      "name": "Drive1",
+      "slot": "0x314",
+      "type": "DriveListBox",
+      "pc": "0x41891a",
+      "parent": null,
+      "rect": [
+        4245,
+        120,
+        2160,
+        315
+      ]
+    },
+    {
+      "key": "Dir1",
+      "name": "Dir1",
+      "slot": "0x318",
+      "type": "DirListBox",
+      "pc": "0x418939",
+      "parent": null,
+      "rect": [
+        4275,
+        2115,
+        1755,
+        1665
+      ]
+    }
+  ],
+  "frmTutorialhandler": [
+    {
+      "key": "tmr_release",
+      "name": "tmr_release",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x41399c",
+      "parent": null,
+      "enabled": false,
+      "ms": 20
+    },
+    {
+      "key": "tmr_tutorials",
+      "name": "tmr_tutorials",
+      "slot": "0x300",
+      "type": "Timer",
+      "pc": "0x4139c3",
+      "parent": null,
+      "enabled": false,
+      "ms": 50
+    },
+    {
+      "key": "Comment",
+      "name": "Comment",
+      "slot": "0x304",
+      "type": "Label",
+      "pc": "0x4139ec",
+      "parent": null,
+      "caption": "This Timer checks for completion of the tutorials",
+      "rect": [
+        45,
+        1275,
+        3525,
+        825
+      ]
+    }
+  ],
+  "frmWalker": [
+    {
+      "key": "artificialhorizon2",
+      "name": "artificialhorizon2",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x4959d4",
+      "parent": null,
+      "picture": "0x4959f4",
+      "rect": [
+        2175,
+        1470,
+        1620,
+        1560
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "but_playpda2",
+      "name": "but_playpda2",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x4989db",
+      "parent": null,
+      "picture": "0x4989fa",
+      "rect": [
+        4185,
+        300,
+        660,
+        660
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "picboxDashboard",
+      "name": "picboxDashboard",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x4995e6",
+      "parent": null,
+      "picture": "0x499608",
+      "rect": [
+        915,
+        225,
+        4095,
+        3090
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "tmr_dials",
+      "name": "tmr_dials",
+      "slot": "0x308",
+      "type": "Timer",
+      "pc": "0x4a7324",
+      "parent": "picboxDashboard",
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "dial(2)",
+      "name": "dial",
+      "slot": "0x30c",
+      "type": "Line",
+      "pc": "0x4a7349",
+      "parent": "picboxDashboard",
+      "line": [
+        2010,
+        2295,
+        1455,
+        2280
+      ]
+    },
+    {
+      "key": "powerminus",
+      "name": "powerminus",
+      "slot": "0x310",
+      "type": "Shape",
+      "pc": "0x4a7379",
+      "parent": "picboxDashboard",
+      "rect": [
+        510,
+        2070,
+        345,
+        675
+      ]
+    },
+    {
+      "key": "powerplus",
+      "name": "powerplus",
+      "slot": "0x314",
+      "type": "Shape",
+      "pc": "0x4a739e",
+      "parent": "picboxDashboard",
+      "rect": [
+        510,
+        1620,
+        345,
+        465
+      ]
+    },
+    {
+      "key": "picboxCompass",
+      "name": "picboxCompass",
+      "slot": "0x318",
+      "type": "PictureBox",
+      "pc": "0x4a73c3",
+      "parent": null,
+      "picture": "0x4a73e3",
+      "rect": [
+        1755,
+        240,
+        2220,
+        3390
+      ]
+    },
+    {
+      "key": "tmr_compass",
+      "name": "tmr_compass",
+      "slot": "0x31c",
+      "type": "Timer",
+      "pc": "0x4af9bd",
+      "parent": "picboxCompass",
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "gnomon",
+      "name": "gnomon",
+      "slot": "0x320",
+      "type": "Line",
+      "pc": "0x4af9e4",
+      "parent": "picboxCompass",
+      "line": [
+        1110,
+        1650,
+        1845,
+        1680
+      ]
+    },
+    {
+      "key": "flightdeck",
+      "name": "flightdeck",
+      "slot": "0x324",
+      "type": "PictureBox",
+      "pc": "0x4afa12",
+      "parent": null,
+      "picture": "0x4afa2f",
+      "rect": [
+        915,
+        210,
+        4110,
+        3060
+      ],
+      "autoSize": true
+    },
+    {
+      "key": "glassAH",
+      "name": "glassAH",
+      "slot": "0x328",
+      "type": "PictureBox",
+      "pc": "0x4bd52b",
+      "parent": "flightdeck",
+      "picture": "0x4bd545",
+      "rect": [
+        1245,
+        1260,
+        1620,
+        1560
+      ]
+    },
+    {
+      "key": "tmr_pilot",
+      "name": "tmr_pilot",
+      "slot": "0x32c",
+      "type": "Timer",
+      "pc": "0x4c052f",
+      "parent": "flightdeck",
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "AIclip",
+      "name": "AIclip",
+      "slot": "0x344",
+      "type": "PicClip.PictureClip",
+      "pc": "0x4c0554",
+      "parent": "flightdeck"
+    },
+    {
+      "key": "AIclip2",
+      "name": "AIclip2",
+      "slot": "0x348",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x4c05b2",
+      "parent": "flightdeck"
+    },
+    {
+      "key": "AIimages",
+      "name": "AIimages",
+      "slot": "0x34c",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x4c0639",
+      "parent": "flightdeck"
+    },
+    {
+      "key": "dial(0)",
+      "name": "dial",
+      "slot": "0x30c",
+      "type": "Line",
+      "pc": "0x4c06c1",
+      "parent": "flightdeck",
+      "line": [
+        1575,
+        525,
+        1740,
+        315
+      ]
+    },
+    {
+      "key": "dial(3)",
+      "name": "dial",
+      "slot": "0x30c",
+      "type": "Line",
+      "pc": "0x4c06f1",
+      "parent": "flightdeck",
+      "line": [
+        2475,
+        540,
+        2655,
+        255
+      ]
+    },
+    {
+      "key": "altitudeneedle",
+      "name": "altitudeneedle",
+      "slot": "0x330",
+      "type": "Shape",
+      "pc": "0x4c0721",
+      "parent": "flightdeck",
+      "rect": [
+        3420,
+        2610,
+        285,
+        75
+      ]
+    },
+    {
+      "key": "ImgSLRview",
+      "name": "ImgSLRview",
+      "slot": "0x334",
+      "type": "Image",
+      "pc": "0x4c074b",
+      "parent": null,
+      "picture": "0x4c0763",
+      "rect": [
+        1350,
+        1035,
+        3225,
+        2340
+      ]
+    },
+    {
+      "key": "View_list",
+      "name": "View_list",
+      "slot": "0x350",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x4c8cde",
+      "parent": null
+    },
+    {
+      "key": "led_radio(1)",
+      "name": "led_radio",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x4c8d67",
+      "parent": null,
+      "rect": [
+        2040,
+        6195,
+        240,
+        240
+      ]
+    },
+    {
+      "key": "led_radio(0)",
+      "name": "led_radio",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x4c8d89",
+      "parent": null,
+      "rect": [
+        2040,
+        4770,
+        240,
+        240
+      ]
+    },
+    {
+      "key": "But_viewpoints(2)",
+      "name": "But_viewpoints",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x4c8dab",
+      "parent": null,
+      "rect": [
+        4050,
+        5625,
+        885,
+        855
+      ]
+    },
+    {
+      "key": "But_viewpoints(0)",
+      "name": "But_viewpoints",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x4c8ddb",
+      "parent": null,
+      "rect": [
+        4050,
+        4695,
+        870,
+        855
+      ]
+    },
+    {
+      "key": "But_viewpoints(1)",
+      "name": "But_viewpoints",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x4c8e0b",
+      "parent": null,
+      "rect": [
+        4050,
+        3780,
+        870,
+        855
+      ]
+    },
+    {
+      "key": "viewcontrol(1)",
+      "name": "viewcontrol",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x4c8e3b",
+      "parent": null,
+      "rect": [
+        870,
+        5100,
+        1290,
+        1230
+      ]
+    },
+    {
+      "key": "viewcontrol(0)",
+      "name": "viewcontrol",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x4c8e5f",
+      "parent": null,
+      "rect": [
+        870,
+        3765,
+        1290,
+        1230
+      ]
+    }
+  ],
+  "frmWiz": [
+    {
+      "key": "tmr_playhelp",
+      "name": "tmr_playhelp",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x42809b",
+      "parent": null,
+      "enabled": false,
+      "ms": 50
+    },
+    {
+      "key": "wizardtimer",
+      "name": "wizardtimer",
+      "slot": "0x300",
+      "type": "Timer",
+      "pc": "0x4280ce",
+      "parent": null,
+      "enabled": false,
+      "ms": 1
+    },
+    {
+      "key": "modeswitch",
+      "name": "modeswitch",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x4280fa",
+      "parent": null,
+      "picture": "0x428117",
+      "rect": [
+        3270,
+        435,
+        2010,
+        1455
+      ]
+    },
+    {
+      "key": "Image_Wand",
+      "name": "Image_Wand",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x42b908",
+      "parent": null,
+      "picture": "0x42b920",
+      "rect": [
+        210,
+        0,
+        480,
+        480
+      ]
+    },
+    {
+      "key": "Wizard_list1",
+      "name": "Wizard_list1",
+      "slot": "0x310",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x42c1f5",
+      "parent": null
+    },
+    {
+      "key": "Modepicturelist",
+      "name": "Modepicturelist",
+      "slot": "0x314",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x42c281",
+      "parent": null
+    },
+    {
+      "key": "Wizard",
+      "name": "Wizard",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x42c310",
+      "parent": null,
+      "picture": "0x42c324",
+      "rect": [
+        960,
+        585,
+        1905,
+        1905
+      ]
+    }
+  ],
+  "frmButsounds": [
+    {
+      "key": "Butsnder",
+      "name": "Butsnder",
+      "slot": "0x2fc",
+      "type": "TEGODSLib.TegoDS",
+      "pc": "0x4137a0",
+      "parent": null,
+      "rect": [
+        0,
+        0,
+        615,
+        570
+      ]
+    }
+  ],
+  "frmViz": [
+    {
+      "key": "Tutorial_backdrop",
+      "name": "Tutorial_backdrop",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x41d8c0",
+      "parent": null,
+      "rect": [
+        180,
+        630,
+        9120,
+        6780
+      ]
+    },
+    {
+      "key": "Tiltbar",
+      "name": "Tiltbar",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x41d8f6",
+      "parent": null,
+      "picture": "0x41d910",
+      "rect": [
+        5880,
+        7755,
+        405,
+        1725
+      ]
+    },
+    {
+      "key": "imgPitch",
+      "name": "imgPitch",
+      "slot": "0x304",
+      "type": "PictureBox",
+      "pc": "0x41e9fe",
+      "parent": "Tiltbar",
+      "picture": "0x41ea19",
+      "rect": [
+        0,
+        180,
+        360,
+        1290
+      ]
+    },
+    {
+      "key": "Console",
+      "name": "Console",
+      "slot": "0x308",
+      "type": "PictureBox",
+      "pc": "0x420454",
+      "parent": null,
+      "rect": [
+        4185,
+        7890,
+        1410,
+        1470
+      ]
+    },
+    {
+      "key": "tmr_config",
+      "name": "tmr_config",
+      "slot": "0x30c",
+      "type": "Timer",
+      "pc": "0x420485",
+      "parent": null,
+      "enabled": false,
+      "ms": 1
+    },
+    {
+      "key": "tmr_target",
+      "name": "tmr_target",
+      "slot": "0x310",
+      "type": "Timer",
+      "pc": "0x4204ab",
+      "parent": null,
+      "enabled": false,
+      "ms": 100
+    },
+    {
+      "key": "tmr_examine",
+      "name": "tmr_examine",
+      "slot": "0x314",
+      "type": "Timer",
+      "pc": "0x4204d1",
+      "parent": null,
+      "enabled": false,
+      "ms": 50
+    },
+    {
+      "key": "Navwindow_old",
+      "name": "Navwindow_old",
+      "slot": "0x318",
+      "type": "PictureBox",
+      "pc": "0x4204f8",
+      "parent": null,
+      "rect": [
+        9585,
+        2775,
+        1500,
+        1500
+      ]
+    },
+    {
+      "key": "NavimageList",
+      "name": "NavimageList",
+      "slot": "0x348",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x420531",
+      "parent": "Navwindow_old"
+    },
+    {
+      "key": "Viz",
+      "name": "Viz",
+      "slot": "0x34c",
+      "type": "SuperscapeLego3DControlLib.SuperscapeLego3DControl",
+      "pc": "0x4205be",
+      "parent": null,
+      "rect": [
+        195,
+        615,
+        9120,
+        6795
+      ]
+    },
+    {
+      "key": "setupmain",
+      "name": "setupmain",
+      "slot": "0x31c",
+      "type": "PictureBox",
+      "pc": "0x420632",
+      "parent": null,
+      "rect": [
+        165,
+        585,
+        9150,
+        6855
+      ]
+    },
+    {
+      "key": "but_settings",
+      "name": "but_settings",
+      "slot": "0x320",
+      "type": "PictureBox",
+      "pc": "0x420668",
+      "parent": "setupmain",
+      "rect": [
+        15,
+        15,
+        9075,
+        6765
+      ]
+    },
+    {
+      "key": "detailslider",
+      "name": "detailslider",
+      "slot": "0x350",
+      "type": "LegoSlider.BluePercentSlider",
+      "pc": "0x42069e",
+      "parent": "but_settings",
+      "rect": [
+        2220,
+        6180,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "speedslider",
+      "name": "speedslider",
+      "slot": "0x354",
+      "type": "LegoSlider.BluePercentSlider",
+      "pc": "0x420731",
+      "parent": "but_settings",
+      "rect": [
+        5475,
+        6180,
+        2775,
+        435
+      ]
+    },
+    {
+      "key": "piclistConfig",
+      "name": "piclistConfig",
+      "slot": "0x358",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x4207c3",
+      "parent": "but_settings"
+    },
+    {
+      "key": "SpeedImage",
+      "name": "SpeedImage",
+      "slot": "0x324",
+      "type": "Image",
+      "pc": "0x420850",
+      "parent": "but_settings",
+      "rect": [
+        6375,
+        5130,
+        945,
+        945
+      ]
+    },
+    {
+      "key": "Cycledisplay",
+      "name": "Cycledisplay",
+      "slot": "0x328",
+      "type": "Image",
+      "pc": "0x42086e",
+      "parent": "but_settings",
+      "rect": [
+        90,
+        6210,
+        1740,
+        435
+      ]
+    },
+    {
+      "key": "But_selector(4)",
+      "name": "But_selector",
+      "slot": "0x32c",
+      "type": "Image",
+      "pc": "0x42088e",
+      "parent": "but_settings",
+      "picture": "0x4208ad",
+      "rect": [
+        8205,
+        5025,
+        900,
+        900
+      ]
+    },
+    {
+      "key": "but_examine",
+      "name": "but_examine",
+      "slot": "0x330",
+      "type": "PictureBox",
+      "pc": "0x421b08",
+      "parent": null,
+      "rect": [
+        1980,
+        7710,
+        1860,
+        1575
+      ]
+    },
+    {
+      "key": "Navclip",
+      "name": "Navclip",
+      "slot": "0x35c",
+      "type": "PicClip.PictureClip",
+      "pc": "0x421b36",
+      "parent": null
+    },
+    {
+      "key": "ClipPitch",
+      "name": "ClipPitch",
+      "slot": "0x360",
+      "type": "PicClip.PictureClip",
+      "pc": "0x421b95",
+      "parent": null
+    },
+    {
+      "key": "consolelist",
+      "name": "consolelist",
+      "slot": "0x364",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x421bf6",
+      "parent": null
+    },
+    {
+      "key": "Navlist",
+      "name": "Navlist",
+      "slot": "0x368",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x421c81",
+      "parent": null
+    },
+    {
+      "key": "Examine_list",
+      "name": "Examine_list",
+      "slot": "0x36c",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x421d08",
+      "parent": null
+    },
+    {
+      "key": "HomeButton",
+      "name": "HomeButton",
+      "slot": "0x334",
+      "type": "Image",
+      "pc": "0x421d94",
+      "parent": null,
+      "rect": [
+        8475,
+        7725,
+        825,
+        825
+      ]
+    },
+    {
+      "key": "Pan(3)",
+      "name": "Pan",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x421db2",
+      "parent": null,
+      "rect": [
+        7875,
+        8355,
+        465,
+        450
+      ]
+    },
+    {
+      "key": "Pic_Centre",
+      "name": "Pic_Centre",
+      "slot": "0x33c",
+      "type": "Image",
+      "pc": "0x421dce",
+      "parent": null,
+      "rect": [
+        6975,
+        8160,
+        840,
+        825
+      ]
+    },
+    {
+      "key": "Pan(1)",
+      "name": "Pan",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x421df1",
+      "parent": null,
+      "rect": [
+        7215,
+        9030,
+        450,
+        435
+      ]
+    },
+    {
+      "key": "Pan(0)",
+      "name": "Pan",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x421e0d",
+      "parent": null,
+      "rect": [
+        7170,
+        7740,
+        465,
+        435
+      ]
+    },
+    {
+      "key": "Pan(2)",
+      "name": "Pan",
+      "slot": "0x338",
+      "type": "Image",
+      "pc": "0x421e29",
+      "parent": null,
+      "rect": [
+        6570,
+        8370,
+        450,
+        450
+      ]
+    },
+    {
+      "key": "Image1",
+      "name": "Image1",
+      "slot": "0x340",
+      "type": "Image",
+      "pc": "0x421e45",
+      "parent": null,
+      "rect": [
+        4035,
+        7740,
+        1740,
+        1725
+      ]
+    },
+    {
+      "key": "pic_Zoom(1)",
+      "name": "pic_Zoom",
+      "slot": "0x344",
+      "type": "Image",
+      "pc": "0x421e5f",
+      "parent": null,
+      "rect": [
+        1350,
+        8115,
+        420,
+        420
+      ]
+    },
+    {
+      "key": "pic_Zoom(0)",
+      "name": "pic_Zoom",
+      "slot": "0x344",
+      "type": "Image",
+      "pc": "0x421e80",
+      "parent": null,
+      "rect": [
+        1335,
+        8595,
+        405,
+        420
+      ]
+    }
+  ],
+  "frmstart": [],
+  "frmTimer": [
+    {
+      "key": "tmr_elapsedtime",
+      "name": "tmr_elapsedtime",
+      "slot": "0x2fc",
+      "type": "Timer",
+      "pc": "0x4135f8",
+      "parent": null,
+      "enabled": true,
+      "ms": 1000
+    }
+  ],
+  "frmDetonators": [
+    {
+      "key": "explosivepanel(8)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x413d81",
+      "parent": null,
+      "rect": [
+        945,
+        4950,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(7)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x413dbc",
+      "parent": "explosivepanel(8)",
+      "rect": [
+        15,
+        0,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(8)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x413de3",
+      "parent": "explosivepanel(8)",
+      "rect": [
+        3105,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(8)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x413e1a",
+      "parent": "explosivepanel(8)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(8)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x413e3d",
+      "parent": "explosivepanel(8)",
+      "rect": [
+        765,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(7)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x413e5a",
+      "parent": null,
+      "rect": [
+        945,
+        4320,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(6)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x413e95",
+      "parent": "explosivepanel(7)",
+      "rect": [
+        0,
+        0,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(7)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x413ebc",
+      "parent": "explosivepanel(7)",
+      "rect": [
+        3120,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(7)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x413ef3",
+      "parent": "explosivepanel(7)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(7)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x413f16",
+      "parent": "explosivepanel(7)",
+      "rect": [
+        765,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(6)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x413f33",
+      "parent": null,
+      "rect": [
+        945,
+        3690,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(5)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x413f6e",
+      "parent": "explosivepanel(6)",
+      "rect": [
+        -15,
+        -15,
+        600,
+        600
+      ]
+    },
+    {
+      "key": "expl_bang(6)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x413f95",
+      "parent": "explosivepanel(6)",
+      "rect": [
+        3105,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(6)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x413fcc",
+      "parent": "explosivepanel(6)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(6)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x413fef",
+      "parent": "explosivepanel(6)",
+      "rect": [
+        765,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(5)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x41400c",
+      "parent": null,
+      "rect": [
+        945,
+        3060,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(4)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x414047",
+      "parent": "explosivepanel(5)",
+      "rect": [
+        0,
+        0,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(5)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x41406e",
+      "parent": "explosivepanel(5)",
+      "rect": [
+        3105,
+        -15,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(5)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x4140a5",
+      "parent": "explosivepanel(5)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(5)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x4140c8",
+      "parent": "explosivepanel(5)",
+      "rect": [
+        780,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(4)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x4140e5",
+      "parent": null,
+      "rect": [
+        945,
+        2430,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(3)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x414120",
+      "parent": "explosivepanel(4)",
+      "rect": [
+        0,
+        0,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(4)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x414147",
+      "parent": "explosivepanel(4)",
+      "rect": [
+        3105,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(4)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x41417e",
+      "parent": "explosivepanel(4)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(4)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x4141a1",
+      "parent": "explosivepanel(4)",
+      "rect": [
+        765,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(3)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x4141be",
+      "parent": null,
+      "rect": [
+        945,
+        1845,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(2)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x4141f9",
+      "parent": "explosivepanel(3)",
+      "rect": [
+        0,
+        -15,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(3)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x414220",
+      "parent": "explosivepanel(3)",
+      "rect": [
+        3105,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(3)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x414257",
+      "parent": "explosivepanel(3)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "det(3)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x41427a",
+      "parent": "explosivepanel(3)",
+      "rect": [
+        765,
+        30,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "explosivepanel(2)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x414297",
+      "parent": null,
+      "rect": [
+        945,
+        1260,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(1)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x4142d2",
+      "parent": "explosivepanel(2)",
+      "rect": [
+        0,
+        0,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "det(2)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x4142f9",
+      "parent": "explosivepanel(2)",
+      "rect": [
+        765,
+        30,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "expl_clock(2)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x414315",
+      "parent": "explosivepanel(2)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "expl_bang(2)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x414338",
+      "parent": "explosivepanel(2)",
+      "rect": [
+        3105,
+        0,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "explosivepanel(1)",
+      "name": "explosivepanel",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x414370",
+      "parent": null,
+      "rect": [
+        945,
+        675,
+        4020,
+        600
+      ]
+    },
+    {
+      "key": "explodecolor(0)",
+      "name": "explodecolor",
+      "slot": "0x300",
+      "type": "Image",
+      "pc": "0x4143ab",
+      "parent": "explosivepanel(1)",
+      "rect": [
+        15,
+        15,
+        540,
+        540
+      ]
+    },
+    {
+      "key": "det(1)",
+      "name": "det",
+      "slot": "0x30c",
+      "type": "Image",
+      "pc": "0x4143d2",
+      "parent": "explosivepanel(1)",
+      "rect": [
+        765,
+        45,
+        795,
+        480
+      ]
+    },
+    {
+      "key": "expl_bang(1)",
+      "name": "expl_bang",
+      "slot": "0x304",
+      "type": "Image",
+      "pc": "0x4143ee",
+      "parent": "explosivepanel(1)",
+      "rect": [
+        3120,
+        -30,
+        660,
+        570
+      ]
+    },
+    {
+      "key": "expl_clock(1)",
+      "name": "expl_clock",
+      "slot": "0x308",
+      "type": "Image",
+      "pc": "0x414425",
+      "parent": "explosivepanel(1)",
+      "rect": [
+        2070,
+        0,
+        510,
+        540
+      ]
+    },
+    {
+      "key": "tmr_expl_clock",
+      "name": "tmr_expl_clock",
+      "slot": "0x310",
+      "type": "Timer",
+      "pc": "0x414449",
+      "parent": null,
+      "enabled": true,
+      "ms": 100
+    },
+    {
+      "key": "tmr_random",
+      "name": "tmr_random",
+      "slot": "0x314",
+      "type": "Timer",
+      "pc": "0x414471",
+      "parent": null,
+      "enabled": true,
+      "ms": 1000
+    },
+    {
+      "key": "list_detonators",
+      "name": "list_detonators",
+      "slot": "0x320",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x414495",
+      "parent": null
+    },
+    {
+      "key": "led_explpane",
+      "name": "led_explpane",
+      "slot": "0x318",
+      "type": "Image",
+      "pc": "0x414524",
+      "parent": null,
+      "rect": [
+        885,
+        180,
+        4140,
+        540
+      ]
+    },
+    {
+      "key": "But_exit",
+      "name": "But_exit",
+      "slot": "0x31c",
+      "type": "Image",
+      "pc": "0x414544",
+      "parent": null,
+      "rect": [
+        825,
+        5535,
+        1050,
+        1080
+      ]
+    }
+  ]
+}

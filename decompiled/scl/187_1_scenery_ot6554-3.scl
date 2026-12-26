@@ -1,0 +1,86 @@
+// Fire Station
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  ON = 0
+   1  nOldM1 = 0
+   2  nHandle = -1
+   3  nDist = 0
+   4  nOldDist = 0
+   5  VRUNITS = 1000
+   6  nCents = 0
+   7  fPitch = 0.0
+   8  fSpeed = 0.0
+   9  fDoppler = 0.0
+  10  LEVER = 0
+  11  KLAXXON = [0, 0]
+
+       // /*
+       // *  ROUTINE TO CONTROL KLAXXONS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00118  if (((marker(1) <> 1) && (nOldM1 <> 1)) || (dflags(me) & 0x4000))
+           // /*--------------*
+           // *  Stop Sound  *
+           // *--------------*/
+00127      setloop(nHandle, 0)
+00134      modvol(nHandle, 0)
+00139      nHandle = -1
+00144      ON = 0
+00153      if (dflags(me) & 0x4000)
+               // /*--------------------------*
+               // *  Kill Exploding Clipart  *
+               // *--------------------------*/
+00170          dflags(me) = (dflags(me) & ~0x4000)
+00172          kill(me)
+00173      end block
+00174  end block
+00184  if ((marker(1) == 1) && !dead?(me))
+00192      if (nOldM1 <> 0)
+00200          nOldDist = 0
+00201      end block
+00226      if (me["Klaxxon On/Off"] == 1)
+00237          ON = (1 - ON)
+00243          if (ON == 0)
+                   // /*---------------------*
+                   // *  Switch Off Sounds  *
+                   // *---------------------*/
+00252              setloop(nHandle, 0)
+00259              modvol(nHandle, 0)
+00264              nHandle = -1
+00265          else
+                   // /*-----------------------*
+                   // *  Start Klaxxon Sound  *
+                   // *-----------------------*/
+00292              nHandle = sound(59, me["Pitch"], -4000, 0)
+00299              setloop(nHandle, 1)
+00300          end block
+00324          me["Klaxxon On/Off"] = 0
+00325      end block
+00331      if (ON == 1)
+               // /*---------------------------------*
+               // *  Update Klaxxon Pitch & Volume  *
+               // *---------------------------------*/
+00341          nDist = vdist(me)
+00348          if (nOldDist <> 0)
+00371              fSpeed = ((nOldDist - nDist) * (frmrate() / VRUNITS))
+00405              if (abs(fSpeed) > (#913["Speed of Sound"] / 10))
+00450                  fSpeed = ((#913["Speed of Sound"] / 10) * (fSpeed / abs(fSpeed)))
+00451              end block
+00510              fDoppler = (#913["Speed of Sound"] / (#913["Speed of Sound"] - fSpeed))
+00538              fPitch = (me["Pitch"] + (log(fDoppler) * 5))
+00539          end block
+00548          nOldDist = nDist
+00566          nCents = (100 * (fPitch - int(fPitch)))
+               // /*--------------------------------*
+               // *  Adjust Engine Pitch & Volume  *
+               // *--------------------------------*/
+00586          modpitch(nHandle, (int(fPitch) + (nCents * 256)))
+00595          modvol(nHandle, -10000)
+00596      end block
+00597  end block
+00598  end

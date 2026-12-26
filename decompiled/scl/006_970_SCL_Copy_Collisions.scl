@@ -1,0 +1,52 @@
+// SCL Copy Collisions
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT1 = 0
+   1  OBJECT2 = 0
+   2  ROTATION = 0.0
+
+       // /*
+       // *  PROCEDURE TO COPY A COLLISION CUBE FROM ONE OBJECT TO ANOTHER
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT1 ... Object number to copy collision cubes to
+       // *                          OBJECT2 ... Object number to copy collision cubes from
+       // *                          ROTATION .. Rotation of object to copy collision cubes to
+       // *
+       // *  VARIABLES CALCULATED  : None
+       // *
+       // */
+00023  if first()
+00027      kill(me)
+00028  else
+           // /*--------------------------------*
+           // *  Copy Collision Cube Position  *
+           // *--------------------------------*/
+00046      cyoff(OBJECT1, 1) = cyoff(OBJECT2, 1)
+00050      switch ROTATION
+00053          case 0
+00075          cxoff(OBJECT1, 1) = cxoff(OBJECT2, 1)
+00091          czoff(OBJECT1, 1) = czoff(OBJECT2, 1)
+00092          case 1
+00114          cxoff(OBJECT1, 1) = czoff(OBJECT2, 1)
+00145          czoff(OBJECT1, 1) = ((xsize(OBJECT2) - cxoff(OBJECT2, 1)) - cxsize(OBJECT2, 1))
+00146          case 2
+00183          cxoff(OBJECT1, 1) = ((xsize(OBJECT1) - cxoff(OBJECT2, 1)) - cxsize(OBJECT2, 1))
+00214          czoff(OBJECT1, 1) = ((zsize(OBJECT1) - czoff(OBJECT2, 1)) - czsize(OBJECT2, 1))
+00215          case 3
+00252          cxoff(OBJECT1, 1) = ((zsize(OBJECT2) - czoff(OBJECT2, 1)) - czsize(OBJECT2, 1))
+00268          czoff(OBJECT1, 1) = cxoff(OBJECT2, 1)
+           // /*----------------------------*
+           // *  Copy Collision Cube Size  *
+           // *----------------------------*/
+00269      end block
+00307      cxsize(OBJECT1, 1) = ((((ROTATION + 1) % 2) * cxsize(OBJECT2, 1)) + ((ROTATION % 2) * czsize(OBJECT2, 1)))
+00323      cysize(OBJECT1, 1) = cysize(OBJECT2, 1)
+00361      czsize(OBJECT1, 1) = ((((ROTATION + 1) % 2) * czsize(OBJECT2, 1)) + ((ROTATION % 2) * cxsize(OBJECT2, 1)))
+00362  end block
+00363  end

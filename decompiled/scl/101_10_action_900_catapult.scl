@@ -1,0 +1,5 @@
+// 3430-handle[854]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00017  yrot(me) = ((360 - yvroff()) + yrot(object(vattach())))
+00018  end

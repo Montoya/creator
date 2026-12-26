@@ -1,0 +1,45 @@
+// start object 1738
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 1
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 300
+   4  v4 = 0
+
+00061  if (v0 == 0)
+00067      vis(child(me))
+00073      repeat (numchild(me) - 1)
+00080          invis(gsibling(child(me), inloop()))
+00081      next
+00088      v0 = 1
+00089  end block
+00095  if (marker(1) == 1)
+00103      if (v1 <> 1)
+00110          if actchild(me, 0)
+00113          end block
+00114      end block
+00124      if (actchild(me, 0) && vis?(child(me)))
+00134          if (vdist(me) < 2000)
+00141              v2 = 0
+00142              do
+00156              while ((v2 < numchild(me)) && (marker(1) == 1))
+00167                  invis(gsibling(child(me), v2))
+00177                  if (v2 <> (numchild(me) - 1))
+00190                      vis(gsibling(child(me), (v2 + 1)))
+00191                  end block
+00202                  sound(82, 64, -2000, 0)
+00214                  v4 = (vrtime() + v3)
+00215                  do
+00223                  while (vrtime() < v4)
+00226                      waitf()
+00227                  end while
+00233                  v2++
+00234              end while
+00237          end block
+00238      end block
+00239  end block
+00251  if ((marker(1) <> 1) && (v1 == 1))
+00258      v0 = 0
+00259  end block
+00266  v1 = marker(1)
+00267  end

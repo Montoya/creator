@@ -1,0 +1,23 @@
+[
+  ["run",176,240,55,"main"],
+  ["views",202,151,233,"views"],
+  ["board",218,531,145,"follow",1],
+  ["cockpit",242,232,398,"follow",2],
+  ["track",260,232,447,"follow",3],
+  ["chase",282,232,348,"follow",1],
+  ["inside",300,232,398,"follow",2],
+  ["manual",314,76,438,"follow",2,true],
+  ["up",315,"hold","ArrowUp","follow",2,true],
+  ["level",331,"release","ArrowUp","follow",2,true],
+  ["down",332,"hold","ArrowDown","follow",2,true],
+  ["hold",350,"release","ArrowDown","follow",2,true],
+  ["right",352,"hold","ArrowRight","follow",2,true],
+  ["neutral",367,"release","ArrowRight","follow",2,true],
+  ["left",368,"hold","ArrowLeft","follow",2,true],
+  ["endturn",384,"release","ArrowLeft","follow",2,true],
+  ["space",385,"hold","Space","follow",2,true],
+  ["release",398,"release","Space","follow",2,true],
+  ["auto",402,73,367,"follow",2],
+  ["outside",420,232,348,"follow",1],
+  ["build",442,186,55,"main"]
+]

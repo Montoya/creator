@@ -1,0 +1,112 @@
+// start object 2143
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0.0
+   2  v2 = 90.0
+   3  v3 = 5.0
+   4  v4 = 0.0
+   5  v5 = 0
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0
+   9  v9 = 1000
+  10  v10 = 0
+  11  v11 = 0
+  12  v12 = 0
+  13  v13 = 0
+
+00125  if (marker(1) == 1)
+00134      if (v5 <> 1)
+00154          v1 = ((yrot(child(me)) + 360) % 360)
+00172          v6 = (int((v1 + 0.5)) / 90)
+00180          v13 = #2140
+00185          if actchild(me, 0)
+00188          end block
+00193          v0 = 0
+00194      end block
+00199      if actchild(me, 0)
+00205          v0++
+00206      end block
+00212      if (v0 == 1)
+00220          v4 = 0
+00227          v10 = vrtime()
+00228          do
+00273          while (!(((v6 % 2) && (fabs(zrot(me)) >= v2)) || (((v6 + 1) % 2) && (fabs(xrot(me)) >= v2))) && (marker(1) == 1))
+00287              v11 = (vrtime() - v10)
+00294              v10 = vrtime()
+00311              v1 = (v11 * (v2 / v9))
+00326              v7 = (1 + (v1 / v3))
+00332              v8 = 0
+00333              do
+00349              while ((v8 < v7) && (marker(1) == 1))
+00363                  if (v8 == (v7 - 1))
+00394                      xrot(me) += ((((v6 + 1) % 2) * (1 - v6)) * (v1 % v3))
+00421                      zrot(me) += (((v6 % 2) * (v6 - 2)) * (v1 % v3))
+00422                  else
+00449                      xrot(me) += ((((v6 + 1) % 2) * (1 - v6)) * v3)
+00472                      zrot(me) += (((v6 % 2) * (v6 - 2)) * v3)
+00473                  end block
+00495                  if ((fabs(xrot(me)) >= v2) || (fabs(zrot(me)) >= v2))
+00521                      xrot(me) = ((((v6 + 1) % 2) * (1 - v6)) * v2)
+00543                      zrot(me) = (((v6 % 2) * (v6 - 2)) * v2)
+00544                      exit
+00547                  end block
+00569                  if ((v12 = Intersct(me) > 0) && (v12 <> settype(v13, 0)))
+00589                      xrot(me) = (((v6 + 1) % 2) * v4)
+00605                      zrot(me) = ((v6 % 2) * v4)
+00606                      exit
+00609                  end block
+00639                  v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+00644                  v8++
+00645              end while
+00657              if (v8 < v7)
+00660                  exit
+00663              end block
+00664              waitf()
+00665          end while
+00672          v0 = 2
+00673      end block
+00680      if (v0 == 3)
+00712          v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+00719          v10 = vrtime()
+00720          do
+00732          while ((xrot(me) + zrot(me)) <> 0)
+00746              v11 = (vrtime() - v10)
+00753              v10 = vrtime()
+00770              v1 = (v11 * (v2 / v9))
+00785              v7 = (1 + (v1 / v3))
+00791              v8 = 0
+00792              do
+00808              while ((v8 < v7) && (marker(1) == 1))
+00822                  if (v8 == (v7 - 1))
+00853                      xrot(me) -= ((((v6 + 1) % 2) * (1 - v6)) * (v1 % v3))
+00880                      zrot(me) -= (((v6 % 2) * (v6 - 2)) * (v1 % v3))
+00881                  else
+00908                      xrot(me) -= ((((v6 + 1) % 2) * (1 - v6)) * v3)
+00931                      zrot(me) -= (((v6 % 2) * (v6 - 2)) * v3)
+00932                  end block
+00976                  if ((((((v6 + 1) % 2) * (1 - v6)) * xrot(me)) < 0) || ((((v6 % 2) * (v6 - 2)) * zrot(me)) < 0))
+00984                      xrot(me) = 0
+00990                      zrot(me) = 0
+00991                      exit
+00994                  end block
+01016                  if ((v12 = Intersct(me) > 0) && (v12 <> settype(v13, 0)))
+01036                      xrot(me) = (((v6 + 1) % 2) * v4)
+01052                      zrot(me) = ((v6 % 2) * v4)
+01053                      exit
+01056                  end block
+01086                  v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+01091                  v8++
+01092              end while
+01104              if (v8 < v7)
+01107                  exit
+01110              end block
+01111              waitf()
+01112          end while
+01119          v0 = 0
+01120      end block
+01125      if actchild(me, 0)
+01128      end block
+01129  end block
+01137  v5 = marker(1)
+01138  end

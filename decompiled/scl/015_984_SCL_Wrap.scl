@@ -1,0 +1,132 @@
+// SCL Wrap
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  GROUP = 0
+   1  ILOOP = 0
+   2  JLOOP = 0
+   3  nExtent = [0, 0, 0, 0, 0, 0]
+   4  nY = [0, 0]
+   5  LARGE = 100000000
+   6  nPos = [0, 0, 0]
+   7  oChild = 0
+
+       // /*
+       // *  ROUTINE TO WRAP A GROUP AROUND ITS CHILDREN
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : GROUP ..... Object number of group to wrap
+       // *
+       // *  VARIABLES CALCULATED  : None
+       // */
+00102  if first()
+00106      kill(me)
+00107  else
+           // /*-----------------------*
+           // *  Set Initial Extents  *
+           // *-----------------------*/
+00133      nExtent[0] = nExtent[2] = nExtent[4] = LARGE
+00159      nExtent[1] = nExtent[3] = nExtent[5] = -LARGE
+           // /*-----------------------------*
+           // *  Set Point Heights to Test  *
+           // *-----------------------------*/
+00164      ILOOP = 0
+00165      do
+00175      while (ILOOP < numchild(GROUP))
+               // /*--------------------*
+               // *  Get Child Object  *
+               // *--------------------*/
+00192          oChild = gsibling(child(GROUP), ILOOP)
+00200          nY[0] = 0
+00214          nY[1] = ysize(oChild)
+00216          repeat 2
+00246              apos(0, nY[(2 - inloop())], 0, oChild, nPos[0], nPos[1], nPos[2])
+                   // /*------------------------------------*
+                   // *  Calculate Child Object X Extents  *
+                   // *------------------------------------*/
+00252              JLOOP = 0
+00253              do
+00260              while (JLOOP < 3)
+00282                  if (nPos[JLOOP] < nExtent[(2 * JLOOP)])
+00303                      nExtent[(2 * JLOOP)] = nPos[JLOOP]
+00304                  end block
+00326                  if (nPos[JLOOP] > nExtent[((2 * JLOOP) + 1)])
+00349                      nExtent[((2 * JLOOP) + 1)] = nPos[JLOOP]
+00350                  end block
+00354                  JLOOP++
+00355              end while
+00393              apos(xsize(oChild), nY[(2 - inloop())], 0, oChild, nPos[0], nPos[1], nPos[2])
+00399              JLOOP = 0
+00400              do
+00407              while (JLOOP < 3)
+00429                  if (nPos[JLOOP] < nExtent[(2 * JLOOP)])
+00450                      nExtent[(2 * JLOOP)] = nPos[JLOOP]
+00451                  end block
+00473                  if (nPos[JLOOP] > nExtent[((2 * JLOOP) + 1)])
+00496                      nExtent[((2 * JLOOP) + 1)] = nPos[JLOOP]
+00497                  end block
+00501                  JLOOP++
+00502              end while
+                   // /*------------------------------------*
+                   // *  Calculate Child Object Z Extents  *
+                   // *------------------------------------*/
+00540              apos(0, nY[(2 - inloop())], zsize(oChild), oChild, nPos[0], nPos[1], nPos[2])
+00546              JLOOP = 0
+00547              do
+00554              while (JLOOP < 3)
+00576                  if (nPos[JLOOP] < nExtent[(2 * JLOOP)])
+00597                      nExtent[(2 * JLOOP)] = nPos[JLOOP]
+00598                  end block
+00620                  if (nPos[JLOOP] > nExtent[((2 * JLOOP) + 1)])
+00643                      nExtent[((2 * JLOOP) + 1)] = nPos[JLOOP]
+00644                  end block
+00648                  JLOOP++
+00649              end while
+00693              apos(xsize(oChild), nY[(2 - inloop())], zsize(oChild), oChild, nPos[0], nPos[1], nPos[2])
+00699              JLOOP = 0
+00700              do
+00707              while (JLOOP < 3)
+00729                  if (nPos[JLOOP] < nExtent[(2 * JLOOP)])
+00750                      nExtent[(2 * JLOOP)] = nPos[JLOOP]
+00751                  end block
+00773                  if (nPos[JLOOP] > nExtent[((2 * JLOOP) + 1)])
+00796                      nExtent[((2 * JLOOP) + 1)] = nPos[JLOOP]
+00797                  end block
+00801                  JLOOP++
+00802              end while
+00805          next
+00811          ILOOP++
+00812      end while
+           // /*-------------------------*
+           // *  Set Parent Group Size  *
+           // *-------------------------*/
+00835      xsize(GROUP) = (nExtent[1] - nExtent[0])
+00857      ysize(GROUP) = (nExtent[3] - nExtent[2])
+00880      zsize(GROUP) = (nExtent[5] - nExtent[4])
+           // /*------------------------------------------------*
+           // *  Set Child Object Positions Relative to Group  *
+           // *------------------------------------------------*/
+00885      ILOOP = 0
+00886      do
+00896      while (ILOOP < numchild(GROUP))
+00913          oChild = gsibling(child(GROUP), ILOOP)
+00934          xpos(oChild) += (xpos(GROUP) - nExtent[0])
+00955          ypos(oChild) += (ypos(GROUP) - nExtent[2])
+00977          zpos(oChild) += (zpos(GROUP) - nExtent[4])
+00981          ILOOP++
+00982      end while
+           // /*-----------------------------*
+           // *  Set Parent Group Position  *
+           // *-----------------------------*/
+00993      if (nExtent[2] < 0)
+01003          nExtent[2] = 0
+01004      end block
+01017      xpos(GROUP) = nExtent[0]
+01030      ypos(GROUP) = nExtent[2]
+01044      zpos(GROUP) = nExtent[4]
+01045  end block
+01046  end

@@ -1,0 +1,44 @@
+// AERIAL[940]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  oVP_Veh = 0
+   1  oVeh = 0
+
+       // /*
+       // *  ROUTINE TO UPDATE VIEWPOINT PARAMETERS IF ATTACHED TO MINIFIGURE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 21.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00019  if (marker(1) == 1)
+00044      if (#1024["ATTACHED"] == settype(me, 0))
+               // /*------------------------------------------------------------------------------------------*
+               // *  Viewpoint Attached to this Minifigure - Update Viewpoint to Allow for Vehicle Movement  *
+               // *------------------------------------------------------------------------------------------*/
+00050          call(#1024)
+00051      else
+00093          if ((parent(parent(me))["TYPE"] > 1) && (#1024["ATTACHED"] <> 0))
+00118              oVP_Veh = object(#1024["ATTACHED"])
+00119              do
+00129              while (parent(oVP_Veh) <> #0)
+00140                  oVP_Veh = parent(oVP_Veh)
+00141              end while
+00148              oVeh = me
+00149              do
+00159              while (parent(oVeh) <> #0)
+00170                  oVeh = parent(oVeh)
+00171              end while
+00181              if (oVeh == oVP_Veh)
+                       // /*--------------------------------------------------------------------------------------*
+                       // *  Viewpoint Attached to Object in Same Vehicle as this Minifigure - Update Viewpoint  *
+                       // *--------------------------------------------------------------------------------------*/
+00187                  call(#1024)
+00188              end block
+00189          end block
+00190      end block
+00191  end block
+00192  end

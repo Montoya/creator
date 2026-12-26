@@ -1,0 +1,83 @@
+// start object 2210
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 15
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 0
+   6  v6 = [15, 14, 11, 12, 10, 9]
+   7  v7 = 0
+   8  v8 = 0
+
+00099  if (marker(1) == 1)
+00108      if (v4 <> 1)
+00124          v5 = (ColBrick(parent(me), -1) - 15)
+00139          if ((v5 < 0) || (v5 > 5))
+00147              v5 = 0
+00148          end block
+00149      end block
+00171      if (parent(me)["REAL-TIME"] == 0)
+00180          if actchild(parent(me), 0)
+00183              do
+00186              while mouseb()
+00189                  waitf()
+00190              end while
+00219              parent(me)["ON"] = (1 - parent(me)["ON"])
+00220          end block
+00221      else
+00228          v0 = palette?()
+00243          if (parent(me)["ON"] == 0)
+00272              if ((abs(#1026_SCL_Change_Palette["level"]) >= 100) && (v0 <> 4))
+00288                  parent(me)["ON"] = 1
+00289              end block
+00290          else
+00319              if ((abs(#1026_SCL_Change_Palette["level"]) < 100) || (v0 == 4))
+00335                  parent(me)["ON"] = 0
+00336              end block
+00337          end block
+00338      end block
+00359      if (parent(me)["FLASHING"] == 0)
+00376          if (parent(me)["ON"] == 1)
+00392              setcols(v6[v5], 1, 18, me)
+00394          end block
+00412          if ((parent(me)["ON"] == 0) && vis?(me))
+00422              setcols(v1, 1, 18, me)
+00424          end block
+00425      else
+00442          if (parent(me)["ON"] == 1)
+00451              if (v3 == 0)
+00485                  if ((vrtime() - v7) > parent(me)["FLASHING RATE"])
+00495                      setcols(v2, 1, 18, me)
+00503                      v7 = vrtime()
+00544                      v8 = ((parent(me)["FLASHING RATE"] * (250 + random(250))) / 1000)
+00550                      v3 = 1
+00551                  end block
+00552              end block
+00559              if (v3 == 1)
+00574                  if ((vrtime() - v7) > v8)
+00590                      setcols(v6[v5], 1, 18, me)
+00598                      v7 = vrtime()
+00604                      v3 = 2
+00605                  end block
+00606              end block
+00613              if (v3 == 2)
+00647                  if ((vrtime() - v7) > parent(me)["FLASHING RATE"])
+00657                      setcols(v1, 1, 18, me)
+00665                      v7 = vrtime()
+00671                      v3 = 0
+00672                  end block
+00673              end block
+00674          else
+00684              setcols(v1, 1, 18, me)
+00686          end block
+00687      end block
+00688  else
+00697      if (v4 == 1)
+00707          setcols(v1, 1, 18, me)
+00709      end block
+00710  end block
+00717  if actchild(parent(me), 0)
+00720  end block
+00728  v4 = marker(1)
+00729  end

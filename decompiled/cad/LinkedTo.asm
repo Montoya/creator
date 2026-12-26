@@ -1,0 +1,28 @@
+10004320  push esi
+10004321  push edi
+10004322  push 0
+10004324  mov dword ptr [0x1001bbf0], 1
+1000432e  call 0x10001240
+10004333  add esp, 4
+10004336  mov esi, eax
+10004338  push 0
+1000433a  call 0x10001240
+1000433f  add esp, 4
+10004342  mov edi, eax
+10004344  push 1
+10004346  call 0x10001240
+1000434b  add esp, 4
+1000434e  push esi
+1000434f  push edi
+10004350  push eax
+10004351  call 0x10008310
+10004356  movsx eax, ax
+10004359  add esp, 0xc
+1000435c  push eax
+1000435d  push 1
+1000435f  call 0x10001220
+10004364  add esp, 8
+10004367  mov dword ptr [0x1001bbf0], 0
+10004371  pop edi
+10004372  pop esi
+10004373  ret 

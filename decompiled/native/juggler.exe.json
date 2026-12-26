@@ -1,0 +1,275 @@
+{
+ "module": "juggler.exe",
+ "description": "Opening animation",
+ "source": "juggler.exe",
+ "sha256": "0d3f1ed5029522267b7599e975f95e61d882cf8aadcac0832a0c52962db8d980",
+ "entries": 17,
+ "decompiled": 13,
+ "missing": [],
+ "thunks": 4,
+ "noBody": [],
+ "origins": {
+  "analyzer": 4,
+  "VB5": 13
+ },
+ "globals": {
+  "004012fc": "VB5Project"
+ },
+ "functions": {
+  "0040109c": {
+   "origin": "analyzer",
+   "name": "__vbaFPException",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 1,
+   "asmLast": 1,
+   "line": 9,
+   "last": 9
+  },
+  "004010a8": {
+   "origin": "analyzer",
+   "name": "adj_fdiv_m32",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 3,
+   "asmLast": 3,
+   "line": 12,
+   "last": 12
+  },
+  "00401120": {
+   "origin": "analyzer",
+   "name": "DllFunctionCall",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 5,
+   "asmLast": 5,
+   "line": 15,
+   "last": 15
+  },
+  "004011aa": {
+   "name": "ThunRTMain",
+   "origin": "VB5",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 7,
+   "asmLast": 7,
+   "line": 18,
+   "last": 18
+  },
+  "004011b0": {
+   "name": "JugglerEntry",
+   "origin": "VB5",
+   "bytes": 10,
+   "calls": [
+    "004011aa"
+   ],
+   "thunk": false,
+   "asmLine": 9,
+   "asmLast": 10,
+   "line": 21,
+   "last": 26,
+   "warnings": 1
+  },
+  "004022b4": {
+   "origin": "analyzer",
+   "name": "FUN_004022b4",
+   "bytes": 25,
+   "calls": [
+    "00401120"
+   ],
+   "thunk": false,
+   "asmLine": 12,
+   "asmLast": 19,
+   "line": 29,
+   "last": 45,
+   "warnings": 4
+  },
+  "004b7210": {
+   "name": "VB_frmstartFOEXE_Form_Load",
+   "origin": "VB5",
+   "control": "juggler/frmstartFOEXE.Form_Load",
+   "bytes": 2994,
+   "calls": [
+    "0040109c",
+    "004010a8",
+    "004022b4",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVar",
+    "@__vbaHresultCheckObj",
+    "@__vbaI4Var",
+    "@__vbaLateIdCall",
+    "@__vbaLateIdCallLd",
+    "@__vbaLateIdSt",
+    "@__vbaNew2",
+    "@__vbaObjSet",
+    "@__vbaSetSystemError",
+    "@__vbaVarAdd",
+    "@__vbaVarMove",
+    "@rtcGetSetting"
+   ],
+   "thunk": false,
+   "asmLine": 21,
+   "asmLast": 925,
+   "line": 48,
+   "last": 400,
+   "warnings": 2
+  },
+  "004b7e10": {
+   "name": "VB_frmstartFOEXE_Form_Terminate",
+   "origin": "VB5",
+   "control": "juggler/frmstartFOEXE.Form_Terminate",
+   "bytes": 210,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 927,
+   "asmLast": 997,
+   "line": 403,
+   "last": 443
+  },
+  "004b7f10": {
+   "name": "VB_frmstartFOEXE_Movie_ExtendedModeChange",
+   "origin": "VB5",
+   "control": "juggler/frmstartFOEXE.Movie_ExtendedModeChange",
+   "bytes": 374,
+   "calls": [
+    "004b8370",
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaLateIdSt",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 999,
+   "asmLast": 1122,
+   "line": 446,
+   "last": 513
+  },
+  "004b80b0": {
+   "name": "VB_frmstartFOEXE_tmrJuggler_Timer",
+   "origin": "VB5",
+   "control": "juggler/frmstartFOEXE.tmrJuggler_Timer",
+   "bytes": 490,
+   "calls": [
+    "@__vbaCastObjVar",
+    "@__vbaErrorOverflow",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVarList",
+    "@__vbaHresultCheckObj",
+    "@__vbaLateIdCallLd",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 1124,
+   "asmLast": 1304,
+   "line": 516,
+   "last": 603,
+   "warnings": 2
+  },
+  "004b82f0": {
+   "name": "VB_Module_sub_4B82F0",
+   "origin": "VB5",
+   "control": "juggler/Module.sub_4B82F0",
+   "bytes": 86,
+   "calls": [
+    "@__vbaCastObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 1306,
+   "asmLast": 1329,
+   "line": 606,
+   "last": 630,
+   "warnings": 2
+  },
+  "004b8370": {
+   "name": "VB_Module_sub_4B8370",
+   "origin": "VB5",
+   "control": "juggler/Module.sub_4B8370",
+   "bytes": 10,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1331,
+   "asmLast": 1332,
+   "line": 633,
+   "last": 638
+  },
+  "004b8380": {
+   "name": "VB_JUGGLER_ShowForm",
+   "origin": "VB5",
+   "control": "juggler/JUGGLER.ShowForm",
+   "bytes": 189,
+   "calls": [
+    "@__vbaHresultCheckObj",
+    "@__vbaNew2"
+   ],
+   "thunk": false,
+   "asmLine": 1334,
+   "asmLast": 1394,
+   "line": 641,
+   "last": 678,
+   "warnings": 2
+  },
+  "004b8460": {
+   "name": "VB_JUGGLER_EndDisplay",
+   "origin": "VB5",
+   "control": "juggler/JUGGLER.EndDisplay",
+   "bytes": 93,
+   "calls": [
+    "004b82f0"
+   ],
+   "thunk": false,
+   "asmLine": 1396,
+   "asmLast": 1427,
+   "line": 681,
+   "last": 703
+  },
+  "004b84c0": {
+   "name": "VB_JUGGLER_Class_Terminate",
+   "origin": "VB5",
+   "control": "juggler/JUGGLER.Class_Terminate",
+   "bytes": 108,
+   "calls": [
+    "@__vbaEnd"
+   ],
+   "thunk": false,
+   "asmLine": 1429,
+   "asmLast": 1465,
+   "line": 706,
+   "last": 733
+  },
+  "004b8530": {
+   "name": "VB_JUGGLER_Iscompleted_Get",
+   "origin": "VB5",
+   "control": "juggler/JUGGLER.Iscompleted_Get",
+   "bytes": 116,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1467,
+   "asmLast": 1503,
+   "line": 736,
+   "last": 760
+  },
+  "004b85b0": {
+   "name": "VB_JUGGLER_Iscompleted_Let",
+   "origin": "VB5",
+   "control": "juggler/JUGGLER.Iscompleted_Let",
+   "bytes": 100,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1505,
+   "asmLast": 1538,
+   "line": 763,
+   "last": 785
+  }
+ }
+}

@@ -1,0 +1,100 @@
+// SCL Move Object Down
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  DISTANCE = 0
+   2  nY = 0
+   3  nDist = 0
+   4  nIDist = 0
+   5  nYInit = 0
+   6  nHitObj = 0
+   7  nSteps = 0
+   8  STEPSIZE = 32
+   9  ILOOP = 0
+  10  SOUND = 0
+
+       // /*
+       // *  ROUTINE TO MOVE AN OBJECT DOWNWARDS CHECKING FOR COLLISIONS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT ...  Object number to move
+       // *                          DISTANCE..  Distance to move by
+       // *                          SOUND ....  0 = Play sound on landing, 1 = Don't play sound
+       // *
+       // */
+00081  if first()
+00085      kill(me)
+00086  else
+           // /*-----------------------------*
+           // *  Calculate Number of Steps  *
+           // *-----------------------------*/
+00099      nYInit = ypos(OBJECT)
+00118      nSteps = (1 + ((2 * DISTANCE) / ysize(OBJECT)))
+00124      ILOOP = 0
+00125      do
+00135      while (ILOOP < nSteps)
+               // /*----------------------------------*
+               // *  Store Initial Height of Object  *
+               // *----------------------------------*/
+00147          nY = ypos(OBJECT)
+               // /*----------------------------------------*
+               // *  Calculate Initial Movement Increment  *
+               // *----------------------------------------*/
+00159          if (ILOOP == (nSteps - 1))
+00185              nDist = (DISTANCE - ((nSteps - 1) * (ysize(OBJECT) / 2)))
+00186          else
+00201              nDist = (ysize(OBJECT) / 2)
+00202          end block
+00221          nDist = ((nDist / STEPSIZE) * STEPSIZE)
+00230          nIDist = nDist
+00231          do
+00238          while (nDist > 0)
+                   // /*-------------------------*
+                   // *  Move Object Downwards  *
+                   // *-------------------------*/
+00252              ypos(OBJECT) -= nDist
+00262              if nHitObj = Intersct(OBJECT)
+                       // /*------------------------------------------------------------------------------*
+                       // *  Collision has Occured - Reset Object Position and Halve Movement Increment  *
+                       // *------------------------------------------------------------------------------*/
+00275                  ypos(OBJECT) = nY
+00296                  nDist = ((nDist / (2 * STEPSIZE)) * STEPSIZE)
+00305                  if attr?(object(nHitObj), 31)
+00346                      if !strcmp(object(nHitObj)["VB DIALOGUE"], "destructa")
+00369                          object(nHitObj)["EXPLODE"] = 2
+00370                      end block
+00371                  end block
+00372              else
+                       // /*-----------------------------------------------------------*
+                       // *  No Collision - Exit if Initial Movement Increment is OK  *
+                       // *-----------------------------------------------------------*/
+00384                  if (nDist == nIDist)
+00387                      exit
+00390                  else
+                           // /*------------------------------------------------------------*
+                           // *  Store New Starting Position and Halve Movement Increment  *
+                           // *------------------------------------------------------------*/
+00402                      nY = ypos(OBJECT)
+00423                      nDist = ((nDist / (2 * STEPSIZE)) * STEPSIZE)
+00424                  end block
+00425              end block
+00426          end while
+00433          ILOOP++
+00434      end while
+00454      if (abs((ypos(OBJECT) - nYInit)) < STEPSIZE)
+00468          ypos(OBJECT) = nYInit
+00469      end block
+00496      if ((SOUND == 0) && (abs((ypos(OBJECT) - nYInit)) > ysize(OBJECT)))
+               // /*------------------------*
+               // *  Play Collision Sound  *
+               // *------------------------*/
+00509          sound(17, 64, -1600, 0)
+00510      end block
+00516      SOUND = 0
+00517  end block
+00518  end

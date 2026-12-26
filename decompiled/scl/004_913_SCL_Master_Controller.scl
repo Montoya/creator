@@ -1,0 +1,1117 @@
+// SCL Master Controller
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  o = 0
+   1  o1 = 0
+   2  o2 = 0
+   3  o3 = 860
+   4  x = -91
+   5  y = 0
+   6  z = 0
+   7  gx = 0
+   8  gy = 0
+   9  gz = 0
+  10  ox = 0
+  11  oy = 0
+  12  oz = 0
+  13  ox1 = 0
+  14  oy1 = 0
+  15  oz1 = 0
+  16  StudMode = 0
+  17  f = 0
+  18  mx = 0
+  19  my = 0
+  20  mb = 0
+  21  DragMode = 0
+  22  fname = 0
+  23  p = 59
+  24  shad = 3
+  25  legomode = 0
+  26  stage = 0
+  27  maxstage = 0
+  28  lchan = 8
+  29  rchan = 9
+  30  collide = 0
+  31  nWin = [800, 468]
+  32  nSave = 0
+  33  nOldM1 = 0
+  34  nTime = 0
+  35  nNum = [0, 0]
+
+       // /*
+       // *  SCL MASTER CONTROL ROUTINE
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00248  mb = (MouseB() & 3)
+00278  if first()
+           // /*------------------*
+           // *  Initialisation  *
+           // *------------------*/
+00286      DragMode = 0
+00301      LegoInit(40, 32, 16, #821__Delete_Bin, #1123__Undo_Bin)
+00306      marker(0) = 0
+00315      legomode = marker(1) = 0
+00335      me["SelectMode"] = -1
+00358      me["DefaultColour"] = -1
+00365      lchan = 8
+00372      rchan = 9
+00380      setpan(lchan, 270)
+00388      setpan(rchan, 90)
+00394      Explode(#1126_ExplosionGroupHolder, -1)
+00402      counter(1) = 350
+00414      nWin[0] = (xconsize() * 2)
+00426      nWin[1] = (yconsize() * 2)
+00427  end block
+00448  x = me["ViewXRot"]
+00456  if (x >= -90)
+00466      xvroff() = x
+00485      me["ViewXRot"] = -91
+00486  end block
+00492  if (marker(0) == 2)
+           // /*------------------------------------*
+           // *  Change Colour of Selected Bricks  *
+           // *------------------------------------*/
+00520      x = me["DefaultColour"]
+00527      if (x >= 0)
+00542          #918_SCL_Colour.var[0] = x
+00553          #918_SCL_Colour.var[1] = 4
+00557          call(#918_SCL_Colour)
+00567          #918_SCL_Colour.var[1] = 0
+00590          me["DefaultColour"] = -1
+00591      end block
+00592  end block
+00598  if (KbdShift() & 0x3)
+00612      if ((marker(1) == 0) || (marker(1) == 2))
+00622          nOldM1 = marker(1)
+00628          marker(1) = 4
+00629      end block
+00630  else
+00639      if (marker(1) == 4)
+00649          marker(1) = nOldM1
+00650      end block
+00651  end block
+00670  if (((marker(1) == 0) || (marker(1) == 2)) && (marker(6) == 0))
+00679      o = #0_RootObject
+00687      if (mb & 3)
+               // /*----------------------*
+               // *  Get Clicked Object  *
+               // *----------------------*/
+00707          if (Mouse3D(3, o, x, y, z) <= 0)
+00716              o = #0_RootObject
+00717          end block
+00732          if ((o <> #0_RootObject) && (fname == null()))
+00749              if Mouse3D(2, o, gx, gy, gz)
+                       // /*-------------------------------------------------*
+                       // *  Left-Click & Drag       : Horizontal Movement  *
+                       // *  Right-Click & Drag      : Vertical Movement    *
+                       // *  CTRL Right-Click & Drag : 3-D Movement         *
+                       // *-------------------------------------------------*/
+00757                  if (KbdShift() & 0x4)
+00766                      DragMode = 3
+00767                  else
+00776                      if (mb & 1)
+00784                          DragMode = 2
+00785                      else
+00793                          DragMode = 1
+00794                      end block
+00795                  end block
+00796              end block
+00803              mx = mousex()
+00810              my = mousey()
+                   // /*--------------------------------------------------------------------------*
+                   // *  Wait for Mouse Button to be Released or Mouse to Move at leat 2 Pixels  *
+                   // *--------------------------------------------------------------------------*/
+00811              do
+00841              while (((mb & 3) && (abs((mousex() - mx)) <= 2)) && (abs((mousey() - my)) <= 2))
+00844                  waitf()
+00845              end while
+00857              if ((mb & 3) <> 0)
+00866                  if !Selected(o)
+00880                      #889_SCL_Select.var[0] = o
+00884                      call(#889_SCL_Select)
+00902                      #998_SCL_Standard_Path["CHANGE"] = 1
+00920                      #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+00921                  end block
+00922              else
+                       // /*------------------------------------------------*
+                       // *  No Drag - Select or De-Select Clicked Object  *
+                       // *------------------------------------------------*/
+00930                  DragMode = 0
+00936                  if (KbdShift() & 0x4)
+00944                      if Selected(o)
+00958                          #889_SCL_Select.var[1] |= 0x1000
+00959                      else
+00973                          #889_SCL_Select.var[1] |= 0x800
+00974                      end block
+00975                  end block
+00987                  #889_SCL_Select.var[0] = o
+00991                  call(#889_SCL_Select)
+01004                  #889_SCL_Select.var[1] &= ~0x1800
+01022                  #998_SCL_Standard_Path["CHANGE"] = 1
+01040                  #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+01041              end block
+01047              if (marker(1) == 2)
+                       // /*-------------------------*
+                       // *  Colour Clicked Object  *
+                       // *-------------------------*/
+01059                  #918_SCL_Colour.var[1] = 1
+01063                  call(#918_SCL_Colour)
+01073                  #918_SCL_Colour.var[1] = 0
+01074              end block
+01084              if ((DragMode <> 0) && IsLinked())
+01099                  sound(9, 64, 127, lchan)
+01112                  sound(9, 65, 127, rchan)
+01113              end block
+01114          end block
+01115      end block
+01128      if (#889_SCL_Select.var[0] <> #0_RootObject)
+               // /*------------------------------*
+               // *  Rotate or Colour Selection  *
+               // *------------------------------*/
+01136          if (marker(0) == 1)
+01142              call(#911_SCL_Rotate)
+01143          end block
+01149          if (marker(0) == 2)
+01155              call(#918_SCL_Colour)
+01156          end block
+01157      else
+01165          if (marker(0) == 1)
+01180              sound(40, 64, 127, lchan)
+01193              sound(40, 65, 127, rchan)
+01194          end block
+01195      end block
+01202      if (marker(0) == 7)
+               // /*--------------------*
+               // *  Import New Brick  *
+               // *--------------------*/
+01225          p = me["LoadBrick"]
+01235          if (p[0] == 0)
+01278              fname = fsel("", "*.SVC", "Import LEGO Brick")
+01279          else
+01545              fname = alloc(256)
+01556              strcpy(fname, p)
+01565              p[0] = 0
+01566          end block
+01573          if (fname <> null())
+01576              do
+01581              while mb
+01584                  waitf()
+01585              end while
+01588          end block
+01595          DragMode = 3
+01596      end block
+01610      if ((marker(0) == 8) && (marker(12) == 0))
+01620          if (vrtime() > nTime)
+01635              if (#889_SCL_Select.var[0] <> #0_RootObject)
+                       // /*-----------------------*
+                       // *  Duplicate Selection  *
+                       // *-----------------------*/
+01646                  fname = ""
+01647                  do
+01652                  while mb
+01655                      waitf()
+01656                  end while
+01665                  DragMode = 3
+01666              else
+01681                  sound(40, 64, 127, lchan)
+01694                  sound(40, 65, 127, rchan)
+01695              end block
+01706              nTime = (vrtime() + counter(1))
+01707          end block
+01708      end block
+01722      if ((marker(0) == 9) && (marker(12) == 0))
+               // /*--------------------------*
+               // *  Delete Selected Bricks  *
+               // *--------------------------*/
+01732          if (vrtime() > nTime)
+01747              if (#889_SCL_Select.var[0] <> #0_RootObject)
+                       // /*-----------------------------------------------------------*
+                       // *  Count Number of Objects in Selection and in Undo Buffer  *
+                       // *-----------------------------------------------------------*/
+01752                  setmsimg(-68)
+01765                  #7_SCL_Count_Objects.var[0] = #1123__Undo_Bin
+01769                  call(#7_SCL_Count_Objects)
+01786                  nNum[0] = (#7_SCL_Count_Objects.var[3] - 1)
+01803                  #7_SCL_Count_Objects.var[0] = #889_SCL_Select.var[0]
+01807                  call(#7_SCL_Count_Objects)
+01822                  nNum[1] = #7_SCL_Count_Objects.var[3]
+01861                  if ((nNum[0] + nNum[1]) > me["Undo Buffer Size"])
+01874                      LegoUndo(#1038_SCL_Undo.var[2])
+01878                      DelMulti(#1123__Undo_Bin)
+01880                  end block
+01891                  LegoUndo(#1038_SCL_Undo.var[3])
+01896                  HiLite(#0_RootObject, 0)
+01908                  DelBrick(#889_SCL_Select.var[0])
+01920                  #889_SCL_Select.var[0] = #0_RootObject
+01929                  Select(#0_RootObject, 0x2000)
+01940                  LegoUndo(#1038_SCL_Undo.var[4])
+01972                  if (nNum[1] > me["Undo Buffer Size"])
+01985                      LegoUndo(#1038_SCL_Undo.var[2])
+01989                      DelMulti(#1123__Undo_Bin)
+01991                  end block
+01997                  marker(13) = 1
+01999                  setmsimg(-1)
+02001              else
+02016                  sound(40, 64, 127, lchan)
+02029                  sound(40, 65, 127, rchan)
+02030              end block
+02043              nTime = (vrtime() + (counter(1) * 2))
+02044          end block
+02045      end block
+02060      if (me["Save"] == 2)
+               // /*------------------*
+               // *  Save Selection  *
+               // *------------------*/
+02075          if (#889_SCL_Select.var[0] <> #0_RootObject)
+02087              #1124_SCL_Create_Filename.var[0] = 1
+02091              call(#1124_SCL_Create_Filename)
+02113              p = me["SaveStruct"]
+02123              if (p[0] == 0)
+02170                  fname = fsel("", "*.SVC", "Export LEGO Structure")
+02171              else
+02437                  fname = alloc(256)
+02448                  strcpy(fname, p)
+02457                  p[0] = 0
+02458              end block
+02465              if (fname <> null())
+02470                  setmsimg(-68)
+02473                  waitfs(2)
+02474                  do
+02479                  while mb
+02482                      waitf()
+02483                  end while
+02509                  strcpy(#786_SCL_Export_Brick_File["SaveFile"], fname)
+02535                  #786_SCL_Export_Brick_File["Brick"] = settype(#889_SCL_Select.var[0], 0)
+02539                  call(#786_SCL_Export_Brick_File)
+02545                  fname = null()
+02547                  setmsimg(-1)
+                       // /*------------------------------------*
+                       // *  Save Thumbnail Version of Screen  *
+                       // *------------------------------------*/
+02557                  SetWSize(0, 0, 98, 68)
+02563                  marker(0) = 19
+02569                  nSave = 1
+02572                  LegoMode(3)
+02574                  waitf()
+02575              else
+02580                  fireevnt(1, 0)
+02582              end block
+02583          else
+02588              fireevnt(1, 0)
+02590          end block
+02591      end block
+02606      if (me["Save"] == 1)
+               // /*--------------*
+               // *  Save World  *
+               // *--------------*/
+02618          #1124_SCL_Create_Filename.var[0] = 2
+02622          call(#1124_SCL_Create_Filename)
+02643          p = me["SaveWorld"]
+02653          if (p[0] == 0)
+02694              fname = fsel("", "*.SVC", "Save LEGO World")
+02695          else
+02961              fname = alloc(256)
+02972              strcpy(fname, p)
+02981              p[0] = 0
+02982          end block
+02989          if (fname <> null())
+02992              do
+02997              while mb
+03000                  waitf()
+03001              end while
+03006              setmsimg(-68)
+03009              waitfs(2)
+03017              o = create(-1, null())
+03026              o1 = child(#0_RootObject)
+03032              repeat numchild(#0_RootObject)
+03041                  o2 = sibling(o1)
+03049                  if (o1 <> o)
+03058                      if attr?(o1, 31)
+03096                          if strcmp(o1["VB DIALOGUE"], "not saved")
+03107                              adopt(o, o1)
+03108                          end block
+03109                      else
+03120                          adopt(o, o1)
+03121                      end block
+03122                  end block
+03129                  o1 = o2
+03130              next
+03156              strcpy(#786_SCL_Export_Brick_File["SaveFile"], fname)
+03177              #786_SCL_Export_Brick_File["Brick"] = settype(o, 0)
+03181              call(#786_SCL_Export_Brick_File)
+03187              fname = null()
+03196              o1 = child(o)
+03202              repeat numchild(o)
+03211                  o2 = sibling(o1)
+03220                  adopt(#0_RootObject, o1)
+03227                  o1 = o2
+03228              next
+03236              delete(o)
+03238              setmsimg(-1)
+03245              marker(13) = 0
+                   // /*------------------------------------*
+                   // *  Save Thumbnail Version of Screen  *
+                   // *------------------------------------*/
+03254              SetWSize(0, 0, 98, 68)
+03260              marker(0) = 19
+03266              nSave = 1
+03267              waitf()
+03268          else
+03273              fireevnt(1, 0)
+03275          end block
+03276      end block
+03283      if (marker(0) == 13)
+               // /*--------------*
+               // *  Load World  *
+               // *--------------*/
+03306          p = me["LoadWorld"]
+03316          if (p[0] == 0)
+03357              fname = fsel("", "*.SVC", "Load LEGO World")
+03358          else
+03624              fname = alloc(256)
+03635              strcpy(fname, p)
+03644              p[0] = 0
+03645          end block
+03652          if (fname <> null())
+03655              do
+03660              while mb
+03663                  waitf()
+03664              end while
+03669              setmsimg(-68)
+03672              waitfs(2)
+03681              o3 = create(-1, null())
+03689              adopt(me, o3)
+03713              strcpy(#300_SCL_Import_Brick_File["LoadFile"], fname)
+03729              #300_SCL_Import_Brick_File["Load"] = 1
+03730              waitf()
+03750              o = object(#300_SCL_Import_Brick_File["BRICK"])
+03758              if (o <> #0_RootObject)
+03762                  waitfs(2)
+03771                  o1 = child(#0_RootObject)
+03777                  repeat numchild(#0_RootObject)
+03786                      o2 = sibling(o1)
+03794                      if (o1 <> o)
+03803                          if attr?(o1, 31)
+03841                              if strcmp(o1["VB DIALOGUE"], "not saved")
+03849                                  DelBrick(o1)
+03859                                  adopt(o3, o1)
+03860                              end block
+03861                          else
+03869                              DelBrick(o1)
+03879                              adopt(o3, o1)
+03880                          end block
+03881                      end block
+03888                      o1 = o2
+03889                  next
+03904                  #981_SCL_Delete.var[0] = o3
+03910                  fname = null()
+03912                  waitfs(2)
+03915                  setmsimg(-68)
+03925                  o1 = child(o)
+03931                  repeat numchild(o)
+03940                      o2 = sibling(o1)
+03949                      adopt(#0_RootObject, o1)
+03956                      AddBrick(o1, 0)
+03963                      o1 = o2
+03964                  next
+03967              end block
+03969              setmsimg(-1)
+03971              waitf()
+03976              HiLite(#0_RootObject, 0)
+03989              #889_SCL_Select.var[0] = #0_RootObject
+04001              #981_SCL_Delete.var[0] = o
+04010              Select(#0_RootObject, 0x2000)
+04021              LegoUndo(#1038_SCL_Undo.var[2])
+04025              DelMulti(#1123__Undo_Bin)
+                   // /*-----------------------*
+                   // *  Update Path Display  *
+                   // *-----------------------*/
+04044              #998_SCL_Standard_Path["CHANGE"] = 1
+04062              #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+04068              marker(13) = 0
+04069          end block
+04070      end block
+04071  end block
+04084  if ((marker(0) == 4) && (marker(1) <> 1))
+           // /*-------------------------*
+           // *  Change Selection Mode  *
+           // *-------------------------*/
+04109      x = me["SelectMode"]
+04116      if (x < 0)
+04133          x = (#889_SCL_Select.var[1] + 1)
+04134      end block
+04154      me["SelectMode"] = -1
+04170      #889_SCL_Select.var[1] = (x + 100)
+04174      call(#889_SCL_Select)
+04175  end block
+04182  if (marker(0) == 19)
+           // /*---------------------------------*
+           // *  Turn Off Highlighted Brick(s)  *
+           // *---------------------------------*/
+04189      HiLite(#0_RootObject, 0)
+04191      waitf()
+           // /*---------------*
+           // *  Save Screen  *
+           // *---------------*/
+04198      if (nSave == 0)
+04210          #1124_SCL_Create_Filename.var[0] = 0
+04214          call(#1124_SCL_Create_Filename)
+04215      end block
+04221      nSave = 0
+04240      p = me["SavePic"]
+04250      if (p[0] == 0)
+04288          fname = fsel("", "*.BMP", "Save Picture")
+04289      else
+04555          fname = alloc(256)
+04566          strcpy(fname, p)
+04575          p[0] = 0
+04576      end block
+04584      SavePic(fname, 0)
+04590      fname = null()
+           // /*-------------------------*
+           // *  Restore 'Full' Window  *
+           // *-------------------------*/
+04607      SetWSize(0, 0, nWin[0], nWin[1])
+04609      LegoMode(0)
+04620      HiLite(#889_SCL_Select.var[0], 1)
+04624      fireevnt(1, 0)
+04626  end block
+04633  if (marker(0) == 20)
+04640      SavePic(null(), 0)
+       // /*-------------------------------*
+       // *  Undo or Redo Last Operation  *
+       // *-------------------------------*/
+04641  end block
+04655  if ((marker(0) == 21) || (marker(0) == 22))
+04661      call(#1038_SCL_Undo)
+04662  end block
+04671  if (marker(1) <> legomode)
+           // /*----------------*
+           // *  Change Modes  *
+           // *----------------*/
+04683      marker(1) = (marker(1) % 100)
+04689      if (marker(1) == 1)
+04695          kill(#1123__Undo_Bin)
+04696      end block
+04707      if ((marker(1) <> 1) && dead?(#1123__Undo_Bin))
+04713          unkill(#1123__Undo_Bin)
+04714      end block
+04723      x = legomode
+04731      legomode = marker(1)
+04736      LegoMode(legomode)
+04767      if (((x == 1) && (legomode <> 1)) || ((x == 3) && (legomode <> 3)))
+04780          #889_SCL_Select.var[0] = Unlink()
+04790          HiLite(#889_SCL_Select.var[0], 1)
+04792      end block
+04799      if (marker(1) == 3)
+04813          stage = maxstage = BuildIns(-1)
+04814      end block
+04815  end block
+04834  if (((marker(1) == 0) || (marker(1) == 2)) && (DragMode <> 0))
+04857      if ((fname == null()) && ((DragMode == 1) || (DragMode == 2)))
+04880          if ((#889_SCL_Select.var[0] <> #0_RootObject) && (mb & 3))
+04889              if (mb & 1)
+                       // /*-----------------------*
+                       // *  Horizontal Movement  *
+                       // *-----------------------*/
+04904                  #887_SCL_Tilt_Horizon.var[0] = gx
+04917                  #887_SCL_Tilt_Horizon.var[1] = gy
+04930                  #887_SCL_Tilt_Horizon.var[2] = gz
+04931                  do
+04935                      call(#887_SCL_Tilt_Horizon)
+04936                      waitf()
+04955                  until ((#887_SCL_Tilt_Horizon.var[3] == 0) || !(mb & 1))
+04963                  marker(13) = 1
+04974                  HiLite(#889_SCL_Select.var[0], 3)
+04991                  ox = xpos(#889_SCL_Select.var[0])
+05007                  oy = ypos(#889_SCL_Select.var[0])
+05023                  oz = zpos(#889_SCL_Select.var[0])
+05029                  collide = 0
+05040                  LegoUndo(#1038_SCL_Undo.var[3])
+05041                  do
+05048                  while (mb & 1)
+05082                      if (Mouse3D(0, null(), x, gy, z) && (#885_SCL_Mouse_in_Window["Mouse"] == 1))
+05098                          x = (x - gx)
+05112                          z = (z - gz)
+05132                          MoveBy(#889_SCL_Select.var[0], x, 0, z)
+05153                          x = (xpos(#889_SCL_Select.var[0]) - ox)
+05174                          z = (zpos(#889_SCL_Select.var[0]) - oz)
+05181                          if (x > 0)
+05190                              x = 10
+05191                          end block
+05198                          if (x < 0)
+05207                              x = -10
+05208                          end block
+05215                          if (z > 0)
+05224                              z = 10
+05225                          end block
+05232                          if (z < 0)
+05241                              z = -10
+05242                          end block
+05259                          xpos(#889_SCL_Select.var[0]) += x
+05276                          zpos(#889_SCL_Select.var[0]) += z
+05287                          if Intersct(#889_SCL_Select.var[0])
+05296                              if (collide == 0)
+05304                                  collide = 2
+05305                              end block
+05306                          else
+05314                              collide = 0
+05315                          end block
+05332                          xpos(#889_SCL_Select.var[0]) -= x
+05349                          zpos(#889_SCL_Select.var[0]) -= z
+05370                          gx += (xpos(#889_SCL_Select.var[0]) - ox)
+05391                          gy += (ypos(#889_SCL_Select.var[0]) - oy)
+05412                          gz += (zpos(#889_SCL_Select.var[0]) - oz)
+05428                          ox = xpos(#889_SCL_Select.var[0])
+05444                          oy = ypos(#889_SCL_Select.var[0])
+05460                          oz = zpos(#889_SCL_Select.var[0])
+05461                      end block
+05462                      waitf()
+05469                      if (collide == 2)
+05484                          sound(10, 65, 127, lchan)
+05497                          sound(10, 64, 127, rchan)
+05503                          collide = 1
+05504                      end block
+05505                  end while
+05518                  LegoUndo(#1038_SCL_Undo.var[4])
+05528                  HiLite(#889_SCL_Select.var[0], 1)
+05530              else
+05539                  if (mb & 2)
+                           // /*---------------------*
+                           // *  Vertical Movement  *
+                           // *---------------------*/
+05547                      marker(13) = 1
+05558                      HiLite(#889_SCL_Select.var[0], 3)
+05575                      ox = xpos(#889_SCL_Select.var[0])
+05591                      oy = ypos(#889_SCL_Select.var[0])
+05607                      oz = zpos(#889_SCL_Select.var[0])
+05618                      LegoUndo(#1038_SCL_Undo.var[3])
+05619                      do
+05626                      while (mb & 2)
+05660                          if (Mouse3D(1, null(), gx, y, gz) && (#885_SCL_Mouse_in_Window["Mouse"] == 1))
+05676                              y = (y - gy)
+05693                              MoveBy(#889_SCL_Select.var[0], 0, y, 0)
+05714                              y = (ypos(#889_SCL_Select.var[0]) - oy)
+05721                              if (y > 0)
+05730                                  y = 10
+05731                              end block
+05738                              if (y < 0)
+05747                                  y = -10
+05748                              end block
+05765                              ypos(#889_SCL_Select.var[0]) += y
+05776                              if Intersct(#889_SCL_Select.var[0])
+05785                                  if (collide == 0)
+05793                                      collide = 2
+05794                                  end block
+05795                              else
+05803                                  collide = 0
+05804                              end block
+05821                              ypos(#889_SCL_Select.var[0]) -= y
+05842                              gx += (xpos(#889_SCL_Select.var[0]) - ox)
+05863                              gy += (ypos(#889_SCL_Select.var[0]) - oy)
+05884                              gz += (zpos(#889_SCL_Select.var[0]) - oz)
+05900                              ox = xpos(#889_SCL_Select.var[0])
+05916                              oy = ypos(#889_SCL_Select.var[0])
+05932                              oz = zpos(#889_SCL_Select.var[0])
+05933                          end block
+05934                          waitf()
+05941                          if (collide == 2)
+05956                              sound(10, 64, 127, lchan)
+05969                              sound(10, 65, 127, rchan)
+05975                              collide = 1
+05976                          end block
+05977                      end while
+05990                      LegoUndo(#1038_SCL_Undo.var[4])
+06000                      HiLite(#889_SCL_Select.var[0], 1)
+06002                  end block
+06003              end block
+06006              if IsLinked()
+06021                  sound(6, 65, 127, lchan)
+06034                  sound(6, 64, 127, rchan)
+06035              end block
+06053              #998_SCL_Standard_Path["CHANGE"] = 1
+06071              #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+06072          end block
+06073      else
+06082          if (fname <> null())
+06094              if (fname[0] == 0)
+                       // /*-----------------------*
+                       // *  Duplicate Selection  *
+                       // *-----------------------*/
+06099                  setmsimg(-68)
+06114                  o = dup(#889_SCL_Select.var[0])
+06126                  #818_SCL_Reset_SCL.var[1] = o
+06130                  call(#818_SCL_Reset_SCL)
+06132                  setmsimg(-1)
+06137                  resetf(o)
+06138              else
+                       // /*---------------------*
+                       // *  Import New Object  *
+                       // *---------------------*/
+06143                  setmsimg(-68)
+06146                  waitfs(2)
+06170                  strcpy(#300_SCL_Import_Brick_File["LoadFile"], fname)
+06186                  #300_SCL_Import_Brick_File["Load"] = 1
+06187                  waitf()
+06207                  o = object(#300_SCL_Import_Brick_File["BRICK"])
+06208                  waitf()
+06210                  setmsimg(-1)
+06212              end block
+06220              if (o <> #0_RootObject)
+06231                  adopt(#0_RootObject, o)
+                       // /*-----------------------------------*
+                       // *  Find Suitable Starting Position  *
+                       // *-----------------------------------*/
+06241                  if (fname[0] == 0)
+06259                      x = xpos(#889_SCL_Select.var[0])
+06290                      y = (ypos(#889_SCL_Select.var[0]) + (ysize(#889_SCL_Select.var[0]) - 32))
+06306                      z = zpos(#889_SCL_Select.var[0])
+06307                  else
+06316                      o1 = o
+06332                      Mouse3D(3, o1, x, y, z)
+06345                      x += (xsize(o) / 2)
+06358                      z += (zsize(o) / 2)
+06370                      x -= (x % 80)
+06382                      z -= (z % 80)
+06394                      y -= (y % 32)
+06395                  end block
+06406                  LegoUndo(#1038_SCL_Undo.var[3])
+06415                  Select(#0_RootObject, 0x2000)
+                       // /*------------------------------------------------*
+                       // *  Check if this structure includes a baseplate  *
+                       // *------------------------------------------------*/
+06422                  o1 = o
+06423                  do
+06445                  while (((dflags(o1) & 7) <> 2) && (child(o1) <> #0_RootObject))
+06456                      o1 = child(o1)
+06457                  end while
+06460                  do
+06477                  while ((o1 <> o) && (ysize(o1) <> 0))
+06489                      if (sibling(o1) <> #0_RootObject)
+06500                          o1 = sibling(o1)
+06501                          do
+06523                          while (((dflags(o1) & 7) <> 2) && (child(o1) <> #0_RootObject))
+06534                              o1 = child(o1)
+06535                          end while
+06538                      else
+06549                          o1 = parent(o1)
+06550                      end block
+06551                  end while
+06562                  if (ysize(o1) <> 0)
+06576                      xpos(o) = x
+06591                      ypos(o) = (y + 32)
+06603                      zpos(o) = z
+06610                      AddBrick(o, 0)
+06618                      Select(o, 7)
+06625                      if !OnChkBrd(o)
+06637                          xpos(o) += 40
+06638                      end block
+06646                      x = 150
+06647                      do
+06666                      while ((Intersct(o) && (x > 0)) || (Link(1) <> 0))
+06681                          ypos(o) += (32 * 30)
+06686                          x--
+06687                      end while
+06705                      if ((x <> 0) && (x <> 150))
+06708                          do
+06721                          while (!Intersct(o) && (Link(1) == 0))
+06733                              ypos(o) -= 32
+06734                          end while
+06746                          ypos(o) += 32
+06747                      end block
+06748                  else
+06762                      xpos(o) = x
+06771                      ypos(o) = 0
+06783                      zpos(o) = z
+06790                      AddBrick(o, 0)
+06798                      Select(o, 7)
+06806                      x = 150
+06807                      do
+06820                      while (Intersct(o) && (x > 0))
+06835                          zpos(o) += (80 * 12)
+06840                          x--
+06841                      end while
+06859                      if ((x <> 0) && (x <> 150))
+06862                          do
+06869                          while !Intersct(o)
+06881                              zpos(o) -= 80
+06882                          end while
+06894                          zpos(o) += 80
+06895                      end block
+06896                  end block
+06903                  if attr?(o, 21)
+06919                      ixpos(o) = xpos(o)
+06933                      iypos(o) = ypos(o)
+06947                      izpos(o) = zpos(o)
+06948                  end block
+06952                  Link(2)
+06959                  AddBrick(o, 0)
+06970                  #889_SCL_Select.var[0] = Unlink()
+06982                  #997_SCL_Search_for_Properties.var[6] = #0_RootObject
+                       // /*-----------------------*
+                       // *  Update Path Display  *
+                       // *-----------------------*/
+07000                  #998_SCL_Standard_Path["CHANGE"] = 1
+07018                  #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+07019              else
+07027                  fname = null()
+07033                  DragMode = 0
+07034              end block
+07035              do
+07038              while mouseb()
+07041                  waitf()
+07042              end while
+07045          else
+07058              LegoUndo(#1038_SCL_Undo.var[3])
+07059          end block
+07079          if ((#889_SCL_Select.var[0] <> #0_RootObject) && (DragMode <> 0))
+07087              marker(13) = 1
+07094              if (marker(0) <> 8)
+07107                  HiLite(#889_SCL_Select.var[0], 3)
+07109                  do
+07146                  while ((((#889_SCL_Select.var[0] <> #0_RootObject) && (fname == null())) && (mouseb() <> 0)) || ((fname <> null()) && (mouseb() == 0)))
+07154                      if (marker(0) == 1)
+                               // /*--------------------*
+                               // *  Rotate Selection  *
+                               // *--------------------*/
+07160                          call(#911_SCL_Rotate)
+07171                          HiLite(#889_SCL_Select.var[0], 3)
+07173                      end block
+07179                      if (marker(0) == 2)
+                               // /*-----------------------*
+                               // *  Re-Colour Selection  *
+                               // *-----------------------*/
+07185                          call(#918_SCL_Colour)
+07186                      end block
+07191                      marker(0) = -1
+07203                      o = #889_SCL_Select.var[0]
+07221                      if (#885_SCL_Mouse_in_Window["Mouse"] == 1)
+07234                          ox = xpos(o)
+07245                          oy = ypos(o)
+07256                          oz = zpos(o)
+07276                          f = Mouse3D(3, o, x, y, z)
+07288                          o = #889_SCL_Select.var[0]
+07295                          if (f <> 0)
+07302                              switch f
+07305                                  case 1
+07324                                  x -= (xsize(o) / 2)
+07337                                  z -= (zsize(o) / 2)
+07348                                  y -= ysize(o)
+07349                                  case 2
+07368                                  x -= (xsize(o) / 2)
+07381                                  y -= (ysize(o) / 2)
+07392                                  z -= zsize(o)
+07393                                  case 3
+07412                                  z -= (zsize(o) / 2)
+07425                                  y -= (ysize(o) / 2)
+07436                                  x -= xsize(o)
+07437                                  case 4
+07456                                  z -= (zsize(o) / 2)
+07469                                  y -= (ysize(o) / 2)
+07470                                  case 5
+07489                                  x -= (xsize(o) / 2)
+07502                                  y -= (ysize(o) / 2)
+07503                                  case 6
+07522                                  x -= (xsize(o) / 2)
+07535                                  z -= (zsize(o) / 2)
+07536                                  case 7
+07555                                  x -= (xsize(o) / 2)
+07568                                  y -= (ysize(o) / 2)
+07581                                  z -= (zsize(o) / 2)
+07582                              end block
+07615                              MoveBy(o, (x - ox), (y - oy), (z - oz))
+07636                              x = (xpos(#889_SCL_Select.var[0]) - ox)
+07657                              y = (ypos(#889_SCL_Select.var[0]) - oy)
+07678                              z = (zpos(#889_SCL_Select.var[0]) - oz)
+07685                              if (x > 0)
+07694                                  x = 10
+07695                              end block
+07702                              if (x < 0)
+07711                                  x = -10
+07712                              end block
+07719                              if (y > 0)
+07728                                  y = 10
+07729                              end block
+07736                              if (y < 0)
+07745                                  y = -10
+07746                              end block
+07753                              if (z > 0)
+07762                                  z = 10
+07763                              end block
+07770                              if (z < 0)
+07779                                  z = -10
+07780                              end block
+07797                              xpos(#889_SCL_Select.var[0]) += x
+07814                              ypos(#889_SCL_Select.var[0]) += y
+07831                              zpos(#889_SCL_Select.var[0]) += z
+07856                              if ((ypos(#889_SCL_Select.var[0]) < 0) || Intersct(#889_SCL_Select.var[0]))
+07865                                  if (collide == 0)
+07873                                      collide = 2
+07874                                  end block
+07875                              else
+07883                                  collide = 0
+07884                              end block
+07901                              xpos(#889_SCL_Select.var[0]) -= x
+07918                              ypos(#889_SCL_Select.var[0]) -= y
+07935                              zpos(#889_SCL_Select.var[0]) -= z
+07936                          end block
+07937                      end block
+07938                      waitf()
+07945                      if (collide == 2)
+07960                          sound(10, 65, 127, lchan)
+07973                          sound(10, 64, 127, rchan)
+07979                          collide = 1
+07980                      end block
+07994                      if ((marker(0) == 9) || (marker(0) == 99))
+                               // /*---------------------------------------*
+                               // *  Delete Object Being Dragged  &       *
+                               // *  Terminate any Duplication or Import  *
+                               // *---------------------------------------*/
+08007                          LegoUndo(#1038_SCL_Undo.var[4])
+08013                          marker(0) = 21
+08017                          call(#1038_SCL_Undo)
+08023                          fname = null()
+08024                          exit
+08027                      end block
+08028                  end while
+08031              end block
+08042              if Intersct(#889_SCL_Select.var[0])
+08055                  LegoUndo(#1038_SCL_Undo.var[4])
+08061                  marker(0) = 21
+08065                  call(#1038_SCL_Undo)
+08071                  fname = null()
+08072              end block
+08082              HiLite(#889_SCL_Select.var[0], 1)
+08086              if IsLinked()
+08101                  sound(6, 64, 127, lchan)
+08114                  sound(6, 65, 127, rchan)
+08115              end block
+08133              #998_SCL_Standard_Path["CHANGE"] = 1
+08151              #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+08157              fname = null()
+08168              LegoUndo(#1038_SCL_Undo.var[4])
+08169          end block
+08170      end block
+08176      DragMode = 0
+08177  end block
+08183  if (marker(1) == 1)
+           // /*---------------------*
+           // *  Update Explosions  *
+           // *---------------------*/
+08190      Explode(#0_RootObject, 0)
+08198      if (mb & 1)
+               // /*----------------------*
+               // *  Get Clicked Object  *
+               // *----------------------*/
+08218          if (Mouse3D(3, o, x, y, z) <= 0)
+08227              o = #0_RootObject
+08228          end block
+08229          do
+08252          while ((o <> #0_RootObject) && ((dflags(o) & 0x804) <> 0x804))
+08261              if attr?(o, 31)
+08295                  if !strcmp(o["VB DIALOGUE"], "drag")
+                           // /*---------------------------------------------------------*
+                           // *  Draggable Action Brick Selected - Do Not Rotate Hinge  *
+                           // *---------------------------------------------------------*/
+08304                      o = #0_RootObject
+08305                      exit
+08308                  end block
+08309              end block
+08318              o = parent(o)
+08319          end while
+08329          if (o <> #0_RootObject)
+08340              o = child(o)
+08341              do
+08349              while (o <> #0_RootObject)
+                       // /*--------------------------------------------*
+                       // *  Look for Hinge Group with an Active Part  *
+                       // *--------------------------------------------*/
+08362                  if (dflags(o) & 0x100)
+08373                      o = child(o)
+                           // /*------------------------------------------*
+                           // *  Hinge Group - Check One Part is Active  *
+                           // *------------------------------------------*/
+08374                      do
+08376                      while 1
+08391                          if (dflags(child(o)) & 0x800)
+08394                              exit
+08397                          else
+08409                              if (sibling(o) <> #0_RootObject)
+08420                                  o = sibling(o)
+08421                              else
+08424                                  exit
+08427                              end block
+08428                          end block
+08429                      end while
+08444                      if (dflags(child(o)) & 0x800)
+                               // /*-----------------------------------*
+                               // *  Found it - Remember Active Part  *
+                               // *-----------------------------------*/
+08452                          f = 0
+08465                          if (dflags(child(o)) & 0x200)
+08473                              f = 1
+08474                          end block
+08483                          o = parent(o)
+08484                          exit
+08487                      end block
+08488                  end block
+08497                  o = sibling(o)
+08498              end while
+                   // /*---------------------------------------*
+                   // *  Check Whether Hinge is in Auto Mode  *
+                   // *---------------------------------------*/
+08508              if (o <> #0_RootObject)
+08527                  if (o["Mode"] < 2)
+                           // /*---------------------------------*
+                           // *  o is the Hinge Clipart Object  *
+                           // *---------------------------------*/
+08551                      y = o["LastRot"]
+08558                      mx = mousex()
+08565                      my = mousey()
+08590                      if (o["DragDir"] & (1 << f))
+08598                          f = 1
+08599                      else
+08607                          f = -1
+08608                      end block
+                           // /*-------------------------------------------------------*
+                           // *  Set gx = Min Physical Rotation, gy = Physical Range  *
+                           // *-------------------------------------------------------*/
+08631                      gx = o["PhysRMin"]
+08656                      gy = o["PhysRRange"]
+08657                      do
+08664                      while (mb & 1)
+08683                          if (o["Axis"] == 1)
+08697                              x = (mousex() - mx)
+08698                          else
+08712                              x = (mousey() - my)
+08713                          end block
+08732                          x = ((f * x) + y)
+08741                          if (gy == 360)
+08760                              x = ((x + 3600) % 360)
+08761                          else
+                                   // /*-------------------------------------------------------------*
+                                   // *  If Hinge Cannot Spin Then Fix Rotation to Physical Limits  *
+                                   // *-------------------------------------------------------------*/
+08773                              if (x < gx)
+08784                                  x = gx
+08785                              end block
+08800                              if (x > (gx + gy))
+08816                                  x = (gx + gy)
+08817                              end block
+08818                          end block
+08847                          z = HingeRot(o, o["Axis"], x, 1)
+08856                          if (gy == 360)
+08875                              z = ((z + 3600) % 360)
+08876                          else
+08888                              if (z < gx)
+08898                                  z += 360
+08899                              end block
+08914                              if (z > (gx + gy))
+08924                                  z -= 360
+08925                              end block
+08926                          end block
+08927                          do
+08937                          while (z <> x)
+08948                              if (gy == 360)
+08964                                  if ((z - x) > 180)
+08974                                      x += 360
+08975                                  end block
+08989                                  if ((x - z) > 180)
+08999                                      x -= 360
+09000                                  end block
+09001                              end block
+09010                              if (gy == 360)
+09026                                  if ((z - x) > 180)
+09036                                      x += 360
+09037                                  end block
+09051                                  if ((x - z) > 180)
+09061                                      x -= 360
+09062                                  end block
+09063                              end block
+09073                              if (z > x)
+09093                                  x += (((z - x) + 1) / 2)
+09094                              else
+09114                                  x -= (((x - z) + 1) / 2)
+09115                              end block
+09144                              z = HingeRot(o, o["Axis"], x, 1)
+09153                              if (gy == 360)
+09172                                  z = ((z + 3600) % 360)
+09173                              else
+09185                                  if (z < gx)
+09195                                      z += 360
+09196                                  end block
+09211                                  if (z > (gx + gy))
+09221                                      z -= 360
+09222                                  end block
+09223                              end block
+09224                          end while
+09227                          waitf()
+09232                          Explode(#0_RootObject, 0)
+09234                      end while
+09258                      o["LastRot"] = x
+09259                  end block
+09260              end block
+09261          end block
+09262      end block
+09263  end block
+09270  if (marker(1) == 3)
+           // /*-------------------------*
+           // *  Building Instructions  *
+           // *-------------------------*/
+09277      HiLite(#0_RootObject, 0)
+09295      if ((marker(0) == 17) && (stage < maxstage))
+09298          do
+09311          while (mouseb() && (stage < maxstage))
+09324              nTime = (vrtime() + counter(1))
+09330              stage += 1
+09337              BuildIns(stage)
+09350              sound(6, 64, 127, lchan)
+09363              sound(6, 65, 127, rchan)
+09364              do
+09372              while (vrtime() < nTime)
+09375                  waitf()
+09376              end while
+09379          end while
+09382      end block
+09396      if ((marker(0) == 18) && (stage > 1))
+09399          do
+09409          while (mouseb() && (stage > 1))
+09422              nTime = (vrtime() + counter(1))
+09428              stage -= 1
+09435              BuildIns(stage)
+09448              sound(9, 65, 127, lchan)
+09461              sound(9, 64, 127, rchan)
+09462              do
+09470              while (vrtime() < nTime)
+09473                  waitf()
+09474              end while
+09477          end while
+09480      end block
+09481  end block
+09488  if (marker(0) == 98)
+           // /*-------------------------------------------------*
+           // *  Wake up sound driver by playing a dummy sound  *
+           // *-------------------------------------------------*/
+09498      sound(1, 64, 0, 0)
+       // /*---------------------------------*
+       // *  Stop 3-D Control Sound Driver  *
+       // *---------------------------------*/
+09499  end block
+09506  if (marker(0) == 23)
+09509      ShutUp()
+09511  end block
+09532  if ((marker(0) <> 0) || (me["Save"] <> 0))
+09535      do
+09538      while mouseb()
+09541          waitf()
+09542      end while
+09547      fireevnt(2, 0)
+09553      marker(0) = 0
+09567      me["Save"] = 0
+09568  end block
+09569  end

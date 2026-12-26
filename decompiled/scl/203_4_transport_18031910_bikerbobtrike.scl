@@ -1,0 +1,586 @@
+// Minifigure Drive[869]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nX = 0
+   1  nZ = 0
+   2  fTheta = 0.0
+   3  WHEEL = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   4  TRIKE = 0
+   5  oTerrain = 0
+   6  oRoadSeg = 0
+   7  DIR = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   8  nActive = 0
+   9  nReset = 0
+  10  nControl = 0
+  11  nLimit = 0
+  12  PLAY = 0
+  13  CONTROL = 0
+  14  nCrash = 0
+  15  ILOOP = 0
+  16  JLOOP = 0
+  17  nTerrain = 0
+  18  nOldM1 = 0
+  19  TRIKEROT = 0
+  20  WHROT = 0
+  21  PATHDIR = 0
+  22  nGear = 0
+  23  LENGTH = 0
+  24  WIDTH = 0
+  25  RADIUS = 0
+  26  nY = 0
+  27  nLength = 0
+  28  nL = 0
+  29  nLOld = 0
+  30  nDist = 0
+  31  nCentPos = [0, 0, 0]
+  32  nVehPos = [0, 0, 0]
+  33  nStPos = [0, 0, 0]
+  34  VRUNITS = 80
+  35  HOFFSET = 30
+  36  nStTime = 0
+  37  nXOld = 0
+  38  nYOld = 0
+  39  nZOld = 0
+  40  NUMWHEEL = 0
+  41  nStpDist = 0
+  42  nSize = 0
+  43  nHitObj = 0
+  44  nRdSpeed = 0
+  45  nPathNum = 0
+  46  nIgnit = 0
+  47  nHandle = [-1, -1]
+  48  DISTANCE = 0
+  49  nCrTime = 0
+  50  PI = 3.14158296585083
+  51  ROTATION = 0.0
+  52  fTime = 0.0
+  53  fXRotOld = 0.0
+  54  fYRotOld = 0.0
+  55  fZRotOld = 0.0
+  56  fOldVel = [0.0, 0.0]
+  57  fTemp = 0.0
+  58  fPhi = [0.0, 0.0]
+  59  GRAVITY = 5000.0
+
+       // /*
+       // *  ROUTINE TO CONTROL TRIKE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 30.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00795  if (((marker(1) <> 1) && (PLAY == 1)) || (dflags(parent(parent(me))) & 0x4000))
+           // /*--------------------------------------------------*
+           // *  Stop Bicycle Sounds & Reset Bicycle Parameters  *
+           // *--------------------------------------------------*/
+00799      repeat 2
+00811          modvol(nHandle[(2 - inloop())], 0)
+00823          setloop(nHandle[(2 - inloop())], 0)
+00833          nHandle[(2 - inloop())] = -1
+00834      next
+00856      TRIKE["STOPPED"] = 0
+00862      nActive = 0
+00875      if (dflags(parent(parent(me))) & 0x4000)
+               // /*--------------------------------------------------------------------*
+               // *  Kill Exploding Minifigure (Remove UI Control Panel if Necessary)  *
+               // *--------------------------------------------------------------------*/
+00908          if (#1024["ATTACHED"] == settype(child(gsibling(parent(me), 3)), 0))
+00915              fireevnt(4, 6)
+00917          end block
+00940          dflags(parent(parent(me))) = (dflags(parent(parent(me))) & ~0x4000)
+00946          kill(parent(parent(me)))
+00947      end block
+00953      PLAY = 0
+00954  end block
+00968  if ((marker(1) == 1) && !dead?(parent(parent(me))))
+00979      if (nOldM1 <> marker(1))
+               // /*------------------------------*
+               // *  Find Bicycle Object Number  *
+               // *------------------------------*/
+00987          nControl = 1
+00997          TRIKE = parent(parent(me))
+00998          do
+01009          while (parent(TRIKE) <> #0)
+01022              TRIKE = parent(TRIKE)
+01023          end while
+01036          if (TRIKE <> parent(parent(me)))
+01044              nControl = 0
+01045          else
+                   // /*---------------------------------*
+                   // *  Create List of Bicycle Wheels  *
+                   // *---------------------------------*/
+01057              #980.var[0] = me
+01068              #980.var[1] = 3
+01072              call(#980)
+01085              NUMWHEEL = #980.var[2]
+01092              if (NUMWHEEL > 0)
+01099                  repeat NUMWHEEL
+01126                      DIR[(NUMWHEEL - inloop())] = #980.var[9][(NUMWHEEL - inloop())]
+01127                  next
+                   // /*----------------------------------*
+                   // *  Calculate Minifigure Direction  *
+                   // *----------------------------------*/
+01130              end block
+01157              fTemp = ((yrot(child(gsibling(child(parent(me)), 3))) + 360) % 360)
+01175              TRIKEROT = ((fTemp + 0.5) / 90)
+                   // /*-----------------------------------------*
+                   // *  Check Wheel Alignment with Minifigure  *
+                   // *-----------------------------------------*/
+01215              if ((#980.var[8] == 1) && (((#980.var[7] % 2) == (TRIKEROT % 2)) || (#980.var[7] == -1)))
+01224                  if (NUMWHEEL > 0)
+01248                      fTemp = ((yrot(WHEEL[0]) + 360) % 360)
+01266                      WHROT = ((fTemp + 0.5) / 90)
+01267                  end block
+01268              else
+01276                  nControl = 0
+01277              end block
+01278          end block
+01279      end block
+01286      if (nControl == 1)
+01297          if (nOldM1 <> marker(1))
+01305              PLAY = 1
+                   // /*-----------------------------------------*
+                   // *  Set Initial Automatic Path Parameters  *
+                   // *-----------------------------------------*/
+01337              LENGTH = (TRIKE["PATH LENGTH"] * VRUNITS)
+01368              WIDTH = (TRIKE["PATH WIDTH"] * VRUNITS)
+01402              RADIUS = (TRIKE["CORNER RADIUS"] * VRUNITS)
+01429              ROTATION = TRIKE["ORIENTATION"]
+01449              TRIKE["REVERSE"] = 1
+01455              PATHDIR = 0
+01472              if ((ROTATION > 90) && (ROTATION < 270))
+01491                  ROTATION = ((ROTATION + 180) % 360)
+01530                  TRIKE["REVERSE"] = (1 - TRIKE["REVERSE"])
+01559                  if (TRIKE["FIGURE-OF-EIGHT"] == 0)
+01567                      PATHDIR = 1
+01568                  end block
+01569              end block
+01605              strcpy(TRIKE["CONTROLLER"], "AUTOMATIC")
+01647              TRIKE["PHASE"] = TRIKE["START POSITION"]
+01665              TRIKE["SPEED"] = 0
+01694              if (TRIKE["FIGURE-OF-EIGHT"] == 0)
+01722                  nLength = (2 * (((PI * RADIUS) + LENGTH) + WIDTH))
+01723              else
+01757                  nLength = ((RADIUS * ((3 * PI) + 4)) + (2 * (LENGTH + WIDTH)))
+01758              end block
+01793              nL = (TRIKE["START POSITION"] * nLength)
+01815              TRIKE["TOP SPEED"] = 0
+                   // /*---------------------------*
+                   // *  Clear Activation Buffer  *
+                   // *---------------------------*/
+01831              nCrTime = ((vrtime() + 1000) + random(9000))
+01838              if actchild(parent(me), 0)
+01841              end block
+01842          end block
+01849          if (nActive == 0)
+                   // /*----------------------------------------------------*
+                   // *  Calculate Path Centre Co-ordinates at Zero Phase  *
+                   // *----------------------------------------------------*/
+01882              apos(xcent(TRIKE), 0, zcent(TRIKE), TRIKE, nVehPos[0], null(), nVehPos[2])
+01896              nCentPos[0] = nVehPos[0]
+01909              nCentPos[2] = nVehPos[2]
+01922              nStPos[0] = nVehPos[0]
+01935              nStPos[2] = nVehPos[2]
+01955              nXOld = (xpos(TRIKE) + xcent(TRIKE))
+01975              nYOld = (ypos(TRIKE) + ycent(TRIKE))
+01995              nZOld = (zpos(TRIKE) + zcent(TRIKE))
+02001              fXRotOld = 0
+02007              fYRotOld = 0
+02013              fZRotOld = 0
+02020              nStTime = vrtime()
+02026              nActive = 1
+02027          end block
+02032          if nActive
+02071              if !strcmp(TRIKE["CONTROLLER"], "AUTOMATIC")
+02079                  CONTROL = 0
+02080              else
+02088                  CONTROL = 1
+02089              end block
+02127              if ((TRIKE["TOP SPEED"] == 0) && ((vrtime() > nCrTime) || actchild(parent(me), 0)))
+                       // /*--------------------------------------------------------*
+                       // *  Play Engine Start Sound & Start Looping Engine Sound  *
+                       // *--------------------------------------------------------*/
+02139                  if !sound?(nHandle[1])
+02158                      nHandle[0] = sound(46, 64, -2000, 0)
+02168                      setloop(nHandle[0], 1)
+02176                      nIgnit = 230
+02183                      nStTime = vrtime()
+02184                      do
+02217                      while (((marker(1) == 1) && !(dflags(parent(parent(me))) & 0x4000)) && ((vrtime() - nStTime) < nIgnit))
+02220                          waitf()
+02221                      end while
+02240                      nHandle[1] = sound(47, 60, -1000, 0)
+02250                      setloop(nHandle[1], 1)
+02260                      modvol(nHandle[0], 0)
+02270                      setloop(nHandle[0], 0)
+                       // /*---------------------------------------*
+                       // *  Update Trike Speed & Turning Radius  *
+                       // *---------------------------------------*/
+02271                  end block
+02316                  TRIKE["TOP SPEED"] = TRIKE["MAXIMUM SPEED"]
+02323                  nStTime = vrtime()
+02324              end block
+02353              if ((TRIKE["STOPPED"] == 1) && (random((frmrate() * 10)) == 1))
+02375                  TRIKE["STOPPED"] = 0
+02376              end block
+02399              fOldVel[0] = TRIKE["SPEED"]
+02412              #978.var[0] = TRIKE
+02425              #978.var[1] = TRIKE
+02447              #978.var[2] = ((vrtime() - nStTime) / 1000.0)
+02457              #978.var[3] = 0
+02461              call(#978)
+02479              RADIUS = (#978.var[4] * VRUNITS)
+                   // /*---------------------------------------------*
+                   // *  Don't Allow Trike to Reverse in User Mode  *
+                   // *---------------------------------------------*/
+02539              if ((((CONTROL == 1) && (TRIKE["SPEED"] < -5)) && (fOldVel[1] < 0)) && (TRIKE["SPEED"] < fOldVel[1]))
+02564                  TRIKE["SPEED"] = fOldVel[1]
+02565              end block
+02598              if ((CONTROL == 0) && (TRIKE["FOLLOW ROADS"] == 1))
+                       // /*--------------------------------------------------------*
+                       // *  Trike Following Roads - Update Direction (and Speed)  *
+                       // *--------------------------------------------------------*/
+02621                  if (fabs(TRIKE["SPEED"]) > 1)
+02647                      #1138.var[0] = (xpos(TRIKE) + xcent(TRIKE))
+02671                      #1138.var[1] = (zpos(TRIKE) + zcent(TRIKE))
+02704                      #1138.var[2] = ((VRUNITS * abs(TRIKE["SPEED"])) / frmrate())
+02742                      if (#1138.var[2] > TRIKE["DISTANCE STEP MAX"])
+02781                          #1138.var[2] = TRIKE["DISTANCE STEP MAX"]
+02782                      end block
+02829                      #1138.var[4] = ((yrot(TRIKE) + (90 * TRIKEROT)) + (180 * TRIKE["REVERSE"]))
+02842                      #1138.var[5] = oRoadSeg
+02855                      #1138.var[6] = nPathNum
+02891                      #1138.var[3] = ((VRUNITS * TRIKE["TOP SPEED"]) / frmrate())
+02929                      if (#1138.var[3] > TRIKE["DISTANCE STEP MAX"])
+02968                          #1138.var[3] = TRIKE["DISTANCE STEP MAX"]
+02969                      end block
+02973                      call(#1138)
+02986                      oRoadSeg = #1138.var[5]
+02999                      nPathNum = #1138.var[6]
+03023                      yrot(TRIKE) = (#1138.var[4] - (90 * TRIKEROT))
+03043                      nRdSpeed = ((#1138.var[2] * frmrate()) / VRUNITS)
+03064                      if (TRIKE["REVERSE"] == 1)
+03076                          nRdSpeed = -nRdSpeed
+03087                          yrot(TRIKE) += 180
+03088                      end block
+03112                      if (abs(nRdSpeed) < abs(TRIKE["SPEED"]))
+03155                          TRIKE["SPEED"] += ((nRdSpeed - TRIKE["SPEED"]) / 10)
+03156                      else
+03199                          TRIKE["SPEED"] += ((nRdSpeed - TRIKE["SPEED"]) / 50)
+03200                      end block
+                       // /*--------------------------------*
+                       // *  Update Engine Pitch & Volume  *
+                       // *--------------------------------*/
+03201                  end block
+03202              end block
+03215              #1133.var[0] = TRIKE
+03230              #1133.var[1] = nHandle[1]
+03243              #1133.var[2] = nGear
+03276              #1133.var[5] = TRIKE["MAXIMUM SPEED"]
+03289              #1133.var[6] = DISTANCE
+03293              call(#1133)
+03306              nGear = #1133.var[3]
+03319              DISTANCE = #1133.var[6]
+                   // /*-----------------------------------*
+                   // *  Check for Instantaneous Braking  *
+                   // *-----------------------------------*/
+03375              if ((TRIKE["HIT BRAKES"] == 1) && !strcmp(TRIKE["CONTROLLER"], "USER"))
+03388                  sound(48, 64, -2500, 0)
+03389              end block
+03412              TRIKE["HIT BRAKES"] = 0
+03489              if ((CONTROL == 1) && ((((fOldVel[0] > 0) && (TRIKE["SPEED"] < 0)) && (counter(10) < 0)) || (((fOldVel[0] < 0) && (TRIKE["SPEED"] >= 0)) && (counter(10) > 0))))
+                       // /*--------------------------*
+                       // *  Toggle Forward-Reverse  *
+                       // *--------------------------*/
+03498                  nStTime = vrtime()
+03499                  do
+03557                  while (((marker(1) == 1) && !(dflags(parent(me)) & 0x4000)) && ((vrtime() - nStTime) < (TRIKE["GEAR-CHANGE TIME"] * 1000)))
+03560                      waitf()
+03561                  end while
+03570                  nStTime = vrtime()
+03592                  TRIKE["SPEED"] = counter(10) = 0
+03593              end block
+03611              fTime = ((vrtime() - nStTime) / 1000.0)
+03618              nStTime = vrtime()
+                   // /*---------------------------*
+                   // *  Calculate Distance Step  *
+                   // *---------------------------*/
+03642              fTemp = (abs((vdist(TRIKE) - 2000.0)) / 10000.0)
+03741              nStpDist = (TRIKE["DISTANCE STEP MAX"] - ((TRIKE["DISTANCE STEP MAX"] - TRIKE["DISTANCE STEP MIN"]) * exp(-fTemp)))
+03772              nDist = ((TRIKE["SPEED"] * VRUNITS) * fTime)
+03783              if (abs(nDist) > nStpDist)
+03805                  nDist = (nStpDist * (nDist / abs(nDist)))
+03806              end block
+03814              if (abs(nDist) > 0)
+03823                  if (CONTROL == 0)
+                           // /*---------------------*
+                           // *                     *
+                           // *  AUTOMATIC MOTION   *
+                           // *                     *
+                           // *---------------------*/
+03851                      if (TRIKE["FOLLOW ROADS"] == 0)
+                               // /*------------------------*
+                               // *  Update Path Position  *
+                               // *------------------------*/
+03862                          nL += nDist
+03863                          do
+03873                          while (nL >= nLength)
+03884                              nL -= nLength
+03885                          end while
+03888                          do
+03895                          while (nL < 0)
+03906                              nL += nLength
+03907                          end while
+                               // /*------------------------------------------------------*
+                               // *  Convert Path Position to (X,Z) Position & Rotation  *
+                               // *------------------------------------------------------*/
+03922                          #982.var[0] = LENGTH
+03935                          #982.var[1] = WIDTH
+03948                          #982.var[2] = RADIUS
+03983                          #982.var[3] = TRIKE["FIGURE-OF-EIGHT"]
+04011                          #982.var[4] = TRIKE["AIRCRAFT"]
+04024                          #982.var[5] = nL
+04037                          #982.var[7] = TRIKE
+04050                          #982.var[14] = PATHDIR
+04054                          call(#982)
+04107                          nX = (#982.var[8] - (((LENGTH / 2) - RADIUS) * (1 - TRIKE["FIGURE-OF-EIGHT"])))
+04119                          nZ = #982.var[9]
+04131                          fTheta = #982.var[10]
+04138                          if (nActive == 1)
+                                   // /*------------------------------*
+                                   // * Calculate Trike Path Centre  *
+                                   // *------------------------------*/
+04150                              nCentPos[0] = nX
+04160                              nCentPos[2] = nZ
+04166                              nActive = 2
+04167                          end block
+04176                          yrot(TRIKE) = 0
+                               // /*--------------------------*
+                               // *  Set New Trike Position  *
+                               // *--------------------------*/
+04210                          xpos(TRIKE) = (nStPos[0] + ((nX - nCentPos[0]) - xcent(TRIKE)))
+04244                          zpos(TRIKE) = (nStPos[2] + ((nZ - nCentPos[2]) - zcent(TRIKE)))
+04266                          nVehPos[0] = (xpos(TRIKE) + xcent(TRIKE))
+04288                          nVehPos[2] = (zpos(TRIKE) + zcent(TRIKE))
+                               // /*--------------------------------------------*
+                               // *  Apply Rotational Transformation to Trike  *
+                               // *--------------------------------------------*/
+04305                          nX = (nVehPos[0] - nStPos[0])
+04322                          nZ = (nVehPos[2] - nStPos[2])
+04383                          xpos(TRIKE) = (nStPos[0] + (((nX * fcos((ROTATION - (TRIKEROT * 90)))) - (nZ * fsin((ROTATION - (TRIKEROT * 90))))) - xcent(TRIKE)))
+04444                          zpos(TRIKE) = ((nStPos[2] + (nX * fsin((ROTATION - (TRIKEROT * 90))))) + ((nZ * fcos((ROTATION - (TRIKEROT * 90)))) - zcent(TRIKE)))
+                               // /*-----------------------*
+                               // *  Set Trike Direction  *
+                               // *-----------------------*/
+04460                          yrot(TRIKE) = (fTheta - ROTATION)
+04461                      else
+                               // /*--------------------------------------------*
+                               // *  Trike Following Roads - Set New Position  *
+                               // *--------------------------------------------*/
+04494                          xpos(TRIKE) += (nDist * fsin((yrot(TRIKE) + (TRIKEROT * 90))))
+04525                          zpos(TRIKE) += (nDist * fcos((yrot(TRIKE) + (TRIKEROT * 90))))
+04526                      end block
+04527                  else
+                           // /*--------------------------*
+                           // *                          *
+                           // *  USER-CONTROLLED MOTION  *
+                           // *                          *
+                           // *--------------------------*/
+04560                      xpos(TRIKE) -= (nDist * fsin((yrot(TRIKE) + (TRIKEROT * 90))))
+04591                      zpos(TRIKE) -= (nDist * fcos((yrot(TRIKE) + (TRIKEROT * 90))))
+04598                      if (RADIUS <> 0)
+04628                          yrot(TRIKE) += (nDist * (180.0 / (PI * RADIUS)))
+04629                      end block
+04630                  end block
+                       // /*---------------------*
+                       // *  Check for Wheelie  *
+                       // *---------------------*/
+04643                  #793.var[0] = TRIKE
+04656                  #793.var[3] = fTime
+04695                  if (((fabs(TRIKE["SPEED"]) - fabs(fOldVel[1])) / fTime) > 6.5)
+04706                      if ((TRIKEROT + 1) % 2)
+04726                          #793.var[2] = (50 * (TRIKEROT - 1))
+04727                      else
+04747                          #793.var[2] = (50 * (2 - TRIKEROT))
+04748                      end block
+04749                  else
+04761                      #793.var[2] = 0
+04762                  end block
+04771                  if ((TRIKEROT + 1) % 2)
+04783                      #793.var[1] = 0
+04784                  else
+04796                      #793.var[1] = 2
+04797                  end block
+04801                  call(#793)
+04824                  fOldVel[1] = TRIKE["SPEED"]
+                       // /*--------------------------------------------------*
+                       // *  Check Whether Trike is Inside a Terrain Object  *
+                       // *--------------------------------------------------*/
+04837                  #979.var[0] = TRIKE
+04841                  call(#979)
+04854                  oTerrain = #979.var[1]
+04863                  if (oTerrain <> #0)
+                           // /*--------------------------*
+                           // *  Place Trike on Terrain  *
+                           // *--------------------------*/
+04878                      #971.var[0] = TRIKE
+04891                      #971.var[1] = oTerrain
+04904                      #971.var[2] = HOFFSET
+04917                      #971.var[6] = TRIKEROT
+04921                      call(#971)
+04922                  else
+04935                      if (ypos(TRIKE) > 16)
+                               // /*-------------------*
+                               // *  Move Trike Down  *
+                               // *-------------------*/
+04950                          #1128.var[0] = TRIKE
+04969                          #1128.var[1] = (ypos(TRIKE) - 16)
+04973                          call(#1128)
+04974                      else
+04987                          ypos(TRIKE) = 16
+04988                      end block
+04989                  end block
+                       // /*------------------------------------------------*
+                       // *  Check for Vehicle Reaching Arena Boundaries  *
+                       // *------------------------------------------------*/
+05039                  if ((xpos(TRIKE) + xcent(TRIKE)) < (#953["Minimum X"] - #953["Gap"]))
+05091                      xpos(TRIKE) = (#953["Maximum X"] + (#953["Gap"] - xcent(TRIKE)))
+05092                  end block
+05142                  if ((xpos(TRIKE) + xcent(TRIKE)) > (#953["Maximum X"] + #953["Gap"]))
+05194                      xpos(TRIKE) = ((#953["Minimum X"] - #953["Gap"]) - xcent(TRIKE))
+05195                  end block
+05245                  if ((zpos(TRIKE) + zcent(TRIKE)) < (#953["Minimum Z"] - #953["Gap"]))
+05297                      zpos(TRIKE) = (#953["Maximum Z"] + (#953["Gap"] - zcent(TRIKE)))
+05298                  end block
+05348                  if ((zpos(TRIKE) + zcent(TRIKE)) > (#953["Maximum Z"] + #953["Gap"]))
+05400                      zpos(TRIKE) = ((#953["Minimum Z"] - #953["Gap"]) - zcent(TRIKE))
+                       // /*-----------------------------------------------------*
+                       // *  Check for Collisions (Including Arena Boundaries)  *
+                       // *-----------------------------------------------------*/
+05401                  end block
+05414                  if (nHitObj = Intersct(TRIKE) > 0)
+                           // /*---------------------------------------------*
+                           // *  Find Destructa Bricks (if any) in Bicycle  *
+                           // *---------------------------------------------*/
+05429                      #1225.var[0] = TRIKE
+05433                      call(#1225)
+05442                      if attr?(object(nHitObj), 31)
+05483                          if !strcmp(object(nHitObj)["VB DIALOGUE"], "destructa")
+05506                              object(nHitObj)["EXPLODE"] = 2
+05507                          end block
+05508                      end block
+05530                      if (fabs(TRIKE["SPEED"]) > 5)
+05562                          sound(41, 64, (-250 * fabs(TRIKE["SPEED"])), 0)
+                           // /*-------------------------------------------------------------------------*
+                           // *  Collision Has Occurred - Reverse Bicycle Speed (Applying Restitution)  *
+                           // *-------------------------------------------------------------------------*/
+05563                      end block
+05570                      if (CONTROL == 0)
+05594                          TRIKE["TOP SPEED"] = 0
+05595                      end block
+05652                      TRIKE["SPEED"] = (-TRIKE["RESTITUTION"] * TRIKE["SPEED"])
+05677                      fOldVel[0] = fabs(TRIKE["SPEED"])
+05704                      if ((CONTROL == 0) && (TRIKE["POLICE"] == 0))
+05745                          TRIKE["REVERSE"] = (1 - TRIKE["REVERSE"])
+05751                          nActive = 0
+05757                          nCrash = 1
+05773                          nCrTime = ((vrtime() + 1000) + random(3000))
+05774                      else
+05782                          counter(10) = 0
+05783                      end block
+05789                      nReset = 1
+05790                  end block
+05797                  if (nReset == 1)
+                           // /*--------------------------------------*
+                           // *  Reset Previous Position & Rotation  *
+                           // *--------------------------------------*/
+05822                      xrot(TRIKE) = yrot(TRIKE) = zrot(TRIKE) = 0
+05841                      nX = (xpos(TRIKE) + xcent(TRIKE))
+05861                      nY = (ypos(TRIKE) + ycent(TRIKE))
+05880                      nZ = (zpos(TRIKE) + zcent(TRIKE))
+05897                      xpos(TRIKE) += (nXOld - nX)
+05915                      ypos(TRIKE) += (nYOld - nY)
+05932                      zpos(TRIKE) += (nZOld - nZ)
+05944                      yrot(TRIKE) = fYRotOld
+05956                      xrot(TRIKE) = fXRotOld
+05968                      zrot(TRIKE) = fZRotOld
+05977                      nL = nLOld
+                       // /*------------------------------------*
+                       // *  Record Trike Position & Rotation  *
+                       // *------------------------------------*/
+05978                  end block
+05998                  nXOld = (xpos(TRIKE) + xcent(TRIKE))
+06018                  nYOld = (ypos(TRIKE) + ycent(TRIKE))
+06038                  nZOld = (zpos(TRIKE) + zcent(TRIKE))
+06050                  fXRotOld = xrot(TRIKE)
+06062                  fYRotOld = yrot(TRIKE)
+06074                  fZRotOld = zrot(TRIKE)
+06083                  nLOld = nL
+06090                  if (nReset == 0)
+                           // /*-----------------------*
+                           // *  Set Wheel Rotations  *
+                           // *-----------------------*/
+06098                      JLOOP = 0
+06099                      do
+06109                      while (JLOOP < NUMWHEEL)
+06121                          if (WHROT == TRIKEROT)
+06183                              xrot(WHEEL[JLOOP]) -= ((1 - (2 * CONTROL)) * (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP]))))
+06184                          else
+06246                              xrot(WHEEL[JLOOP]) += ((1 - (2 * CONTROL)) * (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP]))))
+06247                          end block
+06252                          JLOOP++
+06253                      end while
+06256                  end block
+06262                  nReset = 0
+06263              end block
+06292              if ((TRIKE["REVERSE"] == 0) && (vrtime() > nCrTime))
+                       // /*------------------------*
+                       // *  Stop Trike Reversing  *
+                       // *------------------------*/
+06314                  TRIKE["REVERSE"] = 1
+06321                  if (nCrash == 1)
+                           // /*----------------------------------------------------------*
+                           // *  Adjust Trike Path to Avoid Last Obstacle Collided With  *
+                           // *----------------------------------------------------------*/
+06330                      ROTATION += 10
+06336                      nActive = 0
+06342                      nCrash = 0
+06343                  end block
+06344              end block
+06345          end block
+06376          if (#1024["ATTACHED"] == settype(child(gsibling(parent(me), 3)), 0))
+                   // /*--------------------------------------------------------------------------*
+                   // *  Viewpoint Attached to Minifigure - Check for Automatic or User Control  *
+                   // *--------------------------------------------------------------------------*/
+06410              if ((CONTROL == 0) && (#1024["USER-CONTROL"] == 1))
+06444                  TRIKE["PHASE"] = (nL * (1.0 / nLength))
+06475                  strcpy(TRIKE["CONTROLLER"], "USER")
+06478                  settrig(0, me)
+06512                  TRIKE["SPEED"] = -TRIKE["SPEED"]
+06518                  marker(10) = 1
+06519              end block
+06551              if ((CONTROL == 1) && (#1024["USER-CONTROL"] == 0))
+06589                  strcpy(TRIKE["CONTROLLER"], "AUTOMATIC")
+06615                  nL = (TRIKE["PHASE"] * nLength)
+06637                  TRIKE["TOP SPEED"] = 0
+06671                  TRIKE["SPEED"] = -TRIKE["SPEED"]
+06677                  nActive = 0
+06678              end block
+06679          else
+06688              if (CONTROL == 1)
+                       // /*----------------------------------------------------------------*
+                       // *  Viewpoint Not Attached to Minifigure - Set Automatic Control  *
+                       // *----------------------------------------------------------------*/
+06726                  strcpy(TRIKE["CONTROLLER"], "AUTOMATIC")
+06752                  nL = (TRIKE["PHASE"] * nLength)
+06774                  TRIKE["TOP SPEED"] = 0
+06808                  TRIKE["SPEED"] = -TRIKE["SPEED"]
+06814                  nActive = 0
+06815              end block
+06816          end block
+06817      end block
+06818  end block
+06826  nOldM1 = marker(1)
+06827  end

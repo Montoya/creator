@@ -1,0 +1,202 @@
+// SCL Path
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  pathnum = 0
+   1  road = 0
+   2  vx = 0
+   3  vz = 0
+   4  dir = 0.0
+   5  px = 805306368
+   6  pz = 0
+   7  dist = -805306368
+   8  u = 268435455
+   9  v = 536870911
+  10  w = 1073741823
+  11  x = 1073741823
+  12  z = 1073741823
+  13  k1 = 1.2000000476837158
+  14  k2 = 0.20000004768371582
+
+       // /*
+       // *  ROUTINE TO CALCUATE THE NEAREST POINT ON A PATH
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 03.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : Road ... Object number of road baseplate
+       // *                          Path ... Path number
+       // *                          vx ..... Point x-position (relative to baseplate)
+       // *                          vz ..... Point z-position (relative to baseplate)
+       // *
+       // *  VARIABLES CALCULATED  : px ..... Nearest x-position on path
+       // *                          pz ..... Nearest z-position on path
+       // *                          dir .... Path direction
+       // *
+       // */
+00107  if first()
+00119      k1 = 1.2000000476837158
+00134      k2 = (k1 - 1.0)
+00138      kill(#1139_SCL_Path)
+00139  end block
+00149  dist = 1000001
+00162  w = (xsize(road) / 2)
+00174  u = (w / 4)
+00185  v = (w / 2)
+00205  apos(w, 0, w, road, x, null(), z)
+00220  if ((pathnum >= 8) && (pathnum <= 11))
+00228      pathnum += 4
+00229  end block
+00233  switch pathnum
+00236      case 0
+00260      dist = (vx - (x - u))
+00274      px = (x - u)
+00283      pz = vz
+00293      dir = 0.0
+00294      case 1
+00319      dist = (vz - (z - u))
+00327      px = vx
+00341      pz = (z - u)
+00351      dir = 90.0
+00352      case 2
+00376      dist = (vx - (x + u))
+00390      px = (x + u)
+00399      pz = vz
+00409      dir = 0.0
+00410      case 3
+00435      dist = (vz - (z + u))
+00443      px = vx
+00457      pz = (z + u)
+00467      dir = 90.0
+00468      case 4
+00489      if (vz < (z - v))
+00509          dist = (vx - (x + u))
+00523          px = (x + u)
+00532          pz = vz
+00542          dir = 0.0
+00543      else
+00559          if (vx > (x + v))
+00580              dist = (vz - (z - u))
+00588              px = vx
+00602              pz = (z - u)
+00612              dir = 90.0
+00613          else
+00648              dir = atn((vx - (x + v)), (vz - (z - v)))
+00679              px = ((x + v) + ((v - u) * fsin(dir)))
+00710              pz = ((z - v) + ((v - u) * fcos(dir)))
+00753              dist = sqrt((((px - vx) * (px - vx)) + ((pz - vz) * (pz - vz))))
+00763              dir += 90.0
+00764          end block
+00765      end block
+00766      case 5
+00787      if (vz > (z + v))
+00807          dist = (vx - (x + u))
+00821          px = (x + u)
+00830          pz = vz
+00840          dir = 0.0
+00841      else
+00857          if (vx > (x + v))
+00878              dist = (vz - (z + u))
+00886              px = vx
+00900              pz = (z + u)
+00910              dir = 90.0
+00911          else
+00946              dir = atn((vx - (x + v)), (vz - (z + v)))
+00977              px = ((x + v) + ((v - u) * fsin(dir)))
+01008              pz = ((z + v) + ((v - u) * fcos(dir)))
+01051              dist = sqrt((((px - vx) * (px - vx)) + ((pz - vz) * (pz - vz))))
+01061              dir += 90.0
+01062          end block
+01063      end block
+01064      case 6
+01085      if (vz > (z + v))
+01105          dist = (vx - (x - u))
+01119          px = (x - u)
+01128          pz = vz
+01138          dir = 0.0
+01139      else
+01155          if (vx < (x - v))
+01176              dist = (vz - (z + u))
+01184              px = vx
+01198              pz = (z + u)
+01208              dir = 90.0
+01209          else
+01244              dir = atn((vx - (x - v)), (vz - (z + v)))
+01275              px = ((x - v) + ((v - u) * fsin(dir)))
+01306              pz = ((z + v) + ((v - u) * fcos(dir)))
+01349              dist = sqrt((((px - vx) * (px - vx)) + ((pz - vz) * (pz - vz))))
+01359              dir += 90.0
+01360          end block
+01361      end block
+01362      case 7
+01383      if (vz < (z - v))
+01403          dist = (vx - (x - u))
+01417          px = (x - u)
+01426          pz = vz
+01436          dir = 0.0
+01437      else
+01453          if (vx < (x - v))
+01474              dist = (vz - (z - u))
+01482              px = vx
+01496              pz = (z - u)
+01506              dir = 90.0
+01507          else
+01542              dir = atn((vx - (x - v)), (vz - (z - v)))
+01573              px = ((x - v) + ((v - u) * fsin(dir)))
+01604              pz = ((z - v) + ((v - u) * fcos(dir)))
+01647              dist = sqrt((((px - vx) * (px - vx)) + ((pz - vz) * (pz - vz))))
+01657              dir += 90.0
+01658          end block
+01659      end block
+01660      case 12
+01739      dist = (sqrt((((x + (w - vx)) * (x + (w - vx))) + (((z - w) - vz) * ((z - w) - vz)))) - (w + u))
+01772      dir = atn((vx - (x + w)), (vz - (z - w)))
+01803      px = ((x + w) + ((w + u) * fsin(dir)))
+01834      pz = ((z - w) + ((w + u) * fcos(dir)))
+01844      dir += 90.0
+01845      case 13
+01924      dist = (sqrt((((x + (w - vx)) * (x + (w - vx))) + ((z + (w - vz)) * (z + (w - vz))))) - (w + u))
+01957      dir = atn((vx - (x + w)), (vz - (z + w)))
+01988      px = ((x + w) + ((w + u) * fsin(dir)))
+02019      pz = ((z + w) + ((w + u) * fcos(dir)))
+02029      dir += 90.0
+02030      case 14
+02109      dist = (sqrt(((((x - w) - vx) * ((x - w) - vx)) + ((z + (w - vz)) * (z + (w - vz))))) - (w + u))
+02142      dir = atn((vx - (x - w)), (vz - (z + w)))
+02173      px = ((x - w) + ((w + u) * fsin(dir)))
+02204      pz = ((z + w) + ((w + u) * fcos(dir)))
+02214      dir += 90.0
+02215      case 15
+02294      dist = (sqrt(((((x - w) - vx) * ((x - w) - vx)) + (((z - w) - vz) * ((z - w) - vz)))) - (w + u))
+02327      dir = atn((vx - (x - w)), (vz - (z - w)))
+02358      px = ((x - w) + ((w + u) * fsin(dir)))
+02389      pz = ((z - w) + ((w + u) * fcos(dir)))
+02399      dir += 90.0
+02400      case 16
+02479      dist = (sqrt((((x + (w - vx)) * (x + (w - vx))) + (((z - w) - vz) * ((z - w) - vz)))) - (w - u))
+02512      dir = atn((vx - (x + w)), (vz - (z - w)))
+02543      px = ((x + w) + ((w - u) * fsin(dir)))
+02574      pz = ((z - w) + ((w - u) * fcos(dir)))
+02584      dir += 90.0
+02585      case 17
+02664      dist = (sqrt((((x + (w - vx)) * (x + (w - vx))) + ((z + (w - vz)) * (z + (w - vz))))) - (w - u))
+02697      dir = atn((vx - (x + w)), (vz - (z + w)))
+02728      px = ((x + w) + ((w - u) * fsin(dir)))
+02759      pz = ((z + w) + ((w - u) * fcos(dir)))
+02769      dir += 90.0
+02770      case 18
+02849      dist = (sqrt(((((x - w) - vx) * ((x - w) - vx)) + ((z + (w - vz)) * (z + (w - vz))))) - (w - u))
+02882      dir = atn((vx - (x - w)), (vz - (z + w)))
+02913      px = ((x - w) + ((w - u) * fsin(dir)))
+02944      pz = ((z + w) + ((w - u) * fcos(dir)))
+02954      dir += 90.0
+02955      case 19
+03034      dist = (sqrt(((((x - w) - vx) * ((x - w) - vx)) + (((z - w) - vz) * ((z - w) - vz)))) - (w - u))
+03067      dir = atn((vx - (x - w)), (vz - (z - w)))
+03098      px = ((x - w) + ((w - u) * fsin(dir)))
+03129      pz = ((z - w) + ((w - u) * fcos(dir)))
+03139      dir += 90.0
+03140  end block
+03141  end

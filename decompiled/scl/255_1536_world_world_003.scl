@@ -1,0 +1,12 @@
+// world/world_003 object 1536
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00005  if (marker(1) == 1)
+00030      if (#1024["ATTACHED"] == settype(me, 0))
+00036          call(#1024)
+00061          parent(parent(me))["DAMPING"] = 0.10000000149011612
+00062      else
+00089          parent(parent(me))["DAMPING"] = 1.0
+00090      end block
+00091  end block
+00092  end

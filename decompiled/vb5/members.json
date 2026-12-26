@@ -1,0 +1,2478 @@
+{
+ "ClsMemorySnapshot.field_34": {
+  "accessors": {},
+  "operands": {
+   "005abad0": [
+    "ClsMemorySnapshot.Class_Initialize"
+   ],
+   "005abb49": [
+    "ClsMemorySnapshot.Refresh"
+   ]
+  }
+ },
+ "ClsMemorySnapshot.field_3C": {
+  "accessors": {},
+  "operands": {
+   "005ab979": [
+    "ClsMemorySnapshot.TotalMemory"
+   ]
+  }
+ },
+ "ClsMemorySnapshot.field_40": {
+  "accessors": {},
+  "operands": {
+   "005ab909": [
+    "ClsMemorySnapshot.FreeMemory"
+   ]
+  }
+ },
+ "ClsMemorySnapshot.field_48": {
+  "accessors": {},
+  "operands": {
+   "005ab9e9": [
+    "ClsMemorySnapshot.TotalVirtualMemory"
+   ]
+  }
+ },
+ "ClsMemorySnapshot.field_4C": {
+  "accessors": {},
+  "operands": {
+   "005aba59": [
+    "ClsMemorySnapshot.AvailableVirtualMemory"
+   ]
+  }
+ },
+ "frmButsEd.field_34": {
+  "accessors": {
+   "1784": "GetMem2",
+   "1788": "PutMem2"
+  },
+  "operands": {
+   "00563ddc": [
+    "frmButsEd.Form_Load"
+   ]
+  }
+ },
+ "frmButsEd.field_38": {
+  "accessors": {},
+  "layout": {
+   "code": 1,
+   "kind": "String",
+   "offset": 56,
+   "record": 4251864
+  },
+  "operands": {
+   "0056d900": [
+    "frmButsEd.But_clock_Click"
+   ],
+   "0056e7f6": [
+    "frmButsEd.But_clock_MouseMove"
+   ],
+   "0056e911": [
+    "frmButsEd.But_clock_MouseMove"
+   ]
+  }
+ },
+ "frmButsEd.field_3C": {
+  "accessors": {},
+  "operands": {
+   "0055b434": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055b592": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055b8c8": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055b8cb": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055b945": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055ba07": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055bad5": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055bae5": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d35c": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d35f": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d3d9": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d49b": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d569": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055d579": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055db18": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055db1b": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055db95": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055dc57": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055dd25": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055dd35": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e2d7": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e2da": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e354": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e416": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e4e4": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055e4f4": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055ea96": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055ea99": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055eb13": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055ebd5": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055eca3": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055ecb3": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f255": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f258": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f2d2": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f394": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f462": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055f472": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fa14": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fa17": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fa91": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fb53": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fc21": [
+    "frmButsEd.Form_Load"
+   ],
+   "0055fc31": [
+    "frmButsEd.Form_Load"
+   ],
+   "005601d0": [
+    "frmButsEd.Form_Load"
+   ],
+   "005601d3": [
+    "frmButsEd.Form_Load"
+   ],
+   "0056024d": [
+    "frmButsEd.Form_Load"
+   ],
+   "0056030f": [
+    "frmButsEd.Form_Load"
+   ],
+   "005603dd": [
+    "frmButsEd.Form_Load"
+   ],
+   "005603ed": [
+    "frmButsEd.Form_Load"
+   ],
+   "005605e1": [
+    "frmButsEd.Form_Load"
+   ],
+   "005605e4": [
+    "frmButsEd.Form_Load"
+   ],
+   "0056065e": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560720": [
+    "frmButsEd.Form_Load"
+   ],
+   "005607ee": [
+    "frmButsEd.Form_Load"
+   ],
+   "005607fe": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560d9d": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560da0": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560e1a": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560edc": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560faa": [
+    "frmButsEd.Form_Load"
+   ],
+   "00560fba": [
+    "frmButsEd.Form_Load"
+   ]
+  }
+ },
+ "frmButsEd.field_3E": {
+  "accessors": {},
+  "operands": {
+   "0056580c": [
+    "frmButsEd.but_select_Click"
+   ],
+   "00565ff5": [
+    "frmButsEd.but_select_MouseDown"
+   ],
+   "00566006": [
+    "frmButsEd.but_select_MouseDown"
+   ]
+  }
+ },
+ "frmButsEd.field_F0": {
+  "accessors": {},
+  "operands": {
+   "0056a0e3": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a11b": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a12a": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a139": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a148": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a157": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "0056a7e9": [
+    "frmButsEd.tmr_rotate_Timer"
+   ],
+   "00571073": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710a8": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710b7": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710c6": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710d5": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710e4": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005710f3": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "00571102": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "00571111": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "00571120": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "0057112f": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "0057126e": [
+    "frmButsEd.tmr_web_Timer"
+   ],
+   "005713eb": [
+    "frmButsEd.tmr_web_Timer"
+   ]
+  },
+  "static": {
+   "descriptor": 4255212,
+   "entries": [
+    {
+     "array": {
+      "count": 8,
+      "descriptor": 4255240,
+      "flags": 18,
+      "kind": "Integer",
+      "lower": 0,
+      "width": 2
+     },
+     "code": 5,
+     "data": 12,
+     "kind": "Array",
+     "offset": 0,
+     "record": 4255224
+    },
+    {
+     "array": {
+      "count": 13,
+      "descriptor": 4255280,
+      "flags": 18,
+      "kind": "Integer",
+      "lower": 0,
+      "width": 2
+     },
+     "code": 5,
+     "data": 36,
+     "kind": "Array",
+     "offset": 24,
+     "record": 4255264
+    }
+   ],
+   "offset": 240,
+   "size": 48
+  }
+ },
+ "frmHinge.field_34": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 52,
+   "record": 4256620
+  },
+  "operands": {
+   "0057ba7f": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c6cd": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_44": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 68,
+   "record": 4256624
+  },
+  "operands": {
+   "0057a232": [
+    "frmHinge.MinAngslider_Cursormoved"
+   ],
+   "0057c1a3": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_54": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 84,
+   "record": 4256628
+  },
+  "operands": {
+   "0057a228": [
+    "frmHinge.MinAngslider_Cursormoved"
+   ],
+   "0057bbb7": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c223": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_64": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 100,
+   "record": 4256632
+  },
+  "operands": {
+   "00578eb7": [
+    "frmHinge.But_Hinge_Mode_Click"
+   ],
+   "0057a0e5": [
+    "frmHinge.MinAngslider_Cursormoved"
+   ],
+   "0057a77f": [
+    "frmHinge.MaxAngslider_Cursormoved"
+   ],
+   "0057bcef": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c1e4": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c25a": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c345": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c6ff": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_74": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 116,
+   "record": 4256636
+  },
+  "operands": {
+   "0057a320": [
+    "frmHinge.MinAngslider_Cursormoved"
+   ],
+   "0057a910": [
+    "frmHinge.MaxAngslider_Cursormoved"
+   ],
+   "0057be27": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c32c": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_84": {
+  "accessors": {},
+  "operands": {
+   "0057ae12": [
+    "frmHinge.speedslider_Cursormoved"
+   ],
+   "0057ae64": [
+    "frmHinge.speedslider_Cursormoved"
+   ],
+   "0057c087": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c462": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c490": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c564": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c589": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_88": {
+  "accessors": {},
+  "operands": {
+   "0057b22f": [
+    "frmHinge.Startslider_Cursormoved"
+   ],
+   "0057b299": [
+    "frmHinge.Startslider_Cursormoved"
+   ],
+   "0057bf5f": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c3e4": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_90": {
+  "accessors": {},
+  "operands": {
+   "00577bb7": [
+    "frmHinge.But_Hinge_Mode_Click"
+   ],
+   "0057a063": [
+    "frmHinge.MinAngslider_Cursormoved"
+   ],
+   "0057a693": [
+    "frmHinge.MaxAngslider_Cursormoved"
+   ],
+   "0057acac": [
+    "frmHinge.speedslider_Cursormoved"
+   ],
+   "0057b157": [
+    "frmHinge.Startslider_Cursormoved"
+   ],
+   "0057c1ef": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c867": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmHinge.field_92": {
+  "accessors": {},
+  "operands": {
+   "00579ee2": [
+    "frmHinge.MaxAngslider_LostFocus"
+   ],
+   "0057a6a0": [
+    "frmHinge.MaxAngslider_Cursormoved"
+   ],
+   "0057a70a": [
+    "frmHinge.MaxAngslider_Cursormoved"
+   ],
+   "0057ab22": [
+    "frmHinge.MinAngslider_LostFocus"
+   ],
+   "0057acb9": [
+    "frmHinge.speedslider_Cursormoved"
+   ],
+   "0057ad23": [
+    "frmHinge.speedslider_Cursormoved"
+   ],
+   "0057afe2": [
+    "frmHinge.speedslider_LostFocus"
+   ],
+   "0057b164": [
+    "frmHinge.Startslider_Cursormoved"
+   ],
+   "0057b1d0": [
+    "frmHinge.Startslider_Cursormoved"
+   ],
+   "0057b8b2": [
+    "frmHinge.Startslider_LostFocus"
+   ],
+   "0057c22b": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c2df": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c3ea": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c468": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c643": [
+    "frmHinge.Show_the_Hinge_form"
+   ],
+   "0057c914": [
+    "frmHinge.Show_the_Hinge_form"
+   ]
+  }
+ },
+ "frmMinifig.field_11C": {
+  "accessors": {},
+  "operands": {
+   "00585718": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "0058573e": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "00585757": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "00585781": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "005857d8": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  },
+  "static": {
+   "descriptor": 4260800,
+   "entries": [],
+   "offset": 284,
+   "size": 2
+  }
+ },
+ "frmMinifig.field_40": {
+  "accessors": {},
+  "layout": {
+   "array": {
+    "count": 31,
+    "descriptor": 4258488,
+    "flags": 274,
+    "kind": "String",
+    "lower": 0,
+    "width": 4
+   },
+   "code": 5,
+   "data": 64,
+   "kind": "Array",
+   "offset": 52,
+   "record": 4258472
+  },
+  "operands": {
+   "00582754": [
+    "frmMinifig.Form_Load"
+   ],
+   "00585d3d": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "00585ea0": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_58": {
+  "accessors": {},
+  "layout": {
+   "array": {
+    "count": 41,
+    "descriptor": 4258528,
+    "flags": 274,
+    "kind": "String",
+    "lower": 0,
+    "width": 4
+   },
+   "code": 5,
+   "data": 88,
+   "kind": "Array",
+   "offset": 76,
+   "record": 4258512
+  },
+  "operands": {
+   "00582879": [
+    "frmMinifig.Form_Load"
+   ],
+   "005859a2": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "00585b05": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_70": {
+  "accessors": {},
+  "layout": {
+   "array": {
+    "count": 21,
+    "descriptor": 4258568,
+    "flags": 274,
+    "kind": "String",
+    "lower": 0,
+    "width": 4
+   },
+   "code": 5,
+   "data": 112,
+   "kind": "Array",
+   "offset": 100,
+   "record": 4258552
+  },
+  "operands": {}
+ },
+ "frmMinifig.field_7C": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 124,
+   "record": 4258592
+  },
+  "operands": {
+   "00582589": [
+    "frmMinifig.Form_Load"
+   ],
+   "005866e7": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_8C": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 140,
+   "record": 4258596
+  },
+  "operands": {
+   "005825ca": [
+    "frmMinifig.Form_Load"
+   ],
+   "00585764": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_9C": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 156,
+   "record": 4258600
+  },
+  "operands": {
+   "0058260e": [
+    "frmMinifig.Form_Load"
+   ],
+   "005860ac": [
+    "frmMinifig.But_minifig_form_Click"
+   ],
+   "00586263": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_AC": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 172,
+   "record": 4258604
+  },
+  "operands": {
+   "0058267b": [
+    "frmMinifig.Form_Load"
+   ],
+   "005826ba": [
+    "frmMinifig.Form_Load"
+   ],
+   "00585ca1": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_BC": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 188,
+   "record": 4258608
+  },
+  "operands": {
+   "005827a0": [
+    "frmMinifig.Form_Load"
+   ],
+   "005827df": [
+    "frmMinifig.Form_Load"
+   ],
+   "00585906": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_CC": {
+  "accessors": {},
+  "operands": {
+   "0058264f": [
+    "frmMinifig.Form_Load"
+   ],
+   "0058649e": [
+    "frmMinifig.But_minifig_form_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_CE": {
+  "accessors": {},
+  "operands": {
+   "005838d0": [
+    "frmMinifig.But_Minifig_type_Click"
+   ],
+   "00583a83": [
+    "frmMinifig.But_Minifig_type_Click"
+   ],
+   "00583bc9": [
+    "frmMinifig.But_Minifig_type_Click"
+   ],
+   "00584379": [
+    "frmMinifig.But_Minifig_type_Click"
+   ],
+   "005844bf": [
+    "frmMinifig.But_Minifig_type_Click"
+   ]
+  }
+ },
+ "frmMinifig.field_D0": {
+  "accessors": {},
+  "operands": {
+   "005890e0": [
+    "frmMinifig.Showstate"
+   ],
+   "0058aa61": [
+    "frmMinifig.Showstate"
+   ],
+   "0058b9c2": [
+    "frmMinifig.Pathlength_LostFocus"
+   ],
+   "0058bb3d": [
+    "frmMinifig.Pathradius_Cursormoved"
+   ],
+   "0058bb9e": [
+    "frmMinifig.Pathradius_Cursormoved"
+   ],
+   "0058bd92": [
+    "frmMinifig.Pathradius_LostFocus"
+   ],
+   "0058bf0d": [
+    "frmMinifig.Pathswivel_Cursormoved"
+   ],
+   "0058bf6e": [
+    "frmMinifig.Pathswivel_Cursormoved"
+   ],
+   "0058c172": [
+    "frmMinifig.Pathswivel_LostFocus"
+   ],
+   "0058c2ed": [
+    "frmMinifig.Pathwidth_Cursormoved"
+   ],
+   "0058c34e": [
+    "frmMinifig.Pathwidth_Cursormoved"
+   ],
+   "0058c57d": [
+    "frmMinifig.Pathlength_Cursormoved"
+   ],
+   "0058c5de": [
+    "frmMinifig.Pathlength_Cursormoved"
+   ],
+   "0058c7d2": [
+    "frmMinifig.Pathwidth_LostFocus"
+   ]
+  }
+ },
+ "frmMinifig.field_D2": {
+  "accessors": {},
+  "operands": {
+   "0057caa6": [
+    "frmMinifig.But_Minifig_pane_MouseDown"
+   ],
+   "0057ce16": [
+    "frmMinifig.But_Minifig_pane_MouseUp"
+   ],
+   "00587d2a": [
+    "frmMinifig.But_Minifig_pane_Click"
+   ],
+   "005893eb": [
+    "frmMinifig.Showstate"
+   ],
+   "00589b07": [
+    "frmMinifig.Showstate"
+   ],
+   "0058a199": [
+    "frmMinifig.Showstate"
+   ],
+   "0058a60e": [
+    "frmMinifig.Showstate"
+   ]
+  }
+ },
+ "frmPDAEditmain.field_34": {
+  "accessors": {
+   "1784": "GetMem2",
+   "1788": "PutMem2"
+  },
+  "operands": {
+   "00596ec8": [
+    "frmPDAEditmain.But_tutor_Click"
+   ],
+   "0059989f": [
+    "frmPDAEditmain.Playpdabut_Click"
+   ],
+   "0059dd88": [
+    "frmTutorialhandler.tmr_tutorials_Timer",
+    1784
+   ]
+  }
+ },
+ "frmTutlauncher.field_34": {
+  "accessors": {},
+  "operands": {
+   "0059ae8f": [
+    "frmTutlauncher.Form_Load"
+   ],
+   "0059bdc3": [
+    "frmTutlauncher.Findtutorials"
+   ],
+   "0059cfe1": [
+    "frmTutlauncher.Findtutorials"
+   ]
+  }
+ },
+ "frmTutorialhandler.field_44": {
+  "accessors": {},
+  "operands": {
+   "0059dab9": [
+    "frmTutorialhandler.tmr_tutorials_Timer"
+   ],
+   "0059dacc": [
+    "frmTutorialhandler.tmr_tutorials_Timer"
+   ]
+  },
+  "static": {
+   "descriptor": 4260800,
+   "entries": [],
+   "offset": 68,
+   "size": 2
+  }
+ },
+ "frmViz.field_100": {
+  "accessors": {},
+  "layout": {
+   "code": 1,
+   "kind": "String",
+   "offset": 256,
+   "record": 4247924
+  },
+  "operands": {
+   "005d62d2": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d62fa": [
+    "frmViz.console_MouseUp"
+   ]
+  }
+ },
+ "frmViz.field_104": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 260,
+   "record": 4247928
+  },
+  "operands": {}
+ },
+ "frmViz.field_114": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 276,
+   "record": 4247932
+  },
+  "operands": {
+   "005d860f": [
+    "frmViz.setnavball"
+   ],
+   "005d8744": [
+    "frmViz.setnavball"
+   ]
+  }
+ },
+ "frmViz.field_124": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 292,
+   "record": 4247936
+  },
+  "operands": {
+   "005c8f9b": [
+    "frmViz.Form_Load"
+   ],
+   "005d5cdd": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d6b9f": [
+    "frmViz.unknown_33"
+   ],
+   "005d72dc": [
+    "frmViz.unknown_34"
+   ],
+   "005d887a": [
+    "frmViz.setnavball"
+   ]
+  }
+ },
+ "frmViz.field_134": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 308,
+   "record": 4247940
+  },
+  "operands": {
+   "005c8ffa": [
+    "frmViz.Form_Load"
+   ],
+   "005d5d39": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d6c1a": [
+    "frmViz.unknown_33"
+   ],
+   "005d7353": [
+    "frmViz.unknown_34"
+   ],
+   "005d888f": [
+    "frmViz.setnavball"
+   ]
+  }
+ },
+ "frmViz.field_144": {
+  "accessors": {},
+  "operands": {
+   "005d7910": [
+    "frmViz.imgPitch_MouseDown"
+   ],
+   "005d7a41": [
+    "frmViz.imgPitch_MouseMove"
+   ],
+   "005d7c36": [
+    "frmViz.imgPitch_MouseMove"
+   ]
+  }
+ },
+ "frmViz.field_148": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 328,
+   "record": 4247944
+  },
+  "operands": {
+   "005d256c": [
+    "frmViz.Viz_GetMovementValues"
+   ],
+   "005d76e4": [
+    "frmViz.unknown_34"
+   ]
+  }
+ },
+ "frmViz.field_158": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 344,
+   "record": 4247948
+  },
+  "operands": {
+   "005d25b4": [
+    "frmViz.Viz_GetMovementValues"
+   ],
+   "005d6eab": [
+    "frmViz.unknown_33"
+   ]
+  }
+ },
+ "frmViz.field_168": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 360,
+   "record": 4247952
+  },
+  "operands": {
+   "005d25c0": [
+    "frmViz.Viz_GetMovementValues"
+   ],
+   "005d6eff": [
+    "frmViz.unknown_33"
+   ]
+  }
+ },
+ "frmViz.field_178": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 376,
+   "record": 4247956
+  },
+  "operands": {
+   "005d2578": [
+    "frmViz.Viz_GetMovementValues"
+   ],
+   "005d7738": [
+    "frmViz.unknown_34"
+   ]
+  }
+ },
+ "frmViz.field_188": {
+  "accessors": {},
+  "operands": {
+   "005d25d2": [
+    "frmViz.Viz_GetMovementValues"
+   ],
+   "005d7e29": [
+    "frmViz.imgPitch_MouseMove"
+   ],
+   "005d852c": [
+    "frmViz.imgPitch_MouseUp"
+   ]
+  }
+ },
+ "frmViz.field_34": {
+  "accessors": {
+   "1784": "GetMemVar",
+   "1788": "PutMemVar",
+   "1792": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 52,
+   "record": 4247876
+  },
+  "operands": {
+   "0056c28d": [
+    "frmButsEd.tmr_undo_Timer",
+    1784
+   ],
+   "005d16da": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d1a38": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d1d9c": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d20fc": [
+    "frmViz.Viz_SCLEvent"
+   ]
+  }
+ },
+ "frmViz.field_44": {
+  "accessors": {
+   "1796": "GetMemVar",
+   "1800": "PutMemVar",
+   "1804": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 68,
+   "record": 4247880
+  },
+  "operands": {
+   "005699fb": [
+    "frmButsEd.tmr_redo_Timer",
+    1796
+   ],
+   "005d16f6": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d1a54": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d1db8": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d2118": [
+    "frmViz.Viz_SCLEvent"
+   ]
+  }
+ },
+ "frmViz.field_54": {
+  "accessors": {
+   "1808": "GetMemVar",
+   "1812": "PutMemVar",
+   "1816": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 84,
+   "record": 4247884
+  },
+  "operands": {
+   "005bddb3": [
+    "Module.sub_5BDCF0",
+    1808
+   ],
+   "005be1c4": [
+    "Module.sub_5BDCF0",
+    1808
+   ],
+   "005cd66f": [
+    "frmViz.Viz_SCLEvent"
+   ]
+  }
+ },
+ "frmViz.field_64": {
+  "accessors": {
+   "1820": "GetMemVar",
+   "1824": "PutMemVar",
+   "1828": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 100,
+   "record": 4247888
+  },
+  "operands": {
+   "005ca051": [
+    "frmViz.but_examine_MouseDown"
+   ],
+   "005d32f5": [
+    "frmViz.tmr_examine_Timer"
+   ]
+  }
+ },
+ "frmViz.field_74": {
+  "accessors": {
+   "1832": "GetMemVar",
+   "1836": "PutMemVar",
+   "1840": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 116,
+   "record": 4247892
+  },
+  "operands": {}
+ },
+ "frmViz.field_84": {
+  "accessors": {
+   "1844": "GetMemVar",
+   "1848": "PutMemVar",
+   "1852": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 132,
+   "record": 4247896
+  },
+  "operands": {
+   "005d5904": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d6545": [
+    "frmViz.console_MouseUp"
+   ]
+  }
+ },
+ "frmViz.field_94": {
+  "accessors": {
+   "1856": "GetMemVar",
+   "1860": "PutMemVar",
+   "1864": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 148,
+   "record": 4247900
+  },
+  "operands": {
+   "005d78f2": [
+    "frmViz.imgPitch_MouseDown"
+   ],
+   "005d79ae": [
+    "frmViz.imgPitch_MouseMove"
+   ],
+   "005d8510": [
+    "frmViz.imgPitch_MouseUp"
+   ]
+  }
+ },
+ "frmViz.field_A4": {
+  "accessors": {
+   "1868": "GetMem2",
+   "1872": "PutMem2"
+  },
+  "operands": {
+   "005c2c82": [
+    "frmViz.detailslider_LostFocus"
+   ],
+   "005ca20a": [
+    "frmViz.Detailslider_Cursormoved"
+   ],
+   "005ca27a": [
+    "frmViz.Detailslider_Cursormoved"
+   ],
+   "005ca98c": [
+    "frmViz.speedslider_Cursormoved"
+   ],
+   "005ca9f6": [
+    "frmViz.speedslider_Cursormoved"
+   ],
+   "005cacf2": [
+    "frmViz.speedslider_LostFocus"
+   ],
+   "005cc424": [
+    "frmViz.Viz_BeforeFirstFrame"
+   ],
+   "005cc4d2": [
+    "frmViz.Viz_BeforeFirstFrame"
+   ]
+  }
+ },
+ "frmViz.field_A8": {
+  "accessors": {
+   "1876": "GetMemVar",
+   "1880": "PutMemVar",
+   "1884": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 168,
+   "record": 4247904
+  },
+  "operands": {
+   "00555656": [
+    "frmdestructa.Blast_radius_slider_Cursormoved",
+    1876
+   ],
+   "005560bd": [
+    "frmdestructa.Show_the_destructa_form",
+    1876
+   ],
+   "00578267": [
+    "frmHinge.But_Hinge_Mode_Click",
+    1876
+   ],
+   "005788dc": [
+    "frmHinge.But_Hinge_Mode_Click",
+    1876
+   ],
+   "00578e3e": [
+    "frmHinge.But_Hinge_Mode_Click",
+    1876
+   ],
+   "005793d1": [
+    "frmHinge.But_Hinge_Mode_Click",
+    1876
+   ],
+   "005796e4": [
+    "frmHinge.But_Mode_Click",
+    1876
+   ],
+   "00579a13": [
+    "frmHinge.But_Mode_Click",
+    1876
+   ],
+   "0057a38e": [
+    "frmHinge.MinAngslider_Cursormoved",
+    1876
+   ],
+   "0057a4b2": [
+    "frmHinge.MinAngslider_Cursormoved",
+    1876
+   ],
+   "0057a97c": [
+    "frmHinge.MaxAngslider_Cursormoved",
+    1876
+   ],
+   "0057ae3e": [
+    "frmHinge.speedslider_Cursormoved",
+    1876
+   ],
+   "0057b273": [
+    "frmHinge.Startslider_Cursormoved",
+    1876
+   ],
+   "0057b9ab": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057bae9": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057bc21": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057bd59": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057be91": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057bfb0": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "0057c0d5": [
+    "frmHinge.Show_the_Hinge_form",
+    1876
+   ],
+   "00583805": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00583d2e": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00583e3d": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00584610": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00584718": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00584c1c": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00584fa0": [
+    "frmMinifig.But_Minifig_type_Click",
+    1876
+   ],
+   "00585654": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "005857b2": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585822": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "0058595c": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585ac0": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585bbd": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585cf7": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585e5b": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00585fc6": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00586106": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "0058617d": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "005862bd": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "005863c2": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "005864ea": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00586601": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "0058673e": [
+    "frmMinifig.But_minifig_form_Click",
+    1876
+   ],
+   "00586a09": [
+    "frmMinifig.but_minifig_pathtype_Click",
+    1876
+   ],
+   "00586e8e": [
+    "frmMinifig.but_minifig_pathtype_Click",
+    1876
+   ],
+   "00586fa3": [
+    "frmMinifig.but_minifig_pathtype_Click",
+    1876
+   ],
+   "005874a4": [
+    "frmMinifig.but_minifig_pathtype_Click",
+    1876
+   ],
+   "005875b8": [
+    "frmMinifig.but_minifig_pathtype_Click",
+    1876
+   ],
+   "00587fe8": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "00588101": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "00588347": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "00588844": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "0058895d": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "00588ba6": [
+    "frmMinifig.But_Minifig_seated_Click",
+    1876
+   ],
+   "0058b3a4": [
+    "frmMinifig.but_minifig_sound_Click",
+    1876
+   ],
+   "0058b528": [
+    "frmMinifig.but_minifig_sound_Click",
+    1876
+   ],
+   "0058b6ba": [
+    "frmMinifig.but_minifig_sound_Click",
+    1876
+   ],
+   "0058bbcc": [
+    "frmMinifig.Pathradius_Cursormoved",
+    1876
+   ],
+   "0058bf9c": [
+    "frmMinifig.Pathswivel_Cursormoved",
+    1876
+   ],
+   "0058c37c": [
+    "frmMinifig.Pathwidth_Cursormoved",
+    1876
+   ],
+   "0058c60c": [
+    "frmMinifig.Pathlength_Cursormoved",
+    1876
+   ],
+   "0058ce3a": [
+    "frmMinifig.updateminifigsounds",
+    1876
+   ],
+   "0058d0a0": [
+    "frmMinifig.updateminifigsounds",
+    1876
+   ],
+   "0058d2fe": [
+    "frmMinifig.updateminifigsounds",
+    1876
+   ],
+   "0058dafa": [
+    "frmMinifig.updateminifigleds",
+    1876
+   ],
+   "0058e0d3": [
+    "frmMinifig.updateminifigleds",
+    1876
+   ],
+   "0058e8ad": [
+    "frmMinifig.updateminifigpaths",
+    1876
+   ],
+   "0058ecb1": [
+    "frmMinifig.updateminifigpaths",
+    1876
+   ],
+   "0058f55b": [
+    "frmMinifig.getminifigpaths",
+    1876
+   ],
+   "0058f6a8": [
+    "frmMinifig.getminifigpaths",
+    1876
+   ],
+   "0058f7f3": [
+    "frmMinifig.getminifigpaths",
+    1876
+   ],
+   "0058f93c": [
+    "frmMinifig.getminifigpaths",
+    1876
+   ],
+   "005a4df9": [
+    "frmWalker.tmr_pilot_Timer",
+    1876
+   ],
+   "005a5913": [
+    "frmWalker.tmr_pilot_Timer",
+    1876
+   ],
+   "005a5ece": [
+    "frmWalker.tmr_pilot_Timer",
+    1876
+   ],
+   "005a6372": [
+    "frmWalker.tmr_dials_Timer",
+    1876
+   ],
+   "005a6743": [
+    "frmWalker.tmr_dials_Timer",
+    1876
+   ],
+   "005a6884": [
+    "frmWalker.tmr_dials_Timer",
+    1876
+   ],
+   "005a7089": [
+    "frmWalker.tmr_compass_Timer",
+    1876
+   ],
+   "005cd198": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005cd1f4": [
+    "frmViz.Viz_SCLEvent",
+    1876
+   ],
+   "005d03c5": [
+    "frmViz.Viz_SCLEvent"
+   ]
+  }
+ },
+ "frmViz.field_B8": {
+  "accessors": {
+   "1888": "GetMemVar",
+   "1892": "PutMemVar",
+   "1896": "SetMemVar"
+  },
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 184,
+   "record": 4247908
+  },
+  "operands": {
+   "005891e1": [
+    "frmMinifig.Showstate",
+    1888
+   ],
+   "00596325": [
+    "frmPDAEditmain.But_Propchange_Click",
+    1888
+   ],
+   "005cd180": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005cd2c7": [
+    "frmViz.Viz_SCLEvent",
+    1892
+   ]
+  }
+ },
+ "frmViz.field_C8": {
+  "accessors": {
+   "1900": "GetMem2",
+   "1904": "PutMem2"
+  },
+  "operands": {
+   "005c877c": [
+    "frmViz.Form_Load"
+   ],
+   "005d04fc": [
+    "frmViz.Viz_SCLEvent"
+   ],
+   "005d33a9": [
+    "frmViz.tmr_examine_Timer"
+   ],
+   "005d33b0": [
+    "frmViz.tmr_examine_Timer"
+   ],
+   "005d3551": [
+    "frmViz.tmr_examine_Timer"
+   ],
+   "005d3558": [
+    "frmViz.tmr_examine_Timer"
+   ]
+  }
+ },
+ "frmViz.field_CC": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 204,
+   "record": 4247912
+  },
+  "operands": {
+   "005d5dab": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d601d": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d669d": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d672d": [
+    "frmViz.console_MouseMove"
+   ]
+  }
+ },
+ "frmViz.field_DC": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 220,
+   "record": 4247916
+  },
+  "operands": {
+   "005d5dd0": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d6043": [
+    "frmViz.console_MouseDown"
+   ],
+   "005d66cc": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d6757": [
+    "frmViz.console_MouseMove"
+   ]
+  }
+ },
+ "frmViz.field_EC": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 236,
+   "record": 4247920
+  },
+  "operands": {
+   "005d6165": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d66b7": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d6742": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d68b5": [
+    "frmViz.unknown_33"
+   ],
+   "005d6932": [
+    "frmViz.unknown_33"
+   ],
+   "005d6ba6": [
+    "frmViz.unknown_33"
+   ],
+   "005d6e91": [
+    "frmViz.unknown_33"
+   ],
+   "005d705b": [
+    "frmViz.unknown_34"
+   ],
+   "005d70d8": [
+    "frmViz.unknown_34"
+   ],
+   "005d7100": [
+    "frmViz.unknown_34"
+   ],
+   "005d72e3": [
+    "frmViz.unknown_34"
+   ],
+   "005d7668": [
+    "frmViz.unknown_34"
+   ]
+  }
+ },
+ "frmViz.field_FC": {
+  "accessors": {},
+  "operands": {
+   "005d61d8": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d62ad": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d62e1": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d63a8": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d644d": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d64ba": [
+    "frmViz.console_MouseUp"
+   ],
+   "005d66e6": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d6771": [
+    "frmViz.console_MouseMove"
+   ],
+   "005d69f1": [
+    "frmViz.unknown_33"
+   ],
+   "005d6aa3": [
+    "frmViz.unknown_33"
+   ],
+   "005d6aff": [
+    "frmViz.unknown_33"
+   ],
+   "005d6c14": [
+    "frmViz.unknown_33"
+   ],
+   "005d6eb3": [
+    "frmViz.unknown_33"
+   ],
+   "005d71a5": [
+    "frmViz.unknown_34"
+   ],
+   "005d726e": [
+    "frmViz.unknown_34"
+   ],
+   "005d72ca": [
+    "frmViz.unknown_34"
+   ],
+   "005d734d": [
+    "frmViz.unknown_34"
+   ],
+   "005d76ec": [
+    "frmViz.unknown_34"
+   ]
+  }
+ },
+ "frmWalker.field_34": {
+  "accessors": {
+   "1784": "GetMemStr",
+   "1788": "PutMemStr"
+  },
+  "layout": {
+   "code": 1,
+   "kind": "String",
+   "offset": 52,
+   "record": 4264456
+  },
+  "operands": {
+   "005a3c1a": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005a3c57": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005a3c86": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005a42af": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005a42f4": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005a431f": [
+    "frmWalker.viewcontrol_Click"
+   ],
+   "005ce04b": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ],
+   "005ce66c": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ],
+   "005cec7d": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ],
+   "005cf2b2": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ],
+   "005cf92e": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ],
+   "005cff94": [
+    "frmViz.Viz_SCLEvent",
+    1788
+   ]
+  }
+ },
+ "frmWalker.field_38": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 56,
+   "record": 4264384
+  },
+  "operands": {
+   "005a59eb": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a5a24": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a5a59": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a5a7f": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a5ac6": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a5b76": [
+    "frmWalker.tmr_pilot_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_48": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 72,
+   "record": 4264388
+  },
+  "operands": {
+   "005a0d08": [
+    "frmWalker.Form_Load"
+   ],
+   "005a4ecd": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4f06": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4f3b": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4f61": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4f7b": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4fb1": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4fba": [
+    "frmWalker.tmr_pilot_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_64": {
+  "accessors": {},
+  "layout": {
+   "array": {
+    "count": 5,
+    "descriptor": 4264408,
+    "flags": 2066,
+    "kind": "Variant",
+    "lower": 0,
+    "width": 16
+   },
+   "code": 5,
+   "data": 100,
+   "kind": "Array",
+   "offset": 88,
+   "record": 4264392
+  },
+  "operands": {
+   "005a48c7": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a48ff": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4916": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4948": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a495f": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4991": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a49a8": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a49da": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4a6e": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4ac8": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4af5": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a4c61": [
+    "frmWalker.tmr_pilot_Timer"
+   ],
+   "005a6291": [
+    "frmWalker.tmr_dials_Timer"
+   ],
+   "005a62c7": [
+    "frmWalker.tmr_dials_Timer"
+   ],
+   "005a62e0": [
+    "frmWalker.tmr_dials_Timer"
+   ],
+   "005a630d": [
+    "frmWalker.tmr_dials_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_70": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 112,
+   "record": 4264432
+  },
+  "operands": {}
+ },
+ "frmWalker.field_80": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 128,
+   "record": 4264436
+  },
+  "operands": {
+   "005a5fa0": [
+    "frmWalker.tmr_pilot_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_90": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 144,
+   "record": 4264440
+  },
+  "operands": {
+   "005a09a5": [
+    "frmWalker.Form_Load"
+   ],
+   "005a6009": [
+    "frmWalker.tmr_pilot_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_A0": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 160,
+   "record": 4264444
+  },
+  "operands": {}
+ },
+ "frmWalker.field_B0": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 176,
+   "record": 4264448
+  },
+  "operands": {
+   "005a6454": [
+    "frmWalker.tmr_dials_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_C0": {
+  "accessors": {},
+  "layout": {
+   "code": 2,
+   "kind": "Variant",
+   "offset": 192,
+   "record": 4264452
+  },
+  "operands": {
+   "005a632b": [
+    "frmWalker.tmr_dials_Timer"
+   ],
+   "005a6495": [
+    "frmWalker.tmr_dials_Timer"
+   ],
+   "005a6960": [
+    "frmWalker.tmr_dials_Timer"
+   ]
+  }
+ },
+ "frmWalker.field_D0": {
+  "accessors": {},
+  "operands": {
+   "005a7144": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7167": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a71b1": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a71b7": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7256": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a725c": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a72ec": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a72f2": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7384": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a738a": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7483": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7489": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a7519": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a751f": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a75b1": [
+    "frmWalker.tmr_compass_Timer"
+   ],
+   "005a75b7": [
+    "frmWalker.tmr_compass_Timer"
+   ]
+  },
+  "upperWord": [
+   "005a71b7",
+   "005a7256",
+   "005a72ec",
+   "005a7384",
+   "005a7483",
+   "005a7519",
+   "005a75b1"
+  ]
+ },
+ "frmWiz.field_34": {
+  "accessors": {
+   "1784": "GetMem2",
+   "1788": "PutMem2"
+  },
+  "operands": {
+   "005a8e77": [
+    "frmWiz.modeswitch_MouseDown"
+   ],
+   "005a8e7f": [
+    "frmWiz.modeswitch_MouseDown"
+   ],
+   "005a8f52": [
+    "frmWiz.modeswitch_Click"
+   ],
+   "005a8fc8": [
+    "frmWiz.modeswitch_Click"
+   ],
+   "005a90a3": [
+    "frmWiz.modeswitch_Click"
+   ],
+   "005a9131": [
+    "frmWiz.modeswitch_Click"
+   ],
+   "005a91c5": [
+    "frmWiz.modeswitch_Click"
+   ]
+  }
+ },
+ "frmWiz.field_36": {
+  "accessors": {
+   "1792": "GetMem2",
+   "1796": "PutMem2"
+  },
+  "operands": {
+   "005aab79": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aae0f": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aae19": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aae88": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaefb": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaf4a": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaf54": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab162": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab26a": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005b08bb": [
+    "Module.sub_5B0550",
+    1796
+   ]
+  }
+ },
+ "frmWiz.field_3E": {
+  "accessors": {},
+  "operands": {
+   "005a9366": [
+    "frmWiz.Wizard_Click"
+   ],
+   "005a9425": [
+    "frmWiz.Wizard_Click"
+   ]
+  }
+ },
+ "frmWiz.field_40": {
+  "accessors": {},
+  "operands": {
+   "005a9430": [
+    "frmWiz.Wizard_Click"
+   ],
+   "005a9442": [
+    "frmWiz.Wizard_Click"
+   ],
+   "005a9448": [
+    "frmWiz.Wizard_Click"
+   ],
+   "005a946c": [
+    "frmWiz.Wizard_Click"
+   ]
+  }
+ },
+ "frmWiz.field_5C": {
+  "accessors": {},
+  "operands": {
+   "005a9e11": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005a9f68": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005a9f90": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005a9fa3": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005a9fd1": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aa8aa": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aa8e8": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aa97b": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aab8d": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aabcb": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aac3f": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aae6a": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaed8": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaf41": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaf5f": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aaf90": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005aafbb": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab02e": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab11a": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab147": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab16d": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab198": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab20b": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab245": [
+    "frmWiz.wizardtimer_Timer"
+   ],
+   "005ab2e2": [
+    "frmWiz.wizardtimer_Timer"
+   ]
+  },
+  "static": {
+   "descriptor": 4265960,
+   "entries": [
+    {
+     "code": 2,
+     "kind": "Variant",
+     "offset": 0,
+     "record": 4265972
+    },
+    {
+     "code": 2,
+     "kind": "Variant",
+     "offset": 16,
+     "record": 4265976
+    },
+    {
+     "code": 2,
+     "kind": "Variant",
+     "offset": 32,
+     "record": 4265980
+    },
+    {
+     "code": 2,
+     "kind": "Variant",
+     "offset": 48,
+     "record": 4265984
+    }
+   ],
+   "offset": 92,
+   "size": 66
+  }
+ },
+ "frmdestructa.field_34": {
+  "accessors": {},
+  "operands": {
+   "00553da2": [
+    "frmdestructa.Blast_radius_slider_LostFocus"
+   ],
+   "00554f05": [
+    "frmdestructa.Blast_radius_slider_Cursormoved"
+   ],
+   "00554f6c": [
+    "frmdestructa.Blast_radius_slider_Cursormoved"
+   ],
+   "00555fda": [
+    "frmdestructa.Show_the_destructa_form"
+   ],
+   "005564de": [
+    "frmdestructa.Show_the_destructa_form"
+   ]
+  }
+ },
+ "frmdestructa.field_36": {
+  "accessors": {},
+  "operands": {
+   "00553e85": [
+    "frmdestructa.Form_Load"
+   ]
+  }
+ }
+}

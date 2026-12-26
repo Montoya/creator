@@ -1,0 +1,708 @@
+{
+ "module": "legocontrols.ocx",
+ "description": "Creator interface controls",
+ "source": "legocontrols.ocx",
+ "sha256": "4f2e876f5e3e6231c9fc3cbdd9a5adf131de492d65f9ba7315f3a469a180b126",
+ "entries": 45,
+ "decompiled": 37,
+ "missing": [],
+ "thunks": 8,
+ "noBody": [],
+ "origins": {
+  "analyzer": 13,
+  "VB5": 32
+ },
+ "globals": {},
+ "functions": {
+  "110012c0": {
+   "origin": "analyzer",
+   "name": "__vbaChkstk",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 1,
+   "asmLast": 1,
+   "line": 9,
+   "last": 9
+  },
+  "110012cc": {
+   "origin": "analyzer",
+   "name": "__vbaFPException",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 3,
+   "asmLast": 3,
+   "line": 12,
+   "last": 12
+  },
+  "110012d8": {
+   "origin": "analyzer",
+   "name": "adj_fdiv_m32",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 5,
+   "asmLast": 5,
+   "line": 15,
+   "last": 15
+  },
+  "110013ce": {
+   "origin": "analyzer",
+   "name": "VBDllUnRegisterServer",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 7,
+   "asmLast": 7,
+   "line": 18,
+   "last": 18
+  },
+  "110013d4": {
+   "origin": "analyzer",
+   "name": "VBDllGetClassObject",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 9,
+   "asmLast": 9,
+   "line": 21,
+   "last": 21
+  },
+  "110013da": {
+   "origin": "analyzer",
+   "name": "VBDllRegisterServer",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 11,
+   "asmLast": 11,
+   "line": 24,
+   "last": 24
+  },
+  "110013e0": {
+   "origin": "analyzer",
+   "name": "VBDllCanUnloadNow",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 13,
+   "asmLast": 13,
+   "line": 27,
+   "last": 27
+  },
+  "110013e6": {
+   "origin": "analyzer",
+   "name": "UserDllMain",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 15,
+   "asmLast": 15,
+   "line": 30,
+   "last": 30
+  },
+  "110013ec": {
+   "origin": "analyzer",
+   "name": "entry",
+   "bytes": 17,
+   "calls": [
+    "110013e6"
+   ],
+   "thunk": false,
+   "asmLine": 17,
+   "asmLast": 21,
+   "line": 33,
+   "last": 38
+  },
+  "1100d724": {
+   "origin": "analyzer",
+   "name": "DllUnregisterServer",
+   "bytes": 22,
+   "calls": [
+    "110013ce"
+   ],
+   "thunk": false,
+   "asmLine": 23,
+   "asmLast": 28,
+   "line": 41,
+   "last": 47
+  },
+  "1100d73a": {
+   "origin": "analyzer",
+   "name": "DllGetClassObject",
+   "bytes": 22,
+   "calls": [
+    "110013d4"
+   ],
+   "thunk": false,
+   "asmLine": 30,
+   "asmLast": 35,
+   "line": 50,
+   "last": 58
+  },
+  "1100d750": {
+   "origin": "analyzer",
+   "name": "DllRegisterServer",
+   "bytes": 22,
+   "calls": [
+    "110013da"
+   ],
+   "thunk": false,
+   "asmLine": 37,
+   "asmLast": 42,
+   "line": 61,
+   "last": 67
+  },
+  "1100d766": {
+   "origin": "analyzer",
+   "name": "DllCanUnloadNow",
+   "bytes": 12,
+   "calls": [
+    "110013e0"
+   ],
+   "thunk": false,
+   "asmLine": 44,
+   "asmLast": 47,
+   "line": 70,
+   "last": 78
+  },
+  "1100d810": {
+   "name": "VB_BluePercentSlider_imgScrollleft_Click",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollleft_Click",
+   "bytes": 116,
+   "calls": [
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 49,
+   "asmLast": 89,
+   "line": 81,
+   "last": 106
+  },
+  "1100d890": {
+   "name": "VB_BluePercentSlider_imgScrollleft_MouseDown",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollleft_MouseDown",
+   "bytes": 150,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 91,
+   "asmLast": 139,
+   "line": 109,
+   "last": 142
+  },
+  "1100d950": {
+   "name": "VB_BluePercentSlider_imgScrollleft_MouseUp",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollleft_MouseUp",
+   "bytes": 144,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 141,
+   "asmLast": 188,
+   "line": 145,
+   "last": 177
+  },
+  "1100da10": {
+   "name": "VB_BluePercentSlider_imgScrollright_Click",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollright_Click",
+   "bytes": 116,
+   "calls": [
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 190,
+   "asmLast": 230,
+   "line": 180,
+   "last": 205
+  },
+  "1100da90": {
+   "name": "VB_BluePercentSlider_imgScrollright_MouseDown",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollright_MouseDown",
+   "bytes": 150,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 232,
+   "asmLast": 280,
+   "line": 208,
+   "last": 241
+  },
+  "1100db50": {
+   "name": "VB_BluePercentSlider_imgScrollright_MouseUp",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.imgScrollright_MouseUp",
+   "bytes": 144,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 282,
+   "asmLast": 329,
+   "line": 244,
+   "last": 276
+  },
+  "1100dc10": {
+   "name": "VB_BluePercentSlider_picSlider_Click",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.picSlider_Click",
+   "bytes": 116,
+   "calls": [
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 331,
+   "asmLast": 371,
+   "line": 279,
+   "last": 304
+  },
+  "1100dc90": {
+   "name": "VB_BluePercentSlider_Timer1_Timer",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.Timer1_Timer",
+   "bytes": 280,
+   "calls": [
+    "110012cc"
+   ],
+   "thunk": false,
+   "asmLine": 373,
+   "asmLast": 459,
+   "line": 307,
+   "last": 369
+  },
+  "1100ddb0": {
+   "name": "VB_BluePercentSlider_UserControl_Initialize",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.UserControl_Initialize",
+   "bytes": 3283,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaCastObjVar",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVar",
+    "@__vbaHresultCheckObj",
+    "@__vbaI2Var",
+    "@__vbaLateIdCallLd",
+    "@__vbaLateIdSt",
+    "@__vbaNew2",
+    "@__vbaObjSet",
+    "@__vbaR4Var",
+    "@__vbaVarMove",
+    "@__vbaVarTstEq",
+    "@__vbaVarTstGt"
+   ],
+   "thunk": false,
+   "asmLine": 461,
+   "asmLast": 1480,
+   "line": 372,
+   "last": 802,
+   "warnings": 2
+  },
+  "1100ead0": {
+   "name": "VB_BluePercentSlider_picSlider_MouseMove",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.picSlider_MouseMove",
+   "bytes": 232,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1482,
+   "asmLast": 1559,
+   "line": 805,
+   "last": 853
+  },
+  "1100ebc0": {
+   "name": "VB_BluePercentSlider_unknown_10",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.unknown_10",
+   "bytes": 629,
+   "calls": [
+    "110012c0",
+    "110012cc",
+    "@__vbaCastObjVar",
+    "@__vbaFpI2",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVar",
+    "@__vbaHresultCheckObj",
+    "@__vbaLateIdCallLd",
+    "@__vbaLateIdSt",
+    "@__vbaObjSet",
+    "@__vbaOnError",
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 1561,
+   "asmLast": 1742,
+   "line": 856,
+   "last": 929
+  },
+  "1100ee70": {
+   "name": "VB_BluePercentSlider_TheSliderMoves_11",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.TheSliderMoves_11",
+   "bytes": 96,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1744,
+   "asmLast": 1776,
+   "line": 932,
+   "last": 954
+  },
+  "1100eed0": {
+   "name": "VB_BluePercentSlider_TheSliderMoves_12",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.TheSliderMoves_12",
+   "bytes": 112,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 1778,
+   "asmLast": 1814,
+   "line": 957,
+   "last": 981
+  },
+  "1100ef40": {
+   "name": "VB_BluePercentSlider_Value_13",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.Value_13",
+   "bytes": 261,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaFpI2"
+   ],
+   "thunk": false,
+   "asmLine": 1816,
+   "asmLast": 1890,
+   "line": 984,
+   "last": 1029
+  },
+  "1100f050": {
+   "name": "VB_BluePercentSlider_Value_14",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.Value_14",
+   "bytes": 226,
+   "calls": [
+    "110012cc"
+   ],
+   "thunk": false,
+   "asmLine": 1892,
+   "asmLast": 1965,
+   "line": 1032,
+   "last": 1074
+  },
+  "1100f140": {
+   "name": "VB_BluePercentSlider_UserControl_MouseMove",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.UserControl_MouseMove",
+   "bytes": 144,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 1967,
+   "asmLast": 2014,
+   "line": 1077,
+   "last": 1109
+  },
+  "1100f200": {
+   "name": "VB_BluePercentSlider_UserControl_Resize",
+   "origin": "VB5",
+   "control": "sliders/BluePercentSlider.UserControl_Resize",
+   "bytes": 825,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaFpI2",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaHresultCheckObj",
+    "@__vbaNew2",
+    "@__vbaObjSet",
+    "@__vbaR4Var",
+    "@__vbaVarMove",
+    "@__vbaVarMul"
+   ],
+   "thunk": false,
+   "asmLine": 2016,
+   "asmLast": 2288,
+   "line": 1112,
+   "last": 1247,
+   "warnings": 2
+  },
+  "1100f580": {
+   "name": "VB_YellowPercentSlider_TheSliderMoves_0",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.TheSliderMoves_0",
+   "bytes": 96,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 2290,
+   "asmLast": 2322,
+   "line": 1250,
+   "last": 1272
+  },
+  "1100f5e0": {
+   "name": "VB_YellowPercentSlider_imgScrollleft_Click",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.imgScrollleft_Click",
+   "bytes": 116,
+   "calls": [
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 2324,
+   "asmLast": 2364,
+   "line": 1275,
+   "last": 1300
+  },
+  "1100f660": {
+   "name": "VB_YellowPercentSlider_imgScrollleft_MouseDown",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.imgScrollleft_MouseDown",
+   "bytes": 150,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 2366,
+   "asmLast": 2414,
+   "line": 1303,
+   "last": 1336
+  },
+  "1100f720": {
+   "name": "VB_YellowPercentSlider_imgScrollleft_MouseUp",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.imgScrollleft_MouseUp",
+   "bytes": 144,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 2416,
+   "asmLast": 2463,
+   "line": 1339,
+   "last": 1371
+  },
+  "1100f7e0": {
+   "name": "VB_YellowPercentSlider_imgScrollright_MouseDown",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.imgScrollright_MouseDown",
+   "bytes": 164,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet",
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 2465,
+   "asmLast": 2518,
+   "line": 1374,
+   "last": 1409
+  },
+  "1100f8b0": {
+   "name": "VB_YellowPercentSlider_imgScrollright_MouseUp",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.imgScrollright_MouseUp",
+   "bytes": 144,
+   "calls": [
+    "@__vbaFreeObj",
+    "@__vbaHresultCheckObj",
+    "@__vbaObjSet"
+   ],
+   "thunk": false,
+   "asmLine": 2520,
+   "asmLast": 2567,
+   "line": 1412,
+   "last": 1444
+  },
+  "1100f970": {
+   "name": "VB_YellowPercentSlider_picSlider_Click",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.picSlider_Click",
+   "bytes": 116,
+   "calls": [
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 2569,
+   "asmLast": 2609,
+   "line": 1447,
+   "last": 1472
+  },
+  "1100f9f0": {
+   "name": "VB_YellowPercentSlider_Timer1_Timer",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.Timer1_Timer",
+   "bytes": 280,
+   "calls": [
+    "110012cc"
+   ],
+   "thunk": false,
+   "asmLine": 2611,
+   "asmLast": 2697,
+   "line": 1475,
+   "last": 1537
+  },
+  "1100fb10": {
+   "name": "VB_YellowPercentSlider_TheSliderMoves_8",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.TheSliderMoves_8",
+   "bytes": 112,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 2699,
+   "asmLast": 2735,
+   "line": 1540,
+   "last": 1564
+  },
+  "1100fb80": {
+   "name": "VB_YellowPercentSlider_Value_9",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.Value_9",
+   "bytes": 261,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaFpI2"
+   ],
+   "thunk": false,
+   "asmLine": 2737,
+   "asmLast": 2811,
+   "line": 1567,
+   "last": 1612
+  },
+  "1100fc90": {
+   "name": "VB_YellowPercentSlider_Value_10",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.Value_10",
+   "bytes": 226,
+   "calls": [
+    "110012cc"
+   ],
+   "thunk": false,
+   "asmLine": 2813,
+   "asmLast": 2886,
+   "line": 1615,
+   "last": 1657
+  },
+  "1100fd80": {
+   "name": "VB_YellowPercentSlider_UserControl_Initialize",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.UserControl_Initialize",
+   "bytes": 3283,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaCastObjVar",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVar",
+    "@__vbaHresultCheckObj",
+    "@__vbaI2Var",
+    "@__vbaLateIdCallLd",
+    "@__vbaLateIdSt",
+    "@__vbaNew2",
+    "@__vbaObjSet",
+    "@__vbaR4Var",
+    "@__vbaVarMove",
+    "@__vbaVarTstEq",
+    "@__vbaVarTstGt"
+   ],
+   "thunk": false,
+   "asmLine": 2888,
+   "asmLast": 3907,
+   "line": 1660,
+   "last": 2090,
+   "warnings": 2
+  },
+  "11010aa0": {
+   "name": "VB_YellowPercentSlider_unknown_12",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.unknown_12",
+   "bytes": 629,
+   "calls": [
+    "110012c0",
+    "110012cc",
+    "@__vbaCastObjVar",
+    "@__vbaFpI2",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaFreeVar",
+    "@__vbaHresultCheckObj",
+    "@__vbaLateIdCallLd",
+    "@__vbaLateIdSt",
+    "@__vbaObjSet",
+    "@__vbaOnError",
+    "@__vbaRaiseEvent"
+   ],
+   "thunk": false,
+   "asmLine": 3909,
+   "asmLast": 4090,
+   "line": 2093,
+   "last": 2166
+  },
+  "11010d50": {
+   "name": "VB_YellowPercentSlider_picSlider_MouseMove",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.picSlider_MouseMove",
+   "bytes": 232,
+   "calls": [],
+   "thunk": false,
+   "asmLine": 4092,
+   "asmLast": 4169,
+   "line": 2169,
+   "last": 2217
+  },
+  "11010e40": {
+   "name": "VB_YellowPercentSlider_UserControl_Resize",
+   "origin": "VB5",
+   "control": "sliders/YellowPercentSlider.UserControl_Resize",
+   "bytes": 825,
+   "calls": [
+    "110012cc",
+    "110012d8",
+    "@__vbaFpI2",
+    "@__vbaFreeObj",
+    "@__vbaFreeObjList",
+    "@__vbaHresultCheckObj",
+    "@__vbaNew2",
+    "@__vbaObjSet",
+    "@__vbaR4Var",
+    "@__vbaVarMove",
+    "@__vbaVarMul"
+   ],
+   "thunk": false,
+   "asmLine": 4171,
+   "asmLast": 4443,
+   "line": 2220,
+   "last": 2355,
+   "warnings": 2
+  }
+ }
+}

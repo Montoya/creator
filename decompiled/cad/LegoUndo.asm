@@ -1,0 +1,13 @@
+100192f0  push 0
+100192f2  mov dword ptr [0x1001bbf0], 1
+100192fc  call 0x10001240
+10019301  add esp, 4
+10019304  push eax
+10019305  call 0x100193a0
+1001930a  add esp, 4
+1001930d  push eax
+1001930e  push 0
+10019310  call 0x10001220
+10019315  add esp, 8
+10019318  mov dword ptr [0x1001bbf0], 0
+10019322  ret 

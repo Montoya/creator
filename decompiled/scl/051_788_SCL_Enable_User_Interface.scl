@@ -1,0 +1,57 @@
+// SCL Enable User Interface
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM12 = 0
+   1  nUndo = 0
+   2  nUndoOld = 0
+   3  oInitSel = 0
+
+       // /*
+       // *  ROUTINE TO ENABLE USER INTERFACE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 21.07.98
+       // *
+       // *  UPDATED : 23.07.98 (PAG) to kill UI dialogue if selection changes
+       // *            14.08.98 (PAG/JG) to kill undo/redo buttons as required
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00033  if first()
+           // /*------------------------------------------*
+           // *  Set Minifigure Apparatus Object Number  *
+           // *------------------------------------------*/
+00043      counter(20) = 794
+           // /*----------------------*
+           // *  Start Initial Zoom  *
+           // *----------------------*/
+00050      marker(6) = 10
+00051  end block
+00058  if (marker(12) == 1)
+           // /*---------------------------*
+           // *  Store Current Selection  *
+           // *---------------------------*/
+00066      if (nOldM12 == 0)
+00081          oInitSel = #889_SCL_Select.var[0]
+00082      else
+               // /*----------------------------------------------------------------*
+               // *  Check for Change of Selection - Warn the UI if Change Occurs  *
+               // *----------------------------------------------------------------*/
+00098          if (#889_SCL_Select.var[0] <> oInitSel)
+00101              waitf()
+00105              fireevnt(9, 0)
+00112              marker(12) = 0
+00113          end block
+00114      end block
+00115  end block
+00123  nOldM12 = marker(12)
+       // /*----------------------------------------*
+       // *  Inform UI if Undo/Redo State Changes  *
+       // *----------------------------------------*/
+00129  nUndo = CanUndo()
+00137  if (nUndo <> nUndoOld)
+00145      fireevnt(12, nUndo)
+00147  end block
+00154  nUndoOld = nUndo
+00155  end

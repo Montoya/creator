@@ -1,0 +1,13 @@
+[
+  ["run",176,245,57,"main"],
+  ["zoom",192,354,434,"main"],
+  ["monitor",208,151,233,"views"],
+  ["attach",223,531,290,"follow"],
+  ["eyes",240,232,398,"follow"],
+  ["leave",258,184,55,"main"],
+  ["again",278,244,55,"main"],
+  ["again-pda",293,151,233,"views"],
+  ["again-attach",308,531,290,"follow"],
+  ["turn",326,232,447,"follow"],
+  ["end",343,184,55,"main"]
+]

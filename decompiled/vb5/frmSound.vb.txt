@@ -1,0 +1,12 @@
+' Creator.exe  /  frmSound
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @0059a200
+  ' No recovered effects. See assembly/frmSound.Form_Load.asm
+End Sub

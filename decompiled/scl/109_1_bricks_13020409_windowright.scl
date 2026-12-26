@@ -1,0 +1,170 @@
+// Window Right Clipart
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOpen = 0
+   1  nActive = 0
+   2  ILOOP = 0
+   3  nStTime = 0
+   4  nSteps = 0
+   5  nCreak = -1
+   6  ROTSTEP = -5.0
+   7  MAXROT = -90.0
+   8  OPENTIME = 1.0
+   9  fOldRot = 0.0
+  10  fRot = 0.0
+  11  fTime = 0.0
+  12  fCreak = 0.5400000214576721
+  13  fAngle = [0.0, 0.0]
+  14  DOOR = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL WINDOW
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 11.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00151  if (marker(1) == 1)
+00159      if (nActive == 0)
+               // /*-------------------*
+               // *  Get Door Object  *
+               // *-------------------*/
+00169          DOOR = #2
+00174          nOpen = 0
+00179          nActive = 1
+               // /*-----------------------------*
+               // *  Calculate Creaking Angles  *
+               // *-----------------------------*/
+00209          fAngle[0] = ((MAXROT / 2) - (fCreak * (MAXROT / (2 * OPENTIME))))
+00239          fAngle[1] = ((MAXROT / 2) + (fCreak * (MAXROT / (2 * OPENTIME))))
+00240      end block
+00245      if actchild(me, 0)
+               // /*----------------------------*
+               // *  Set Window to Open/Close  *
+               // *----------------------------*/
+00248          do
+00251          while mouseb()
+00254              waitf()
+00255          end while
+00269          if ((nOpen == 0) || (nOpen == 2))
+00276              nOpen += 1
+00277          end block
+00278      end block
+00284      if (nOpen == 1)
+               // /*----------------*
+               // *  Open Window   *
+               // *----------------*/
+00297          sound(80, 64, -1000, 0)
+00303          fOldRot = 0
+00310          nStTime = vrtime()
+00311          do
+00330          while ((yrot(DOOR) > MAXROT) && (marker(1) == 1))
+00350              fTime = ((vrtime() - nStTime) / 1000.0)
+00357              nStTime = vrtime()
+00376              fRot = (fTime * (MAXROT / OPENTIME))
+00393              nSteps = (1 + abs((fRot / ROTSTEP)))
+00398              ILOOP = 0
+00399              do
+00414              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*-----------------------------------------*
+                       // *  Rotate Door (Checking for Collisions)  *
+                       // *-----------------------------------------*/
+00427                  if (ILOOP == (nSteps - 1))
+00446                      yrot(DOOR) += (fRot % ROTSTEP)
+00447                  else
+00461                      yrot(DOOR) += ROTSTEP
+00462                  end block
+00475                  if (yrot(DOOR) < MAXROT)
+00489                      yrot(DOOR) = MAXROT
+00490                      exit
+00493                  end block
+00497                  if Intersct(me)
+                           // /*-----------------------------------------------*
+                           // *  Collision Has Occured - Stop Creaking Sound  *
+                           // *-----------------------------------------------*/
+00511                      yrot(DOOR) = fOldRot
+00519                      modvol(nCreak, 0)
+00530                      sound(10, 64, -1000, 0)
+00531                      exit
+00534                  end block
+00561                  if ((yrot(DOOR) < fAngle[0]) && (fOldRot > fAngle[0]))
+00578                      nCreak = sound(14, 64, -1000, 0)
+00579                  end block
+00591                  fOldRot = yrot(DOOR)
+00595                  ILOOP++
+00596              end while
+00607              if (ILOOP < nSteps)
+00610                  exit
+00613              end block
+00614              waitf()
+00615          end while
+00622          nOpen = 2
+00623      end block
+00630      if (nOpen == 3)
+               // /*--------------*
+               // *  Close Door  *
+               // *--------------*/
+00644          fOldRot = yrot(DOOR)
+00651          nStTime = vrtime()
+00652          do
+00668          while ((yrot(DOOR) < 0) && (marker(1) == 1))
+00688              fTime = ((vrtime() - nStTime) / 1000.0)
+00695              nStTime = vrtime()
+00714              fRot = (fTime * (MAXROT / OPENTIME))
+00731              nSteps = (1 + abs((fRot / ROTSTEP)))
+00736              ILOOP = 0
+00737              do
+00752              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*-----------------------------------------*
+                       // *  Rotate Door (Checking for Collisions)  *
+                       // *-----------------------------------------*/
+00765                  if (ILOOP == (nSteps - 1))
+00784                      yrot(DOOR) -= (fRot % ROTSTEP)
+00785                  else
+00799                      yrot(DOOR) -= ROTSTEP
+00800                  end block
+00810                  if (yrot(DOOR) >= 0)
+00821                      yrot(DOOR) = 0
+00832                      sound(79, 64, -1000, 0)
+00833                      exit
+00836                  end block
+00840                  if Intersct(me)
+                           // /*-----------------------------------------------*
+                           // *  Collision Has Occured - Stop Creaking Sound  *
+                           // *-----------------------------------------------*/
+00854                      yrot(DOOR) = fOldRot
+00862                      modvol(nCreak, 0)
+00873                      sound(10, 64, -1000, 0)
+00874                      exit
+00877                  end block
+00904                  if ((yrot(DOOR) > fAngle[1]) && (fOldRot < fAngle[1]))
+00921                      nCreak = sound(14, 64, -1000, 0)
+00922                  end block
+00934                  fOldRot = yrot(DOOR)
+00938                  ILOOP++
+00939              end while
+00950              if (ILOOP < nSteps)
+00953                  exit
+00956              end block
+00957              waitf()
+00958          end while
+00965          nOpen = 0
+00966      end block
+00971      if actchild(me, 0)
+00974      end block
+00975  else
+           // /*-------------------------------------------*
+           // *  Reset Sound Handle & Clear Mouse Buffer  *
+           // *-------------------------------------------*/
+00983      if (nActive <> 0)
+00990          nActive = 0
+00998          modvol(nCreak, 0)
+01004          nCreak = -1
+01005      end block
+01016      if (actchild(me, 0) || actchild(me, 13))
+01019      end block
+01020  end block
+01021  end

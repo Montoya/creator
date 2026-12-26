@@ -1,0 +1,52 @@
+// Trailer Front Section Brick
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+
+       // /*
+       // *  ROUTINE TO ADJUST COLLISION CUBOID HEIGHTS WHEN SWITCHING BETWEEN BUILD & PLAY MODES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 29.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00014  if (marker(1) == 1)
+00022      if (nOldM1 <> 1)
+               // /*---------------------------------------*
+               // *  Shrink Side & Top Collision Cuboids  *
+               // *---------------------------------------*/
+00027          repeat 5
+00038              cysize(me, (8 + inloop())) = 0
+00039          next
+               // /*------------------------------*
+               // *  Lower Top Collision Cuboid  *
+               // *------------------------------*/
+00055          cyoff(me, 13) = cyoff(me, 12)
+               // /*-------------*
+               // *  Hide Cage  *
+               // *-------------*/
+00059          invis(#24)
+00060      end block
+00061  else
+00069      if (nOldM1 == 1)
+               // /*---------------------------------------*
+               // *  Shrink Side & Top Collision Cuboids  *
+               // *---------------------------------------*/
+00074          repeat 5
+00092              cysize(me, (8 + inloop())) = icysize(me, (8 + inloop()))
+00093          next
+               // /*------------------------------*
+               // *  Lower Top Collision Cuboid  *
+               // *------------------------------*/
+00109          cyoff(me, 13) = icyoff(me, 13)
+               // /*----------------*
+               // *  Display Cage  *
+               // *----------------*/
+00113          vis(#24)
+00114      end block
+00115  end block
+00122  nOldM1 = marker(1)
+00123  end

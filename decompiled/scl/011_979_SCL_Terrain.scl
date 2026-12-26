@@ -1,0 +1,56 @@
+// SCL Terrain
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  TERRAIN = 0
+   2  oTerrObj = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   3  nNumObj = 0
+   4  ILOOP = 0
+   5  MAXOBJ = 10
+   6  nX = [0, 0]
+   7  nZ = [0, 0]
+   8  nXObj = 0
+   9  nZObj = 0
+
+       // /*
+       // *  PROCEDURE TO TEST WHETHER AN OBJECT IS WITHIN A TERRAIN TILE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Object number to test
+       // *
+       // *  VARIABLES CALCULATED  : TERRAIN ... Object number of terrain occupied (or 0 if not inside any terrain)
+       // *
+       // */
+00104  if first()
+00108      kill(me)
+00109  else
+           // /*-----------------------------------------------------*
+           // *  Check Whether Object is Inside any Terrain Object  *
+           // *-----------------------------------------------------*/
+00117      ILOOP = 0
+00118      do
+00128      while (ILOOP < nNumObj)
+00142          if vis?(parent(oTerrObj[ILOOP]))
+00172              apos((xsize(OBJECT) / 2), 0, (zsize(OBJECT) / 2), OBJECT, nXObj, null(), nZObj)
+00205              nX[0] = (xpos(oTerrObj[ILOOP]) + xpos(parent(oTerrObj[ILOOP])))
+00237              nZ[0] = (zpos(oTerrObj[ILOOP]) + zpos(parent(oTerrObj[ILOOP])))
+00262              nX[1] = (nX[0] + xsize(oTerrObj[ILOOP]))
+00287              nZ[1] = (nZ[0] + zsize(oTerrObj[ILOOP]))
+00335              if ((((nXObj > nX[0]) && (nXObj < nX[1])) && (nZObj > nZ[0])) && (nZObj < nZ[1]))
+00338                  exit
+00341              end block
+00342          end block
+00347          ILOOP++
+00348      end while
+00360      if (ILOOP < nNumObj)
+00374          TERRAIN = oTerrObj[ILOOP]
+00375      else
+00384          TERRAIN = #0_RootObject
+00385      end block
+00386  end block
+00387  end

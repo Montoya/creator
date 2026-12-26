@@ -1,0 +1,1459 @@
+' Creator.exe  /  frmButsEd
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub But_buildinstr_Click()  ' @00559b60
+  If HelpMode = 1 Then  ' @00559bce
+    Call Module.sub_5B0550("10077")  ' @00559be2
+  Else
+    Call Module.sub_5ABB80()  ' @00559bf5
+    frmButsounds.Butsnder.StopAllSounds()  ' @00559c1e
+    Call frmButsounds.Play(Sound_I0001)  ' @00559c77
+    frmButsEd.tmr_Steps.Tag = "0"  ' @00559cc5
+    frmButsEd.tmr_Steps.Enabled = True  ' @00559d0a
+    frmButsEd.tmr_bin.Enabled = False  ' @00559d40
+    frmButsEd.tmr_explode.Enabled = False  ' @00559d76
+    frmButsEd.But_buildinstr.Enabled = False  ' @00559dae
+  End If
+End Sub
+
+Sub But_buildinstr_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00559e20
+  If LastToolbarHover <> "Steps" Then  ' @00559e7c
+    frmButsEd.tmr_Steps.Tag = "1"  ' @00559eaf
+    frmButsEd.tmr_Steps.Enabled = True  ' @00559ef6
+    LastToolbarHover = "Steps"  ' @00559f1b
+  End If
+End Sub
+
+Sub But_Playquit_Click()  ' @00559f60
+  If HelpMode = 1 Then  ' @00559ff2
+    Call Module.sub_5B0550("10010")  ' @0055a006
+  Else
+    frmViz.Viz.GetMarker(13)  ' @0055a072
+    If (frmViz.Viz.GetMarker(13) = 1) Or (FormSaved = 0) Then  ' @0055a0ce
+      frmExit.Tag = "Quit"  ' @0055a0f7
+      LoadResString(109)  ' @0055a167
+      frmExit.lblReason.Caption = LoadResString(109)  ' @0055a184
+      frmExit.Image1(0).Visible = True  ' @0055a20f
+      frmExit.Image1(1).Visible = True  ' @0055a28f
+      Call frmExit.Show()  ' @0055a323
+    Else
+      Call Module.sub_5B6500(-1)  ' @0055a359
+      frmButsounds.Butsnder.StopAllSounds()  ' @0055a37f
+      Call frmButsounds.Play(Sound_I0008)  ' @0055a3cf
+      frmViz.Visible = False  ' @0055a414
+      frmViz.Viz.SetMarker(1, 100)  ' @0055a4a1
+L_0055a4fa:
+      frmButsounds.Butsnder.IsPlaying(Sound_I0008)  ' @0055a51d
+      If frmButsounds.Butsnder.IsPlaying(Sound_I0008) <> 0 Then  ' @0055a553
+        GoTo L_0055a4fa
+      End If
+      frmButsounds.Butsnder.StopAllSounds()  ' @0055a57e
+      frmSound.Audio.StopAllSounds()  ' @0055a5c7
+      Read Forms.Count  ' @0055a655
+      For t24 = (Forms.Count - 1) To 0 Step -1  ' @0055a680
+L_0055a698:
+      If InRange(t24) <> 0 Then  ' @0055a69a
+        Forms(t24).MousePointer = 11  ' @0055a760
+        Next t24  ' @0055a786
+        GoTo L_0055a698
+      End If
+      Call Module.sub_5AED50(t40)  ' @0055a797
+    End If
+  End If
+End Sub
+
+Sub But_Playquit_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0055a820
+  If LastToolbarHover <> "Quit" Then  ' @0055a87c
+    frmButsEd.tmr_playquit.Tag = "1"  ' @0055a8af
+    frmButsEd.tmr_playquit.Enabled = True  ' @0055a8f6
+    LastToolbarHover = "Quit"  ' @0055a91b
+  End If
+End Sub
+
+Sub EditButtons_Click()  ' @0055a960
+  Call Module.sub_5B0A20()  ' @0055a9a0
+End Sub
+
+Sub EditButtons_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0055a9d0
+  LastToolbarHover = ""  ' @0055aa1a
+End Sub
+
+Sub Form_Click()  ' @0055aa50
+  Call Module.sub_5B0A20()  ' @0055aa90
+End Sub
+
+Sub Form_Load()  ' @0055aac0
+  If DisplayWidth >= 1024 Then  ' @0055ab6e
+    Call frmButsEd.ScaleX((0 + DesktopLeft), 3, 1)  ' @0055ac07
+    Call frmButsEd.ScaleY((DesktopTop + 639), 3, 1)  ' @0055acc6
+    Call frmButsEd.ScaleX(1024, 3, 1)  ' @0055ad50
+    Call frmButsEd.ScaleY(129, 3, 1)  ' @0055ade5
+    v_0055b0ad_t1C = CInt(frmButsEd.ScaleY((DesktopTop + 639), 3, 1))  ' @0055aded
+    v_0055b0ad_t38 = CInt(frmButsEd.ScaleX(1024, 3, 1))  ' @0055aded
+    v_0055b0ad_tF4 = frmButsEd.ScaleY(129, 3, 1)  ' @0055aded
+    If HRESULT_0055ade5 < 0 Then  ' @0055aded
+      CheckHRESULT Me  ' @0055adff
+      v_0055b0c0_t1C = CInt(frmButsEd.ScaleY((DesktopTop + 639), 3, 1))  ' @0055ae10
+      v_0055b0c0_t20 = CInt(frmButsEd.ScaleY(129, 3, 1))  ' @0055ae10
+      v_0055b0c0_t24 = CInt(frmButsEd.ScaleX((0 + DesktopLeft), 3, 1))  ' @0055ae10
+      v_0055b0c0_t38 = CInt(frmButsEd.ScaleX(1024, 3, 1))  ' @0055ae10
+    Else
+L_0055b0ad:
+      v_0055b0c0_t1C = v_0055b0ad_t1C  ' @0055b0b8
+      v_0055b0c0_t20 = CInt(v_0055b0ad_tF4)  ' @0055b0b8
+      v_0055b0c0_t24 = CInt(frmButsEd.ScaleX((0 + DesktopLeft), 3, 1))  ' @0055b0b8
+      v_0055b0c0_t38 = v_0055b0ad_t38  ' @0055b0b8
+    End If
+  Else
+    If DisplayWidth = 800 Then  ' @0055ae1a
+      Call frmButsEd.ScaleX((0 + DesktopLeft), 3, 1)  ' @0055aeb3
+      Call frmButsEd.ScaleY((DesktopTop + 499), 3, 1)  ' @0055af72
+      Call frmButsEd.ScaleX(800, 3, 1)  ' @0055affc
+      Call frmButsEd.ScaleY(101, 3, 1)  ' @0055b091
+      v_0055b0ad_t1C = CInt(frmButsEd.ScaleY((DesktopTop + 499), 3, 1))  ' @0055b099
+      v_0055b0ad_t38 = CInt(frmButsEd.ScaleX(800, 3, 1))  ' @0055b099
+      v_0055b0ad_tF4 = frmButsEd.ScaleY(101, 3, 1)  ' @0055b099
+      GoTo L_0055b0ad
+    Else
+      v_0055b0c0_t1C = 0  ' @0055b0ba
+      v_0055b0c0_t20 = 0  ' @0055b0ba
+      v_0055b0c0_t24 = 0  ' @0055b0ba
+      v_0055b0c0_t38 = 0  ' @0055b0ba
+    End If
+  End If
+  Call Module.sub_5ACAB0(t80, Me)  ' @0055b0e1
+  Call frmButsEd.Move(v_0055b0c0_t24, v_0055b0c0_t1C, v_0055b0c0_t38, v_0055b0c0_t20)  ' @0055b1af
+  LoadResPicture("BACKGROUND_BUT_{width}")  ' @0055b276
+  frmButsEd.EditButtons.Picture = LoadResPicture("BACKGROUND_BUT_{width}")  ' @0055b2b9
+  LoadResPicture("BACKGROUND_PLAYBUTS_{width}")  ' @0055b3a0
+  frmButsEd.Playbuttons.Picture = LoadResPicture("BACKGROUND_PLAYBUTS_{width}")  ' @0055b3e3
+  Me.field_3C = 1  ' @0055b43d
+L_0055b43f:
+  If Me.field_3C <= 12 Then  ' @0055b447
+    LoadResPicture("BUT_{width}_WWW-{n}")  ' @0055b529
+    frmButsEd.webpiclist.ListImages()  ' @0055b54b
+    frmButsEd.webpiclist.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_WWW-{n}"))  ' @0055b5da
+    Me.field_3C = (Me.field_3C + 1)  ' @0055b669
+    GoTo L_0055b43f
+  End If
+  frmButsEd.webpiclist.ListImages()  ' @0055b692
+  Read frmButsEd.webpiclist.ListImages(1).Picture  ' @0055b701
+  frmButsEd.Gotowebbutton.Picture = frmButsEd.webpiclist.ListImages(1).Picture  ' BUT_800_WWW-1 / BUT_1024_WWW-1  ' @0055b744
+  frmButsEd.webpiclist.ListImages()  ' @0055b7b1
+  Read frmButsEd.webpiclist.ListImages(1).Picture  ' @0055b820
+  frmButsEd.Gotowebbutton2.Picture = frmButsEd.webpiclist.ListImages(1).Picture  ' BUT_800_WWW-1 / BUT_1024_WWW-1  ' @0055b863
+  Me.field_3C = 1  ' @0055b8c8
+L_0055b8cb:
+  If Me.field_3C <= 4 Then  ' @0055b8db
+    LoadResPicture("BUT_{width}_SELECT_ANIM-{n}")  ' @0055b9ae
+    frmButsEd.Select_list.ListImages()  ' @0055b9d0
+    frmButsEd.Select_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_SELECT_ANIM-{n}"))  ' @0055ba5b
+    Me.field_3C = (Me.field_3C + 1)  ' @0055bae5
+    GoTo L_0055b8cb
+  End If
+  LoadResPicture("BUT_{width}_SELECT_SINGLE")  ' @0055bb95
+  frmButsEd.Select_list.ListImages()  ' @0055bbb7
+  frmButsEd.Select_list.ListImages.Add(5, Missing, LoadResPicture("BUT_{width}_SELECT_SINGLE"))  ' @0055bc43
+  LoadResPicture("BUT_{width}_SELECT_PYRUP")  ' @0055bd6c
+  frmButsEd.Select_list.ListImages()  ' @0055bd8e
+  frmButsEd.Select_list.ListImages.Add(6, Missing, LoadResPicture("BUT_{width}_SELECT_PYRUP"))  ' @0055be1a
+  LoadResPicture("BUT_{width}_SELECT_PYRDN")  ' @0055bf43
+  frmButsEd.Select_list.ListImages()  ' @0055bf65
+  frmButsEd.Select_list.ListImages.Add(7, Missing, LoadResPicture("BUT_{width}_SELECT_PYRDN"))  ' @0055bff1
+  LoadResPicture("BUT_{width}_SELECT_RECUP")  ' @0055c11a
+  frmButsEd.Select_list.ListImages()  ' @0055c13c
+  frmButsEd.Select_list.ListImages.Add(8, Missing, LoadResPicture("BUT_{width}_SELECT_RECUP"))  ' @0055c1c8
+  LoadResPicture("BUT_{width}_SELECT_RECDN")  ' @0055c2f1
+  frmButsEd.Select_list.ListImages()  ' @0055c313
+  frmButsEd.Select_list.ListImages.Add(9, Missing, LoadResPicture("BUT_{width}_SELECT_RECDN"))  ' @0055c39c
+  LoadResPicture("BUT_{width}_SELECT_COLOR")  ' @0055c4c5
+  frmButsEd.Select_list.ListImages()  ' @0055c4e7
+  frmButsEd.Select_list.ListImages.Add(10, Missing, LoadResPicture("BUT_{width}_SELECT_COLOR"))  ' @0055c570
+  LoadResPicture("BUT_{width}_SELECT_STRUCTURE")  ' @0055c699
+  frmButsEd.Select_list.ListImages()  ' @0055c6bb
+  frmButsEd.Select_list.ListImages.Add(11, Missing, LoadResPicture("BUT_{width}_SELECT_STRUCTURE"))  ' @0055c747
+  LoadResPicture("LED_{width}_SELECT_OFF")  ' @0055c870
+  frmButsEd.Select_list.ListImages()  ' @0055c892
+  frmButsEd.Select_list.ListImages.Add(12, Missing, LoadResPicture("LED_{width}_SELECT_OFF"))  ' @0055c91e
+  LoadResPicture("LED_{width}_SELECT_ON")  ' @0055ca47
+  frmButsEd.Select_list.ListImages()  ' @0055ca69
+  frmButsEd.Select_list.ListImages.Add(13, Missing, LoadResPicture("LED_{width}_SELECT_ON"))  ' @0055caf5
+  LoadResPicture("DEADBUT_{width}_SELECT")  ' @0055cc1e
+  frmButsEd.Select_list.ListImages()  ' @0055cc40
+  frmButsEd.Select_list.ListImages.Add(14, Missing, LoadResPicture("DEADBUT_{width}_SELECT"))  ' @0055cccc
+  LoadResPicture("but_1024_ADVSELECT_PYRUP")  ' @0055ce01
+  frmButsEd.advanced_select(3).Picture = LoadResPicture("but_1024_ADVSELECT_PYRUP")  ' @0055ce44
+  LoadResPicture("but_1024_ADVSELECT_PYRDN")  ' @0055cf33
+  frmButsEd.advanced_select(4).Picture = LoadResPicture("but_1024_ADVSELECT_PYRDN")  ' @0055cf76
+  LoadResPicture("but_1024_ADVSELECT_RECUP")  ' @0055d065
+  frmButsEd.advanced_select(1).Picture = LoadResPicture("but_1024_ADVSELECT_RECUP")  ' @0055d0a8
+  LoadResPicture("but_1024_ADVSELECT_RECDN")  ' @0055d197
+  frmButsEd.advanced_select(2).Picture = LoadResPicture("but_1024_ADVSELECT_RECDN")  ' @0055d1da
+  LoadResPicture("but_1024_ADVSELECT_COLOR")  ' @0055d2c9
+  frmButsEd.advanced_select(6).Picture = LoadResPicture("but_1024_ADVSELECT_COLOR")  ' @0055d30c
+  Me.field_3C = 1  ' @0055d35c
+L_0055d35f:
+  If Me.field_3C <= 6 Then  ' @0055d36f
+    LoadResPicture("BUT_{width}_ROTATE-{n}")  ' @0055d442
+    frmButsEd.Rotate_list.ListImages()  ' @0055d464
+    frmButsEd.Rotate_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_ROTATE-{n}"))  ' @0055d4ef
+    Me.field_3C = (Me.field_3C + 1)  ' @0055d579
+    GoTo L_0055d35f
+  End If
+  LoadResPicture("LED_{width}_ROTATE_OFF")  ' @0055d629
+  frmButsEd.Rotate_list.ListImages()  ' @0055d64b
+  frmButsEd.Rotate_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_ROTATE_OFF"))  ' @0055d6d7
+  LoadResPicture("LED_{width}_ROTATE_ON")  ' @0055d800
+  frmButsEd.Rotate_list.ListImages()  ' @0055d822
+  frmButsEd.Rotate_list.ListImages.Add(8, Missing, LoadResPicture("LED_{width}_ROTATE_ON"))  ' @0055d8ae
+  LoadResPicture("DEADBUT_{width}_ROTATE")  ' @0055d9d7
+  frmButsEd.Rotate_list.ListImages()  ' @0055d9f9
+  frmButsEd.Rotate_list.ListImages.Add(9, Missing, LoadResPicture("DEADBUT_{width}_ROTATE"))  ' @0055da82
+  Me.field_3C = 1  ' @0055db18
+L_0055db1b:
+  If Me.field_3C <= 5 Then  ' @0055db2b
+    LoadResPicture("BUT_{width}_COPY-{n}")  ' @0055dbfe
+    frmButsEd.Copy_list.ListImages()  ' @0055dc20
+    frmButsEd.Copy_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_COPY-{n}"))  ' @0055dcab
+    Me.field_3C = (Me.field_3C + 1)  ' @0055dd35
+    GoTo L_0055db1b
+  End If
+  LoadResPicture("LED_{width}_COPY_OFF")  ' @0055dde5
+  frmButsEd.Copy_list.ListImages()  ' @0055de07
+  frmButsEd.Copy_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_COPY_OFF"))  ' @0055de93
+  LoadResPicture("LED_{width}_COPY_ON")  ' @0055dfbc
+  frmButsEd.Copy_list.ListImages()  ' @0055dfde
+  frmButsEd.Copy_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_COPY_ON"))  ' @0055e06a
+  LoadResPicture("DEADBUT_{width}_CLONE")  ' @0055e193
+  frmButsEd.Copy_list.ListImages()  ' @0055e1b5
+  frmButsEd.Copy_list.ListImages.Add(8, Missing, LoadResPicture("DEADBUT_{width}_CLONE"))  ' @0055e241
+  Me.field_3C = 1  ' @0055e2d7
+L_0055e2da:
+  If Me.field_3C <= 5 Then  ' @0055e2ea
+    LoadResPicture("BUT_{width}_UNDO-{n}")  ' @0055e3bd
+    frmButsEd.Undo_list.ListImages()  ' @0055e3df
+    frmButsEd.Undo_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_UNDO-{n}"))  ' @0055e46a
+    Me.field_3C = (Me.field_3C + 1)  ' @0055e4f4
+    GoTo L_0055e2da
+  End If
+  LoadResPicture("LED_{width}_UNDO_OFF")  ' @0055e5a4
+  frmButsEd.Undo_list.ListImages()  ' @0055e5c6
+  frmButsEd.Undo_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_UNDO_OFF"))  ' @0055e652
+  LoadResPicture("LED_{width}_UNDO_ON")  ' @0055e77b
+  frmButsEd.Undo_list.ListImages()  ' @0055e79d
+  frmButsEd.Undo_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_UNDO_ON"))  ' @0055e829
+  LoadResPicture("DEADBUT_{width}_UNDO")  ' @0055e952
+  frmButsEd.Undo_list.ListImages()  ' @0055e974
+  frmButsEd.Undo_list.ListImages.Add(8, Missing, LoadResPicture("DEADBUT_{width}_UNDO"))  ' @0055ea00
+  Me.field_3C = 1  ' @0055ea96
+L_0055ea99:
+  If Me.field_3C <= 5 Then  ' @0055eaa9
+    LoadResPicture("BUT_{width}_REDO-{n}")  ' @0055eb7c
+    frmButsEd.Redo_list.ListImages()  ' @0055eb9e
+    frmButsEd.Redo_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_REDO-{n}"))  ' @0055ec29
+    Me.field_3C = (Me.field_3C + 1)  ' @0055ecb3
+    GoTo L_0055ea99
+  End If
+  LoadResPicture("LED_{width}_REDO_OFF")  ' @0055ed63
+  frmButsEd.Redo_list.ListImages()  ' @0055ed85
+  frmButsEd.Redo_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_REDO_OFF"))  ' @0055ee11
+  LoadResPicture("LED_{width}_REDO_ON")  ' @0055ef3a
+  frmButsEd.Redo_list.ListImages()  ' @0055ef5c
+  frmButsEd.Redo_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_REDO_ON"))  ' @0055efe8
+  LoadResPicture("DEADBUT_{width}_REDO")  ' @0055f111
+  frmButsEd.Redo_list.ListImages()  ' @0055f133
+  frmButsEd.Redo_list.ListImages.Add(8, Missing, LoadResPicture("DEADBUT_{width}_REDO"))  ' @0055f1bf
+  Me.field_3C = 1  ' @0055f255
+L_0055f258:
+  If Me.field_3C <= 5 Then  ' @0055f268
+    LoadResPicture("BUT_{width}_BIN-{n}")  ' @0055f33b
+    frmButsEd.bin_list.ListImages()  ' @0055f35d
+    frmButsEd.bin_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_BIN-{n}"))  ' @0055f3e8
+    Me.field_3C = (Me.field_3C + 1)  ' @0055f472
+    GoTo L_0055f258
+  End If
+  LoadResPicture("LED_{width}_BIN_OFF")  ' @0055f522
+  frmButsEd.bin_list.ListImages()  ' @0055f544
+  frmButsEd.bin_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_BIN_OFF"))  ' @0055f5d0
+  LoadResPicture("LED_{width}_BIN_ON")  ' @0055f6f9
+  frmButsEd.bin_list.ListImages()  ' @0055f71b
+  frmButsEd.bin_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_BIN_ON"))  ' @0055f7a7
+  LoadResPicture("DEADBUT_{width}_BIN")  ' @0055f8d0
+  frmButsEd.bin_list.ListImages()  ' @0055f8f2
+  frmButsEd.bin_list.ListImages.Add(8, Missing, LoadResPicture("DEADBUT_{width}_BIN"))  ' @0055f97e
+  Me.field_3C = 1  ' @0055fa14
+L_0055fa17:
+  If Me.field_3C <= 9 Then  ' @0055fa27
+    LoadResPicture("BUT_{width}_STEP-{n}")  ' @0055fafa
+    frmButsEd.listSteps.ListImages()  ' @0055fb1c
+    frmButsEd.listSteps.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_STEP-{n}"))  ' @0055fba7
+    Me.field_3C = (Me.field_3C + 1)  ' @0055fc31
+    GoTo L_0055fa17
+  End If
+  LoadResPicture("LED_{width}_STEPS_OFF")  ' @0055fce1
+  frmButsEd.listSteps.ListImages()  ' @0055fd03
+  frmButsEd.listSteps.ListImages.Add(10, Missing, LoadResPicture("LED_{width}_STEPS_OFF"))  ' @0055fd8c
+  LoadResPicture("LED_{width}_STEPS_ON")  ' @0055feb5
+  frmButsEd.listSteps.ListImages()  ' @0055fed7
+  frmButsEd.listSteps.ListImages.Add(11, Missing, LoadResPicture("LED_{width}_STEPS_ON"))  ' @0055ff63
+  LoadResPicture("DEADBUT_{width}_STEPS")  ' @0056008c
+  frmButsEd.listSteps.ListImages()  ' @005600ae
+  frmButsEd.listSteps.ListImages.Add(12, Missing, LoadResPicture("DEADBUT_{width}_STEPS"))  ' @0056013a
+  Me.field_3C = 1  ' @005601d0
+L_005601d3:
+  If Me.field_3C <= 17 Then  ' @005601e3
+    LoadResPicture("BUT_{width}_QUIT-{n}")  ' @005602b6
+    frmButsEd.quit_list.ListImages()  ' @005602d8
+    frmButsEd.quit_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_QUIT-{n}"))  ' @00560363
+    Me.field_3C = (Me.field_3C + 1)  ' @005603ed
+    GoTo L_005601d3
+  End If
+  LoadResPicture("DEADBUT_{width}_QUIT")  ' @0056049d
+  frmButsEd.quit_list.ListImages()  ' @005604bf
+  frmButsEd.quit_list.ListImages.Add(18, Missing, LoadResPicture("DEADBUT_{width}_QUIT"))  ' @0056054b
+  Me.field_3C = 1  ' @005605e1
+L_005605e4:
+  If Me.field_3C <= 9 Then  ' @005605f4
+    LoadResPicture("BUT_{width}_DETONATOR-{n}")  ' @005606c7
+    frmButsEd.Explode_list.ListImages()  ' @005606e9
+    frmButsEd.Explode_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_DETONATOR-{n}"))  ' @00560774
+    Me.field_3C = (Me.field_3C + 1)  ' @005607fe
+    GoTo L_005605e4
+  End If
+  LoadResPicture("LED_{width}_EXPLODE_OFF")  ' @005608ae
+  frmButsEd.Explode_list.ListImages()  ' @005608d0
+  frmButsEd.Explode_list.ListImages.Add(10, Missing, LoadResPicture("LED_{width}_EXPLODE_OFF"))  ' @00560959
+  LoadResPicture("LED_{width}_EXPLODE_ON")  ' @00560a82
+  frmButsEd.Explode_list.ListImages()  ' @00560aa4
+  frmButsEd.Explode_list.ListImages.Add(11, Missing, LoadResPicture("LED_{width}_EXPLODE_ON"))  ' @00560b30
+  LoadResPicture("DEADBUT_{width}_EXPLODE")  ' @00560c59
+  frmButsEd.Explode_list.ListImages()  ' @00560c7b
+  frmButsEd.Explode_list.ListImages.Add(12, Missing, LoadResPicture("DEADBUT_{width}_EXPLODE"))  ' @00560d07
+  Me.field_3C = 1  ' @00560d9d
+L_00560da0:
+  If Me.field_3C <= 5 Then  ' @00560db0
+    LoadResPicture("BUT_{width}_PHOTO-{n}")  ' @00560e83
+    frmButsEd.Photo_list.ListImages()  ' @00560ea5
+    frmButsEd.Photo_list.ListImages.Add(Me.field_3C, Missing, LoadResPicture("BUT_{width}_PHOTO-{n}"))  ' @00560f30
+    Me.field_3C = (Me.field_3C + 1)  ' @00560fba
+    GoTo L_00560da0
+  End If
+  LoadResPicture("LED_{width}_PHOTO_OFF")  ' @0056106a
+  frmButsEd.Photo_list.ListImages()  ' @0056108c
+  frmButsEd.Photo_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_PHOTO_OFF"))  ' @00561118
+  LoadResPicture("LED_{width}_PHOTO_ON")  ' @00561241
+  frmButsEd.Photo_list.ListImages()  ' @00561263
+  frmButsEd.Photo_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_PHOTO_ON"))  ' @005612ef
+  LoadResPicture("BUT_{width}_TIME_DAY")  ' @00561418
+  frmButsEd.Time_list.ListImages()  ' @0056143a
+  frmButsEd.Time_list.ListImages.Add(1, Missing, LoadResPicture("BUT_{width}_TIME_DAY"))  ' @005614c6
+  LoadResPicture("BUT_{width}_TIME_NIGHT")  ' @005615ef
+  frmButsEd.Time_list.ListImages()  ' @00561611
+  frmButsEd.Time_list.ListImages.Add(2, Missing, LoadResPicture("BUT_{width}_TIME_NIGHT"))  ' @0056169a
+  LoadResPicture("BUT_{width}_TIME_REAL")  ' @005617c3
+  frmButsEd.Time_list.ListImages()  ' @005617e5
+  frmButsEd.Time_list.ListImages.Add(3, Missing, LoadResPicture("BUT_{width}_TIME_REAL"))  ' @00561871
+  LoadResPicture("LED_{width}_TIME_DAY")  ' @0056199a
+  frmButsEd.Time_list.ListImages()  ' @005619bc
+  frmButsEd.Time_list.ListImages.Add(4, Missing, LoadResPicture("LED_{width}_TIME_DAY"))  ' @00561a48
+  LoadResPicture("LED_{width}_TIME_NIGHT")  ' @00561b71
+  frmButsEd.Time_list.ListImages()  ' @00561b93
+  frmButsEd.Time_list.ListImages.Add(5, Missing, LoadResPicture("LED_{width}_TIME_NIGHT"))  ' @00561c1f
+  LoadResPicture("LED_{width}_TIME_CLOCK")  ' @00561d48
+  frmButsEd.Time_list.ListImages()  ' @00561d6a
+  frmButsEd.Time_list.ListImages.Add(6, Missing, LoadResPicture("LED_{width}_TIME_CLOCK"))  ' @00561df6
+  Read frmButsEd.Playbuttons.Width  ' @00561e8e
+  Read frmButsEd.Playbuttons.Height  ' @00561edc
+  Call frmButsEd.Playbuttons.Move(0, 0, frmButsEd.Playbuttons.Width, frmButsEd.Playbuttons.Height)  ' @00561f8d
+  frmButsEd.Playbuttons.Visible = False  ' @00561fd7
+  frmButsEd.Select_list.ListImages()  ' @0056201e
+  Read frmButsEd.Select_list.ListImages(12).Picture  ' @0056208d
+  frmButsEd.led_select.Picture = frmButsEd.Select_list.ListImages(12).Picture  ' LED_800_SELECT_OFF / LED_1024_SELECT_OFF  ' @005620d0
+  frmButsEd.Rotate_list.ListImages()  ' @0056213d
+  Read frmButsEd.Rotate_list.ListImages(7).Picture  ' @005621ac
+  frmButsEd.led_rotate.Picture = frmButsEd.Rotate_list.ListImages(7).Picture  ' LED_800_ROTATE_OFF / LED_1024_ROTATE_OFF  ' @005621ef
+  frmButsEd.Copy_list.ListImages()  ' @0056225c
+  Read frmButsEd.Copy_list.ListImages(6).Picture  ' @005622cb
+  frmButsEd.led_copy.Picture = frmButsEd.Copy_list.ListImages(6).Picture  ' LED_800_COPY_OFF / LED_1024_COPY_OFF  ' @0056230e
+  frmButsEd.Undo_list.ListImages()  ' @0056237b
+  Read frmButsEd.Undo_list.ListImages(6).Picture  ' @005623ea
+  frmButsEd.Led_undo.Picture = frmButsEd.Undo_list.ListImages(6).Picture  ' LED_800_UNDO_OFF / LED_1024_UNDO_OFF  ' @0056242d
+  frmButsEd.Redo_list.ListImages()  ' @0056249a
+  Read frmButsEd.Redo_list.ListImages(6).Picture  ' @00562509
+  frmButsEd.led_redo.Picture = frmButsEd.Redo_list.ListImages(6).Picture  ' LED_800_REDO_OFF / LED_1024_REDO_OFF  ' @0056254c
+  frmButsEd.bin_list.ListImages()  ' @005625b9
+  Read frmButsEd.bin_list.ListImages(6).Picture  ' @00562628
+  frmButsEd.led_bin.Picture = frmButsEd.bin_list.ListImages(6).Picture  ' LED_800_BIN_OFF / LED_1024_BIN_OFF  ' @0056266b
+  frmButsEd.listSteps.ListImages()  ' @005626d8
+  Read frmButsEd.listSteps.ListImages(10).Picture  ' @00562747
+  frmButsEd.led_steps.Picture = frmButsEd.listSteps.ListImages(10).Picture  ' LED_800_STEPS_OFF / LED_1024_STEPS_OFF  ' @0056278a
+  frmButsEd.Select_list.ListImages()  ' @005627f7
+  Read frmButsEd.Select_list.ListImages(5).Picture  ' @00562866
+  frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(5).Picture  ' BUT_800_SELECT_SINGLE / BUT_1024_SELECT_SINGLE  ' @005628a9
+  frmButsEd.Rotate_list.ListImages()  ' @00562916
+  Read frmButsEd.Rotate_list.ListImages(9).Picture  ' @00562985
+  frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(9).Picture  ' DEADBUT_800_ROTATE / DEADBUT_1024_ROTATE  ' @005629c8
+  frmButsEd.Copy_list.ListImages()  ' @00562a35
+  Read frmButsEd.Copy_list.ListImages(8).Picture  ' @00562aa4
+  frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(8).Picture  ' DEADBUT_800_CLONE / DEADBUT_1024_CLONE  ' @00562ae7
+  frmButsEd.Undo_list.ListImages()  ' @00562b54
+  Read frmButsEd.Undo_list.ListImages(8).Picture  ' @00562bc3
+  frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(8).Picture  ' DEADBUT_800_UNDO / DEADBUT_1024_UNDO  ' @00562c06
+  frmButsEd.Redo_list.ListImages()  ' @00562c73
+  Read frmButsEd.Redo_list.ListImages(8).Picture  ' @00562ce2
+  frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(8).Picture  ' DEADBUT_800_REDO / DEADBUT_1024_REDO  ' @00562d25
+  frmButsEd.bin_list.ListImages()  ' @00562d92
+  Read frmButsEd.bin_list.ListImages(8).Picture  ' @00562e01
+  frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(8).Picture  ' DEADBUT_800_BIN / DEADBUT_1024_BIN  ' @00562e44
+  frmButsEd.listSteps.ListImages()  ' @00562eb1
+  Read frmButsEd.listSteps.ListImages(12).Picture  ' @00562f20
+  frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(12).Picture  ' DEADBUT_800_STEPS / DEADBUT_1024_STEPS  ' @00562f63
+  frmButsEd.quit_list.ListImages()  ' @00562fd0
+  Read frmButsEd.quit_list.ListImages(1).Picture  ' @0056303f
+  frmButsEd.but_quit.Picture = frmButsEd.quit_list.ListImages(1).Picture  ' BUT_800_QUIT-1 / BUT_1024_QUIT-1  ' @00563082
+  frmButsEd.Time_list.ListImages()  ' @005630ef
+  Read frmButsEd.Time_list.ListImages(1).Picture  ' @0056315e
+  frmButsEd.But_clock.Picture = frmButsEd.Time_list.ListImages(1).Picture  ' BUT_800_TIME_DAY / BUT_1024_TIME_DAY  ' @005631a1
+  frmButsEd.Photo_list.ListImages()  ' @0056320e
+  Read frmButsEd.Photo_list.ListImages(1).Picture  ' @0056327d
+  frmButsEd.But_photo.Picture = frmButsEd.Photo_list.ListImages(1).Picture  ' BUT_800_PHOTO-1 / BUT_1024_PHOTO-1  ' @005632c0
+  frmButsEd.Explode_list.ListImages()  ' @0056332d
+  Read frmButsEd.Explode_list.ListImages(12).Picture  ' @0056339c
+  frmButsEd.But_explode.Picture = frmButsEd.Explode_list.ListImages(12).Picture  ' DEADBUT_800_EXPLODE / DEADBUT_1024_EXPLODE  ' @005633df
+  frmButsEd.Explode_list.ListImages()  ' @0056344c
+  Read frmButsEd.Explode_list.ListImages(10).Picture  ' @005634bb
+  frmButsEd.led_explode.Picture = frmButsEd.Explode_list.ListImages(10).Picture  ' LED_800_EXPLODE_OFF / LED_1024_EXPLODE_OFF  ' @005634fe
+  frmButsEd.Time_list.ListImages()  ' @0056356b
+  Read frmButsEd.Time_list.ListImages(4).Picture  ' @005635da
+  frmButsEd.led_clock.Picture = frmButsEd.Time_list.ListImages(4).Picture  ' LED_800_TIME_DAY / LED_1024_TIME_DAY  ' @0056361d
+  frmButsEd.Photo_list.ListImages()  ' @0056368a
+  Read frmButsEd.Photo_list.ListImages(6).Picture  ' @005636f9
+  frmButsEd.led_photo.Picture = frmButsEd.Photo_list.ListImages(6).Picture  ' LED_800_PHOTO_OFF / LED_1024_PHOTO_OFF  ' @0056373c
+  frmButsEd.quit_list.ListImages()  ' @005637a9
+  Read frmButsEd.quit_list.ListImages(1).Picture  ' @00563818
+  frmButsEd.But_Playquit.Picture = frmButsEd.quit_list.ListImages(1).Picture  ' BUT_800_QUIT-1 / BUT_1024_QUIT-1  ' @0056385b
+  If DisplayWidth = 800 Then  ' @005638af
+    Call frmButsEd.advanced_select(3).Move(120, 0, 17, 16)  ' @0056397b
+    Call frmButsEd.advanced_select(4).Move(109, 14, 17, 16)  ' @00563a76
+    Call frmButsEd.advanced_select(1).Move(104, 30, 17, 16)  ' @00563b71
+    Call frmButsEd.advanced_select(2).Move(109, 46, 17, 16)  ' @00563c82
+    Call frmButsEd.advanced_select(6).Move(120, 58, 21, 21)  ' @00563d84
+  End If
+  SelectMode = 0  ' @00563dd6
+  Me.field_34 = -1  ' @00563ddc
+End Sub
+
+Sub advanced_select_Click(ByRef Index As Integer)  ' @00563e90
+  If HelpMode = 1 Then  ' @00563f25
+    Call Module.sub_5B0550("10001")  ' @00563f39
+  Else
+    frmButsounds.Butsnder.PlayMs(0, -1, -1)  ' @00563fee
+    Select Case Index  ' @00564020
+      Case 1
+        frmButsEd.Select_list.ListImages()  ' @005642c4
+        Read frmButsEd.Select_list.ListImages(8).Picture  ' @0056432a
+        frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(8).Picture  ' BUT_800_SELECT_RECUP / BUT_1024_SELECT_RECUP  ' @0056436d
+        If HRESULT_0056436d < 0 Then  ' @00564372
+          CheckHRESULT frmButsEd.But_select  ' @00564381
+        End If
+L_005646d1:
+        frmViz.Viz.SetLongProperty("SCL Master Controller", "SelectMode", Index)  ' @005646ff
+      Case 2
+        frmButsEd.Select_list.ListImages()  ' @00564413
+        Read frmButsEd.Select_list.ListImages(9).Picture  ' @00564479
+        frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(9).Picture  ' BUT_800_SELECT_RECDN / BUT_1024_SELECT_RECDN  ' @005644bc
+        GoTo L_005646d1
+      Case 3
+        frmButsEd.Select_list.ListImages()  ' @0056404f
+        Read frmButsEd.Select_list.ListImages(6).Picture  ' @005640b5
+        frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(6).Picture  ' BUT_800_SELECT_PYRUP / BUT_1024_SELECT_PYRUP  ' @005640f8
+        GoTo L_005646d1
+      Case 4
+        frmButsEd.Select_list.ListImages()  ' @005641e9
+        Read frmButsEd.Select_list.ListImages(7).Picture  ' @0056424f
+        frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(7).Picture  ' BUT_800_SELECT_PYRDN / BUT_1024_SELECT_PYRDN  ' @00564292
+        GoTo L_005646d1
+      Case 5
+      Case 6
+        frmButsEd.Select_list.ListImages()  ' @0056455e
+        Read frmButsEd.Select_list.ListImages(10).Picture  ' @005645c4
+        frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(10).Picture  ' BUT_800_SELECT_COLOR / BUT_1024_SELECT_COLOR  ' @00564607
+        GoTo L_005646d1
+      Case Else
+    End Select
+    SelectMode = Index  ' @0056473a
+    frmButsEd.Advanced_select_holder.Tag = SelectMode  ' @0056477b
+    frmViz.Viz.SetMarker(0, 4)  ' @0056481a
+    t24 = 0  ' @0056484a
+  End If
+End Sub
+
+Sub but_bin_Click()  ' @005648f0
+  If HelpMode = 1 Then  ' @0056495e
+    Call Module.sub_5B0550("10009")  ' @00564972
+  Else
+    Call Module.sub_5ABB80()  ' @00564985
+    FormSaved = 0  ' @00564991
+    frmButsounds.Butsnder.StopAllSounds()  ' @005649b5
+    Call frmButsounds.Play(Sound_I0514)  ' @00564a0e
+    frmButsEd.tmr_bin.Tag = "0"  ' @00564a5c
+    frmButsEd.tmr_bin.Enabled = True  ' @00564aa1
+    frmButsEd.but_bin.Enabled = False  ' @00564ad9
+  End If
+End Sub
+
+Sub but_bin_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00564b50
+  If LastToolbarHover <> "Bin" Then  ' @00564bac
+    frmButsEd.tmr_bin.Tag = "1"  ' @00564bdf
+    frmButsEd.tmr_bin.Enabled = True  ' @00564c26
+    LastToolbarHover = "Bin"  ' @00564c4b
+  End If
+End Sub
+
+Sub but_copy_Click()  ' @00564c90
+  PendingImport = 0  ' @00564cf0
+  If HelpMode = 1 Then  ' @00564d16
+    Call Module.sub_5B0550("10002")  ' @00564d2a
+  Else
+    FormSaved = 0  ' @00564d3d
+    Call Module.sub_5ABB80()  ' @00564d44
+    frmButsounds.Butsnder.StopAllSounds()  ' @00564d6d
+    Call frmButsounds.Play(Sound_I0510)  ' @00564dc6
+    frmButsEd.tmr_copy.Tag = "0"  ' @00564e14
+    frmButsEd.tmr_copy.Enabled = True  ' @00564e59
+  End If
+End Sub
+
+Sub but_copy_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00564ec0
+  If LastToolbarHover <> "Copy" Then  ' @00564f1c
+    frmButsEd.tmr_copy.Tag = "1"  ' @00564f4f
+    frmButsEd.tmr_copy.Enabled = True  ' @00564f96
+    LastToolbarHover = "Copy"  ' @00564fbb
+  End If
+End Sub
+
+Sub but_redo_Click()  ' @00565000
+  If HelpMode = 1 Then  ' @0056506e
+    PendingImport = 0  ' @00565082
+    Call Module.sub_5B0550("10005")  ' @0056509a
+  Else
+    Call Module.sub_5ABB80()  ' @005650ad
+    FormSaved = 0  ' @005650b9
+    frmButsounds.Butsnder.StopAllSounds()  ' @005650dd
+    Call frmButsounds.Play(Sound_I0513)  ' @00565136
+    frmButsEd.tmr_redo.Tag = "0"  ' @00565184
+    frmButsEd.tmr_redo.Enabled = True  ' @005651c9
+  End If
+End Sub
+
+Sub but_redo_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00565230
+  If LastToolbarHover <> "Redo" Then  ' @0056528c
+    frmButsEd.tmr_redo.Tag = "1"  ' @005652bf
+    frmButsEd.tmr_redo.Enabled = True  ' @00565306
+    LastToolbarHover = "Redo"  ' @0056532b
+  End If
+End Sub
+
+Sub but_rotate_Click()  ' @00565370
+  If HelpMode = 1 Then  ' @005653de
+    Call Module.sub_5B0550("10003")  ' @005653f2
+  Else
+    Call Module.sub_5ABB80()  ' @00565405
+    FormSaved = 0  ' @00565411
+    frmButsounds.Butsnder.StopAllSounds()  ' @00565435
+    Call frmButsounds.Play(Sound_I0511)  ' @0056548e
+    frmButsEd.tmr_rotate.Tag = "0"  ' @005654dc
+    frmButsEd.tmr_rotate.Enabled = True  ' @00565521
+  End If
+End Sub
+
+Sub but_rotate_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00565590
+  If LastToolbarHover <> "Rotate" Then  ' @005655ec
+    frmButsEd.tmr_rotate.Tag = "1"  ' @0056561f
+    frmButsEd.tmr_rotate.Enabled = True  ' @00565666
+    LastToolbarHover = "Rotate"  ' @0056568b
+  End If
+End Sub
+
+Sub but_select_Click()  ' @005656d0
+  If HelpMode = 1 Then  ' @0056573e
+    Call Module.sub_5B0550("10001")  ' @00565752
+  Else
+    Call Module.sub_5ABB80()  ' @00565765
+    frmButsounds.Butsnder.StopAllSounds()  ' @0056578e
+    Call frmButsounds.Play(Sound_I0509)  ' @005657e7
+    If Me.field_3E = 0 Then  ' @00565811
+      frmButsEd.tmr_select.Tag = "0"  ' @00565840
+      frmButsEd.tmr_select.Enabled = True  ' @00565885
+    End If
+  End If
+End Sub
+
+Sub Select_Flip()  ' @005658f0
+  Read frmButsEd.Basic_select_holder.Tag  ' @0056596b
+  If Val(frmButsEd.Basic_select_holder.Tag) = 0 Then  ' @005659d7
+    SelectMode = 5  ' @005659f3
+    frmButsEd.Basic_select_holder.Tag = "5"  ' @00565a38
+    frmButsEd.Select_list.ListImages()  ' @00565a84
+    Read frmButsEd.Select_list.ListImages(11).Picture  ' @00565aea
+    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(11).Picture  ' BUT_800_SELECT_STRUCTURE / BUT_1024_SELECT_STRUCTURE  ' @00565b15
+    frmViz.Viz.SetLongProperty("SCL Master Controller", "SelectMode", SelectMode)  ' @00565bf4
+  Else
+    SelectMode = 0  ' @00565c4d
+    frmButsEd.Basic_select_holder.Tag = "0"  ' @00565c91
+    frmButsEd.Select_list.ListImages()  ' @00565cdd
+    Read frmButsEd.Select_list.ListImages(5).Picture  ' @00565d43
+    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(5).Picture  ' BUT_800_SELECT_SINGLE / BUT_1024_SELECT_SINGLE  ' @00565d6e
+    frmViz.Viz.SetLongProperty("SCL Master Controller", "SelectMode", SelectMode)  ' @00565e4d
+  End If
+  frmViz.Viz.SetMarker(0, 4)  ' @00565edb
+End Sub
+
+Sub but_select_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00565f70
+  If HelpMode <> 1 Then  ' @00565fe6
+    If Button = 1 Then  ' @00565ff3
+      Me.field_3E = 0  ' @00565ff5
+    Else
+      Me.field_3E = -1  ' @00566006
+      If Empty = 0 Then  ' @0056601b
+        Read frmButsEd.advanced_select(1).Visible  ' @0056606d
+        If frmButsEd.advanced_select(1).Visible = -1 Then  ' @005660ae
+          frmButsEd.advanced_select(1).Visible = False  ' @005660ef
+          frmButsEd.advanced_select(2).Visible = False  ' @00566155
+          frmButsEd.advanced_select(3).Visible = False  ' @005661bb
+          frmButsEd.advanced_select(4).Visible = False  ' @00566221
+          frmButsEd.advanced_select(6).Visible = False  ' @00566289
+        Else
+          frmButsEd.advanced_select(1).Visible = True  ' @005662e9
+          frmButsEd.advanced_select(2).Visible = True  ' @0056634f
+          frmButsEd.advanced_select(3).Visible = True  ' @005663b5
+          frmButsEd.advanced_select(4).Visible = True  ' @0056641b
+          frmButsEd.advanced_select(6).Visible = True  ' @00566483
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub but_select_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00566500
+  If LastToolbarHover <> "Select" Then  ' @0056655c
+    frmButsEd.tmr_select.Tag = "1"  ' @0056658f
+    frmButsEd.tmr_select.Enabled = True  ' @005665d6
+    LastToolbarHover = "Select"  ' @005665fb
+  End If
+End Sub
+
+Sub but_undo_Click()  ' @00566640
+  If HelpMode = 1 Then  ' @005666ae
+    Call Module.sub_5B0550("10004")  ' @005666c2
+  Else
+    Call Module.sub_5ABB80()  ' @005666d5
+    FormSaved = 0  ' @005666e1
+    frmButsounds.Butsnder.StopAllSounds()  ' @00566705
+    Call frmButsounds.Play(Sound_I0512)  ' @0056675e
+    frmButsEd.tmr_undo.Tag = "0"  ' @005667ac
+    frmButsEd.tmr_undo.Enabled = True  ' @005667f1
+  End If
+End Sub
+
+Sub but_undo_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00566860
+  If LastToolbarHover <> "Undo" Then  ' @005668bc
+    frmButsEd.tmr_undo.Tag = "1"  ' @005668ef
+    frmButsEd.tmr_undo.Enabled = True  ' @00566936
+    LastToolbarHover = "Undo"  ' @0056695b
+  End If
+End Sub
+
+Sub Form_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005669a0
+  LastToolbarHover = ""  ' @005669ea
+End Sub
+
+Sub Gotowebbutton_Click()  ' @00566a20
+  If HelpMode = 1 Then  ' @00566ad0
+    Call Module.sub_5B0550("10008")  ' @00566ae4
+  Else
+    Call Module.sub_5ABB80()  ' @00566af7
+    frmButsEd.tmr_web.Tag = "0"  ' @00566b40
+    frmButsEd.tmr_web.Enabled = True  ' @00566b7f
+    frmButsounds.Butsnder.StopAllSounds()  ' @00566bc5
+    Call frmButsounds.Play(Sound_I0006)  ' @00566c15
+    Call Module.sub_5AC310(-2147483648, "htmlfile\shell\open\command", 0)  ' @00566c61
+    BrowserCommand = Module.sub_5AC310(-2147483648, "htmlfile\shell\open\command", 0)  ' @00566c6d
+    On Error GoTo L_00566e5d  ' @00566c7e
+    If g_5E029C = 0 Then  ' @00566c8c
+      Shell((BrowserCommand & " http://www.legomedia.com"), 3)  ' @00566cb4
+      t54 = 5  ' @00566cd9
+      t30 = -1  ' @00566d01
+      frmButsEd.webpiclist.ListImages()  ' @00566d25
+      Read frmButsEd.webpiclist.ListImages(1).Picture  ' @00566d94
+      frmButsEd.Gotowebbutton.Picture = frmButsEd.webpiclist.ListImages(1).Picture  ' BUT_800_WWW-1 / BUT_1024_WWW-1  ' @00566dd7
+      frmButsEd.tmr_web.Enabled = False  ' @00566e39
+    End If
+    Exit Sub
+L_00566e5d:
+    Call Module.sub_5AC710(3)  ' @00566e6e
+    frmButsEd.tmr_web.Enabled = False  ' @00566ea5
+    Call frmError.Show(Empty)  ' @00566f34
+    t30 = 0  ' @00566f6d
+  End If
+End Sub
+
+Sub Gotowebbutton_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00567010
+  If LastToolbarHover <> "Web" Then  ' @0056706c
+    frmButsEd.tmr_web.Tag = "1"  ' @0056709f
+    frmButsEd.tmr_web.Enabled = True  ' @005670e6
+    LastToolbarHover = "Web"  ' @0056710b
+  End If
+End Sub
+
+Sub Gotowebbutton2_Click()  ' @00567150
+  Call frmButsEd.Gotowebbutton_Click()  ' @00567193
+End Sub
+
+Sub Gotowebbutton2_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005671e0
+  If LastToolbarHover <> "Web" Then  ' @0056723c
+    frmButsEd.tmr_web.Tag = "1"  ' @0056726f
+    frmButsEd.tmr_web.Enabled = True  ' @005672b6
+    LastToolbarHover = "Web"  ' @005672db
+  End If
+End Sub
+
+Sub Playbuttons_Click()  ' @00567320
+  Call Module.sub_5B0A20()  ' @00567360
+End Sub
+
+Sub Playbuttons_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00567390
+  LastToolbarHover = ""  ' @005673da
+End Sub
+
+Sub tmr_bin_Timer()  ' @00567410
+  ' 20 ms timer, frames 4, 3, 2, 1, 1, 1, 2, 3, 4
+  Dim t30(0 To 11) As Variant  ' @0056749a
+  t30(1) = 4  ' @005674c7
+  t30(2) = 3  ' @005674e5
+  t30(3) = 2  ' @005674ff
+  t30(4) = 1  ' @0056751d
+  t30(5) = 1  ' @0056753b
+  t30(6) = 1  ' @00567559
+  t30(7) = 2  ' @00567573
+  t30(8) = 3  ' @00567594
+  t30(9) = 4  ' @005675b5
+  Read frmButsEd.tmr_bin.Tag  ' @005675da
+  If Val(frmButsEd.tmr_bin.Tag) = 0 Then  ' @00567644
+    t24 = -1  ' @00567667
+    frmViz.Viz.SetMarker(0, 9)  ' @005676f0
+    frmButsEd.bin_list.ListImages()  ' @00567732
+    Read frmButsEd.bin_list.ListImages(7).Picture  ' @00567798
+    frmButsEd.led_bin.Picture = frmButsEd.bin_list.ListImages(7).Picture  ' LED_800_BIN_ON / LED_1024_BIN_ON  ' @005677db
+    frmButsEd.tmr_bin.Tag = "1"  ' @00567862
+  End If
+  Read frmButsEd.tmr_bin.Tag  ' @005678a3
+  If Val(frmButsEd.tmr_bin.Tag) = 10 Then  ' @005678f6
+    frmButsEd.tmr_bin.Tag = "0"  ' @0056793b
+    Read frmButsEd.but_bin.Enabled  ' @0056797f
+    If frmButsEd.but_bin.Enabled = 0 Then  ' @005679b5
+      frmButsEd.bin_list.ListImages()  ' @005679dd
+      Read frmButsEd.bin_list.ListImages(8).Picture  ' @00567a43
+      frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(8).Picture  ' DEADBUT_800_BIN / DEADBUT_1024_BIN  ' @00567a86
+    Else
+      frmButsEd.bin_list.ListImages()  ' @00567aea
+      Read frmButsEd.bin_list.ListImages(5).Picture  ' @00567b50
+      frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(5).Picture  ' BUT_800_BIN-5 / BUT_1024_BIN-5  ' @00567b93
+    End If
+    frmButsEd.bin_list.ListImages()  ' @00567bfd
+    Read frmButsEd.bin_list.ListImages(6).Picture  ' @00567c63
+    frmButsEd.led_bin.Picture = frmButsEd.bin_list.ListImages(6).Picture  ' LED_800_BIN_OFF / LED_1024_BIN_OFF  ' @00567ca6
+    frmButsEd.tmr_bin.Enabled = False  ' @00567d05
+  Else
+    Read frmButsEd.tmr_bin.Tag  ' @00567d42
+    frmButsEd.bin_list.ListImages()  ' @00567d8a
+    Read frmButsEd.bin_list.ListImages(t30(CLng(Val(frmButsEd.tmr_bin.Tag)))).Picture  ' @00567e10
+    frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(t30(CLng(Val(frmButsEd.tmr_bin.Tag)))).Picture  ' @00567e53
+    Read frmButsEd.tmr_bin.Tag  ' @00567ec9
+    frmButsEd.tmr_bin.Tag = CStr((Val(frmButsEd.tmr_bin.Tag) - -1))  ' @00567f14
+  End If
+End Sub
+
+Sub tmr_copy_Timer()  ' @00568000
+  ' 20 ms timer, frames 1, 2, 3, 4, 5, 4, 3, 2, 1
+  Dim t20(0 To 11) As Variant  ' @0056807e
+  t20(1) = 1  ' @005680a2
+  t20(2) = 2  ' @005680b3
+  t20(3) = 3  ' @005680c8
+  t20(4) = 4  ' @005680dd
+  t20(5) = 5  ' @005680f2
+  t20(6) = 4  ' @00568107
+  t20(7) = 3  ' @0056811c
+  t20(8) = 2  ' @00568130
+  t20(9) = 1  ' @00568148
+  Read frmButsEd.tmr_copy.Tag  ' @00568169
+  If Val(frmButsEd.tmr_copy.Tag) = 0 Then  ' @005681cf
+    frmButsEd.Copy_list.ListImages()  ' @005681f7
+    Read frmButsEd.Copy_list.ListImages(7).Picture  ' @0056825d
+    frmButsEd.led_copy.Picture = frmButsEd.Copy_list.ListImages(7).Picture  ' LED_800_COPY_ON / LED_1024_COPY_ON  ' @005682a0
+    frmButsEd.tmr_copy.Tag = "1"  ' @00568327
+    frmViz.Viz.SetMarker(0, 8)  ' @005683c6
+  End If
+  Read frmButsEd.tmr_copy.Tag  ' @005683ff
+  If Val(frmButsEd.tmr_copy.Tag) = 10 Then  ' @00568468
+    frmButsEd.tmr_copy.Tag = "0"  ' @005684aa
+    frmButsEd.Copy_list.ListImages()  ' @005684f4
+    Read frmButsEd.Copy_list.ListImages(5).Picture  ' @0056855a
+    frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(5).Picture  ' BUT_800_COPY-5 / BUT_1024_COPY-5  ' @0056859d
+    frmButsEd.Copy_list.ListImages()  ' @00568607
+    Read frmButsEd.Copy_list.ListImages(6).Picture  ' @0056866d
+    frmButsEd.led_copy.Picture = frmButsEd.Copy_list.ListImages(6).Picture  ' LED_800_COPY_OFF / LED_1024_COPY_OFF  ' @005686b0
+    frmButsEd.tmr_copy.Enabled = False  ' @0056870f
+  Else
+    Read frmButsEd.tmr_copy.Tag  ' @00568749
+    frmButsEd.Copy_list.ListImages()  ' @00568791
+    Read frmButsEd.Copy_list.ListImages(t20(CLng(Val(frmButsEd.tmr_copy.Tag)))).Picture  ' @00568817
+    frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(t20(CLng(Val(frmButsEd.tmr_copy.Tag)))).Picture  ' @0056885a
+    Read frmButsEd.tmr_copy.Tag  ' @005688d0
+    frmButsEd.tmr_copy.Tag = CStr((Val(frmButsEd.tmr_copy.Tag) - -1))  ' @0056891b
+  End If
+End Sub
+
+Sub tmr_playquit_Timer()  ' @00568a00
+  ' 20 ms timer, frames 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+  Dim t30(0 To 17) As Variant  ' @00568a7e
+  t30(1) = 2  ' @00568aa7
+  t30(2) = 3  ' @00568ac5
+  t30(3) = 4  ' @00568ae3
+  t30(4) = 5  ' @00568b01
+  t30(5) = 6  ' @00568b1f
+  t30(6) = 7  ' @00568b3d
+  t30(7) = 8  ' @00568b5b
+  t30(8) = 9  ' @00568b7c
+  t30(9) = 10  ' @00568b9d
+  t30(10) = 11  ' @00568bbe
+  t30(11) = 12  ' @00568bdf
+  t30(12) = 13  ' @00568c00
+  t30(13) = 14  ' @00568c21
+  t30(14) = 15  ' @00568c42
+  t30(15) = 16  ' @00568c63
+  t30(16) = 17  ' @00568c84
+  Read frmButsEd.tmr_playquit.Tag  ' @00568ca3
+  If Val(frmButsEd.tmr_playquit.Tag) = 0 Then  ' @00568cf6
+    frmButsEd.tmr_playquit.Tag = "1"  ' @00568d3f
+    frmButsEd.Tag = "Quit"  ' @00568d8e
+  End If
+  Read frmButsEd.tmr_playquit.Tag  ' @00568dc7
+  If Val(frmButsEd.tmr_playquit.Tag) = 17 Then  ' @00568e1a
+    frmButsEd.tmr_playquit.Tag = "0"  ' @00568e63
+    Read frmButsEd.Tag  ' @00568eb1
+    If frmButsEd.Tag = "Quit" Then  ' @00568ef1
+      Call frmButsEd.Hide()  ' @00568f23
+      Call frmViz.Hide()  ' @00568f67
+      Call frmPDAEditmain.Hide()  ' @00568f9d
+      Call t24.Hide()  ' @00568fc7
+      Call frmWiz.Hide()  ' @00568fee
+      Unload frmViz  ' @0056904c
+      Unload frmPDAEditmain  ' @005690b4
+      Unload frmWiz  ' @0056912a
+      End  ' @00569145
+    Else
+      frmButsEd.quit_list.ListImages()  ' @00569178
+      Read frmButsEd.quit_list.ListImages(1).Picture  ' @005691da
+      frmButsEd.But_Playquit.Picture = frmButsEd.quit_list.ListImages(1).Picture  ' BUT_800_QUIT-1 / BUT_1024_QUIT-1  ' @00569221
+      frmButsEd.tmr_playquit.Enabled = False  ' @00569283
+    End If
+  Else
+    Read frmButsEd.tmr_playquit.Tag  ' @005692c4
+    frmButsEd.quit_list.ListImages()  ' @00569312
+    Read frmButsEd.quit_list.ListImages(t30(CLng(Val(frmButsEd.tmr_playquit.Tag)))).Picture  ' @00569398
+    frmButsEd.But_Playquit.Picture = frmButsEd.quit_list.ListImages(t30(CLng(Val(frmButsEd.tmr_playquit.Tag)))).Picture  ' @005693df
+    Read frmButsEd.tmr_playquit.Tag  ' @0056945d
+    frmButsEd.tmr_playquit.Tag = CStr((Val(frmButsEd.tmr_playquit.Tag) - -1))  ' @005694a8
+  End If
+End Sub
+
+Sub tmr_redo_Timer()  ' @00569590
+  ' 20 ms timer, frames 2, 3, 4, 5, 5, 5
+  Dim t20(0 To 6) As Integer  ' @0056960e
+  t20(1) = 2  ' @00569617
+  t20(2) = 3  ' @00569620
+  t20(3) = 4  ' @00569629
+  t20(4) = 5  ' @00569637
+  t20(5) = 5  ' @0056963e
+  t20(6) = 5  ' @00569645
+  Read frmButsEd.tmr_redo.Tag  ' @0056966c
+  If Val(frmButsEd.tmr_redo.Tag) = 0 Then  ' @005696d2
+    frmButsEd.Redo_list.ListImages()  ' @005696f9
+    Read frmButsEd.Redo_list.ListImages(7).Picture  ' @0056975f
+    frmButsEd.led_redo.Picture = frmButsEd.Redo_list.ListImages(7).Picture  ' LED_800_REDO_ON / LED_1024_REDO_ON  ' @005697a2
+    frmButsEd.tmr_redo.Tag = "1"  ' @00569829
+    frmViz.Viz.SetMarker(0, 22)  ' @005698c8
+  End If
+  Read frmButsEd.tmr_redo.Tag  ' @00569903
+  If Val(frmButsEd.tmr_redo.Tag) = 7 Then  ' @00569969
+    frmButsEd.tmr_redo.Tag = "0"  ' @005699ad
+    Read frmViz.field_44  ' @005699fb
+    If frmViz.field_44 = -1 Then  ' @00569a42
+      frmButsEd.Redo_list.ListImages()  ' @00569a6a
+      Read frmButsEd.Redo_list.ListImages(8).Picture  ' @00569ad0
+      frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(8).Picture  ' DEADBUT_800_REDO / DEADBUT_1024_REDO  ' @00569b13
+    Else
+      frmButsEd.Redo_list.ListImages()  ' @00569b77
+      Read frmButsEd.Redo_list.ListImages(1).Picture  ' @00569bdd
+      frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(1).Picture  ' BUT_800_REDO-1 / BUT_1024_REDO-1  ' @00569c20
+    End If
+    frmButsEd.Redo_list.ListImages()  ' @00569c8a
+    Read frmButsEd.Redo_list.ListImages(6).Picture  ' @00569cf0
+    frmButsEd.led_redo.Picture = frmButsEd.Redo_list.ListImages(6).Picture  ' LED_800_REDO_OFF / LED_1024_REDO_OFF  ' @00569d33
+    frmButsEd.tmr_redo.Enabled = False  ' @00569d92
+  Else
+    Read frmButsEd.tmr_redo.Tag  ' @00569dd3
+    frmButsEd.Redo_list.ListImages()  ' @00569e20
+    Read frmButsEd.Redo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_redo.Tag)))).Picture  ' @00569ebf
+    frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_redo.Tag)))).Picture  ' @00569f04
+    Read frmButsEd.tmr_redo.Tag  ' @00569f7a
+    frmButsEd.tmr_redo.Tag = CStr((Val(frmButsEd.tmr_redo.Tag) - -1))  ' @00569fc5
+  End If
+End Sub
+
+Sub tmr_rotate_Timer()  ' @0056a0a0
+  ' 20 ms timer, frames 6, 1, 2, 3, 4, 5
+  Me.field_F0.field_C(1) = 6  ' @0056a115
+  Me.field_F0.field_C(2) = 1  ' @0056a124
+  Me.field_F0.field_C(3) = 2  ' @0056a133
+  Me.field_F0.field_C(4) = 3  ' @0056a142
+  Me.field_F0.field_C(5) = 4  ' @0056a151
+  Me.field_F0.field_C(6) = 5  ' @0056a160
+  Read frmButsEd.tmr_rotate.Tag  ' @0056a185
+  If Val(frmButsEd.tmr_rotate.Tag) = 0 Then  ' @0056a1eb
+    frmButsEd.Rotate_list.ListImages()  ' @0056a213
+    Read frmButsEd.Rotate_list.ListImages(8).Picture  ' @0056a279
+    frmButsEd.led_rotate.Picture = frmButsEd.Rotate_list.ListImages(8).Picture  ' LED_800_ROTATE_ON / LED_1024_ROTATE_ON  ' @0056a2bc
+    frmButsEd.tmr_rotate.Tag = "1"  ' @0056a343
+    frmViz.Viz.SetMarker(0, 1)  ' @0056a3dc
+  End If
+  Read frmButsEd.tmr_rotate.Tag  ' @0056a415
+  If Val(frmButsEd.tmr_rotate.Tag) = 7 Then  ' @0056a47e
+    frmButsEd.tmr_rotate.Tag = "0"  ' @0056a4c0
+    frmButsEd.Rotate_list.ListImages()  ' @0056a50a
+    Read frmButsEd.Rotate_list.ListImages(1).Picture  ' @0056a570
+    frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(1).Picture  ' BUT_800_ROTATE-1 / BUT_1024_ROTATE-1  ' @0056a5b3
+    frmButsEd.Rotate_list.ListImages()  ' @0056a61d
+    Read frmButsEd.Rotate_list.ListImages(7).Picture  ' @0056a683
+    frmButsEd.led_rotate.Picture = frmButsEd.Rotate_list.ListImages(7).Picture  ' LED_800_ROTATE_OFF / LED_1024_ROTATE_OFF  ' @0056a6c6
+    frmButsEd.tmr_rotate.Enabled = False  ' @0056a725
+  Else
+    Read frmButsEd.tmr_rotate.Tag  ' @0056a75f
+    frmButsEd.Rotate_list.ListImages()  ' @0056a7a4
+    Read frmButsEd.Rotate_list.ListImages(Me.field_F0.field_C(CLng(Val(frmButsEd.tmr_rotate.Tag)))).Picture  ' @0056a832
+    frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(Me.field_F0.field_C(CLng(Val(frmButsEd.tmr_rotate.Tag)))).Picture  ' @0056a875
+    Read frmButsEd.tmr_rotate.Tag  ' @0056a8eb
+    frmButsEd.tmr_rotate.Tag = CStr((Val(frmButsEd.tmr_rotate.Tag) - -1))  ' @0056a936
+  End If
+End Sub
+
+Sub tmr_select_Timer()  ' @0056aa00
+  ' 10 ms timer, frames 3, 2, 1, 1, 2, 3, 4
+  Dim t20(0 To 16) As Variant  ' @0056aa78
+  t20(1) = 3  ' @0056aa9c
+  t20(2) = 2  ' @0056aaad
+  t20(3) = 1  ' @0056aac2
+  t20(4) = 1  ' @0056aad7
+  t20(5) = 2  ' @0056aae8
+  t20(6) = 3  ' @0056aafd
+  t20(7) = 4  ' @0056ab12
+  Read frmButsEd.tmr_select.Tag  ' @0056ab33
+  If Val(frmButsEd.tmr_select.Tag) = 0 Then  ' @0056ab86
+    frmButsEd.Select_list.ListImages()  ' @0056abae
+    Read frmButsEd.Select_list.ListImages(13).Picture  ' @0056ac14
+    frmButsEd.led_select.Picture = frmButsEd.Select_list.ListImages(13).Picture  ' LED_800_SELECT_ON / LED_1024_SELECT_ON  ' @0056ac57
+    Call frmButsEd.unknown_40()  ' @0056aca2
+    Call frmButsEd.Select_Flip()  ' @0056acab
+    frmButsEd.tmr_select.Tag = "1"  ' @0056ad06
+  End If
+  Read frmButsEd.tmr_select.Tag  ' @0056ad47
+  If Val(frmButsEd.tmr_select.Tag) = 8 Then  ' @0056ad9d
+    frmButsEd.tmr_select.Tag = "0"  ' @0056addf
+    frmButsEd.Select_list.ListImages()  ' @0056ae29
+    Read frmButsEd.Select_list.ListImages(12).Picture  ' @0056ae8f
+    frmButsEd.led_select.Picture = frmButsEd.Select_list.ListImages(12).Picture  ' LED_800_SELECT_OFF / LED_1024_SELECT_OFF  ' @0056aed2
+    Call frmButsEd.unknown_40()  ' @0056af1d
+    frmButsEd.tmr_select.Enabled = False  ' @0056af3a
+  Else
+    Read frmButsEd.tmr_select.Tag  ' @0056af74
+    frmButsEd.Select_list.ListImages()  ' @0056afbc
+    Read frmButsEd.Select_list.ListImages(t20(CLng(Val(frmButsEd.tmr_select.Tag)))).Picture  ' @0056b042
+    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(t20(CLng(Val(frmButsEd.tmr_select.Tag)))).Picture  ' @0056b085
+    Read frmButsEd.tmr_select.Tag  ' @0056b0fb
+    frmButsEd.tmr_select.Tag = CStr((Val(frmButsEd.tmr_select.Tag) - -1))  ' @0056b146
+  End If
+End Sub
+
+Sub tmr_Steps_Timer()  ' @0056b220
+  ' 100 ms timer, frames 2, 3, 4, 5, 6, 7, 8, 9
+  Dim t20(0 To 9) As Variant  ' @0056b2a4
+  t20(1) = 2  ' @0056b2c4
+  t20(2) = 3  ' @0056b2d9
+  t20(3) = 4  ' @0056b2ee
+  t20(4) = 5  ' @0056b303
+  t20(5) = 6  ' @0056b318
+  t20(6) = 7  ' @0056b32d
+  t20(7) = 8  ' @0056b342
+  t20(8) = 9  ' @0056b35a
+  Read frmButsEd.tmr_Steps.Tag  ' @0056b37b
+  If Val(frmButsEd.tmr_Steps.Tag) = 0 Then  ' @0056b3ce
+    frmButsEd.listSteps.ListImages()  ' @0056b3f6
+    Read frmButsEd.listSteps.ListImages(11).Picture  ' @0056b45c
+    frmButsEd.led_steps.Picture = frmButsEd.listSteps.ListImages(11).Picture  ' LED_800_STEPS_ON / LED_1024_STEPS_ON  ' @0056b49f
+    frmButsEd.tmr_Steps.Tag = "1"  ' @0056b526
+    frmViz.Viz.SetMarker(1, 103)  ' @0056b5c3
+    Call frmBuildinstructs.Show()  ' @0056b651
+    Call frmBuildinstructs.Refresh()  ' @0056b68f
+    Call Module.sub_5B20F0(-1)  ' @0056b6bc
+  End If
+  Read frmButsEd.tmr_Steps.Tag  ' @0056b6da
+  If frmButsEd.tmr_Steps.Tag = "9" Then  ' @0056b720
+    frmButsEd.tmr_Steps.Tag = "0"  ' @0056b73d
+    Read frmButsEd.But_buildinstr.Enabled  ' @0056b778
+    If frmButsEd.But_buildinstr.Enabled = -1 Then  ' @0056b7af
+      frmButsEd.listSteps.ListImages()  ' @0056b7d7
+      Read frmButsEd.listSteps.ListImages(1).Picture  ' @0056b83d
+      frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(1).Picture  ' BUT_800_STEP-1 / BUT_1024_STEP-1  ' @0056b880
+    Else
+      frmButsEd.listSteps.ListImages()  ' @0056b8e4
+      Read frmButsEd.listSteps.ListImages(12).Picture  ' @0056b94a
+      frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(12).Picture  ' DEADBUT_800_STEPS / DEADBUT_1024_STEPS  ' @0056b98d
+    End If
+    frmButsEd.listSteps.ListImages()  ' @0056ba15
+    Read frmButsEd.listSteps.ListImages(10).Picture  ' @0056ba7b
+    frmButsEd.led_steps.Picture = frmButsEd.listSteps.ListImages(10).Picture  ' LED_800_STEPS_OFF / LED_1024_STEPS_OFF  ' @0056babe
+    frmButsEd.tmr_Steps.Enabled = False  ' @0056bb1d
+  Else
+    Read frmButsEd.tmr_Steps.Tag  ' @0056bb57
+    frmButsEd.listSteps.ListImages()  ' @0056bb9f
+    Read frmButsEd.listSteps.ListImages(t20(CLng(Val(frmButsEd.tmr_Steps.Tag)))).Picture  ' @0056bc25
+    frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(t20(CLng(Val(frmButsEd.tmr_Steps.Tag)))).Picture  ' @0056bc68
+    Read frmButsEd.tmr_Steps.Tag  ' @0056bcde
+    frmButsEd.tmr_Steps.Tag = CStr((Val(frmButsEd.tmr_Steps.Tag) - -1))  ' @0056bd29
+  End If
+End Sub
+
+Sub tmr_undo_Timer()  ' @0056be00
+  ' 20 ms timer, frames 2, 3, 4, 5, 5, 5
+  Dim t20(0 To 6) As Variant  ' @0056be7e
+  t20(1) = 2  ' @0056be9e
+  t20(2) = 3  ' @0056beb3
+  t20(3) = 4  ' @0056bec8
+  t20(4) = 5  ' @0056bedd
+  t20(5) = 5  ' @0056bef2
+  t20(6) = 5  ' @0056bf07
+  Read frmButsEd.tmr_undo.Tag  ' @0056bf28
+  If Val(frmButsEd.tmr_undo.Tag) = 0 Then  ' @0056bf7b
+    frmButsEd.Undo_list.ListImages()  ' @0056bfa3
+    Read frmButsEd.Undo_list.ListImages(7).Picture  ' @0056c009
+    frmButsEd.Led_undo.Picture = frmButsEd.Undo_list.ListImages(7).Picture  ' LED_800_UNDO_ON / LED_1024_UNDO_ON  ' @0056c04c
+    frmButsEd.tmr_undo.Tag = "1"  ' @0056c0d3
+    frmViz.Viz.SetMarker(0, 21)  ' @0056c172
+  End If
+  Read frmButsEd.tmr_undo.Tag  ' @0056c1a7
+  If Val(frmButsEd.tmr_undo.Tag) = 7 Then  ' @0056c1fa
+    frmButsEd.tmr_undo.Tag = "0"  ' @0056c23f
+    Read frmViz.field_34  ' @0056c28d
+    If frmViz.field_34 = -1 Then  ' @0056c2d4
+      frmButsEd.Undo_list.ListImages()  ' @0056c2fc
+      Read frmButsEd.Undo_list.ListImages(8).Picture  ' @0056c362
+      frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(8).Picture  ' DEADBUT_800_UNDO / DEADBUT_1024_UNDO  ' @0056c3a5
+    Else
+      frmButsEd.Undo_list.ListImages()  ' @0056c409
+      Read frmButsEd.Undo_list.ListImages(1).Picture  ' @0056c46f
+      frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(1).Picture  ' BUT_800_UNDO-1 / BUT_1024_UNDO-1  ' @0056c4b2
+    End If
+    frmButsEd.Undo_list.ListImages()  ' @0056c51c
+    Read frmButsEd.Undo_list.ListImages(6).Picture  ' @0056c582
+    frmButsEd.Led_undo.Picture = frmButsEd.Undo_list.ListImages(6).Picture  ' LED_800_UNDO_OFF / LED_1024_UNDO_OFF  ' @0056c5c5
+    frmButsEd.tmr_undo.Enabled = False  ' @0056c624
+  Else
+    Read frmButsEd.tmr_undo.Tag  ' @0056c661
+    frmButsEd.Undo_list.ListImages()  ' @0056c6a9
+    Read frmButsEd.Undo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_undo.Tag)))).Picture  ' @0056c72f
+    frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_undo.Tag)))).Picture  ' @0056c772
+    Read frmButsEd.tmr_undo.Tag  ' @0056c7e8
+    frmButsEd.tmr_undo.Tag = CStr((Val(frmButsEd.tmr_undo.Tag) - -1))  ' @0056c833
+  End If
+End Sub
+
+Sub But_quit_Click()  ' @0056c910
+  If HelpMode = 1 Then  ' @0056c99c
+    Call Module.sub_5B0550("10010")  ' @0056c9b0
+  Else
+    Call Module.sub_5ABB80()  ' @0056c9c3
+    frmViz.Viz.GetMarker(13)  ' @0056ca17
+    If (frmViz.Viz.GetMarker(13) = 1) Or (FormSaved = 0) Then  ' @0056ca7a
+      Call frmButsounds.Play(Sound_I0008)  ' @0056caaf
+      frmExit.Image1(0).Visible = True  ' @0056cb33
+      frmExit.Image1(1).Visible = True  ' @0056cbb3
+      LoadResString(109)  ' @0056cc36
+      frmExit.lblReason.Caption = LoadResString(109)  ' @0056cc4f
+      frmExit.Tag = "Quit"  ' @0056cc9a
+      Call frmExit.Show()  ' @0056cd1b
+    Else
+      Call frmButsounds.Play(Sound_I0008)  ' @0056cd6f
+L_0056cdc9:
+      frmButsounds.Butsnder.IsPlaying(Sound_I0008)  ' @0056cdec
+      If frmButsounds.Butsnder.IsPlaying(Sound_I0008) <> 0 Then  ' @0056ce22
+        GoTo L_0056cdc9
+      End If
+      frmSound.Audio.StopAllSounds()  ' @0056ce4d
+      frmButsounds.Butsnder.StopAllSounds()  ' @0056ce96
+      Read Forms.Count  ' @0056cf24
+      For t24 = (Forms.Count - 1) To 0 Step -1  ' @0056cf4f
+L_0056cf67:
+      If InRange(t24) <> 0 Then  ' @0056cf69
+        Forms(t24).MousePointer = 11  ' @0056d02f
+        Next t24  ' @0056d055
+        GoTo L_0056cf67
+      End If
+      Call Module.sub_5AED50(t40)  ' @0056d066
+    End If
+  End If
+End Sub
+
+Sub But_Quit_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0056d0f0
+  If LastToolbarHover <> "Quit" Then  ' @0056d14c
+    frmButsEd.tmr_quit.Tag = "1"  ' @0056d17f
+    frmButsEd.tmr_quit.Enabled = True  ' @0056d1c6
+    LastToolbarHover = "Quit"  ' @0056d1eb
+  End If
+End Sub
+
+Sub unknown_40()  ' @0056d230
+  ' Inferred purpose — Choose the Select button picture
+  If SelectMode = 0 Then  ' @0056d2a8
+    frmButsEd.Select_list.ListImages()  ' @0056d2d5
+    Read frmButsEd.Select_list.ListImages(5).Picture  ' @0056d33b
+    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(5).Picture  ' BUT_800_SELECT_SINGLE / BUT_1024_SELECT_SINGLE  ' @0056d366
+  Else
+    If SelectMode = 1 Then  ' @0056d3bf
+      frmButsEd.Select_list.ListImages()  ' @0056d3e8
+      v_0056d621_t1C = frmButsEd.Select_list.ListImages(8)  ' @0056d42f
+L_0056d634:
+      Read v_0056d621_t1C.Picture  ' @0056d640
+      frmButsEd.But_select.Picture = v_0056d621_t1C.Picture  ' @0056d66b
+    Else
+      If SelectMode = 2 Then  ' @0056d44b
+        frmButsEd.Select_list.ListImages()  ' @0056d474
+        v_0056d60c_t40 = 9  ' @0056d4a6
+L_0056d60c:
+        v_0056d621_t1C = frmButsEd.Select_list.ListImages(v_0056d60c_t40)  ' @0056d61e
+        GoTo L_0056d634
+      Else
+        If SelectMode = 3 Then  ' @0056d4c2
+          frmButsEd.Select_list.ListImages()  ' @0056d4eb
+          v_0056d60c_t40 = 6  ' @0056d51d
+          GoTo L_0056d60c
+        Else
+          If SelectMode = 4 Then  ' @0056d539
+            frmButsEd.Select_list.ListImages()  ' @0056d562
+            v_0056d60c_t40 = 7  ' @0056d594
+            GoTo L_0056d60c
+          Else
+            If SelectMode = 5 Then  ' @0056d5ad
+              frmButsEd.Select_list.ListImages()  ' @0056d5da
+              v_0056d60c_t40 = 11  ' @0056d605
+              GoTo L_0056d60c
+            Else
+              If SelectMode = 6 Then  ' @0056d692
+                frmButsEd.Select_list.ListImages()  ' @0056d6bf
+                Read frmButsEd.Select_list.ListImages(10).Picture  ' @0056d725
+                frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(10).Picture  ' BUT_800_SELECT_COLOR / BUT_1024_SELECT_COLOR  ' @0056d750
+              End If
+            End If
+          End If
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub But_clock_Click()  ' @0056d800
+  If HelpMode = 1 Then  ' @0056d88f
+    Call Module.sub_5B0550("10013")  ' @0056d8a3
+  Else
+    frmButsounds.Butsnder.StopAllSounds()  ' @0056d8da
+    If Me.field_38 = "Night" Then  ' @0056d923
+      Call frmButsounds.Play(Sound_I0010)  ' @0056d95c
+      frmButsEd.Time_list.ListImages()  ' @0056d9a3
+      Read frmButsEd.Time_list.ListImages(2).Picture  ' @0056da06
+      frmButsEd.But_clock.Picture = frmButsEd.Time_list.ListImages(2).Picture  ' BUT_800_TIME_NIGHT / BUT_1024_TIME_NIGHT  ' @0056da49
+      frmButsEd.Time_list.ListImages()  ' @0056daaf
+      Read frmButsEd.Time_list.ListImages(5).Picture  ' @0056db15
+      frmButsEd.led_clock.Picture = frmButsEd.Time_list.ListImages(5).Picture  ' LED_800_TIME_NIGHT / LED_1024_TIME_NIGHT  ' @0056db40
+      frmViz.Viz.SetLongProperty("SCL Change Palette", "light", 200)  ' @0056dc13
+L_0056e2a5:
+      v_0056e2ed_ecx = 0  ' @0056e2eb
+L_0056e2ed:
+      frmViz.Viz.SetBoolProperty("SCL Change Palette", "Real-Time", v_0056e2ed_ecx)  ' @0056e2fd
+    Else
+      If Me.field_38 = "System" Then  ' @0056dc6b
+        Call frmButsounds.Play(Sound_I0010)  ' @0056dca4
+        frmButsEd.Time_list.ListImages()  ' @0056dceb
+        Read frmButsEd.Time_list.ListImages(3).Picture  ' @0056dd51
+        frmButsEd.But_clock.Picture = frmButsEd.Time_list.ListImages(3).Picture  ' BUT_800_TIME_REAL / BUT_1024_TIME_REAL  ' @0056dd94
+        frmButsEd.Time_list.ListImages()  ' @0056ddfa
+        Read frmButsEd.Time_list.ListImages(6).Picture  ' @0056de60
+        frmButsEd.led_clock.Picture = frmButsEd.Time_list.ListImages(6).Picture  ' LED_800_TIME_CLOCK / LED_1024_TIME_CLOCK  ' @0056de8b
+        v_0056e2ed_ecx = -1  ' @0056df4c
+        GoTo L_0056e2ed
+      Else
+        If Me.field_38 = "Day" Then  ' @0056df65
+          Call frmButsounds.Play(Sound_I0010)  ' @0056df9e
+          frmButsEd.Time_list.ListImages()  ' @0056dfe5
+          Read frmButsEd.Time_list.ListImages(1).Picture  ' @0056e04b
+          frmButsEd.But_clock.Picture = frmButsEd.Time_list.ListImages(1).Picture  ' BUT_800_TIME_DAY / BUT_1024_TIME_DAY  ' @0056e08e
+          frmButsEd.Time_list.ListImages()  ' @0056e0f4
+          Read frmButsEd.Time_list.ListImages(4).Picture  ' @0056e15a
+          frmButsEd.led_clock.Picture = frmButsEd.Time_list.ListImages(4).Picture  ' LED_800_TIME_DAY / LED_1024_TIME_DAY  ' @0056e185
+          frmViz.Viz.SetLongProperty("SCL Change Palette", "light", 0)  ' @0056e255
+          GoTo L_0056e2a5
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub But_clock_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0056e3a0
+  Read frmButsEd.But_clock.Width  ' @0056e43e
+  Read frmButsEd.But_clock.Height  ' @0056e560
+  If Y < ScaleY((frmButsEd.But_clock.Height / 2), 3, 1) Then  ' @0056e7c8
+    If X > ScaleX((frmButsEd.But_clock.Width / 2), 3, 1) Then  ' @0056e7ef
+      Me.field_38 = "Day"  ' @0056e7f9
+    End If
+    If X < ScaleX((frmButsEd.But_clock.Width / 2), 3, 1) Then  ' @0056e820
+      v_0056e911_edx = "Night"  ' @0056e82b
+L_0056e911:
+      Me.field_38 = v_0056e911_edx  ' @0056e914
+    End If
+  Else
+    If (((Atn((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) / Sqr(((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) * ((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1)))) + 1)))) * 180) / 3.142) > 0) And (((Atn((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) / Sqr(((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) * ((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1)))) + 1)))) * 180) / 3.142) < 30) Then  ' @0056e89c
+      v_0056e911_edx = "Day"  ' @0056e8a3
+    Else
+      v_0056e911_edx = "Night"  ' @0056e90a
+      If (((Atn((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) / Sqr(((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) * ((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1)))) + 1)))) * 180) / 3.142) >= 0) Or (((Atn((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) / Sqr(((((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1))) * ((Y - ScaleY((frmButsEd.But_clock.Height / 2), 3, 1)) / (X - ScaleX((frmButsEd.But_clock.Width / 2), 3, 1)))) + 1)))) * 180) / 3.142) <= -27) Then  ' @0056e90a
+        v_0056e911_edx = "System"  ' @0056e90c
+      End If
+    End If
+    GoTo L_0056e911
+  End If
+End Sub
+
+Sub But_explode_Click()  ' @0056e990
+  If HelpMode = 1 Then  ' @0056ea01
+    Call Module.sub_5B0550("10012")  ' @0056ea15
+  Else
+    Call Module.sub_5B20F0(-1)  ' @0056ea33
+    Call frmDetonators.Set_detonators()  ' @0056ea59
+    frmButsounds.Butsnder.StopAllSounds()  ' @0056ea99
+    Call frmButsounds.Play(Sound_I0517)  ' @0056eaf3
+    frmButsEd.tmr_explode.Tag = "0"  ' @0056eb41
+    frmButsEd.tmr_explode.Enabled = True  ' @0056eb86
+  End If
+End Sub
+
+Sub But_explode_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0056ebf0
+  If LastToolbarHover <> "Explode" Then  ' @0056ec4c
+    frmButsEd.tmr_explode.Tag = "1"  ' @0056ec7f
+    frmButsEd.tmr_explode.Enabled = True  ' @0056ecc6
+    LastToolbarHover = "Explode"  ' @0056eceb
+  End If
+End Sub
+
+Sub But_photo_Click()  ' @0056ed30
+  If HelpMode = 1 Then  ' @0056ed9e
+    Call Module.sub_5B0550("10011")  ' @0056edb2
+  Else
+    frmButsounds.Butsnder.StopAllSounds()  ' @0056ede9
+    Call frmButsounds.Play(Sound_I0518)  ' @0056ee42
+    frmButsEd.tmr_photo.Tag = "0"  ' @0056ee90
+    frmButsEd.tmr_photo.Enabled = True  ' @0056eed5
+  End If
+End Sub
+
+Sub But_photo_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0056ef40
+  If LastToolbarHover <> "Photo" Then  ' @0056ef9c
+    frmButsEd.tmr_photo.Tag = "1"  ' @0056efcf
+    frmButsEd.tmr_photo.Enabled = True  ' @0056f016
+    LastToolbarHover = "Photo"  ' @0056f03b
+  End If
+End Sub
+
+Sub tmr_explode_Timer()  ' @0056f080
+  ' 20 ms timer, frames 2, 3, 4, 5, 6, 7, 8, 9
+  Dim t20(0 To 9) As Variant  ' @0056f0fe
+  t20(1) = 2  ' @0056f11e
+  t20(2) = 3  ' @0056f133
+  t20(3) = 4  ' @0056f148
+  t20(4) = 5  ' @0056f15d
+  t20(5) = 6  ' @0056f172
+  t20(6) = 7  ' @0056f187
+  t20(7) = 8  ' @0056f19c
+  t20(8) = 9  ' @0056f1b4
+  Read frmButsEd.tmr_explode.Tag  ' @0056f1d5
+  If Val(frmButsEd.tmr_explode.Tag) = 0 Then  ' @0056f228
+    frmButsEd.Explode_list.ListImages()  ' @0056f250
+    Read frmButsEd.Explode_list.ListImages(11).Picture  ' @0056f2b6
+    frmButsEd.led_explode.Picture = frmButsEd.Explode_list.ListImages(11).Picture  ' LED_800_EXPLODE_ON / LED_1024_EXPLODE_ON  ' @0056f2f9
+    frmButsEd.tmr_explode.Tag = "1"  ' @0056f380
+    Call frmDetonators.Show()  ' @0056f416
+    frmDetonators.Enabled = True  ' @0056f456
+    frmWiz.modeswitch.Enabled = False  ' @0056f4a7
+  End If
+  Read frmButsEd.tmr_explode.Tag  ' @0056f4e5
+  If Val(frmButsEd.tmr_explode.Tag) = 9 Then  ' @0056f538
+    frmButsEd.tmr_explode.Tag = "0"  ' @0056f57d
+    frmButsEd.Explode_list.ListImages()  ' @0056f5c7
+    Read frmButsEd.Explode_list.ListImages(1).Picture  ' @0056f62d
+    frmButsEd.But_explode.Picture = frmButsEd.Explode_list.ListImages(1).Picture  ' BUT_800_DETONATOR-1 / BUT_1024_DETONATOR-1  ' @0056f670
+    frmButsEd.Explode_list.ListImages()  ' @0056f6da
+    Read frmButsEd.Explode_list.ListImages(10).Picture  ' @0056f740
+    frmButsEd.led_explode.Picture = frmButsEd.Explode_list.ListImages(10).Picture  ' LED_800_EXPLODE_OFF / LED_1024_EXPLODE_OFF  ' @0056f783
+    frmButsEd.tmr_explode.Enabled = False  ' @0056f7e2
+  Else
+    Read frmButsEd.tmr_explode.Tag  ' @0056f81f
+    frmButsEd.Explode_list.ListImages()  ' @0056f867
+    Read frmButsEd.Explode_list.ListImages(t20(CLng(Val(frmButsEd.tmr_explode.Tag)))).Picture  ' @0056f8ed
+    frmButsEd.But_explode.Picture = frmButsEd.Explode_list.ListImages(t20(CLng(Val(frmButsEd.tmr_explode.Tag)))).Picture  ' @0056f930
+    Read frmButsEd.tmr_explode.Tag  ' @0056f9a6
+    frmButsEd.tmr_explode.Tag = CStr((Val(frmButsEd.tmr_explode.Tag) - -1))  ' @0056f9f1
+  End If
+End Sub
+
+Sub tmr_photo_Timer()  ' @0056fad0
+  ' 20 ms timer, frames 2, 3, 4, 5, 4, 3, 2
+  Dim t20(0 To 10) As Variant  ' @0056fb4e
+  t20(1) = 2  ' @0056fb6e
+  t20(2) = 3  ' @0056fb83
+  t20(3) = 4  ' @0056fb98
+  t20(4) = 5  ' @0056fbad
+  t20(5) = 4  ' @0056fbc2
+  t20(6) = 3  ' @0056fbd7
+  t20(7) = 2  ' @0056fbe8
+  Read frmButsEd.tmr_photo.Tag  ' @0056fc09
+  If Val(frmButsEd.tmr_photo.Tag) = 0 Then  ' @0056fc6f
+    frmButsEd.Photo_list.ListImages()  ' @0056fc97
+    Read frmButsEd.Photo_list.ListImages(7).Picture  ' @0056fcfd
+    frmButsEd.led_photo.Picture = frmButsEd.Photo_list.ListImages(7).Picture  ' LED_800_PHOTO_ON / LED_1024_PHOTO_ON  ' @0056fd40
+    frmButsEd.tmr_photo.Tag = "1"  ' @0056fdc7
+    frmViz.Viz.SetMarker(0, 20)  ' @0056fe66
+  End If
+  Read frmButsEd.tmr_photo.Tag  ' @0056fe9f
+  If Val(frmButsEd.tmr_photo.Tag) = 8 Then  ' @0056ff08
+    frmButsEd.tmr_photo.Tag = "0"  ' @0056ff4a
+    frmButsEd.Photo_list.ListImages()  ' @0056ff94
+    Read frmButsEd.Photo_list.ListImages(1).Picture  ' @0056fffa
+    frmButsEd.But_photo.Picture = frmButsEd.Photo_list.ListImages(1).Picture  ' BUT_800_PHOTO-1 / BUT_1024_PHOTO-1  ' @0057003d
+    frmButsEd.Photo_list.ListImages()  ' @005700a7
+    Read frmButsEd.Photo_list.ListImages(6).Picture  ' @0057010d
+    frmButsEd.led_photo.Picture = frmButsEd.Photo_list.ListImages(6).Picture  ' LED_800_PHOTO_OFF / LED_1024_PHOTO_OFF  ' @00570150
+    frmButsEd.tmr_photo.Enabled = False  ' @005701af
+  Else
+    Read frmButsEd.tmr_photo.Tag  ' @005701e9
+    frmButsEd.Photo_list.ListImages()  ' @00570231
+    Read frmButsEd.Photo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_photo.Tag)))).Picture  ' @005702b7
+    frmButsEd.But_photo.Picture = frmButsEd.Photo_list.ListImages(t20(CLng(Val(frmButsEd.tmr_photo.Tag)))).Picture  ' @005702fa
+    Read frmButsEd.tmr_photo.Tag  ' @00570370
+    frmButsEd.tmr_photo.Tag = CStr((Val(frmButsEd.tmr_photo.Tag) - -1))  ' @005703bb
+  End If
+End Sub
+
+Sub tmr_quit_Timer()  ' @005704a0
+  ' 20 ms timer, frames 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+  Dim t30(0 To 17) As Variant  ' @0057051e
+  t30(1) = 2  ' @00570547
+  t30(2) = 3  ' @00570565
+  t30(3) = 4  ' @00570583
+  t30(4) = 5  ' @005705a1
+  t30(5) = 6  ' @005705bf
+  t30(6) = 7  ' @005705dd
+  t30(7) = 8  ' @005705fb
+  t30(8) = 9  ' @0057061c
+  t30(9) = 10  ' @0057063d
+  t30(10) = 11  ' @0057065e
+  t30(11) = 12  ' @0057067f
+  t30(12) = 13  ' @005706a0
+  t30(13) = 14  ' @005706c1
+  t30(14) = 15  ' @005706e2
+  t30(15) = 16  ' @00570703
+  t30(16) = 17  ' @00570724
+  Read frmButsEd.tmr_quit.Tag  ' @00570743
+  If Val(frmButsEd.tmr_quit.Tag) = 0 Then  ' @00570796
+    frmButsEd.tmr_quit.Tag = "1"  ' @005707df
+    frmButsEd.Tag = "Quit"  ' @0057082e
+  End If
+  Read frmButsEd.tmr_quit.Tag  ' @00570867
+  If Val(frmButsEd.tmr_quit.Tag) = 17 Then  ' @005708ba
+    frmButsEd.tmr_quit.Tag = "0"  ' @00570903
+    Read frmButsEd.Tag  ' @00570951
+    If frmButsEd.Tag = "Quit" Then  ' @00570991
+      Call frmButsEd.Hide()  ' @005709c3
+      Call frmViz.Hide()  ' @00570a07
+      Call frmPDAEditmain.Hide()  ' @00570a3d
+      Call t24.Hide()  ' @00570a67
+      Call frmWiz.Hide()  ' @00570a8e
+      Unload frmViz  ' @00570aec
+      Unload frmPDAEditmain  ' @00570b54
+      Unload frmWiz  ' @00570bca
+      End  ' @00570be5
+    Else
+      frmButsEd.quit_list.ListImages()  ' @00570c18
+      Read frmButsEd.quit_list.ListImages(1).Picture  ' @00570c7a
+      frmButsEd.but_quit.Picture = frmButsEd.quit_list.ListImages(1).Picture  ' BUT_800_QUIT-1 / BUT_1024_QUIT-1  ' @00570cc1
+      frmButsEd.tmr_quit.Enabled = False  ' @00570d23
+    End If
+  Else
+    Read frmButsEd.tmr_quit.Tag  ' @00570d64
+    frmButsEd.quit_list.ListImages()  ' @00570db2
+    Read frmButsEd.quit_list.ListImages(t30(CLng(Val(frmButsEd.tmr_quit.Tag)))).Picture  ' @00570e38
+    frmButsEd.but_quit.Picture = frmButsEd.quit_list.ListImages(t30(CLng(Val(frmButsEd.tmr_quit.Tag)))).Picture  ' @00570e7f
+    Read frmButsEd.tmr_quit.Tag  ' @00570efd
+    frmButsEd.tmr_quit.Tag = CStr((Val(frmButsEd.tmr_quit.Tag) - -1))  ' @00570f48
+  End If
+End Sub
+
+Sub tmr_web_Timer()  ' @00571030
+  ' 100 ms timer, frames 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+  Me.field_F0.field_24(1) = 2  ' @005710a2
+  Me.field_F0.field_24(2) = 3  ' @005710b1
+  Me.field_F0.field_24(3) = 4  ' @005710c0
+  Me.field_F0.field_24(4) = 5  ' @005710cf
+  Me.field_F0.field_24(5) = 6  ' @005710de
+  Me.field_F0.field_24(6) = 7  ' @005710ed
+  Me.field_F0.field_24(7) = 8  ' @005710fc
+  Me.field_F0.field_24(8) = 9  ' @0057110b
+  Me.field_F0.field_24(9) = 10  ' @0057111a
+  Me.field_F0.field_24(10) = 11  ' @00571129
+  Me.field_F0.field_24(11) = 12  ' @00571138
+  Read frmButsEd.tmr_web.Tag  ' @0057115e
+  If Val(frmButsEd.tmr_web.Tag) < 12 Then  ' @005711c1
+    Read frmButsEd.tmr_web.Tag  ' @005711e1
+    frmButsEd.webpiclist.ListImages()  ' @00571228
+    Read frmButsEd.webpiclist.ListImages(Me.field_F0.field_24(CLng(Val(frmButsEd.tmr_web.Tag)))).Picture  ' @005712bb
+    frmButsEd.Gotowebbutton.Picture = frmButsEd.webpiclist.ListImages(Me.field_F0.field_24(CLng(Val(frmButsEd.tmr_web.Tag)))).Picture  ' @00571300
+    Read frmButsEd.tmr_web.Tag  ' @00571364
+    frmButsEd.webpiclist.ListImages()  ' @005713a9
+    Read frmButsEd.webpiclist.ListImages(Me.field_F0.field_24(CLng(Val(frmButsEd.tmr_web.Tag)))).Picture  ' @00571431
+    frmButsEd.Gotowebbutton2.Picture = frmButsEd.webpiclist.ListImages(Me.field_F0.field_24(CLng(Val(frmButsEd.tmr_web.Tag)))).Picture  ' @00571474
+    Read frmButsEd.tmr_web.Tag  ' @005714ea
+    frmButsEd.tmr_web.Tag = CStr((Val(frmButsEd.tmr_web.Tag) - -1))  ' @00571535
+  Else
+    frmButsEd.tmr_web.Tag = "0"  ' @005715ae
+    frmButsEd.webpiclist.ListImages()  ' @005715f8
+    Read frmButsEd.webpiclist.ListImages(1).Picture  ' @0057165e
+    frmButsEd.Gotowebbutton.Picture = frmButsEd.webpiclist.ListImages(1).Picture  ' BUT_800_WWW-1 / BUT_1024_WWW-1  ' @005716a1
+    frmButsEd.webpiclist.ListImages()  ' @0057170b
+    Read frmButsEd.webpiclist.ListImages(1).Picture  ' @00571771
+    frmButsEd.Gotowebbutton2.Picture = frmButsEd.webpiclist.ListImages(1).Picture  ' BUT_800_WWW-1 / BUT_1024_WWW-1  ' @005717b4
+    frmButsEd.tmr_web.Enabled = False  ' @00571813
+  End If
+End Sub

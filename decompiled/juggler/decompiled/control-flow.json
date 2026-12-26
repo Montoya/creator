@@ -1,0 +1,2315 @@
+{
+ "frmstartFOEXE.Form_Load": {
+  "entry": "004b7210",
+  "arguments": [],
+  "blocks": {
+   "004b7210": {
+    "last": "004b72e5",
+    "next": [
+     "004b72f7",
+     "004b72e7"
+    ],
+    "instruction": "jne 0x4b72f7",
+    "guard": "form",
+    "normal": [
+     "004b72f7"
+    ],
+    "calls": {
+     "004b7250": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b72c3": [
+      "rtcGetSetting",
+      4
+     ],
+     "004b72d9": [
+      "__vbaVarMove",
+      0
+     ]
+    },
+    "statements": [
+     [
+      "004b72c3",
+      "GetSetting(\"LEGOCreator\", \"Configuration\", \"Path\", \"notFound\")"
+     ]
+    ]
+   },
+   "004b72e7": {
+    "last": "004b72f1",
+    "next": [
+     "004b72f7"
+    ]
+   },
+   "004b72f7": {
+    "last": "004b7309",
+    "next": [
+     "004b731a",
+     "004b730b"
+    ],
+    "instruction": "jge 0x4b731a",
+    "guard": "HRESULT",
+    "normal": [
+     "004b731a"
+    ],
+    "calls": {
+     "004b7304": [
+      "[ecx + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b730b": {
+    "last": "004b7314",
+    "next": [
+     "004b731a"
+    ]
+   },
+   "004b731a": {
+    "last": "004b7331",
+    "next": [
+     "004b7345",
+     "004b7333"
+    ],
+    "instruction": "jge 0x4b7345",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7345"
+    ],
+    "calls": {
+     "004b7329": [
+      "Screen.Width",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7329",
+      "Read Screen.Width"
+     ]
+    ]
+   },
+   "004b7333": {
+    "last": "004b733f",
+    "next": [
+     "004b7345"
+    ]
+   },
+   "004b7345": {
+    "last": "004b7357",
+    "next": [
+     "004b736b",
+     "004b7359"
+    ],
+    "instruction": "jge 0x4b736b",
+    "guard": "HRESULT",
+    "normal": [
+     "004b736b"
+    ],
+    "calls": {
+     "004b734f": [
+      "frmstartFOEXE.Width",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b734f",
+      "frmstartFOEXE.Width = Screen.Width"
+     ]
+    ]
+   },
+   "004b7359": {
+    "last": "004b7365",
+    "next": [
+     "004b736b"
+    ]
+   },
+   "004b736b": {
+    "last": "004b737c",
+    "next": [
+     "004b738e",
+     "004b737e"
+    ],
+    "instruction": "jne 0x4b738e",
+    "guard": "form",
+    "normal": [
+     "004b738e"
+    ],
+    "calls": {
+     "004b7374": [
+      "__vbaFreeObj",
+      0
+     ]
+    }
+   },
+   "004b737e": {
+    "last": "004b7388",
+    "next": [
+     "004b738e"
+    ]
+   },
+   "004b738e": {
+    "last": "004b73a5",
+    "next": [
+     "004b73bc",
+     "004b73a7"
+    ],
+    "instruction": "jge 0x4b73bc",
+    "guard": "HRESULT",
+    "normal": [
+     "004b73bc"
+    ],
+    "calls": {
+     "004b73a0": [
+      "[edx + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b73a7": {
+    "last": "004b73b6",
+    "next": [
+     "004b73bc"
+    ]
+   },
+   "004b73bc": {
+    "last": "004b73d4",
+    "next": [
+     "004b73eb",
+     "004b73d6"
+    ],
+    "instruction": "jge 0x4b73eb",
+    "guard": "HRESULT",
+    "normal": [
+     "004b73eb"
+    ],
+    "calls": {
+     "004b73cf": [
+      "Screen.Height",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b73cf",
+      "Read Screen.Height"
+     ]
+    ]
+   },
+   "004b73d6": {
+    "last": "004b73e5",
+    "next": [
+     "004b73eb"
+    ]
+   },
+   "004b73eb": {
+    "last": "004b73fd",
+    "next": [
+     "004b7411",
+     "004b73ff"
+    ],
+    "instruction": "jge 0x4b7411",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7411"
+    ],
+    "calls": {
+     "004b73f5": [
+      "frmstartFOEXE.Height",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b73f5",
+      "frmstartFOEXE.Height = Screen.Height"
+     ]
+    ]
+   },
+   "004b73ff": {
+    "last": "004b740b",
+    "next": [
+     "004b7411"
+    ]
+   },
+   "004b7411": {
+    "last": "004b7532",
+    "next": [
+     "004b7546",
+     "004b7534"
+    ],
+    "instruction": "jge 0x4b7546",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7546"
+    ],
+    "calls": {
+     "004b7414": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b7430": [
+      "__vbaVarAdd",
+      3
+     ],
+     "004b743b": [
+      "__vbaVarMove",
+      0
+     ],
+     "004b7462": [
+      "frmstartFOEXE.Movie.Filename",
+      1
+     ],
+     "004b746d": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7474": [
+      "__vbaLateIdSt",
+      3
+     ],
+     "004b747d": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b7485": [
+      "frmstartFOEXE.Movie.hMCIWnd",
+      1
+     ],
+     "004b7490": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b749b": [
+      "__vbaLateIdCallLd",
+      0
+     ],
+     "004b74bb": [
+      "__vbaI4Var",
+      1
+     ],
+     "004b74c2": [
+      "user32.SendMessageA",
+      4
+     ],
+     "004b74c7": [
+      "__vbaSetSystemError",
+      0
+     ],
+     "004b74d0": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b74d5": [
+      "__vbaFreeVar",
+      0
+     ],
+     "004b752a": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7462",
+      "frmstartFOEXE.Movie.Filename = (GetSetting(\"LEGOCreator\", \"Configuration\", \"Path\", \"notFound\") + \"\\ident.avi\")"
+     ],
+     [
+      "004b7485",
+      "frmstartFOEXE.Movie.hMCIWnd()"
+     ],
+     [
+      "004b74c2",
+      "result_004b74c2 = user32.SendMessageA(frmstartFOEXE.Movie.hMCIWnd(), 2054, 0, AddressOf(t114))"
+     ],
+     [
+      "004b752a",
+      "Call frmstartFOEXE.ScaleX(320, 3, 1)"
+     ]
+    ]
+   },
+   "004b7534": {
+    "last": "004b7540",
+    "next": [
+     "004b7546"
+    ]
+   },
+   "004b7546": {
+    "last": "004b759d",
+    "next": [
+     "004b75b5",
+     "004b759f"
+    ],
+    "instruction": "jge 0x4b75b5",
+    "guard": "HRESULT",
+    "normal": [
+     "004b75b5"
+    ],
+    "calls": {
+     "004b7595": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7595",
+      "Call frmstartFOEXE.ScaleX(240, 3, 1)"
+     ]
+    ]
+   },
+   "004b759f": {
+    "last": "004b75b3",
+    "next": [
+     "004b75bb"
+    ],
+    "instruction": "jmp 0x4b75bb"
+   },
+   "004b75b5": {
+    "last": "004b75b5",
+    "next": [
+     "004b75bb"
+    ],
+    "normal": [
+     "004b75bb"
+    ]
+   },
+   "004b75bb": {
+    "last": "004b75c2",
+    "next": [
+     "004b75d4",
+     "004b75c4"
+    ],
+    "instruction": "jne 0x4b75d4",
+    "guard": "form",
+    "normal": [
+     "004b75d4"
+    ]
+   },
+   "004b75c4": {
+    "last": "004b75ce",
+    "next": [
+     "004b75d4"
+    ]
+   },
+   "004b75d4": {
+    "last": "004b75e6",
+    "next": [
+     "004b75f3",
+     "004b75e8"
+    ],
+    "instruction": "jge 0x4b75f3",
+    "guard": "HRESULT",
+    "normal": [
+     "004b75f3"
+    ],
+    "calls": {
+     "004b75e1": [
+      "[eax + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b75e8": {
+    "last": "004b75f1",
+    "next": [
+     "004b75f3"
+    ]
+   },
+   "004b75f3": {
+    "last": "004b760a",
+    "next": [
+     "004b761a",
+     "004b760c"
+    ],
+    "instruction": "jge 0x4b761a",
+    "guard": "HRESULT",
+    "normal": [
+     "004b761a"
+    ],
+    "calls": {
+     "004b7602": [
+      "Screen.Width",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7602",
+      "Read Screen.Width"
+     ]
+    ]
+   },
+   "004b760c": {
+    "last": "004b7618",
+    "next": [
+     "004b761a"
+    ]
+   },
+   "004b761a": {
+    "last": "004b7627",
+    "next": [
+     "004b7631",
+     "004b7629"
+    ],
+    "instruction": "jne 0x4b7631",
+    "guard": "divide",
+    "normal": [
+     "004b7629"
+    ]
+   },
+   "004b7629": {
+    "last": "004b762f",
+    "next": [
+     "004b763c"
+    ],
+    "instruction": "jmp 0x4b763c",
+    "normal": [
+     "004b763c"
+    ]
+   },
+   "004b7631": {
+    "last": "004b7637",
+    "next": [
+     "004b763c"
+    ]
+   },
+   "004b763c": {
+    "last": "004b764c",
+    "next": [
+     "004b7dfe",
+     "004b7652"
+    ],
+    "instruction": "jne 0x4b7dfe",
+    "guard": "floating point",
+    "normal": [
+     "004b7652"
+    ]
+   },
+   "004b7652": {
+    "last": "004b7659",
+    "next": [
+     "004b766b",
+     "004b765b"
+    ],
+    "instruction": "jne 0x4b766b",
+    "guard": "form",
+    "normal": [
+     "004b766b"
+    ]
+   },
+   "004b765b": {
+    "last": "004b7665",
+    "next": [
+     "004b766b"
+    ]
+   },
+   "004b766b": {
+    "last": "004b767d",
+    "next": [
+     "004b768a",
+     "004b767f"
+    ],
+    "instruction": "jge 0x4b768a",
+    "guard": "HRESULT",
+    "normal": [
+     "004b768a"
+    ],
+    "calls": {
+     "004b7678": [
+      "[edx + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b767f": {
+    "last": "004b7688",
+    "next": [
+     "004b768a"
+    ]
+   },
+   "004b768a": {
+    "last": "004b769e",
+    "next": [
+     "004b76ab",
+     "004b76a0"
+    ],
+    "instruction": "jge 0x4b76ab",
+    "guard": "HRESULT",
+    "normal": [
+     "004b76ab"
+    ],
+    "calls": {
+     "004b7699": [
+      "Screen.Height",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7699",
+      "Read Screen.Height"
+     ]
+    ]
+   },
+   "004b76a0": {
+    "last": "004b76a9",
+    "next": [
+     "004b76ab"
+    ]
+   },
+   "004b76ab": {
+    "last": "004b76ba",
+    "next": [
+     "004b76c4",
+     "004b76bc"
+    ],
+    "instruction": "jne 0x4b76c4",
+    "guard": "divide",
+    "normal": [
+     "004b76bc"
+    ]
+   },
+   "004b76bc": {
+    "last": "004b76c2",
+    "next": [
+     "004b76cf"
+    ],
+    "instruction": "jmp 0x4b76cf",
+    "normal": [
+     "004b76cf"
+    ]
+   },
+   "004b76c4": {
+    "last": "004b76ca",
+    "next": [
+     "004b76cf"
+    ]
+   },
+   "004b76cf": {
+    "last": "004b76ed",
+    "next": [
+     "004b7dfe",
+     "004b76f3"
+    ],
+    "instruction": "jne 0x4b7dfe",
+    "guard": "floating point",
+    "normal": [
+     "004b76f3"
+    ]
+   },
+   "004b76f3": {
+    "last": "004b7740",
+    "next": [
+     "004b7754",
+     "004b7742"
+    ],
+    "instruction": "jge 0x4b7754",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7754"
+    ],
+    "calls": {
+     "004b7738": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7738",
+      "Call frmstartFOEXE.ScaleX(640, 3, 1)"
+     ]
+    ]
+   },
+   "004b7742": {
+    "last": "004b774e",
+    "next": [
+     "004b7754"
+    ]
+   },
+   "004b7754": {
+    "last": "004b77c4",
+    "next": [
+     "004b77d8",
+     "004b77c6"
+    ],
+    "instruction": "jge 0x4b77d8",
+    "guard": "HRESULT",
+    "normal": [
+     "004b77d8"
+    ],
+    "calls": {
+     "004b77bc": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b77bc",
+      "Call frmstartFOEXE.ScaleX(480, 3, 1)"
+     ]
+    ]
+   },
+   "004b77c6": {
+    "last": "004b77d2",
+    "next": [
+     "004b77d8"
+    ]
+   },
+   "004b77d8": {
+    "last": "004b78a8",
+    "next": [
+     "004b78ba",
+     "004b78aa"
+    ],
+    "instruction": "jne 0x4b78ba",
+    "guard": "form",
+    "normal": [
+     "004b78ba"
+    ],
+    "calls": {
+     "004b786f": [
+      "frmstartFOEXE.Movie.Move",
+      1
+     ],
+     "004b787a": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7881": [
+      "__vbaLateIdCall",
+      0
+     ],
+     "004b7898": [
+      "__vbaFreeObjList",
+      0
+     ]
+    },
+    "statements": [
+     [
+      "004b786f",
+      "frmstartFOEXE.Movie.Move(((Screen.Width / 2) - frmstartFOEXE.ScaleX(320, 3, 1)), ((Screen.Height / 2) - frmstartFOEXE.ScaleX(240, 3, 1)), frmstartFOEXE.ScaleX(640, 3, 1), frmstartFOEXE.ScaleX(480, 3, 1))"
+     ]
+    ]
+   },
+   "004b78aa": {
+    "last": "004b78b4",
+    "next": [
+     "004b78ba"
+    ]
+   },
+   "004b78ba": {
+    "last": "004b78cc",
+    "next": [
+     "004b78dd",
+     "004b78ce"
+    ],
+    "instruction": "jge 0x4b78dd",
+    "guard": "HRESULT",
+    "normal": [
+     "004b78dd"
+    ],
+    "calls": {
+     "004b78c7": [
+      "[eax + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b78ce": {
+    "last": "004b78d7",
+    "next": [
+     "004b78dd"
+    ]
+   },
+   "004b78dd": {
+    "last": "004b78f4",
+    "next": [
+     "004b7908",
+     "004b78f6"
+    ],
+    "instruction": "jge 0x4b7908",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7908"
+    ],
+    "calls": {
+     "004b78ec": [
+      "Screen.Width",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b78ec",
+      "Read Screen.Width"
+     ]
+    ]
+   },
+   "004b78f6": {
+    "last": "004b7902",
+    "next": [
+     "004b7908"
+    ]
+   },
+   "004b7908": {
+    "last": "004b795f",
+    "next": [
+     "004b7977",
+     "004b7961"
+    ],
+    "instruction": "jge 0x4b7977",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7977"
+    ],
+    "calls": {
+     "004b7957": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7957",
+      "Call frmstartFOEXE.ScaleX(400, 3, 1)"
+     ]
+    ]
+   },
+   "004b7961": {
+    "last": "004b7975",
+    "next": [
+     "004b797d"
+    ],
+    "instruction": "jmp 0x4b797d"
+   },
+   "004b7977": {
+    "last": "004b7977",
+    "next": [
+     "004b797d"
+    ],
+    "normal": [
+     "004b797d"
+    ]
+   },
+   "004b797d": {
+    "last": "004b7984",
+    "next": [
+     "004b7996",
+     "004b7986"
+    ],
+    "instruction": "jne 0x4b7996",
+    "guard": "form",
+    "normal": [
+     "004b7996"
+    ]
+   },
+   "004b7986": {
+    "last": "004b7990",
+    "next": [
+     "004b7996"
+    ]
+   },
+   "004b7996": {
+    "last": "004b79a8",
+    "next": [
+     "004b79b5",
+     "004b79aa"
+    ],
+    "instruction": "jge 0x4b79b5",
+    "guard": "HRESULT",
+    "normal": [
+     "004b79b5"
+    ],
+    "calls": {
+     "004b79a3": [
+      "[eax + 0x18]",
+      2
+     ]
+    }
+   },
+   "004b79aa": {
+    "last": "004b79b3",
+    "next": [
+     "004b79b5"
+    ]
+   },
+   "004b79b5": {
+    "last": "004b79c9",
+    "next": [
+     "004b79d6",
+     "004b79cb"
+    ],
+    "instruction": "jge 0x4b79d6",
+    "guard": "HRESULT",
+    "normal": [
+     "004b79d6"
+    ],
+    "calls": {
+     "004b79c4": [
+      "Screen.Height",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b79c4",
+      "Read Screen.Height"
+     ]
+    ]
+   },
+   "004b79cb": {
+    "last": "004b79d4",
+    "next": [
+     "004b79d6"
+    ]
+   },
+   "004b79d6": {
+    "last": "004b7a2d",
+    "next": [
+     "004b7a41",
+     "004b7a2f"
+    ],
+    "instruction": "jge 0x4b7a41",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7a41"
+    ],
+    "calls": {
+     "004b7a25": [
+      "frmstartFOEXE.ScaleY",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7a25",
+      "Call frmstartFOEXE.ScaleY(300, 3, 1)"
+     ]
+    ]
+   },
+   "004b7a2f": {
+    "last": "004b7a3b",
+    "next": [
+     "004b7a41"
+    ]
+   },
+   "004b7a41": {
+    "last": "004b7a9e",
+    "next": [
+     "004b7ab2",
+     "004b7aa0"
+    ],
+    "instruction": "jge 0x4b7ab2",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7ab2"
+    ],
+    "calls": {
+     "004b7a96": [
+      "frmstartFOEXE.ScaleX",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7a96",
+      "Call frmstartFOEXE.ScaleX(800, 3, 1)"
+     ]
+    ]
+   },
+   "004b7aa0": {
+    "last": "004b7aac",
+    "next": [
+     "004b7ab2"
+    ]
+   },
+   "004b7ab2": {
+    "last": "004b7b32",
+    "next": [
+     "004b7b46",
+     "004b7b34"
+    ],
+    "instruction": "jge 0x4b7b46",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7b46"
+    ],
+    "calls": {
+     "004b7ab5": [
+      "frmstartFOEXE.Logo",
+      1
+     ],
+     "004b7ac0": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7b2a": [
+      "frmstartFOEXE.ScaleY",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7b2a",
+      "Call frmstartFOEXE.ScaleY(600, 3, 1)"
+     ]
+    ]
+   },
+   "004b7b34": {
+    "last": "004b7b40",
+    "next": [
+     "004b7b46"
+    ]
+   },
+   "004b7b46": {
+    "last": "004b7b59",
+    "next": [
+     "004b7b63",
+     "004b7b5b"
+    ],
+    "instruction": "jne 0x4b7b63",
+    "guard": "divide",
+    "normal": [
+     "004b7b5b"
+    ]
+   },
+   "004b7b5b": {
+    "last": "004b7b61",
+    "next": [
+     "004b7b6e"
+    ],
+    "instruction": "jmp 0x4b7b6e",
+    "normal": [
+     "004b7b6e"
+    ]
+   },
+   "004b7b63": {
+    "last": "004b7b69",
+    "next": [
+     "004b7b6e"
+    ]
+   },
+   "004b7b6e": {
+    "last": "004b7b8b",
+    "next": [
+     "004b7dfe",
+     "004b7b91"
+    ],
+    "instruction": "jne 0x4b7dfe",
+    "guard": "floating point",
+    "normal": [
+     "004b7b91"
+    ]
+   },
+   "004b7b91": {
+    "last": "004b7b9e",
+    "next": [
+     "004b7ba8",
+     "004b7ba0"
+    ],
+    "instruction": "jne 0x4b7ba8",
+    "guard": "divide",
+    "normal": [
+     "004b7ba0"
+    ]
+   },
+   "004b7ba0": {
+    "last": "004b7ba6",
+    "next": [
+     "004b7bb3"
+    ],
+    "instruction": "jmp 0x4b7bb3",
+    "normal": [
+     "004b7bb3"
+    ]
+   },
+   "004b7ba8": {
+    "last": "004b7bae",
+    "next": [
+     "004b7bb3"
+    ]
+   },
+   "004b7bb3": {
+    "last": "004b7c29",
+    "next": [
+     "004b7dfe",
+     "004b7c2f"
+    ],
+    "instruction": "jne 0x4b7dfe",
+    "guard": "floating point",
+    "normal": [
+     "004b7c2f"
+    ]
+   },
+   "004b7c2f": {
+    "last": "004b7c3b",
+    "next": [
+     "004b7c4f",
+     "004b7c3d"
+    ],
+    "instruction": "jge 0x4b7c4f",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7c4f"
+    ],
+    "calls": {
+     "004b7c33": [
+      "frmstartFOEXE.Logo.Move",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7c33",
+      "Call frmstartFOEXE.Logo.Move(((Screen.Width / 2) - frmstartFOEXE.ScaleX(400, 3, 1)), ((Screen.Height / 2) - frmstartFOEXE.ScaleY(300, 3, 1)), frmstartFOEXE.ScaleX(800, 3, 1), frmstartFOEXE.ScaleY(600, 3, 1))"
+     ]
+    ]
+   },
+   "004b7c3d": {
+    "last": "004b7c49",
+    "next": [
+     "004b7c4f"
+    ]
+   },
+   "004b7c4f": {
+    "last": "004b7cf2",
+    "next": [
+     "004b7d0a",
+     "004b7cf4"
+    ],
+    "instruction": "jge 0x4b7d0a",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7d0a"
+    ],
+    "calls": {
+     "004b7c5d": [
+      "__vbaFreeObjList",
+      0
+     ],
+     "004b7c69": [
+      "frmstartFOEXE.ImgJuggler",
+      1
+     ],
+     "004b7c74": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7cea": [
+      "frmstartFOEXE.ImgJuggler.Move",
+      5
+     ]
+    },
+    "statements": [
+     [
+      "004b7cea",
+      "Call frmstartFOEXE.ImgJuggler.Move(683, 0, 117, 162)"
+     ]
+    ]
+   },
+   "004b7cf4": {
+    "last": "004b7d08",
+    "next": [
+     "004b7d10"
+    ],
+    "instruction": "jmp 0x4b7d10"
+   },
+   "004b7d0a": {
+    "last": "004b7d0a",
+    "next": [
+     "004b7d10"
+    ],
+    "normal": [
+     "004b7d10"
+    ]
+   },
+   "004b7d10": {
+    "last": "004b7d28",
+    "next": [
+     "004b7d38",
+     "004b7d2a"
+    ],
+    "instruction": "jge 0x4b7d38",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7d38"
+    ],
+    "calls": {
+     "004b7d19": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b7d20": [
+      "frmstartFOEXE.MousePointer",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7d20",
+      "frmstartFOEXE.MousePointer = 11"
+     ]
+    ]
+   },
+   "004b7d2a": {
+    "last": "004b7d36",
+    "next": [
+     "004b7d38"
+    ]
+   },
+   "004b7d38": {
+    "last": "004b7d45",
+    "next": [
+     "004b7d55",
+     "004b7d47"
+    ],
+    "instruction": "jge 0x4b7d55",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7d55"
+    ],
+    "calls": {
+     "004b7d3d": [
+      "frmstartFOEXE.Visible",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7d3d",
+      "frmstartFOEXE.Visible = True"
+     ]
+    ]
+   },
+   "004b7d47": {
+    "last": "004b7d53",
+    "next": [
+     "004b7d55"
+    ]
+   },
+   "004b7d55": {
+    "last": "004b7dab",
+    "next": [
+     "004b7dce"
+    ],
+    "instruction": "jmp 0x4b7dce",
+    "normal": [
+     "004b7dce"
+    ],
+    "calls": {
+     "004b7d81": [
+      "frmstartFOEXE.Movie.Visible",
+      1
+     ],
+     "004b7d8c": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7d93": [
+      "__vbaLateIdSt",
+      3
+     ],
+     "004b7d9c": [
+      "__vbaFreeObj",
+      0
+     ]
+    },
+    "statements": [
+     [
+      "004b7d81",
+      "frmstartFOEXE.Movie.Visible = True"
+     ]
+    ]
+   },
+   "004b7dce": {
+    "last": "004b7ddc",
+    "next": [
+     "004b7ddf"
+    ],
+    "instruction": "jmp esi",
+    "returnAddressPushedAt": [
+     "004b7da6"
+    ],
+    "normal": [
+     "004b7ddf"
+    ],
+    "calls": {
+     "004b7dd7": [
+      "__vbaFreeVar",
+      0
+     ]
+    }
+   },
+   "004b7ddf": {
+    "last": "004b7dfb",
+    "next": [],
+    "instruction": "ret 4",
+    "normal": [],
+    "calls": {
+     "004b7de5": [
+      "[ecx + 8]",
+      1
+     ]
+    }
+   },
+   "004b7dfe": {
+    "last": "004b7dfe",
+    "next": [],
+    "instruction": "jmp 0x40109c"
+   }
+  },
+  "structured": {
+   "004b7210": [
+    "004b731a"
+   ],
+   "004b731a": [
+    "004b7345"
+   ],
+   "004b7345": [
+    "004b73bc"
+   ],
+   "004b73bc": [
+    "004b73eb"
+   ],
+   "004b73eb": [
+    "004b7411"
+   ],
+   "004b7411": [
+    "004b7546"
+   ],
+   "004b7546": [
+    "004b75f3"
+   ],
+   "004b75f3": [
+    "004b768a"
+   ],
+   "004b768a": [
+    "004b76f3"
+   ],
+   "004b76f3": [
+    "004b7754"
+   ],
+   "004b7754": [
+    "004b77d8"
+   ],
+   "004b77d8": [
+    "004b78dd"
+   ],
+   "004b78dd": [
+    "004b7908"
+   ],
+   "004b7908": [
+    "004b79b5"
+   ],
+   "004b79b5": [
+    "004b79d6"
+   ],
+   "004b79d6": [
+    "004b7a41"
+   ],
+   "004b7a41": [
+    "004b7ab2"
+   ],
+   "004b7ab2": [
+    "004b7c2f"
+   ],
+   "004b7c2f": [
+    "004b7c4f"
+   ],
+   "004b7c4f": [
+    "004b7d10"
+   ],
+   "004b7d10": [
+    "004b7d38"
+   ],
+   "004b7d38": [
+    "004b7d55"
+   ],
+   "004b7d55": [
+    null
+   ]
+  }
+ },
+ "frmstartFOEXE.Form_Terminate": {
+  "entry": "004b7e10",
+  "arguments": [],
+  "blocks": {
+   "004b7e10": {
+    "last": "004b7e7c",
+    "next": [
+     "004b7e90",
+     "004b7e7e"
+    ],
+    "instruction": "jge 0x4b7e90",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7e90"
+    ],
+    "calls": {
+     "004b7e4d": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b7e5a": [
+      "frmstartFOEXE.ImgJuggler",
+      1
+     ],
+     "004b7e6b": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7e74": [
+      "frmstartFOEXE.ImgJuggler.Visible",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7e74",
+      "frmstartFOEXE.ImgJuggler.Visible = False"
+     ]
+    ]
+   },
+   "004b7e7e": {
+    "last": "004b7e8a",
+    "next": [
+     "004b7e90"
+    ]
+   },
+   "004b7e90": {
+    "last": "004b7eba",
+    "next": [
+     "004b7ece",
+     "004b7ebc"
+    ],
+    "instruction": "jge 0x4b7ece",
+    "guard": "HRESULT",
+    "normal": [
+     "004b7ece"
+    ],
+    "calls": {
+     "004b7e99": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b7e9e": [
+      "frmstartFOEXE.Logo",
+      1
+     ],
+     "004b7ea9": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7eb2": [
+      "frmstartFOEXE.Logo.Visible",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7eb2",
+      "frmstartFOEXE.Logo.Visible = False"
+     ]
+    ]
+   },
+   "004b7ebc": {
+    "last": "004b7ec8",
+    "next": [
+     "004b7ece"
+    ]
+   },
+   "004b7ece": {
+    "last": "004b7edf",
+    "next": [
+     "004b7eeb"
+    ],
+    "instruction": "jmp 0x4b7eeb",
+    "normal": [
+     "004b7eeb"
+    ],
+    "calls": {
+     "004b7ed1": [
+      "__vbaFreeObj",
+      0
+     ]
+    }
+   },
+   "004b7eeb": {
+    "last": "004b7eeb",
+    "next": [
+     "004b7eec"
+    ],
+    "instruction": "ret",
+    "returnAddressPushedAt": [
+     "004b7eda"
+    ],
+    "normal": [
+     "004b7eec"
+    ]
+   },
+   "004b7eec": {
+    "last": "004b7f08",
+    "next": [],
+    "instruction": "ret 4",
+    "normal": [],
+    "calls": {
+     "004b7ef2": [
+      "[edx + 8]",
+      1
+     ]
+    }
+   }
+  },
+  "structured": {
+   "004b7e10": [
+    "004b7e90"
+   ],
+   "004b7e90": [
+    null
+   ]
+  }
+ },
+ "frmstartFOEXE.Movie_ExtendedModeChange": {
+  "entry": "004b7f10",
+  "arguments": [
+   [
+    "Mode",
+    "Long"
+   ]
+  ],
+  "blocks": {
+   "004b7f10": {
+    "last": "004b7f61",
+    "next": [
+     "004b807b",
+     "004b7f67"
+    ],
+    "instruction": "jne 0x4b807b",
+    "normal": [
+     "004b807b",
+     "004b7f67"
+    ],
+    "calls": {
+     "004b7f4d": [
+      "[ecx + 4]",
+      1
+     ]
+    },
+    "test": "Mode <> 525"
+   },
+   "004b7f67": {
+    "last": "004b7f6b",
+    "next": [
+     "004b807b",
+     "004b7f71"
+    ],
+    "instruction": "jne 0x4b807b",
+    "normal": [
+     "004b807b",
+     "004b7f71"
+    ],
+    "test": "Me.field_3C <> 0"
+   },
+   "004b7f71": {
+    "last": "004b801d",
+    "next": [
+     "004b8031",
+     "004b801f"
+    ],
+    "instruction": "jge 0x4b8031",
+    "guard": "HRESULT",
+    "normal": [
+     "004b8031"
+    ],
+    "calls": {
+     "004b7f9c": [
+      "frmstartFOEXE.Movie.Filename",
+      1
+     ],
+     "004b7fad": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7fb0": [
+      "__vbaLateIdSt",
+      3
+     ],
+     "004b7fb9": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b7fe1": [
+      "frmstartFOEXE.Movie.Visible",
+      1
+     ],
+     "004b7fec": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b7fef": [
+      "__vbaLateIdSt",
+      3
+     ],
+     "004b7ff8": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b8001": [
+      "frmstartFOEXE.Logo",
+      1
+     ],
+     "004b800c": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b8015": [
+      "frmstartFOEXE.Logo.Visible",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b7f93",
+      "Me.field_3C = 1"
+     ],
+     [
+      "004b7f9c",
+      "frmstartFOEXE.Movie.Filename = \"\""
+     ],
+     [
+      "004b7fe1",
+      "frmstartFOEXE.Movie.Visible = False"
+     ],
+     [
+      "004b8015",
+      "frmstartFOEXE.Logo.Visible = True"
+     ]
+    ]
+   },
+   "004b801f": {
+    "last": "004b802b",
+    "next": [
+     "004b8031"
+    ]
+   },
+   "004b8031": {
+    "last": "004b805b",
+    "next": [
+     "004b806f",
+     "004b805d"
+    ],
+    "instruction": "jge 0x4b806f",
+    "guard": "HRESULT",
+    "normal": [
+     "004b806f"
+    ],
+    "calls": {
+     "004b803a": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b803f": [
+      "frmstartFOEXE.ImgJuggler",
+      1
+     ],
+     "004b804a": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b8053": [
+      "frmstartFOEXE.ImgJuggler.Visible",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b8053",
+      "frmstartFOEXE.ImgJuggler.Visible = True"
+     ]
+    ]
+   },
+   "004b805d": {
+    "last": "004b8069",
+    "next": [
+     "004b806f"
+    ]
+   },
+   "004b806f": {
+    "last": "004b8079",
+    "next": [
+     "004b807b"
+    ],
+    "normal": [
+     "004b807b"
+    ],
+    "calls": {
+     "004b8072": [
+      "__vbaFreeObj",
+      0
+     ],
+     "004b8074": [
+      "Module.sub_4B8370",
+      0
+     ]
+    },
+    "statements": [
+     [
+      "004b8074",
+      "Call Module.sub_4B8370()"
+     ]
+    ]
+   },
+   "004b807b": {
+    "last": "004b8083",
+    "next": [
+     "004b808f"
+    ],
+    "instruction": "jmp 0x4b808f",
+    "normal": [
+     "004b808f"
+    ]
+   },
+   "004b808f": {
+    "last": "004b808f",
+    "next": [
+     "004b8090"
+    ],
+    "instruction": "ret",
+    "returnAddressPushedAt": [
+     "004b807e"
+    ],
+    "normal": [
+     "004b8090"
+    ]
+   },
+   "004b8090": {
+    "last": "004b80ac",
+    "next": [],
+    "instruction": "ret 8",
+    "normal": [],
+    "calls": {
+     "004b8096": [
+      "[ecx + 8]",
+      1
+     ]
+    }
+   }
+  },
+  "structured": {
+   "004b7f10": [
+    null,
+    "004b7f67"
+   ],
+   "004b7f67": [
+    null,
+    "004b7f71"
+   ],
+   "004b7f71": [
+    "004b8031"
+   ],
+   "004b8031": [
+    "004b806f"
+   ],
+   "004b806f": [
+    null
+   ]
+  }
+ },
+ "frmstartFOEXE.tmrJuggler_Timer": {
+  "entry": "004b80b0",
+  "arguments": [],
+  "blocks": {
+   "004b80b0": {
+    "last": "004b815f",
+    "next": [
+     "004b82de",
+     "004b8165"
+    ],
+    "instruction": "jo 0x4b82de",
+    "guard": "overflow",
+    "normal": [
+     "004b8165"
+    ],
+    "calls": {
+     "004b80ed": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b810d": [
+      "frmstartFOEXE.ImgJuggler",
+      1
+     ],
+     "004b811e": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b812e": [
+      "frmstartFOEXE.lstJuggler.ListImages",
+      1
+     ],
+     "004b8139": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b8140": [
+      "__vbaLateIdCallLd",
+      0
+     ],
+     "004b814a": [
+      "__vbaCastObjVar",
+      2
+     ],
+     "004b8155": [
+      "__vbaObjSet",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b812e",
+      "frmstartFOEXE.lstJuggler.ListImages()"
+     ]
+    ]
+   },
+   "004b8165": {
+    "last": "004b8182",
+    "next": [
+     "004b8193",
+     "004b8184"
+    ],
+    "instruction": "jge 0x4b8193",
+    "guard": "HRESULT",
+    "normal": [
+     "004b8193"
+    ],
+    "calls": {
+     "004b817d": [
+      "frmstartFOEXE.lstJuggler.ListImages(?)",
+      3
+     ]
+    }
+   },
+   "004b8184": {
+    "last": "004b818d",
+    "next": [
+     "004b8193"
+    ]
+   },
+   "004b8193": {
+    "last": "004b81a4",
+    "next": [
+     "004b81b5",
+     "004b81a6"
+    ],
+    "instruction": "jge 0x4b81b5",
+    "guard": "HRESULT",
+    "normal": [
+     "004b81b5"
+    ],
+    "calls": {
+     "004b819f": [
+      "frmstartFOEXE.lstJuggler.ListImages(?).Picture",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b819f",
+      "Read frmstartFOEXE.lstJuggler.ListImages((Me.field_3E + 1)).Picture"
+     ]
+    ]
+   },
+   "004b81a6": {
+    "last": "004b81af",
+    "next": [
+     "004b81b5"
+    ]
+   },
+   "004b81b5": {
+    "last": "004b81e1",
+    "next": [
+     "004b81f2",
+     "004b81e3"
+    ],
+    "instruction": "jge 0x4b81f2",
+    "guard": "HRESULT",
+    "normal": [
+     "004b81f2"
+    ],
+    "calls": {
+     "004b81c5": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b81dc": [
+      "frmstartFOEXE.ImgJuggler.Picture",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b81dc",
+      "frmstartFOEXE.ImgJuggler.Picture = frmstartFOEXE.lstJuggler.ListImages((Me.field_3E + 1)).Picture"
+     ]
+    ]
+   },
+   "004b81e3": {
+    "last": "004b81ec",
+    "next": [
+     "004b81f2"
+    ]
+   },
+   "004b81f2": {
+    "last": "004b822c",
+    "next": [
+     "004b82de",
+     "004b8232"
+    ],
+    "instruction": "jo 0x4b82de",
+    "guard": "overflow",
+    "normal": [
+     "004b8232"
+    ],
+    "calls": {
+     "004b8208": [
+      "__vbaFreeObjList",
+      0
+     ],
+     "004b821b": [
+      "__vbaFreeVarList",
+      0
+     ]
+    }
+   },
+   "004b8232": {
+    "last": "004b823a",
+    "next": [
+     "004b827d",
+     "004b823c"
+    ],
+    "instruction": "jne 0x4b827d",
+    "normal": [
+     "004b827d",
+     "004b823c"
+    ],
+    "statements": [
+     [
+      "004b8236",
+      "Me.field_3E = (Me.field_3E + 1)"
+     ]
+    ],
+    "test": "Me.field_3E <> 12"
+   },
+   "004b823c": {
+    "last": "004b8263",
+    "next": [
+     "004b8274",
+     "004b8265"
+    ],
+    "instruction": "jge 0x4b8274",
+    "guard": "HRESULT",
+    "normal": [
+     "004b8274"
+    ],
+    "calls": {
+     "004b8243": [
+      "frmstartFOEXE.tmrJuggler",
+      1
+     ],
+     "004b824e": [
+      "__vbaObjSet",
+      2
+     ],
+     "004b825e": [
+      "frmstartFOEXE.tmrJuggler.Tag",
+      2
+     ]
+    },
+    "statements": [
+     [
+      "004b823f",
+      "Me.field_3E = 0"
+     ],
+     [
+      "004b825e",
+      "frmstartFOEXE.tmrJuggler.Tag = \"Running\""
+     ]
+    ]
+   },
+   "004b8265": {
+    "last": "004b826e",
+    "next": [
+     "004b8274"
+    ]
+   },
+   "004b8274": {
+    "last": "004b8277",
+    "next": [
+     "004b827d"
+    ],
+    "normal": [
+     "004b827d"
+    ],
+    "calls": {
+     "004b8277": [
+      "__vbaFreeObj",
+      0
+     ]
+    }
+   },
+   "004b827d": {
+    "last": "004b8285",
+    "next": [
+     "004b82be"
+    ],
+    "instruction": "jmp 0x4b82be",
+    "normal": [
+     "004b82be"
+    ]
+   },
+   "004b82be": {
+    "last": "004b82be",
+    "next": [
+     "004b82bf"
+    ],
+    "instruction": "ret",
+    "returnAddressPushedAt": [
+     "004b8280"
+    ],
+    "normal": [
+     "004b82bf"
+    ]
+   },
+   "004b82bf": {
+    "last": "004b82db",
+    "next": [],
+    "instruction": "ret 4",
+    "normal": [],
+    "calls": {
+     "004b82c5": [
+      "[ecx + 8]",
+      1
+     ]
+    }
+   },
+   "004b82de": {
+    "last": "004b82ef",
+    "next": []
+   }
+  },
+  "structured": {
+   "004b80b0": [
+    "004b8193"
+   ],
+   "004b8193": [
+    "004b81b5"
+   ],
+   "004b81b5": [
+    "004b8232"
+   ],
+   "004b8232": [
+    null,
+    "004b823c"
+   ],
+   "004b823c": [
+    null
+   ]
+  }
+ },
+ "Module.sub_4B82F0": {
+  "entry": "004b82f0",
+  "arguments": [],
+  "blocks": {
+   "004b82f0": {
+    "last": "004b8340",
+    "next": [
+     "004b8347"
+    ],
+    "instruction": "jmp [0x4ba1a8] __vbaFreeObj",
+    "returnAddressPushedAt": [
+     "004b8338"
+    ],
+    "normal": [
+     "004b8347"
+    ],
+    "calls": {
+     "004b8327": [
+      "__vbaCastObj",
+      2
+     ],
+     "004b8332": [
+      "__vbaObjSet",
+      2
+     ]
+    }
+   },
+   "004b8347": {
+    "last": "004b8357",
+    "next": [],
+    "instruction": "ret",
+    "normal": []
+   }
+  },
+  "structured": {}
+ },
+ "Module.sub_4B8370": {
+  "entry": "004b8370",
+  "arguments": [],
+  "blocks": {
+   "004b8370": {
+    "last": "004b8379",
+    "next": [],
+    "instruction": "ret",
+    "normal": [],
+    "statements": [
+     [
+      "004b8370",
+      "CompletionFlag = True"
+     ]
+    ]
+   }
+  },
+  "structured": {
+   "004b8370": [
+    null
+   ]
+  }
+ },
+ "JUGGLER.ShowForm": {
+  "entry": "004b8380",
+  "arguments": [
+   [
+    "Modality",
+    "ByRef cfeModality"
+   ]
+  ],
+  "blocks": {
+   "004b8380": {
+    "last": "004b8418",
+    "next": [
+     "004b842f",
+     "004b841a"
+    ],
+    "instruction": "jge 0x4b842f",
+    "guard": "HRESULT",
+    "normal": [
+     "004b842f"
+    ],
+    "calls": {
+     "004b83b4": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b83c3": [
+      "__vbaNew2",
+      2
+     ],
+     "004b8410": [
+      "[edi + 0x2b0]",
+      9
+     ]
+    },
+    "statements": [
+     [
+      "004b83c3",
+      "Initialize frmstartFOEXE"
+     ],
+     [
+      "004b8410",
+      "Call frmstartFOEXE.Show()"
+     ]
+    ]
+   },
+   "004b841a": {
+    "last": "004b8429",
+    "next": [
+     "004b842f"
+    ]
+   },
+   "004b842f": {
+    "last": "004b8437",
+    "next": [
+     "004b843e"
+    ],
+    "instruction": "jmp [0x4ba1a8] __vbaFreeObj",
+    "returnAddressPushedAt": [
+     "004b842f"
+    ],
+    "normal": [
+     "004b843e"
+    ]
+   },
+   "004b843e": {
+    "last": "004b845a",
+    "next": [],
+    "instruction": "ret 8",
+    "normal": [],
+    "calls": {
+     "004b8444": [
+      "[ecx + 8]",
+      1
+     ]
+    }
+   }
+  },
+  "structured": {
+   "004b8380": [
+    null
+   ]
+  }
+ },
+ "JUGGLER.EndDisplay": {
+  "entry": "004b8460",
+  "arguments": [],
+  "blocks": {
+   "004b8460": {
+    "last": "004b84ba",
+    "next": [],
+    "instruction": "ret 4",
+    "normal": [],
+    "calls": {
+     "004b8496": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b8499": [
+      "Module.sub_4B82F0",
+      0
+     ],
+     "004b84a4": [
+      "[edx + 8]",
+      1
+     ]
+    },
+    "statements": [
+     [
+      "004b8499",
+      "Call Module.sub_4B82F0()"
+     ]
+    ]
+   }
+  },
+  "structured": {
+   "004b8460": [
+    null
+   ]
+  }
+ },
+ "JUGGLER.Class_Terminate": {
+  "entry": "004b84c0",
+  "arguments": [],
+  "blocks": {
+   "004b84c0": {
+    "last": "004b8529",
+    "next": [],
+    "instruction": "ret 4",
+    "normal": [],
+    "calls": {
+     "004b84fd": [
+      "[edx + 4]",
+      1
+     ],
+     "004b8500": [
+      "__vbaEnd",
+      0
+     ],
+     "004b8513": [
+      "[ecx + 8]",
+      1
+     ]
+    },
+    "statements": [
+     [
+      "004b8500",
+      "End"
+     ]
+    ]
+   }
+  },
+  "structured": {
+   "004b84c0": [
+    null
+   ]
+  }
+ },
+ "JUGGLER.Iscompleted_Get": {
+  "entry": "004b8530",
+  "arguments": [
+   [
+    "Result",
+    "ByRef Boolean"
+   ]
+  ],
+  "blocks": {
+   "004b8530": {
+    "last": "004b85a1",
+    "next": [],
+    "instruction": "ret 8",
+    "normal": [],
+    "calls": {
+     "004b8566": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b8581": [
+      "[ecx + 8]",
+      1
+     ]
+    },
+    "statements": [
+     [
+      "004b858f",
+      "Result = CompletionFlag"
+     ]
+    ]
+   }
+  },
+  "structured": {
+   "004b8530": [
+    null
+   ]
+  }
+ },
+ "JUGGLER.Iscompleted_Let": {
+  "entry": "004b85b0",
+  "arguments": [
+   [
+    "Value",
+    "ByRef Boolean"
+   ]
+  ],
+  "blocks": {
+   "004b85b0": {
+    "last": "004b8611",
+    "next": [],
+    "instruction": "ret 8",
+    "normal": [],
+    "calls": {
+     "004b85e6": [
+      "[ecx + 4]",
+      1
+     ],
+     "004b85fb": [
+      "[ecx + 8]",
+      1
+     ]
+    },
+    "statements": [
+     [
+      "004b85ef",
+      "CompletionFlag = Value"
+     ]
+    ]
+   }
+  },
+  "structured": {
+   "004b85b0": [
+    null
+   ]
+  }
+ }
+}

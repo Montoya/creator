@@ -1,0 +1,18 @@
+' Juggler.exe  /  Module
+' Recovered VB5 pseudocode for normal execution. See ../<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub sub_4B82F0()  ' @004b82f0
+  ' Inferred purpose — Cast Nothing to a local object reference and release it on return.
+  ' No recovered effects. See Module.sub_4B82F0.asm
+End Sub
+
+Sub sub_4B8370()  ' @004b8370
+  ' Inferred purpose — Signal that the film has stopped and Creator can initialize the world.
+  CompletionFlag = True  ' @004b8370
+End Sub

@@ -1,0 +1,92 @@
+// SCL Search for Properties
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  ILOOP = 0
+   1  JLOOP = 0
+   2  nOldNum = 40
+   3  nNumObj = 0
+   4  PROPERTY = 31
+   5  oSelect = 0
+   6  oOldSel = 0
+   7  oObj = 0
+   8  oPropObj = 0
+   9  nOldM1 = 0
+
+       // /*
+       // *  ROUTINE TO CHECK FOR BRICKS IN CURRENT SELECTION WITH PROPERTIES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 29.04.98
+       // *
+       // *  UPDATED : 20.07.98 (PAG) To test specifically for minifigure, hinge or destructa properties
+       // *            07.08.98 (PAG) To prevent (0,0) fire event being sent on first frame
+       // *            10.08.98 (PAG) To set 2nd argument of fire event to -1 if nothing is selected
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00064  if first()
+00076      nOldNum = numchild(oSelect)
+00077  end block
+00090  oSelect = #889_SCL_Select.var[0]
+00126  if ((marker(1) <> 1) && (((nOldM1 <> marker(1)) || (oSelect <> oOldSel)) || (numchild(oSelect) <> nOldNum)))
+           // /*-------------------------*
+           // *  Selection Has Changed  *
+           // *-------------------------*/
+00134      nNumObj = 0
+00143      if (settype(oSelect, 0) > 0)
+00155          if attr?(oSelect, PROPERTY)
+                   // /*----------------------------------------*
+                   // *  Check Selected Object for Properties  *
+                   // *----------------------------------------*/
+00302              if (((!strcmp(oSelect["VB DIALOGUE"], "hinge") || !strcmp(oSelect["VB DIALOGUE"], "destructa")) || !strncmp(oSelect["VB DIALOGUE"], "minifig", 7)) || !strcmp(oSelect["VB DIALOGUE"], "aerial"))
+00313                  oPropObj = oSelect
+00319                  nNumObj = 1
+00320              end block
+00321          else
+                   // /*----------------------------------------------------*
+                   // *  Check Children of Selected Object for Properties  *
+                   // *----------------------------------------------------*/
+00328              ILOOP = 0
+00329              do
+00340              while (ILOOP < numchild(oSelect))
+00358                  oObj = gsibling(child(oSelect), ILOOP)
+00368                  if attr?(oObj, PROPERTY)
+                           // /*----------------------------------*
+                           // *  Brick Has Properties Attribute  *
+                           // *----------------------------------*/
+00515                      if (((!strcmp(oObj["VB DIALOGUE"], "hinge") || !strcmp(oObj["VB DIALOGUE"], "destructa")) || !strncmp(oObj["VB DIALOGUE"], "minifig", 7)) || !strcmp(oObj["VB DIALOGUE"], "aerial"))
+                               // /*----------------------------------------*
+                               // *  Properties Can be Set from Interface  *
+                               // *----------------------------------------*/
+00526                          oPropObj = oObj
+00531                          nNumObj++
+00538                          if (nNumObj > 1)
+00541                              exit
+00544                          end block
+00545                      end block
+00546                  end block
+00550                  ILOOP++
+00551              end while
+00554          end block
+           // /*-------------------------------------------------------------------*
+           // *  Inform UI that an Object with Changeable Properties is Selected  *
+           // *-------------------------------------------------------------------*/
+00555      end block
+00562      if (nNumObj == 1)
+00572          fireevnt(0, settype(oPropObj, 0))
+00574      else
+00589          if (settype(#889_SCL_Select.var[0], 0) > 0)
+00594              fireevnt(0, 0)
+00596          else
+00601              fireevnt(0, -1)
+00603          end block
+00604      end block
+       // /*--------------------------------------------------------------------*
+       // *  Store Selected Object & Number of Bricks/Structures in Selection  *
+       // *--------------------------------------------------------------------*/
+00605  end block
+00614  oOldSel = oSelect
+00624  nOldNum = numchild(oSelect)
+00632  nOldM1 = marker(1)
+00633  end

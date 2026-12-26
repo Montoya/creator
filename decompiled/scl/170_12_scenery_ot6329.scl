@@ -1,0 +1,67 @@
+// Pizza
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+   1  nOldM1 = 0
+   2  ILOOP = 0
+   3  TIME = 300
+   4  nTime = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL PIZZA BRICK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 04.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00061  if (nActive == 0)
+           // /*------------------------------*
+           // *  Set Visibility of Segments  *
+           // *------------------------------*/
+00067      vis(child(me))
+00073      repeat (numchild(me) - 1)
+00080          invis(gsibling(child(me), inloop()))
+00081      next
+00088      nActive = 1
+00089  end block
+00095  if (marker(1) == 1)
+00103      if (nOldM1 <> 1)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00110          if actchild(me, 0)
+00113          end block
+00114      end block
+00124      if (actchild(me, 0) && vis?(child(me)))
+00134          if (vdist(me) < 2000)
+                   // /*------------------------*
+                   // *  Pizza Eating Routine  *
+                   // *------------------------*/
+00141              ILOOP = 0
+00142              do
+00156              while ((ILOOP < numchild(me)) && (marker(1) == 1))
+00167                  invis(gsibling(child(me), ILOOP))
+00177                  if (ILOOP <> (numchild(me) - 1))
+00190                      vis(gsibling(child(me), (ILOOP + 1)))
+00191                  end block
+00202                  sound(82, 64, -2000, 0)
+                       // /*--------------*
+                       // *  Time Delay  *
+                       // *--------------*/
+00214                  nTime = (vrtime() + TIME)
+00215                  do
+00223                  while (vrtime() < nTime)
+00226                      waitf()
+00227                  end while
+00233                  ILOOP++
+00234              end while
+00237          end block
+00238      end block
+00239  end block
+00251  if ((marker(1) <> 1) && (nOldM1 == 1))
+00258      nActive = 0
+00259  end block
+00266  nOldM1 = marker(1)
+00267  end

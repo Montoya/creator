@@ -1,0 +1,324 @@
+// SCL Stud Link
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  PinObj = 0
+   1  o = 0
+   2  o1 = 0
+   3  mb = 0
+   4  dir = 0
+   5  ok = 0
+   6  waslk = 0
+   7  Pinr = 0
+   8  x = 0
+   9  y = 0
+  10  z = 0
+  11  x1 = 0
+  12  y1 = 0
+  13  z1 = 0
+  14  ox = 0
+  15  oy = 0
+  16  oz = 0
+  17  Pinx = 0
+  18  Piny = 0
+  19  Pinz = 0
+  20  Pinh = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL STUD-SELECTION LINKING METHOD
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 04.98
+       // *
+       // *  UPDATED : 16.09.98 (PAG/JG)  To ensure that stud-linking creates undo/redo records
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  The stud-selection linking method uses a Pin to indicate the
+       // *  position on the selected brick(s) which will be moved to the
+       // *  location beneath the mouse
+       // *
+       // *  VARIABLES
+       // *
+       // *  PinObj .... brick to which the pin is attached (although
+       // *              it may extend through other linked bricks too)
+       // *  Pinx,y,z .. offsets of the pin from the bottom centre of Pinobj
+       // *  Pinh ...... height of the pin (minus a short extension at each end)
+       // *  Pinr ...... last known orientation of Pinobj
+       // *
+       // */
+00168  if (marker(1) == 4)
+00182      o = #889_SCL_Select.var[0]
+00190      if (o <> #0_RootObject)
+00199          mb = MouseB()
+               // /*----------------------------------------------------------*
+               // *  Check for Left Mouse Activation Indicating              *
+               // *                                                          *
+               // *  (a) Move Selection (of Unselected Object Activated) OR  *
+               // *  (b) Move Pin (if Selected Object Activated)             *
+               // *----------------------------------------------------------*/
+00206          o = #0_RootObject
+00213          if (mb & 1)
+                   // /*-----------------------------------------------*
+                   // *  Check Whether Top or Bottom Facet Activated  *
+                   // *-----------------------------------------------*/
+00235              dir = Mouse3D(3, o, x, y, z)
+00242              o1 = o
+00243              do
+00251              while (o1 <> #0_RootObject)
+00271                  if ((xrot(o1) == 0) && (zrot(o1) == 0))
+00280                      o = o1
+00281                      exit
+00284                  end block
+00293                  o1 = parent(o1)
+00294              end while
+00311              if ((dir == 1) || (dir == 6))
+00319                  if Selected(o)
+                           // /*-----------------------*
+                           // *  Update Pin Position  *
+                           // *-----------------------*/
+00330                      adopt(#0_RootObject, #956_Pin)
+                           // /*---------------------------------------------------------*
+                           // *  Round Pin Position to Nearest Half-Stud Grid Position  *
+                           // *---------------------------------------------------------*/
+00337                      x += 20
+00344                      y += 16
+00351                      z += 20
+00363                      x -= (x % 40)
+00375                      y -= (y % 32)
+00387                      z -= (z % 40)
+00394                      PinObj = o
+00414                      Pinr = ((360 + yrot(child(o))) / 90)
+00444                      apos((xsize(o) / 2), 0, (zsize(o) / 2), o, x1, y1, z1)
+00471                      MakePin(#956_Pin, PinObj, (x - x1), 0, (z - z1))
+00497                      Pinx = (xpos(#956_Pin) + ((xsize(#956_Pin) / 2) - x1))
+00513                      Piny = (ypos(#956_Pin) - y1)
+00538                      Pinz = (zpos(#956_Pin) + ((zsize(#956_Pin) / 2) - z1))
+00549                      Pinh = ysize(#956_Pin)
+00558                      ypos(#956_Pin) -= 5
+00567                      ysize(#956_Pin) += 25
+00568                  else
+                           // /*------------------*
+                           // *  Move Selection  *
+                           // *------------------*/
+00582                      o = #889_SCL_Select.var[0]
+00593                      ox = xpos(o)
+00604                      oy = ypos(o)
+00615                      oz = zpos(o)
+00635                      dir = Mouse3D(3, o, x, y, z)
+00647                      o = #889_SCL_Select.var[0]
+                           // /*----------------------------------------*
+                           // *  Calculate Co-ordinates of Pin Centre  *
+                           // *----------------------------------------*/
+00677                      apos((xsize(PinObj) / 2), 0, (zsize(PinObj) / 2), PinObj, x1, y1, z1)
+00693                      if ((dir == 1) || (dir == 6))
+                               // /*---------------------------------------------------------*
+                               // *  Round Pin Position to Nearest Half-Stud Grid Position  *
+                               // *---------------------------------------------------------*/
+00702                          x += 20
+00709                          y += 16
+00716                          z += 20
+00728                          x -= (x % 40)
+00740                          y -= (y % 32)
+00752                          z -= (z % 40)
+00759                          if (dir == 1)
+00770                              y -= Pinh
+00771                          end block
+00785                          x -= (x1 + Pinx)
+00799                          y -= (y1 + Piny)
+00813                          z -= (z1 + Pinz)
+00820                          waslk = IsLinked()
+00831                          LegoUndo(#1038_SCL_Undo.var[3])
+00840                          MoveBy(o, 0, 0, 0)
+00852                          xpos(o) += x
+00864                          ypos(o) += y
+00876                          zpos(o) += z
+00894                          #998_SCL_Standard_Path["CHANGE"] = 1
+00912                          #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+00918                          ok = 1
+00933                          if ((ypos(o) < 0) || Intersct(o))
+00941                              ok = 0
+00942                          else
+00950                              if (Link(1) <> 0)
+00958                                  ok = 0
+00959                              end block
+00960                          end block
+00965                          if ok
+00971                              Link(2)
+00982                              xpos(#956_Pin) += x
+00993                              ypos(#956_Pin) += y
+01004                              zpos(#956_Pin) += z
+01007                              if IsLinked()
+01020                                  sound(6, 65, 127, 8)
+01031                                  sound(6, 64, 127, 9)
+01032                              else
+01039                                  if waslk
+01052                                      sound(9, 64, 127, 8)
+01063                                      sound(9, 65, 127, 9)
+01064                                  end block
+01065                              end block
+01072                              if attr?(o, 21)
+01088                                  ixpos(o) = xpos(o)
+01102                                  iypos(o) = ypos(o)
+01116                                  izpos(o) = zpos(o)
+01117                              end block
+01118                              do
+01121                              while mouseb()
+01124                                  waitf()
+01125                              end while
+01128                          else
+01142                              xpos(o) = ox
+01154                              ypos(o) = oy
+01166                              zpos(o) = oz
+01167                          end block
+01176                          MoveBy(o, 0, 0, 0)
+01187                          LegoUndo(#1038_SCL_Undo.var[4])
+01188                      end block
+01189                  end block
+01190              end block
+01191          else
+                   // /*---------------------------------------------------*
+                   // *  Update Pin Position if Selection is Manipulated  *
+                   // *---------------------------------------------------*/
+01208              if ((PinObj == #0_RootObject) || !Selected(PinObj))
+                       // /*-----------------------------------------------*
+                       // *  Find a Selected Brick in Which to Place Pin  *
+                       // *-----------------------------------------------*/
+01223                  if (#889_SCL_Select.var[0] <> #0_RootObject)
+01237                      o = #889_SCL_Select.var[0]
+01238                      do
+01272                      while ((((dflags(o) & 7) <> 2) && ((dflags(o) & 0x20) == 0)) && (child(o) <> #0_RootObject))
+01283                          o = child(o)
+01284                      end while
+01310                      if (((dflags(o) & 7) == 2) || ((dflags(o) & 0x20) <> 0))
+01319                          PinObj = o
+01339                          Pinr = ((360 + yrot(child(PinObj))) / 90)
+01345                          Pinx = 0
+01351                          Piny = 0
+01357                          Pinz = 0
+01387                          apos((xsize(PinObj) / 2), 0, (zsize(PinObj) / 2), PinObj, x1, y1, z1)
+01400                          Pinx -= (x1 % 40)
+01412                          Pinz -= (z1 % 40)
+01423                          Pinh = ysize(PinObj)
+01424                      end block
+01425                  end block
+01426              end block
+01432              if Selected(PinObj)
+01454                  dir = ((360 + yrot(child(PinObj))) / 90)
+01464                  if (Pinr <> dir)
+01482                      switch ((4 + (Pinr - dir)) & 3)
+01485                          case 1
+01501                          y = -Pinz
+01510                          Pinz = Pinx
+01519                          Pinx = y
+01520                          case 2
+01536                          Pinx = -Pinx
+01546                          Pinz = -Pinz
+01547                          case 3
+01562                          y = Pinz
+01572                          Pinz = -Pinx
+01581                          Pinx = y
+01582                      end block
+01591                      Pinr = dir
+01592                  end block
+01601                  adopt(#0_RootObject, #956_Pin)
+01631                  apos((xsize(PinObj) / 2), 0, (zsize(PinObj) / 2), PinObj, x1, y1, z1)
+01651                  MakePin(#956_Pin, PinObj, Pinx, Piny, Pinz)
+01677                  Pinx = (xpos(#956_Pin) + ((xsize(#956_Pin) / 2) - x1))
+01693                  Piny = (ypos(#956_Pin) - y1)
+01718                  Pinz = (zpos(#956_Pin) + ((zsize(#956_Pin) / 2) - z1))
+01729                  Pinh = ysize(#956_Pin)
+01738                  ypos(#956_Pin) -= 5
+01747                  ysize(#956_Pin) += 25
+                   // /*-----------------------------------*
+                   // *  Highlight Connector Below Mouse  *
+                   // *-----------------------------------*/
+01748              end block
+01755              o = #0_RootObject
+01775              dir = Mouse3D(3, o, x, y, z)
+01790              if ((dir == 1) || (dir == 6))
+                       // /*---------------------------------------------------------------*
+                       // *  Round Connector Position to Nearest Half-Stud Grid Position  *
+                       // *---------------------------------------------------------------*/
+01799                  x += 20
+01806                  y += 16
+01813                  z += 20
+01825                  x -= (x % 40)
+01837                  y -= (y % 32)
+01849                  z -= (z % 40)
+01856                  if (dir == 1)
+01865                      y -= 8
+01874                      ysize(#962_Marker) = 8
+01875                  else
+01886                      ysize(#962_Marker) = 25
+01887                  end block
+01896                  adopt(#0_RootObject, #962_Marker)
+01916                  xpos(#962_Marker) = (x - (xsize(#962_Marker) / 2))
+01927                  ypos(#962_Marker) = y
+01947                  zpos(#962_Marker) = (z - (zsize(#962_Marker) / 2))
+01953                  if Selected(o)
+01964                      ccel(#962_Marker, 1) = 2
+01965                  else
+01976                      ccel(#962_Marker, 1) = 1
+                           // /*----------------------------------------------------------*
+                           // *  Check Requested Position for Overlaps or Invalid Links  *
+                           // *----------------------------------------------------------*/
+01988                      o = #889_SCL_Select.var[0]
+01995                      if (dir == 1)
+02009                          y += (8 - Pinh)
+                           // /*----------------------------------------*
+                           // *  Calculate Co-ordinates of Pin Centre  *
+                           // *----------------------------------------*/
+02010                      end block
+02040                      apos((xsize(PinObj) / 2), 0, (zsize(PinObj) / 2), PinObj, x1, y1, z1)
+02055                      x -= (x1 + Pinx)
+02069                      y -= (y1 + Piny)
+02083                      z -= (z1 + Pinz)
+02094                      ox = xpos(o)
+02105                      oy = ypos(o)
+02116                      oz = zpos(o)
+02128                      xpos(o) += x
+02140                      ypos(o) += y
+02152                      zpos(o) += z
+02158                      ok = 1
+02173                      if ((ypos(o) < 0) || Intersct(o))
+02181                          ok = 0
+02182                      else
+02190                          if (Link(1) <> 0)
+02198                              ok = 0
+02199                          end block
+02200                      end block
+02212                      xpos(o) = ox
+02224                      ypos(o) = oy
+02236                      zpos(o) = oz
+02240                      Link(2)
+02246                      if !ok
+02258                          ccel(#962_Marker, 1) = 3
+02259                      end block
+02260                  end block
+02261              else
+02272                  adopt(parent(me), #962_Marker)
+02285                  xpos(#962_Marker) = ixpos(#962_Marker)
+02298                  ypos(#962_Marker) = iypos(#962_Marker)
+02311                  zpos(#962_Marker) = izpos(#962_Marker)
+02324                  ysize(#962_Marker) = iysize(#962_Marker)
+02325              end block
+02326          end block
+02327      end block
+02328  else
+02340      if (parent(me) <> parent(#956_Pin))
+02351          adopt(parent(me), #956_Pin)
+02364          xpos(#956_Pin) = ixpos(#956_Pin)
+02377          ypos(#956_Pin) = iypos(#956_Pin)
+02390          zpos(#956_Pin) = izpos(#956_Pin)
+02403          ysize(#956_Pin) = iysize(#956_Pin)
+02404      end block
+02414      if (parent(me) <> parent(#962_Marker))
+02425          adopt(parent(me), #962_Marker)
+02438          xpos(#962_Marker) = ixpos(#962_Marker)
+02451          ypos(#962_Marker) = iypos(#962_Marker)
+02464          zpos(#962_Marker) = izpos(#962_Marker)
+02477          ysize(#962_Marker) = iysize(#962_Marker)
+02478      end block
+02479  end block
+02480  end

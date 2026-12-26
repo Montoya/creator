@@ -1,0 +1,152 @@
+// L 73587 TOP[1175]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOpen = 0
+   1  fRot = 0.0
+   2  MAXROT = 35.0
+   3  ROTSTEP = 5.0
+   4  fOldRot = 0.0
+   5  nOldM1 = 0
+   6  ROTATE = 0
+   7  nSteps = 0
+   8  ILOOP = 0
+   9  OPENTIME = 500
+  10  nStTime = 0
+  11  nTime = 0
+  12  nHit = 0
+  13  BARRIER = 0
+  14  HINGE = 0
+
+       // /*
+       // *  ROUTINE TO PULL LEVER
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 06.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00130  if (marker(1) == 1)
+00139      if (nOldM1 <> 1)
+               // /*-----------------------------*
+               // *  Calculate Object Rotation  *
+               // *-----------------------------*/
+00159          fRot = ((yrot(child(me)) + 360) % 360)
+00177          ROTATE = (int((fRot + 0.5)) / 90)
+00185          BARRIER = #2
+00193          HINGE = #106
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00198          if actchild(me, 0)
+00201          end block
+00206          nOpen = 0
+00207      end block
+00230      if (actchild(me, 0) && (BARRIER["Open"] == 0))
+00236          nOpen++
+00237      end block
+00243      if (nOpen == 1)
+               // /*------------------------------*
+               // *  Lever Pulling Back Routine  *
+               // *------------------------------*/
+00251          fOldRot = 0
+00258          nStTime = vrtime()
+00259          do
+00304          while (!(((ROTATE % 2) && (fabs(zrot(me)) >= MAXROT)) || (((ROTATE + 1) % 2) && (fabs(xrot(me)) >= MAXROT))) && (marker(1) == 1))
+00318              nTime = (vrtime() - nStTime)
+00325              nStTime = vrtime()
+00342              fRot = (nTime * (MAXROT / OPENTIME))
+00357              nSteps = (1 + (fRot / ROTSTEP))
+00363              ILOOP = 0
+00364              do
+00380              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*---------------------------------------------*
+                       // *  Pull Lever Back (Checking for Collisions)  *
+                       // *---------------------------------------------*/
+00394                  if (ILOOP == (nSteps - 1))
+00425                      xrot(me) += ((((ROTATE + 1) % 2) * (ROTATE - 1)) * (fRot % ROTSTEP))
+00452                      zrot(me) += (((ROTATE % 2) * (2 - ROTATE)) * (fRot % ROTSTEP))
+00453                  else
+00480                      xrot(me) += ((((ROTATE + 1) % 2) * (ROTATE - 1)) * ROTSTEP)
+00503                      zrot(me) += (((ROTATE % 2) * (2 - ROTATE)) * ROTSTEP)
+00504                  end block
+00526                  if ((fabs(xrot(me)) >= MAXROT) || (fabs(zrot(me)) >= MAXROT))
+00552                      xrot(me) = ((((ROTATE + 1) % 2) * (ROTATE - 1)) * MAXROT)
+00574                      zrot(me) = (((ROTATE % 2) * (2 - ROTATE)) * MAXROT)
+00591                      BARRIER["Open"] = 1
+00592                      exit
+00595                  end block
+00617                  if ((nHit = Intersct(me) > 0) && (nHit <> settype(HINGE, 0)))
+                           // /*---------------------------------------------------*
+                           // *  Collision Has Occured - Reset Previous Rotation  *
+                           // *---------------------------------------------------*/
+00637                      xrot(me) = (((ROTATE + 1) % 2) * fOldRot)
+00653                      zrot(me) = ((ROTATE % 2) * fOldRot)
+00654                      exit
+00657                  end block
+00687                  fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+00692                  ILOOP++
+00693              end while
+00705              if (ILOOP < nSteps)
+00708                  exit
+00711              end block
+00712              waitf()
+00713          end while
+00720          nOpen = 2
+00721      end block
+00728      if (nOpen == 3)
+               // /*---------------------------------*
+               // *  Lever Pushing Forward Routine  *
+               // *---------------------------------*/
+00760          fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+00767          nStTime = vrtime()
+00768          do
+00780          while ((xrot(me) + zrot(me)) <> 0)
+00794              nTime = (vrtime() - nStTime)
+00801              nStTime = vrtime()
+00818              fRot = (nTime * (MAXROT / OPENTIME))
+00833              nSteps = (1 + (fRot / ROTSTEP))
+00839              ILOOP = 0
+00840              do
+00856              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*------------------------------------------------*
+                       // *  Push Lever Forward (Checking for Collisions)  *
+                       // *------------------------------------------------*/
+00870                  if (ILOOP == (nSteps - 1))
+00901                      xrot(me) -= ((((ROTATE + 1) % 2) * (ROTATE - 1)) * (fRot % ROTSTEP))
+00928                      zrot(me) -= (((ROTATE % 2) * (2 - ROTATE)) * (fRot % ROTSTEP))
+00929                  else
+00956                      xrot(me) -= ((((ROTATE + 1) % 2) * (ROTATE - 1)) * ROTSTEP)
+00979                      zrot(me) -= (((ROTATE % 2) * (2 - ROTATE)) * ROTSTEP)
+00980                  end block
+01024                  if ((((((ROTATE + 1) % 2) * (ROTATE - 1)) * xrot(me)) < 0) || ((((ROTATE % 2) * (2 - ROTATE)) * zrot(me)) < 0))
+01032                      xrot(me) = 0
+01038                      zrot(me) = 0
+01039                      exit
+01042                  end block
+01064                  if ((nHit = Intersct(me) > 0) && (nHit <> settype(HINGE, 0)))
+                           // /*---------------------------------------------------*
+                           // *  Collision Has Occured - Reset Previous Rotation  *
+                           // *---------------------------------------------------*/
+01084                      xrot(me) = (((ROTATE + 1) % 2) * fOldRot)
+01100                      zrot(me) = ((ROTATE % 2) * fOldRot)
+01101                      exit
+01104                  end block
+01134                  fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+01139                  ILOOP++
+01140              end while
+01152              if (ILOOP < nSteps)
+01155                  exit
+01158              end block
+01159              waitf()
+01160          end while
+01176          if ((xrot(me) == 0) && (zrot(me) == 0))
+01195              BARRIER["Open"] = 1
+01196          end block
+01201          nOpen = 0
+01202      end block
+01207      if actchild(me, 0)
+01210      end block
+01211  end block
+01219  nOldM1 = marker(1)
+01220  end

@@ -1,0 +1,7 @@
+// <<Undo Bin
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00002  if first()
+00006      kill(me)
+00007  end block
+00008  end

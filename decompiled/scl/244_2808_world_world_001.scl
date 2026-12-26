@@ -1,0 +1,129 @@
+// world/world_001 object 2808
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = -1
+   6  v6 = 5.0
+   7  v7 = 90.0
+   8  v8 = 1.0
+   9  v9 = 0.0
+  10  v10 = 0.0
+  11  v11 = 0.0
+  12  v12 = 0.5400000214576721
+  13  v13 = [0.0, 0.0]
+  14  v14 = 0
+
+00151  if (marker(1) == 1)
+00159      if (v1 == 0)
+00169          v14 = #2809
+00174          v0 = 0
+00179          v1 = 1
+00209          v13[0] = ((v7 / 2) - (v12 * (v7 / (2 * v8))))
+00239          v13[1] = ((v7 / 2) + (v12 * (v7 / (2 * v8))))
+00240      end block
+00245      if actchild(me, 0)
+00248          do
+00251          while mouseb()
+00254              waitf()
+00255          end while
+00269          if ((v0 == 0) || (v0 == 2))
+00276              v0 += 1
+00277          end block
+00278      end block
+00284      if (v0 == 1)
+00297          sound(16, 64, -5000, 0)
+00303          v9 = 0
+00310          v3 = vrtime()
+00311          do
+00330          while ((yrot(v14) < v7) && (marker(1) == 1))
+00350              v11 = ((vrtime() - v3) / 1000.0)
+00357              v3 = vrtime()
+00376              v10 = (v11 * (v7 / v8))
+00392              v4 = (1 + (v10 / v6))
+00397              v2 = 0
+00398              do
+00413              while ((v2 < v4) && (marker(1) == 1))
+00426                  if (v2 == (v4 - 1))
+00445                      yrot(v14) += (v10 % v6)
+00446                  else
+00460                      yrot(v14) += v6
+00461                  end block
+00474                  if (yrot(v14) > v7)
+00488                      yrot(v14) = v7
+00489                      exit
+00492                  end block
+00496                  if Intersct(me)
+00510                      yrot(v14) = v9
+00518                      modvol(v5, 0)
+00529                      sound(10, 64, -5000, 0)
+00530                      exit
+00533                  end block
+00560                  if ((yrot(v14) > v13[0]) && (v9 < v13[0]))
+00577                      v5 = sound(14, 64, -5000, 0)
+00578                  end block
+00590                  v9 = yrot(v14)
+00594                  v2++
+00595              end while
+00606              if (v2 < v4)
+00609                  exit
+00612              end block
+00613              waitf()
+00614          end while
+00621          v0 = 2
+00622      end block
+00629      if (v0 == 3)
+00643          v9 = yrot(v14)
+00650          v3 = vrtime()
+00651          do
+00667          while ((yrot(v14) > 0) && (marker(1) == 1))
+00687              v11 = ((vrtime() - v3) / 1000.0)
+00694              v3 = vrtime()
+00713              v10 = (v11 * (v7 / v8))
+00729              v4 = (1 + (v10 / v6))
+00734              v2 = 0
+00735              do
+00750              while ((v2 < v4) && (marker(1) == 1))
+00763                  if (v2 == (v4 - 1))
+00782                      yrot(v14) -= (v10 % v6)
+00783                  else
+00797                      yrot(v14) -= v6
+00798                  end block
+00808                  if (yrot(v14) <= 0)
+00819                      yrot(v14) = 0
+00830                      sound(15, 64, -5000, 0)
+00831                      exit
+00834                  end block
+00838                  if Intersct(me)
+00852                      yrot(v14) = v9
+00860                      modvol(v5, 0)
+00871                      sound(10, 64, -5000, 0)
+00872                      exit
+00875                  end block
+00902                  if ((yrot(v14) < v13[1]) && (v9 > v13[1]))
+00919                      v5 = sound(14, 64, -5000, 0)
+00920                  end block
+00932                  v9 = yrot(v14)
+00936                  v2++
+00937              end while
+00948              if (v2 < v4)
+00951                  exit
+00954              end block
+00955              waitf()
+00956          end while
+00963          v0 = 0
+00964      end block
+00969      if actchild(me, 0)
+00972      end block
+00973  else
+00981      if (v1 <> 0)
+00988          v1 = 0
+00996          modvol(v5, 0)
+01002          v5 = -1
+01003      end block
+01014      if (actchild(me, 0) || actchild(me, 13))
+01017      end block
+01018  end block
+01019  end

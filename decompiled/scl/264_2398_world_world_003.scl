@@ -1,0 +1,33 @@
+// world/world_003 object 2398
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 30
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 2.5
+   6  v6 = 0
+
+00078  if (((marker(1) <> 1) && (v0 == 1)) || (dflags(me) & 0x4000))
+00088      setloop(v4, 0)
+00096      modvol(v4, 0)
+00102      v4 = -1
+00112      ccel(v6, 2) = 1
+00121      if (dflags(me) & 0x4000)
+00138          dflags(me) = (dflags(me) & ~0x4000)
+00140          kill(me)
+00141      end block
+00142  end block
+00148  if (marker(1) == 1)
+00156      if (v0 <> 1)
+00165          v3 = vrtime()
+00173          v6 = #2404
+00187          v4 = sound(54, 64, -10, 0)
+00195          setloop(v4, 1)
+00196      end block
+00205      modvol(v4, -10)
+00234      v1 = (1 + ((((v2 * v5) * (vrtime() - v3)) / 1000) % 30))
+00246      ccel(v6, 2) = v1
+00247  end block
+00254  v0 = marker(1)
+00255  end

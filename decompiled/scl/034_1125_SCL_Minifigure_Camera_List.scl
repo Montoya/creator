@@ -1,0 +1,476 @@
+// SCL Minifigure/Camera List
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  MAXNUM = 100
+   1  nNumMF = 0
+   2  nNumCam = 0
+   3  nOldM1 = 0
+   4  nStartVP = 0
+   5  NUMWIN = 6
+   6  ILOOP = 0
+   7  nIndex = [0, 0, 0, 0, 0, 0]
+   8  nVPType = [0, 0, 0, 0, 0, 0]
+   9  nX = 0
+  10  nY = 0
+  11  nZ = 0
+  12  fTheta = 0.0
+  13  MINIFIG = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  14  CAMERA = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  15  oCurrent = 0
+  16  oStart = 0
+  17  oVPObj = 0
+  18  oPropObj = 0
+  19  IMAGE = [265, 266, 273]
+  20  INSTR = 21
+  21  nType = 0
+  22  nRemoved = 0
+  23  JLOOP = 0
+  24  nDestCol = [0, 0, 0, 0, 0, 0, 0, 0]
+  25  nOldWin = 1
+  26  nCol = 0
+  27  nColour = 0
+  28  nTime = 0
+  29  oMinifig = 0
+  30  oParent = 0
+  31  nConsole = 0
+
+       // /*
+       // *  ROUTINE TO CREATE LIST OF MINIFIGURE/CAMERA OBJECTS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.05.98
+       // *
+       // *  UPDATED : 25.06.98 (PAG) to remove exploded minifigures and cameras from their respective lists
+       // *            16.07.98 (PAG) to send UI list of available destructor brick colours
+       // *            23.07.98 (PAG) to search for terrain objects
+       // *            11.08.98 (PAG) to handle 800x600 console
+       // *            14.08.98 (PAG) to send fire event if console changes
+       // *            28.08.98 (PAG) to send fire event if camera selected
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00657  if first()
+           // /*-----------------------------------------------------*
+           // *  Determine Screen Resolution (1024x768 or 800x600)  *
+           // *-----------------------------------------------------*/
+00667      if (xconsize() < 300)
+00675          nConsole = 1
+00676      else
+00684          nConsole = 0
+00685      end block
+00686  end block
+00692  if (marker(1) == 1)
+00703      if (nOldM1 <> marker(1))
+               // /*------------------------------------*
+               // *  Reset List of Destructor Colours  *
+               // *------------------------------------*/
+00708          repeat 8
+00719              nDestCol[(8 - inloop())] = 0
+00727              counter((20 + inloop())) = 0
+00728          next
+               // /*-----------------------------------*
+               // *  Reset Number of Terrain Objects  *
+               // *-----------------------------------*/
+00740          #979_SCL_Terrain.var[3] = 0
+00748          oStart = #0_RootObject
+00757          oCurrent = oStart
+00758          do
+00769          while (child(oCurrent) <> #0_RootObject)
+00782              oCurrent = child(oCurrent)
+00783          end while
+00790          nNumMF = 0
+00795          nNumCam = 0
+00796          do
+00806          while (oCurrent <> oStart)
+                   // /*--------------------------------------------------------------*
+                   // *  Check That Object is not in Temporary Buffer or Delete Bin  *
+                   // *--------------------------------------------------------------*/
+00817              oParent = oCurrent
+00818              do
+00827              while (oParent <> #0_RootObject)
+00840                  oParent = parent(oParent)
+00858                  if ((oParent == #1123__Undo_Bin) || (oParent == #821__Delete_Bin))
+00861                      exit
+00864                  end block
+00865              end while
+00883              if (!dead?(oCurrent) && (oParent == #0_RootObject))
+00896                  if (dflags(oCurrent) & 0x20)
+                           // /*---------------------------------*
+                           // *  Add Object to Minifigure List  *
+                           // *---------------------------------*/
+00906                      if (nNumMF < MAXNUM)
+00921                          MINIFIG[nNumMF] = oCurrent
+00925                          nNumMF++
+00926                      end block
+00927                  else
+00941                      if (dflags(oCurrent) & 0x2000)
+                               // /*-----------------------------*
+                               // *  Add Object to Camera List  *
+                               // *-----------------------------*/
+00951                          if (nNumCam < MAXNUM)
+00966                              CAMERA[nNumCam] = oCurrent
+00970                              nNumCam++
+00971                          end block
+00972                      else
+00992                          if ((dflags(oCurrent) & 2) && attr?(oCurrent, 31))
+01032                              if !strcmp(oCurrent["VB DIALOGUE"], "destructa")
+                                       // /*---------------------------------*
+                                       // *  Check Destructor Brick Colour  *
+                                       // *---------------------------------*/
+01046                                  nCol = ColBrick(oCurrent, -1)
+01061                                  if ((nCol >= 0) && (nCol <= 7))
+01074                                      nDestCol[nCol] = 1
+01084                                      counter((21 + nCol))++
+01085                                  end block
+01086                              else
+01106                                  if (#979_SCL_Terrain.var[3] < #979_SCL_Terrain.var[5])
+                                           // /*----------------------------*
+                                           // *  Check for Terrain Object  *
+                                           // *----------------------------*/
+01144                                      if !strcmp(oCurrent["VB DIALOGUE"], "terrain")
+01170                                          #979_SCL_Terrain.var[2][#979_SCL_Terrain.var[3]] = child(oCurrent)
+01179                                          #979_SCL_Terrain.var[3]++
+01180                                      end block
+01181                                  end block
+01182                              end block
+01183                          end block
+01184                      end block
+01185                  end block
+01186              end block
+01197              if (sibling(oCurrent) <> #0_RootObject)
+                       // /*----------------------------*
+                       // *  Find Next Sibling/Parent  *
+                       // *----------------------------*/
+01210                  oCurrent = sibling(oCurrent)
+01211                  do
+01222                  while (child(oCurrent) <> #0_RootObject)
+01235                      oCurrent = child(oCurrent)
+01236                  end while
+01239              else
+01252                  oCurrent = parent(oCurrent)
+01253              end block
+01254          end while
+01279          me["MINIFIGURES"] = nNumMF
+01298          me["CAMERAS"] = nNumCam
+               // /*-----------------------------------------------*
+               // *  Calculate Coloured Desctructor Brick Number  *
+               // *-----------------------------------------------*/
+01304          nColour = 0
+01307          repeat 8
+01319              if (nDestCol[(8 - inloop())] == 1)
+01335                  nColour = setb(nColour, (8 - inloop()))
+01336              end block
+01337          next
+01346          fireevnt(7, nColour)
+01348      end block
+01377      if (me["DISPLAY VIEWPOINTS"] == 1)
+               // /*--------------------------------------------------*
+               // *  Check Minifigure List for Exploded Minifigures  *
+               // *--------------------------------------------------*/
+01381          repeat 2
+01382              waitf()
+01383          next
+01391          nRemoved = 0
+01397          ILOOP = 0
+01398          do
+01423          while (ILOOP < me["MINIFIGURES"])
+01449              if (dead?(MINIFIG[ILOOP]) || dead?(parent(MINIFIG[ILOOP])))
+                       // /*-------------------------------*
+                       // *  Remove Minifigure from List  *
+                       // *-------------------------------*/
+01460                  JLOOP = ILOOP
+01461                  do
+01488                  while (JLOOP < (me["MINIFIGURES"] - 1))
+01511                      MINIFIG[JLOOP] = MINIFIG[(JLOOP + 1)]
+01516                      JLOOP++
+01517                  end while
+01532                  MINIFIG[JLOOP] = #0_RootObject
+                       // /*--------------------------------*
+                       // *  Reduce Number of Minifigures  *
+                       // *--------------------------------*/
+01553                  me["MINIFIGURES"] -= 1
+01575                  if (me["MINIFIGURES"] < 0)
+01598                      me["MINIFIGURES"] = 0
+                       // /*-----------------------------------------------*
+                       // *  Ensure the ILOOP-th Minifigure is Re-Tested  *
+                       // *-----------------------------------------------*/
+01599                  end block
+01604                  ILOOP--
+01605              end block
+01610              ILOOP++
+01611          end while
+01619          ILOOP = 0
+01620          do
+01641          while (ILOOP < me["CAMERAS"])
+01667              if (dead?(CAMERA[ILOOP]) || dead?(parent(CAMERA[ILOOP])))
+                       // /*-------------------------------*
+                       // *  Remove Minifigure from List  *
+                       // *-------------------------------*/
+01678                  JLOOP = ILOOP
+01679                  do
+01702                  while (JLOOP < (me["CAMERAS"] - 1))
+01725                      CAMERA[JLOOP] = CAMERA[(JLOOP + 1)]
+01730                      JLOOP++
+01731                  end while
+01746                  CAMERA[JLOOP] = #0_RootObject
+                       // /*--------------------------------*
+                       // *  Reduce Number of Minifigures  *
+                       // *--------------------------------*/
+01763                  me["CAMERAS"] -= 1
+01781                  if (me["CAMERAS"] < 0)
+01800                      me["CAMERAS"] = 0
+                       // /*-----------------------------------------------*
+                       // *  Ensure the ILOOP-th Minifigure is Re-Tested  *
+                       // *-----------------------------------------------*/
+01801                  end block
+01806                  ILOOP--
+01807              end block
+01812              ILOOP++
+01813          end while
+01821          nTime = 0
+01849          me["DISPLAY VIEWPOINTS"] = 2
+01858          palette(#1026_SCL_Change_Palette.var[7])
+01859      end block
+01888      if (me["DISPLAY VIEWPOINTS"] == 2)
+               // /*-----------------------*
+               // *  De-Attach Viewpoint  *
+               // *-----------------------*/
+01911          if (#1024_SCL_Viewpoint["ATTACHED"] > 0)
+01933              #1024_SCL_Viewpoint["ATTACHED"] = -1
+01934          end block
+01949          if ((marker(16) <> 0) && (vrtime() > nTime))
+                   // /*-----------------------------*
+                   // *  Change Starting Viewpoint  *
+                   // *-----------------------------*/
+01982              me["STARTING VIEWPOINT"] += marker(16)
+01993              nTime = (vrtime() + 500)
+01994          end block
+02000          marker(16) = 0
+               // /*-------------------------------------------------------------*
+               // *  Ensure That There are Enough Viewpoints to Fill the Suite  *
+               // *-------------------------------------------------------------*/
+02070          if (me["STARTING VIEWPOINT"] > ((me["MINIFIGURES"] + (me["CAMERAS"] - NUMWIN)) + 1))
+02141              me["STARTING VIEWPOINT"] = ((me["MINIFIGURES"] + (me["CAMERAS"] - NUMWIN)) + 1)
+02142          end block
+02171          if (me["STARTING VIEWPOINT"] < 0)
+02201              me["STARTING VIEWPOINT"] = 0
+02202          end block
+02233          nStartVP = me["STARTING VIEWPOINT"]
+               // /*-------------------------------------------------------------*
+               // *  Display Viewpoints Suite (Allowing for Console Resolution) *
+               // *-------------------------------------------------------------*/
+02239          ILOOP = 0
+02240          do
+02250          while (ILOOP < NUMWIN)
+02269              setcons(((ILOOP + 2) + (nConsole * NUMWIN)))
+02277              setvp((ILOOP + 2))
+02330              if ((ILOOP == 0) || ((nStartVP + ILOOP) > (me["MINIFIGURES"] + me["CAMERAS"])))
+02339                  if (ILOOP == 0)
+                           // /*----------------------------------------------------------------------------*
+                           // *  Set Viewpoint Position to Last Stored Position of 'Unattached' Viewpoint  *
+                           // *----------------------------------------------------------------------------*/
+02354                      xvoff() = #1024_SCL_Viewpoint.var[6][0]
+02367                      yvoff() = #1024_SCL_Viewpoint.var[6][1]
+02380                      zvoff() = #1024_SCL_Viewpoint.var[6][2]
+02393                      xvroff() = #1024_SCL_Viewpoint.var[18][0]
+02407                      yvroff() = -#1024_SCL_Viewpoint.var[18][1]
+02418                      nVPType[ILOOP] = 0
+02419                  else
+                           // /*------------------------------------*
+                           // *  Draw Black Rectangle Over Window  *
+                           // *------------------------------------*/
+02424                      setvp(8)
+02435                      nVPType[ILOOP] = -1
+02460                      instr(((INSTR * (1 - nConsole)) + ILOOP)) = IMAGE[2]
+02461                  end block
+02462              else
+02490                  if ((nStartVP + ILOOP) <= me["CAMERAS"])
+                           // /*-------------------------------------------*
+                           // *  Calculate Position & Rotation of Camera  *
+                           // *-------------------------------------------*/
+02513                      nIndex[ILOOP] = (nStartVP + (ILOOP - 1))
+02540                      oVPObj = child(child(sibling(child(CAMERA[nIndex[ILOOP]]))))
+02581                      apos((xsize(oVPObj) / 2), (ysize(oVPObj) / 2), (zsize(oVPObj) / 2), oVPObj, nX, nY, nZ)
+02592                      arot(oVPObj, null(), fTheta, null())
+                           // /*------------------------------------------*
+                           // *  Calculate Displayed Viewpoint Position  *
+                           // *------------------------------------------*/
+02633                      xvoff() = (nX - (me["HORIZONTAL OFFSET"] * fsin(fTheta)))
+02664                      yvoff() = (nY + me["VERTICAL OFFSET"])
+02704                      zvoff() = (nZ + (me["HORIZONTAL OFFSET"] * fcos(fTheta)))
+02757                      xvroff() = fatan2(me["VERTICAL OFFSET"], me["HORIZONTAL OFFSET"])
+02768                      yvroff() = (fTheta - 180)
+02772                      zvroff() = 0
+02783                      nVPType[ILOOP] = 1
+                           // /*--------------------------*
+                           // *  Display Viewpoint Icon  *
+                           // *--------------------------*/
+02808                      instr(((INSTR * (1 - nConsole)) + ILOOP)) = IMAGE[0]
+02825                      update(((INSTR * (1 - nConsole)) + ILOOP))
+02826                  else
+                           // /*----------------------------------------------------*
+                           // *  Calculate Position & Rotation of Minifigure Head  *
+                           // *----------------------------------------------------*/
+02865                      nIndex[ILOOP] = (nStartVP + ((ILOOP - 1) - me["CAMERAS"]))
+02892                      oVPObj = child(gsibling(child(MINIFIG[nIndex[ILOOP]]), 3))
+02933                      apos((xsize(oVPObj) / 2), (ysize(oVPObj) / 2), (zsize(oVPObj) / 2), oVPObj, nX, nY, nZ)
+02944                      arot(oVPObj, null(), fTheta, null())
+                           // /*------------------------------------------*
+                           // *  Calculate Displayed Viewpoint Position  *
+                           // *------------------------------------------*/
+02985                      xvoff() = (nX - (me["HORIZONTAL OFFSET"] * fsin(fTheta)))
+03016                      yvoff() = (nY + me["VERTICAL OFFSET"])
+03056                      zvoff() = (nZ + (me["HORIZONTAL OFFSET"] * fcos(fTheta)))
+03109                      xvroff() = fatan2(me["VERTICAL OFFSET"], me["HORIZONTAL OFFSET"])
+03120                      yvroff() = (fTheta - 180)
+03124                      zvroff() = 0
+03135                      nVPType[ILOOP] = 2
+                           // /*--------------------------*
+                           // *  Display Viewpoint Icon  *
+                           // *--------------------------*/
+03160                      instr(((INSTR * (1 - nConsole)) + ILOOP)) = IMAGE[1]
+03177                      update(((INSTR * (1 - nConsole)) + ILOOP))
+03178                  end block
+03179              end block
+03184              ILOOP++
+03185          end while
+03194          if (marker(3) > 0)
+03210              if (nVPType[(marker(3) - 1)] >= 0)
+                       // /*---------------------------*
+                       // *  Restore Full 3-D Window  *
+                       // *---------------------------*/
+03214                  setcons(1)
+03217                  setvp(1)
+                       // /*--------------------------------------------------*
+                       // *  Calculate Which Object to Attach Minifigure to  *
+                       // *--------------------------------------------------*/
+03229                  switch nVPType[(marker(3) - 1)]
+03232                      case 0
+                           // /*------------------------------*
+                           // *  Set 'Unattached' Viewpoint  *
+                           // *------------------------------*/
+03263                      me["SELECTED CAMERA"] = 0
+03292                      me["SELECTED MINIFIGURE"] = 0
+03316                      me["VIEWPOINT TYPE"] = 0
+03329                      xvroff() = #1024_SCL_Viewpoint.var[18][0]
+03333                      fireevnt(4, 0)
+03335                      case 1
+                           // /*------------------------------*
+                           // *  Attach Viewpoint to Camera  *
+                           // *------------------------------*/
+03386                      #1024_SCL_Viewpoint["ATTACHED"] = settype(child(child(sibling(child(CAMERA[nIndex[(marker(3) - 1)]])))), 0)
+03410                      me["VIEWPOINT TYPE"] = 0
+03415                      fireevnt(4, 5)
+03417                      case 2
+03444                      oMinifig = MINIFIG[nIndex[(marker(3) - 1)]]
+                           // /*-------------------------------------*
+                           // *  Check for Motorbike/Trike/Bicycle  *
+                           // *-------------------------------------*/
+03452                      if attr?(oMinifig, 13)
+03461                          nType = 4
+03462                      else
+03484                          nType = oMinifig["TYPE"]
+03485                      end block
+                           // /*----------------------------------*
+                           // *  Attach Viewpoint to Minifigure  *
+                           // *----------------------------------*/
+03493                      if (nType <> 4)
+03528                          #1024_SCL_Viewpoint["ATTACHED"] = settype(child(gsibling(child(oMinifig), 3)), 0)
+03529                      else
+03566                          #1024_SCL_Viewpoint["ATTACHED"] = settype(child(gsibling(child(parent(oMinifig)), 3)), 0)
+03567                      end block
+03574                      if (nType == 0)
+03600                          me["VIEWPOINT TYPE"] = 0
+03604                          fireevnt(4, 0)
+03606                      else
+                               // /*------------------------------------------------------------------------------*
+                               // *  Find Object Whose Properties Relate to Walking Minifigure/Vehicle/Aircraft  *
+                               // *------------------------------------------------------------------------------*/
+03617                          oPropObj = oMinifig
+03624                          if (nType == 2)
+03635                              oStart = oPropObj
+03646                              if (parent(oStart) == #0_RootObject)
+03656                                  oPropObj = #0_RootObject
+03657                              else
+                                       // /*------------------------------*
+                                       // *  Search for Chassis Objects  *
+                                       // *------------------------------*/
+03672                                  oCurrent = child(parent(oStart))
+03678                                  ILOOP = 0
+03679                                  do
+03695                                  while (ILOOP < numsibs(child(parent(oStart))))
+03708                                      if (dflags(oCurrent) & 0x40)
+03711                                          do
+03722                                          while (parent(oCurrent) <> #0_RootObject)
+03735                                              oCurrent = parent(oCurrent)
+03736                                          end while
+03749                                          if (dflags(oCurrent) & 0x8)
+03760                                              oPropObj = oCurrent
+03761                                          else
+03771                                              oPropObj = #0_RootObject
+03772                                          end block
+03773                                          exit
+03776                                      end block
+03787                                      oCurrent = sibling(oCurrent)
+03792                                      ILOOP++
+03793                                  end while
+03811                                  if (ILOOP == numsibs(child(parent(oStart))))
+                                           // /*-----------------------------------------------------------------*
+                                           // *  No Chassis Object Found - Check that Minifigure is in Control  *
+                                           // *-----------------------------------------------------------------*/
+03822                                      oCurrent = oPropObj
+03823                                      do
+03834                                      while (parent(oCurrent) <> #0_RootObject)
+03847                                          oCurrent = parent(oCurrent)
+03848                                      end while
+03884                                      if (!((dflags(oCurrent) & 0x8) && (dflags(oPropObj) & 0x80)) || (oCurrent == oPropObj))
+03894                                          oPropObj = #0_RootObject
+03895                                      end block
+03896                                  end block
+03897                              end block
+                               // /*----------------------------------------*
+                               // *  Send Object Number to User Interface  *
+                               // *----------------------------------------*/
+03898                          end block
+03906                          if (nType == 4)
+                                   // /*---------------------------*
+                                   // *  Motorbike/Trike/Bicycle  *
+                                   // *---------------------------*/
+03919                              oPropObj = parent(oMinifig)
+03920                          end block
+03929                          if (oPropObj <> #0_RootObject)
+03940                              fireevnt(5, settype(oPropObj, 0))
+03948                              fireevnt(4, nType)
+03950                          else
+03956                              fireevnt(4, 0)
+03958                          end block
+03959                      end block
+03960                  end block
+03988                  me["DISPLAY VIEWPOINTS"] = 0
+03989              end block
+03995              marker(3) = 0
+03996          end block
+03997      end block
+03998  else
+           // /*------------------------------------------------*
+           // *  Not in Play Mode - Reset Full Screen Console  *
+           // *------------------------------------------------*/
+04005      if (getcons() <> 1)
+04009          setcons(1)
+04011      end block
+04012  end block
+04020  if (getcons() <> nOldWin)
+           // /*--------------------------------------*
+           // *  Send Viewpoint Suite Message to UI  *
+           // *--------------------------------------*/
+04034      if ((getcons() == 1) && (nOldWin > 1))
+04040          fireevnt(11, 0)
+04042      end block
+04054      if ((getcons() > 1) && (nOldWin == 1))
+04060          fireevnt(11, 1)
+04062      end block
+04063  end block
+04070  nOldWin = getcons()
+04078  nOldM1 = marker(1)
+04079  end

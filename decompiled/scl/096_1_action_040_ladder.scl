@@ -1,0 +1,195 @@
+// Ladder Clipart
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOpen = 0
+   1  nOldM1 = 0
+   2  ROT = 0
+   3  nSteps = 0
+   4  ILOOP = 0
+   5  nPosInc = 0
+   6  nMovInc = 0
+   7  nOldPos = [0, 0]
+   8  EXTEND = 1000
+   9  OPENTIME = 2160
+  10  MOVESTEP = 80
+  11  nStTime = 0
+  12  nMove = 0
+  13  nDist = 0
+  14  nHandle = -1
+  15  fRot = 0.0
+  16  TOP = 0
+
+       // /*
+       // *  ROUTINE TO EXTEND LADDER
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 02.07.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00172  if (((marker(1) <> 1) && (nOldM1 == 1)) || (dflags(me) & 0x4000))
+           // /*--------------------------------------------------------------------------*
+           // *  Reset Ladder & Switch Off Sounds When Leaving Play Mode (or Exploding)  *
+           // *--------------------------------------------------------------------------*/
+00182      setloop(nHandle, 0)
+00190      modvol(nHandle, 0)
+00196      nHandle = -1
+00201      nOpen = 0
+00207      nMove = 0
+00213      nDist = 0
+00222      if (dflags(me) & 0x4000)
+00239          dflags(me) = (dflags(me) & ~0x4000)
+00241          kill(me)
+00242      end block
+00243  end block
+00253  if ((marker(1) == 1) && !dead?(me))
+00261      if (nOldM1 <> 1)
+               // /*------------------------*
+               // *  Find Ladder Rotation  *
+               // *------------------------*/
+00271          TOP = child(me)
+00292          fRot = ((yrot(child(child(me))) + 360) % 360)
+00310          ROT = (int((fRot + 0.5)) / 90)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00315          if actchild(me, 0)
+00318          end block
+00319      else
+00326          if actchild(me, 0)
+                   // /*-------------------------*
+                   // *  Check for Mouse Click  *
+                   // *-------------------------*/
+00335              nStTime = vrtime()
+00336              do
+00339              while mouseb()
+00342                  waitf()
+00343              end while
+00357              if ((vrtime() - nStTime) < 500)
+                       // /*------------------------------*
+                       // *  Set Ladder to Extend/Close  *
+                       // *------------------------------*/
+00365                  if (nOpen == 0)
+00372                      nOpen = 1
+00373                  end block
+00379                  if (nOpen == 2)
+00387                      nOpen = 3
+00388                  end block
+00395                  nStTime = vrtime()
+00396              end block
+00397          end block
+00403          if (nOpen == 1)
+00414              nMove = nDist
+00429              nHandle = sound(53, 64, -2000, 0)
+00437              setloop(nHandle, 1)
+00438              do
+00454              while ((nMove < EXTEND) && (marker(1) == 1))
+                       // /*-----------------------------------------------*
+                       // *  Calculate Movement Increment of Top Section  *
+                       // *-----------------------------------------------*/
+00478                  nPosInc = (((vrtime() - nStTime) * EXTEND) / OPENTIME)
+00485                  nStTime = vrtime()
+00494                  nMove += nPosInc
+00504                  if (nMove > EXTEND)
+00520                      nPosInc -= (nMove - EXTEND)
+00529                      nMove = EXTEND
+00530                  end block
+00546                  nSteps = (1 + (nPosInc / MOVESTEP))
+00552                  ILOOP = 0
+00553                  do
+00569                  while ((ILOOP < nSteps) && (marker(1) == 1))
+                           // /*----------------------*
+                           // *  Extend Top Section  *
+                           // *----------------------*/
+00585                      nOldPos[0] = xpos(TOP)
+00599                      nOldPos[1] = zpos(TOP)
+00611                      if (ILOOP == (nSteps - 1))
+00627                          nMovInc = (nPosInc % MOVESTEP)
+00628                      else
+00639                          nMovInc = MOVESTEP
+00640                      end block
+00649                      nDist += nMovInc
+00674                      xpos(TOP) += (((ROT % 2) * (ROT - 2)) * nMovInc)
+00701                      zpos(TOP) += ((((ROT + 1) % 2) * (ROT - 1)) * nMovInc)
+00705                      if Intersct(me)
+                               // /*------------------------------------------------------------------*
+                               // *  Collision Has Occured - Reset Top Section to Previous Position  *
+                               // *------------------------------------------------------------------*/
+00718                          sound(41, 64, -1000, 0)
+00733                          xpos(TOP) = nOldPos[0]
+00748                          zpos(TOP) = nOldPos[1]
+00757                          nDist -= nMovInc
+00758                          exit
+00761                      end block
+00766                      ILOOP++
+00767                  end while
+00779                  if (ILOOP < nSteps)
+00782                      exit
+00785                  end block
+00786                  waitf()
+00787              end while
+00797              setloop(nHandle, 0)
+00805              modvol(nHandle, 0)
+00810              nOpen = 2
+00811          end block
+00818          if (nOpen == 3)
+00835              nHandle = sound(53, 64, -2000, 0)
+00843              setloop(nHandle, 1)
+00844              do
+00857              while ((nDist > 0) && (marker(1) == 1))
+                       // /*-----------------------------------------------*
+                       // *  Calculate Movement Increment of Top Section  *
+                       // *-----------------------------------------------*/
+00881                  nPosInc = (((vrtime() - nStTime) * EXTEND) / OPENTIME)
+00888                  nStTime = vrtime()
+00900                  if ((nDist - nPosInc) < 0)
+00911                      nPosInc = nDist
+00912                  end block
+00928                  nSteps = (1 + (nPosInc / MOVESTEP))
+00934                  ILOOP = 0
+00935                  do
+00951                  while ((ILOOP < nSteps) && (marker(1) == 1))
+                           // /*----------------------*
+                           // *  Extend Top Section  *
+                           // *----------------------*/
+00967                      nOldPos[0] = xpos(TOP)
+00981                      nOldPos[1] = zpos(TOP)
+00993                      if (ILOOP == (nSteps - 1))
+01009                          nMovInc = (nPosInc % MOVESTEP)
+01010                      else
+01021                          nMovInc = MOVESTEP
+01022                      end block
+01031                      nDist -= nMovInc
+01056                      xpos(TOP) -= (((ROT % 2) * (ROT - 2)) * nMovInc)
+01083                      zpos(TOP) -= ((((ROT + 1) % 2) * (ROT - 1)) * nMovInc)
+01087                      if Intersct(me)
+                               // /*------------------------------------------------------------------*
+                               // *  Collision Has Occured - Reset Top Section to Previous Position  *
+                               // *------------------------------------------------------------------*/
+01100                          sound(41, 64, -1000, 0)
+01115                          xpos(TOP) = nOldPos[0]
+01130                          zpos(TOP) = nOldPos[1]
+01139                          nDist += nMovInc
+01140                          exit
+01143                      end block
+01148                      ILOOP++
+01149                  end while
+01161                  if (ILOOP < nSteps)
+01164                      exit
+01167                  end block
+01168                  waitf()
+01169              end while
+01176              nOpen = 0
+01184              setloop(nHandle, 0)
+01192              modvol(nHandle, 0)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+01193          end block
+01198          if actchild(me, 0)
+01201          end block
+01202      end block
+01203  end block
+01210  nOldM1 = marker(1)
+01211  end

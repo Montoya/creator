@@ -1,0 +1,145 @@
+// DESTRUCTOR
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  ILOOP = 0
+   2  nDist = 0
+   3  nTotDist = 0
+   4  nStep = 0
+   5  VRUNITS = 80
+   6  nStTime = 0
+   7  nHitObj = 0
+   8  fAngVel = [0.0, 0.0, 0.0]
+   9  fTime = 0.0
+  10  fTStep = 0.0
+  11  fXRot = 0.0
+  12  fYRot = 0.0
+  13  fZRot = 0.0
+  14  fXVel = 0.0
+  15  fYVel = 0.0
+  16  fZVel = 0.0
+  17  fTotVel = 0.0
+
+       // /*
+       // *  ROUTINE TO CONTROL PRE-BUILT DESTRUCTOR BRICK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 18.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+       // /*------------------*
+       // *  Register Brick  *
+       // *------------------*/
+00148  if first()
+00155      AddBrick(me, 0)
+00156  end block
+00162  if (marker(1) == 1)
+00181      if (me["LAUNCH"] > 0)
+00200          if (me["LAUNCH"] == 1)
+                   // /*---------------------------------------------*
+                   // *  Assign Random Angular Velocity Components  *
+                   // *---------------------------------------------*/
+00205              repeat 3
+00220                  fAngVel[(inloop() - 1)] = (50 - random(100))
+00221              next
+00230              nStTime = vrtime()
+                   // /*-----------------------------------------------*
+                   // *  Calculate Initial X Y Z Velocity Components  *
+                   // *-----------------------------------------------*/
+00263              fXVel = (me["SPEED"] * me["X STEP"])
+00296              fYVel = (me["SPEED"] * me["Y STEP"])
+00329              fZVel = (me["SPEED"] * me["Z STEP"])
+00336              nStTime = vrtime()
+00342              nTotDist = 0
+00358              me["LAUNCH"] = 2
+00359          end block
+00376          if (me["LAUNCH"] == 2)
+                   // /*--------------------------------------*
+                   // *  Calculate New Y-Velocity Component  *
+                   // *--------------------------------------*/
+00396              fTime = ((vrtime() - nStTime) / 1000.0)
+00403              nStTime = vrtime()
+00428              fYVel -= (me["GRAVITY"] * fTime)
+                   // /*---------------------------------------------------------------*
+                   // *  Calculate Total Velocity & Distance Travelled in Last Frame  *
+                   // *---------------------------------------------------------------*/
+00457              fTotVel = sqrt(((pow(fXVel, 2) + pow(fYVel, 2)) + pow(fZVel, 2)))
+00475              nDist = ((fTotVel * fTime) * VRUNITS)
+00480              ILOOP = 0
+00481              do
+00504              while (ILOOP < (1 + (nDist / me["STEP"])))
+                       // /*--------------------------------*
+                       // *  Calculate Movement Increment  *
+                       // *--------------------------------*/
+00527                  if (ILOOP == (nDist / me["STEP"]))
+00567                      nStep = (nDist - ((nDist / me["STEP"]) * me["STEP"]))
+00568                  else
+00587                      nStep = me["STEP"]
+00588                  end block
+                       // /*----------------------------*
+                       // *  Calculate Time Increment  *
+                       // *----------------------------*/
+00594                  if (nDist <> 0)
+00614                      fTStep = ((nStep * fTime) / nDist)
+00615                  else
+00626                      fTStep = fTime
+00627                  end block
+                       // /*-----------------------------------------------*
+                       // *  Update Destructor Brick Position & Rotation  *
+                       // *-----------------------------------------------*/
+00647                  xpos(me) += ((fXVel * fTStep) * VRUNITS)
+00667                  ypos(me) += ((fYVel * fTStep) * VRUNITS)
+00687                  zpos(me) += ((fZVel * fTStep) * VRUNITS)
+00703                  xrot(me) += (fAngVel[0] * fTStep)
+00719                  yrot(me) += (fAngVel[1] * fTStep)
+00735                  zrot(me) += (fAngVel[2] * fTStep)
+00777                  if ((nHitObj = Intersct(me) <> 0) && !((nHitObj == me["CATAPULT"]) && (nTotDist < 500)))
+                           // /*----------------------------------------------*
+                           // *  Collision Has Occured - Exit Movement Loop  *
+                           // *----------------------------------------------*/
+00795                      me["LAUNCH"] = 0
+00796                      exit
+00799                  end block
+00803                  ILOOP++
+00804              end while
+                   // /*---------------------*
+                   // *  Trigger Explosion  *
+                   // *---------------------*/
+00829              if (ILOOP < (1 + (nDist / me["STEP"])))
+00855                  Explode(me, (100 + (100 * me["STRENGTH"])))
+00857              else
+00867                  nTotDist += nDist
+00868              end block
+00869          end block
+00870      else
+00884          if (!dead?(me) && (parent(me) == #0_RootObject))
+                   // /*------------------------------------------*
+                   // *  Return Brick to Destructor Brick Group  *
+                   // *------------------------------------------*/
+00893              adopt(#975_SCL_Pre_Built_Destructor, me)
+00903              xpos(me) = ixpos(me)
+00913              ypos(me) = ixpos(me)
+00923              zpos(me) = ixpos(me)
+00937              xrot(me) = yrot(me) = zrot(me) = 0
+00939              vis(me)
+00940          end block
+00941      end block
+00942  else
+00950      if (nOldM1 == 1)
+00960          if (parent(me) == #0_RootObject)
+                   // /*------------------------------------------*
+                   // *  Return Brick to Destructor Brick Group  *
+                   // *------------------------------------------*/
+00969              adopt(#975_SCL_Pre_Built_Destructor, me)
+00979              xpos(me) = ixpos(me)
+00989              ypos(me) = ixpos(me)
+00999              zpos(me) = ixpos(me)
+01013              xrot(me) = yrot(me) = zrot(me) = 0
+01029              me["LAUNCH"] = 0
+01030          end block
+01031      end block
+01032  end block
+01039  nOldM1 = marker(1)
+01040  end

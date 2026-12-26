@@ -1,0 +1,125 @@
+// world/world_001 object 2916
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = [0, 0]
+   2  v2 = [0, 0]
+   3  v3 = [0, 0]
+   4  v4 = [0, 0, 0, 0]
+   5  v5 = [336, 0]
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0
+   9  v9 = 0.0
+  10  v10 = 0.0
+  11  v11 = 0.0
+  12  v12 = 0.0
+  13  v13 = 0.0
+  14  v14 = 0.0
+  15  v15 = 0.0
+  16  v16 = [0, 0]
+  17  v17 = 0
+  18  v18 = 0
+  19  v19 = 0
+  20  v20 = 0
+  21  v21 = 0
+
+00216  if (marker(1) == 1)
+00224      if (v0 <> 1)
+00236          v16[0] = #2923
+00246          v16[1] = #2922
+00254          v18 = #2925
+00262          v19 = #2917
+00270          v21 = #975
+00271      end block
+00277      if vis?(v19)
+00305          if ((actchild(v16[0], 0) || activate(v16[1], 0)) || activate(v19, 0))
+00318              v17 = v16[1]
+00339              Mouse3D(3, v17, v1[0], v2[0], v3[0])
+00355              v4[0] = ypos(v16[0])
+00371              v4[1] = ypos(v16[1])
+00385              v4[2] = ypos(v18)
+00400              v4[3] = ypos(v19)
+00401              do
+00404              while mouseb()
+00424                  if Mouse3D(1, null(), v1[0], v2[1], v3[0])
+00455                      ypos(v16[0]) = (v4[0] + (v2[1] - v2[0]))
+00472                      if (ypos(v16[0]) > v5[0])
+00491                          ypos(v16[0]) = v5[0]
+00492                      end block
+00509                      if (ypos(v16[0]) < v5[1])
+00528                          ypos(v16[0]) = v5[1]
+00529                      end block
+00563                      ypos(v16[1]) = (v4[1] + (ypos(v16[0]) - v4[0]))
+00572                      if (v19 == child(me))
+00607                          ypos(v19) = (v4[3] + (ypos(v16[0]) - v4[0]))
+00608                      end block
+00640                      ypos(v18) = (v4[2] + (ypos(v16[0]) - v4[0]))
+00672                      ysize(v18) = (iysize(v18) + (iypos(v18) - ypos(v18)))
+00673                  end block
+00674                  waitf()
+00675              end while
+00694              if (ypos(v16[0]) <> v4[0])
+00718                  v8 = abs((ypos(v16[0]) - v4[0]))
+00724                  v9 = 0
+00731                  v7 = vrtime()
+00732                  do
+00749                  while (ypos(v16[0]) <> v4[0])
+00769                      v11 = ((vrtime() - v7) / 1000.0)
+00797                      v10 = (500 * ((v4[0] - ypos(v16[0])) + 100))
+00811                      v9 += (v10 * v11)
+00826                      v6 = int((v9 * v11))
+00848                      if (v6 > (v4[0] - ypos(v16[0])))
+00871                          v6 = (v4[0] - ypos(v16[0]))
+00872                      end block
+00887                      ypos(v16[0]) += v6
+00902                      ypos(v16[1]) += v6
+00915                      ypos(v19) += v6
+00928                      ypos(v18) += v6
+00941                      ysize(v18) -= v6
+00942                      waitf()
+00943                  end while
+00946              end block
+00954              if (v8 > 50)
+00967                  sound(7, 64, -2000, 0)
+00978                  if (child(v21) <> #0)
+00991                      v20 = child(v21)
+01001                      adopt(#0, v20)
+01040                      apos(xcent(v19), ycent(v19), zcent(v19), v19, v1[0], v2[0], v3[0])
+01055                      orient(v19, v12, v13, v14)
+01086                      xpos(v20) += (v1[0] - (xpos(v20) + xcent(v20)))
+01116                      ypos(v20) += (v2[0] - (ypos(v20) + ycent(v20)))
+01147                      zpos(v20) += (v3[0] - (zpos(v20) + zcent(v20)))
+01159                      xrot(v20) = v12
+01171                      yrot(v20) = v13
+01183                      zrot(v20) = v14
+01225                      apos(xcent(v19), (ycent(v19) + 100), zcent(v19), v19, v1[1], v2[1], v3[1])
+01278                      v15 = sqrt(((pow((v1[1] - v1[0]), 2) + pow((v2[1] - v2[0]), 2)) + pow((v3[1] - v3[0]), 2)))
+01312                      v20["X STEP"] = ((v1[1] - v1[0]) / v15)
+01346                      v20["Y STEP"] = ((v2[1] - v2[0]) / v15)
+01382                      v20["Z STEP"] = ((v3[1] - v3[0]) / v15)
+01401                      v20["LAUNCH"] = 1
+01428                      v20["SPEED"] = (v8 / 3.0)
+01451                      v20["CATAPULT"] = settype(me, 0)
+01456                      invis(v19)
+01457                  end block
+01458              end block
+01464              v8 = 0
+01465          end block
+01466      else
+01477          if (v20 <> #0)
+01492              if (!vis?(v20) && dead?(v20))
+01499                  unkill(v20)
+01507                  v20 = #0
+01512                  vis(v19)
+01513              end block
+01514          end block
+01515      end block
+01516  else
+01526      v19 = #2917
+01539      if ((v0 == 1) || !vis?(v19))
+01549          v20 = #0
+01554          vis(v19)
+01555      end block
+01556  end block
+01563  v0 = marker(1)
+01564  end

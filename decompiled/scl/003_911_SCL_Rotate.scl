@@ -1,0 +1,86 @@
+// SCL Rotate
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  CurSel = 0
+   1  rotOK = 0
+   2  rotcnt = 0
+   3  ox = 0
+   4  oz = 0
+   5  InUndo = 0
+   6  nTime = 0
+
+       // /*
+       // *  ROUTINE TO ROTATE SELECTED BRICK(S)
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 03.98
+       // *
+       // *  UPDATED : 10.08.98 (PAG) to set world changed marker (13)
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00051  if first()
+00055      kill(me)
+00056  else
+00066      if (vrtime() > nTime)
+               // /*------------------------------------------*
+               // *  Remove Selection Highlight Temporarily  *
+               // *------------------------------------------*/
+00080          CurSel = #889_SCL_Select.var[0]
+00085          HiLite(#0_RootObject, 0)
+00097          ox = xpos(CurSel)
+00108          oz = zpos(CurSel)
+00113          rotcnt = 1
+               // /*----------------------*
+               // *  Update Undo Buffer  *
+               // *----------------------*/
+00128          InUndo = LegoUndo(#1038_SCL_Undo.var[6])
+00134          if !InUndo
+00147              LegoUndo(#1038_SCL_Undo.var[3])
+               // /*--------------------------------------------------*
+               // *  Rotate Selection Until No Overlaps Are Present  *
+               // *--------------------------------------------------*/
+00148          end block
+00149          do
+00154              rotOK = 1
+00161              RotBrick(CurSel, 1)
+00170              MoveBy(CurSel, 0, 0, 0)
+00176              if Intersct(CurSel)
+00183                  rotOK = 0
+00184              else
+00192                  if (Link(2) < 0)
+00199                      rotOK = 0
+00200                  end block
+00201              end block
+00206              if !rotOK
+00212                  rotcnt++
+00213              end block
+00224          until ((rotcnt == 5) || rotOK)
+00238          if (!rotOK || (rotcnt == 4))
+                   // /*--------------------------*
+                   // *  Can't Rotate Selection  *
+                   // *--------------------------*/
+00250              sound(40, 64, 127, 0)
+00260              sound(40, 65, 127, 0)
+00272              xpos(CurSel) = ox
+00284              zpos(CurSel) = oz
+00290              if !InUndo
+00303                  LegoUndo(#1038_SCL_Undo.var[5])
+00304              end block
+00305          else
+00313              if !InUndo
+00326                  LegoUndo(#1038_SCL_Undo.var[4])
+00327              end block
+00345              #998_SCL_Standard_Path["CHANGE"] = 1
+00363              #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+00369              marker(13) = 1
+00370          end block
+               // /*----------------------------------------------*
+               // *  Re-Calculate & Restore Selection Highlight  *
+               // *----------------------------------------------*/
+00375          HiLite(CurSel, 1)
+00387          nTime = (vrtime() + counter(1))
+00388      end block
+00389  end block
+00390  end

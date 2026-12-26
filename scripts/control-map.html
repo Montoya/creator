@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Creator · Control map</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 44 38" width="41" height="35" aria-hidden="true">
+    <path d="M2 15 22 5 42 15v12L22 37 2 27Z" fill="#ffbf27"/>
+    <path d="M22 25 42 15v12L22 37Z" fill="#ed8315"/>
+    <path d="M2 15 22 5 42 15 22 25Z" fill="#ffdc64"/>
+    <g fill="#f39914" stroke="#f39914" stroke-width="3">
+      <path d="M19 7h6M9 12h6M29 12h6M19 17h6"/>
+    </g>
+    <g fill="#fff1a0">
+      <ellipse cx="22" cy="5" rx="4.5" ry="2.2"/><ellipse cx="12" cy="10" rx="4.5" ry="2.2"/>
+      <ellipse cx="32" cy="10" rx="4.5" ry="2.2"/><ellipse cx="22" cy="15" rx="4.5" ry="2.2"/>
+    </g>
+  </svg>
+  <strong>Creator</strong><span>Control map</span>
+  <a href="index.html#keys/viewer">Keyboard</a>
+  <a href="index.html">Source browser <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <nav aria-label="Control list">
+    <div class="find">
+      <label for="query">Find a control <kbd>/</kbd></label>
+      <input id="query" placeholder="All screens" type="search" autocomplete="off" spellcheck="false" autocapitalize="none">
+    </div>
+    <div id="results"></div>
+  </nav>
+  <section id="viewer" aria-label="Windows game screen">
+    <div class="bar">
+      <select id="scene" aria-label="Game screen"></select>
+      <div class="widths" role="group" aria-label="Screen resolution">
+        <button data-width="800" aria-pressed="true" aria-label="800 by 600">800 <span>× 600</span></button>
+        <button data-width="1024" aria-pressed="false" aria-label="1024 by 768">1024 <span>× 768</span></button>
+      </div>
+    </div>
+    <div id="frame">
+      <img id="picture" alt="" draggable="false">
+      <div id="spots"></div>
+    </div>
+    <div id="caption">
+      <label><input type="checkbox" id="outlines"> Show all bounds</label>
+      <a id="compare">Compare with web <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="note">
+      <p id="hint">Select any control on the Windows screen to inspect its original code and browser implementation.</p>
+      <p id="origin"></p>
+    </div>
+  </section>
+  <section id="detail" aria-label="Control information">
+    <div id="summary" aria-live="polite">
+      <div id="category"></div>
+      <h1 id="name"></h1>
+      <span id="state"></span>
+    </div>
+    <p id="help"></p>
+    <div class="metrics">
+      <h2>Screen coordinates</h2>
+      <table>
+       <thead><tr><th></th><th scope="col">X</th><th scope="col">Y</th><th scope="col">W</th><th scope="col">H</th></tr></thead>
+       <tbody>
+         <tr id="measured"><th scope="row">Browser</th></tr>
+         <tr id="designed"><th scope="row">VB form</th></tr>
+       </tbody>
+      </table>
+      <p id="coverage"></p>
+      <p id="shift"></p>
+    </div>
+    <section>
+      <h2>Windows form</h2>
+      <div id="form"></div>
+      <div id="events"></div>
+    </section>
+    <section><h2>Web source</h2><div id="code"></div></section>
+    <section id="other"><h2>World scripts &amp; help</h2><div id="references"></div></section>
+  </section>
+</main>
+<script type="application/json" id="data"><!-- CONTROL DATA --></script>
+<script>/* APPLICATION */</script>
+</body>
+</html>

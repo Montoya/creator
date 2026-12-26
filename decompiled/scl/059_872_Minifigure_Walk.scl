@@ -1,0 +1,445 @@
+// Minifigure Walk
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+   1  nControl = 0
+   2  nOff = 0
+   3  CONTROL = 0
+   4  NUMPARTS = 10
+   5  COLLSND = [19, 20, 21]
+   6  PITCH = [71, 69, 68, 70, 66, 65, 64, 67, 72]
+   7  nCent = [0, 0, 0]
+   8  nStTime = 0
+   9  ROTDIST = 148
+  10  nOldPos = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  11  VRUNITS = 80
+  12  nDist = 0
+  13  nMove = [0, 0]
+  14  STUDHT = 32
+  15  ROTATE = 0
+  16  nStpDist = 0
+  17  nXInit = [0, 0, 0, 0]
+  18  nYInit = [0, 0, 0, 0]
+  19  nZInit = [0, 0, 0, 0]
+  20  nHitObj = 0
+  21  fTime = 0.0
+  22  fOldRot = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  23  fTemp = 0.0
+  24  TURNRATE = 30.0
+  25  NEWDIR = 0.0
+  26  fAmp = [0.0, 0.0, 0.0, 0.0]
+  27  fPhase = [0.0, 0.0, 0.0, 0.0]
+  28  fOldPhas = [0.0, 0.0, 0.0, 0.0]
+  29  fPhasVel = [0.0, 0.0, 0.0, 0.0]
+  30  fTheta = [0.0, 0.0, 0.0, 0.0]
+  31  MAXPHASE = 400.0
+  32  fVel = 0.0
+  33  CENTROT = [0.0, 35.0, 2.5, 0.0]
+  34  PART = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  35  MINIFIG = 0
+  36  oTerrain = 0
+  37  nSound = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL WALKING MINIFIGURE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00804  if (((marker(1) <> 1) && (nActive <> 0)) || (dflags(parent(me)) & 0x4000))
+           // /*------------------------------*
+           // *  Reset Arm & Tool Positions  *
+           // *------------------------------*/
+00809      repeat 4
+00834          xpos(PART[(NUMPARTS - inloop())]) = nXInit[(4 - inloop())]
+00859          ypos(PART[(NUMPARTS - inloop())]) = nYInit[(4 - inloop())]
+00884          zpos(PART[(NUMPARTS - inloop())]) = nZInit[(4 - inloop())]
+00885      next
+00892      nActive = 0
+00903      if (dflags(parent(me)) & 0x4000)
+               // /*--------------------------------------------------------------------*
+               // *  Kill Exploding Minifigure (Remove UI Control Panel if Necessary)  *
+               // *--------------------------------------------------------------------*/
+00934          if (#1024_SCL_Viewpoint["ATTACHED"] == settype(child(gsibling(me, 3)), 0))
+00941              fireevnt(4, 6)
+00943          end block
+00962          dflags(parent(me)) = (dflags(parent(me)) & ~0x4000)
+00966          kill(parent(me))
+00967      end block
+00968  end block
+00980  if ((marker(1) == 1) && !dead?(parent(me)))
+00988      if (nActive == 0)
+               // /*--------------------------------*
+               // *  Check Minifigure is a Walker  *
+               // *--------------------------------*/
+00995          nControl = 1
+01001          MINIFIG = me
+01002          do
+01025          while (!(dflags(MINIFIG) & 0x8) && (parent(MINIFIG) <> #0_RootObject))
+01038              MINIFIG = parent(MINIFIG)
+01039          end while
+01053          if !(dflags(MINIFIG) & 0x8)
+01060              nControl = 0
+               // /*---------------------------------------------------------------*
+               // *  Reset Rotation Phases of Body Parts                          *
+               // *                                                               *
+               // *  [0=Leg, 1=Arm, 2=Body forwards/backwards, 3=Body side-side]  *
+               // *---------------------------------------------------------------*/
+01061          end block
+01069          fPhase[0] = 0
+01082          fPhase[1] = (MAXPHASE / 2)
+01099          fPhase[2] = (3 * (MAXPHASE / 4))
+01108          fPhase[3] = 0
+01109      end block
+01115      if (nControl == 1)
+01123          if (nActive == 0)
+01130              repeat NUMPARTS
+01158                  PART[(NUMPARTS - inloop())] = gsibling(child(parent(me)), ((NUMPARTS - inloop()) + 3))
+01159              next
+                   // /*---------------------------------------*
+                   // *  Record Initial Arm & Tool Positions  *
+                   // *---------------------------------------*/
+01164              repeat 4
+01188                  nXInit[(4 - inloop())] = xpos(PART[(NUMPARTS - inloop())])
+01212                  nYInit[(4 - inloop())] = ypos(PART[(NUMPARTS - inloop())])
+01236                  nZInit[(4 - inloop())] = zpos(PART[(NUMPARTS - inloop())])
+01237              next
+                   // /*---------------------------------*
+                   // *  Calculate Minifigure Rotation  *
+                   // *---------------------------------*/
+01263              fTemp = ((yrot(child(PART[0])) + 360) % 360)
+01282              ROTATE = (int((fTemp + 0.5)) / 90)
+                   // /*--------------------------*
+                   // *  Set Initial Properties  *
+                   // *--------------------------*/
+01360              parent(me)["TOP SPEED"] = ((parent(me)["MAXIMUM SPEED"] * parent(me)["SPEED/ACCEL FACTOR"]) * 0.20000000298023224)
+01377              parent(me)["SPEED"] = 0
+01382              nActive = 1
+01389              nStTime = vrtime()
+01390          end block
+01396          if (nActive == 1)
+01434              if !strcmp(parent(me)["CONTROLLER"], "AUTOMATIC")
+01442                  CONTROL = 0
+01443              else
+01451                  CONTROL = 1
+01452              end block
+                   // /*---------------------------------------------------------------*
+                   // *  Record Current Minifigure & Component Positions & Rotations  *
+                   // *---------------------------------------------------------------*/
+01474              nOldPos[0] = (xpos(MINIFIG) + xcent(MINIFIG))
+01496              nOldPos[1] = (ypos(MINIFIG) + ycent(MINIFIG))
+01518              nOldPos[2] = (zpos(MINIFIG) + zcent(MINIFIG))
+01521              repeat 4
+01548                  nOldPos[(3 * (5 - inloop()))] = xpos(PART[(NUMPARTS - inloop())])
+01577                  nOldPos[((3 * (5 - inloop())) + 1)] = ypos(PART[(NUMPARTS - inloop())])
+01606                  nOldPos[((3 * (5 - inloop())) + 2)] = zpos(PART[(NUMPARTS - inloop())])
+01607              next
+01623              fOldRot[0] = xrot(MINIFIG)
+01637              fOldRot[1] = yrot(MINIFIG)
+01651              fOldRot[2] = zrot(MINIFIG)
+01656              repeat NUMPARTS
+01687                  fOldRot[(3 * ((NUMPARTS - inloop()) + 1))] = xrot(PART[(NUMPARTS - inloop())])
+01720                  fOldRot[((3 * ((NUMPARTS - inloop()) + 1)) + 1)] = yrot(PART[(NUMPARTS - inloop())])
+01753                  fOldRot[((3 * ((NUMPARTS - inloop()) + 1)) + 2)] = zrot(PART[(NUMPARTS - inloop())])
+01754              next
+01759              repeat 4
+01778                  fOldPhas[(4 - inloop())] = fPhase[(4 - inloop())]
+01779              next
+                   // /*-----------------------*
+                   // *  Calculate Time Step  *
+                   // *-----------------------*/
+01799              fTime = ((vrtime() - nStTime) / 1000.0)
+01806              nStTime = vrtime()
+                   // /*---------------------------*
+                   // *  Update Minifigure Speed  *
+                   // *---------------------------*/
+01818              #978_SCL_Update_Speed.var[0] = parent(me)
+01830              #978_SCL_Update_Speed.var[1] = parent(me)
+01843              #978_SCL_Update_Speed.var[2] = fTime
+01853              #978_SCL_Update_Speed.var[3] = 0
+01857              call(#978_SCL_Update_Speed)
+                   // /*--------------------------------------*
+                   // *  Calculate Number of Movement Steps  *
+                   // *--------------------------------------*/
+01881              fTemp = (abs((vdist(MINIFIG) - 2000.0)) / 10000.0)
+01977              nStpDist = (parent(me)["DISTANCE STEP MAX"] - ((parent(me)["DISTANCE STEP MAX"] - parent(me)["DISTANCE STEP MIN"]) * exp(-fTemp)))
+02007              nDist = ((parent(me)["SPEED"] * VRUNITS) * fTime)
+02018              if (abs(nDist) > nStpDist)
+02040                  nDist = (nStpDist * (nDist / abs(nDist)))
+02041              end block
+02049              if (abs(nDist) > 0)
+                       // /*-------------------*
+                       // *  Move Minifigure  *
+                       // *-------------------*/
+02082                  xpos(MINIFIG) -= (nDist * fsin((yrot(MINIFIG) + (ROTATE * 90))))
+02113                  zpos(MINIFIG) -= (nDist * fcos((yrot(MINIFIG) + (ROTATE * 90))))
+02124                  if (ypos(MINIFIG) > 16)
+                           // /*-----------------------------*
+                           // *  Move Minifigure Downwards  *
+                           // *-----------------------------*/
+02139                      #1128_SCL_Move_Object_Down.var[0] = MINIFIG
+02158                      #1128_SCL_Move_Object_Down.var[1] = (ypos(MINIFIG) - 16)
+02171                      #1128_SCL_Move_Object_Down.var[10] = nSound
+02175                      call(#1128_SCL_Move_Object_Down)
+02176                  else
+02189                      ypos(MINIFIG) = 16
+02190                  end block
+02196                  nSound = 0
+02207                  if (ypos(MINIFIG) <= 64)
+                           // /*-------------------------------------------------------*
+                           // *  Check Whether Minifigure is Inside a Terrain Object  *
+                           // *-------------------------------------------------------*/
+02222                      #979_SCL_Terrain.var[0] = MINIFIG
+02226                      call(#979_SCL_Terrain)
+02239                      oTerrain = #979_SCL_Terrain.var[1]
+02248                      if (oTerrain <> #0_RootObject)
+                               // /*-------------------------------*
+                               // *  Place Minifigure on Terrain  *
+                               // *-------------------------------*/
+02272                          nCent[0] = (xpos(MINIFIG) + xcent(MINIFIG))
+02294                          nCent[2] = (zpos(MINIFIG) + zcent(MINIFIG))
+02307                          #983_SCL_Spot_Height.var[0] = oTerrain
+02322                          #983_SCL_Spot_Height.var[1] = nCent[0]
+02337                          #983_SCL_Spot_Height.var[2] = nCent[2]
+02341                          call(#983_SCL_Spot_Height)
+02358                          ypos(MINIFIG) = #983_SCL_Spot_Height.var[3]
+02364                          nSound = 1
+02365                      end block
+02366                  end block
+02373                  if (CONTROL == 0)
+                           // /*-------------------------------------*
+                           // *  Update Direction - Automatic Mode  *
+                           // *-------------------------------------*/
+02383                      if (random((frmrate() * 10)) == 1)
+02398                          NEWDIR = (180 - random(360))
+02399                      end block
+02416                      if (fabs(NEWDIR) > (fTime * TURNRATE))
+02447                          yrot(MINIFIG) += ((fTime * TURNRATE) * (fabs(NEWDIR) / NEWDIR))
+02473                          NEWDIR -= ((fTime * TURNRATE) * (fabs(NEWDIR) / NEWDIR))
+02474                      end block
+02475                  else
+                           // /*--------------------------------*
+                           // *  Update Direction - User Mode  *
+                           // *--------------------------------*/
+02505                      yrot(MINIFIG) += (((fTime * TURNRATE) * counter(11)) / 25.0)
+02506                  end block
+                       // /*---------------------------*
+                       // *  Update Bearing Property  *
+                       // *---------------------------*/
+02531                  parent(me)["BEARING"] = yrot(MINIFIG)
+02551                  if (parent(me)["BEARING"] < 0)
+02574                      parent(me)["BEARING"] += 360
+                       // /*------------------------------------------------*
+                       // *  Check for Vehicle Reaching Arena Boundaries  *
+                       // *------------------------------------------------*/
+02575                  end block
+02625                  if ((xpos(MINIFIG) + xcent(MINIFIG)) < (#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]))
+02677                      xpos(MINIFIG) = (#953_SCL_Set_Arena["Maximum X"] + (#953_SCL_Set_Arena["Gap"] - xcent(MINIFIG)))
+02678                  end block
+02728                  if ((xpos(MINIFIG) + xcent(MINIFIG)) > (#953_SCL_Set_Arena["Maximum X"] + #953_SCL_Set_Arena["Gap"]))
+02780                      xpos(MINIFIG) = ((#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]) - xcent(MINIFIG))
+02781                  end block
+02831                  if ((zpos(MINIFIG) + zcent(MINIFIG)) < (#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]))
+02883                      zpos(MINIFIG) = (#953_SCL_Set_Arena["Maximum Z"] + (#953_SCL_Set_Arena["Gap"] - zcent(MINIFIG)))
+02884                  end block
+02934                  if ((zpos(MINIFIG) + zcent(MINIFIG)) > (#953_SCL_Set_Arena["Maximum Z"] + #953_SCL_Set_Arena["Gap"]))
+02986                      zpos(MINIFIG) = ((#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]) - zcent(MINIFIG))
+02987                  end block
+02998                  if nHitObj = Intersct(MINIFIG)
+                           // /*---------------------------------------------------*
+                           // *  Check for Minifigure Hitting a Destructor Brick  *
+                           // *---------------------------------------------------*/
+03009                      if attr?(object(nHitObj), 31)
+03050                          if !strcmp(object(nHitObj)["VB DIALOGUE"], "destructa")
+03073                              object(nHitObj)["EXPLODE"] = 2
+03074                          end block
+03075                      end block
+03089                      nMove[0] = ypos(MINIFIG)
+                           // /*-------------------------------------------------------------*
+                           // *  Check Whether Minifigure Can Climb onto Obstructing Brick  *
+                           // *-------------------------------------------------------------*/
+03112                      apos(0, ysize(object(nHitObj)), 0, object(nHitObj), null(), nMove[1], null())
+03143                      nMove[1] = (STUDHT * ((nMove[1] + (STUDHT / 2)) / STUDHT))
+03190                      if ((nMove[1] > nMove[0]) && (nMove[1] <= (nMove[0] + parent(me)["CLIMBING"])))
+03214                          ypos(MINIFIG) += (nMove[1] - nMove[0])
+03225                          nHitObj = Intersct(MINIFIG)
+03226                      end block
+03227                  end block
+03249                  nCent[0] = (xpos(MINIFIG) + xcent(MINIFIG))
+03271                  nCent[1] = (ypos(MINIFIG) + ycent(MINIFIG))
+03293                  nCent[2] = (zpos(MINIFIG) + zcent(MINIFIG))
+03298                  if nHitObj
+                           // /*--------------------------------------------------------------------*
+                           // *  Collision Has Occurred - Reset Minifigure Position & Orientation  *
+                           // *--------------------------------------------------------------------*/
+03321                      xpos(MINIFIG) += (nOldPos[0] - nCent[0])
+03342                      ypos(MINIFIG) += (nOldPos[1] - nCent[1])
+03363                      zpos(MINIFIG) += (nOldPos[2] - nCent[2])
+03377                      xrot(MINIFIG) = fOldRot[0]
+03391                      yrot(MINIFIG) = fOldRot[1]
+03405                      zrot(MINIFIG) = fOldRot[2]
+                           // /*-----------------------------------*
+                           // *  Reverse the Minifigure Velocity  *
+                           // *-----------------------------------*/
+03408                      repeat 4
+03427                          fPhase[(4 - inloop())] = fOldPhas[(4 - inloop())]
+03428                      next
+03462                      parent(me)["SPEED"] = -parent(me)["SPEED"]
+03520                      if ((parent(me)["SPEED"] < 0) && (parent(me)["SPEED"] > (-parent(me)["TOP SPEED"] / 5)))
+03561                          parent(me)["SPEED"] = (-parent(me)["TOP SPEED"] / 5)
+03562                      end block
+03619                      if ((parent(me)["SPEED"] > 0) && (parent(me)["SPEED"] < (parent(me)["TOP SPEED"] / 5)))
+03659                          parent(me)["SPEED"] = (parent(me)["TOP SPEED"] / 5)
+03660                      end block
+03666                      if (nOff == 0)
+                               // /*------------------------*
+                               // *  Play Collision Sound  *
+                               // *------------------------*/
+03696                          if (parent(me)["COLLISION SOUND"] == 0)
+03732                              sound(COLLSND[random(3)], PITCH[parent(me)["FACE"]], -5000, 0)
+03733                          else
+03786                              sound(parent(me)["COLLISION SOUND"], PITCH[parent(me)["FACE"]], -5000, 0)
+03787                          end block
+03788                      end block
+03793                      nOff = 1
+03794                  else
+                           // /*-----------------------------------*
+                           // *  Turn On Collision Sound Playing  *
+                           // *-----------------------------------*/
+03809                      if ((nOff == 1) && (random((frmrate() * 2)) == 1))
+03816                          nOff = 0
+                           // /*---------------------------------*
+                           // *  Calculate Rotation Amplitudes  *
+                           // *---------------------------------*/
+03817                      end block
+03837                      fVel = parent(me)["SPEED"]
+03859                      fAmp[0] = (20 + (fabs(fVel) * 5.0))
+03869                      if (fAmp[0] > 45)
+03880                          fAmp[0] = 45
+03881                      end block
+03894                      fAmp[1] = fAmp[0]
+03907                      fAmp[2] = fabs(fVel)
+03920                      if (fAmp[2] > 5.0)
+03934                          fAmp[2] = 5.0
+03935                      end block
+03966                      fAmp[2] = (fAmp[2] * parent(me)["DAMPING"])
+03980                      fAmp[3] = fAmp[2]
+                           // /*------------------------------*
+                           // *  Calculate Phase Velocities  *
+                           // *------------------------------*/
+04051                      fPhasVel[0] = (((fVel * fTime) * VRUNITS) * (MAXPHASE / (4 * ((ycent(PART[4]) * fsin(fAmp[0])) + ((VRUNITS * 0.5) * (1 - fcos(fAmp[0])))))))
+04064                      fPhasVel[1] = fPhasVel[0]
+04077                      fPhasVel[2] = fPhasVel[0]
+04091                      fPhasVel[3] = fPhasVel[0]
+                           // /*--------------------------------------*
+                           // *  Calculate Rotational Displacements  *
+                           // *--------------------------------------*/
+04094                      repeat 4
+04099                          if (inloop() == 4)
+                                   // /*----------------------------------------*
+                                   // *  Check Whether to Play Footstep Sound  *
+                                   // *----------------------------------------*/
+04261                              if (((((fPhase[0] < (MAXPHASE / 4)) && (fPhasVel[0] >= ((MAXPHASE / 4) - fPhase[0]))) || ((fPhase[0] < (3 * (MAXPHASE / 4))) && (fPhasVel[0] >= ((3 * (MAXPHASE / 4)) - fPhase[0])))) || ((fPhase[0] > (MAXPHASE / 4)) && (fPhasVel[0] <= ((MAXPHASE / 4) - fPhase[0])))) || ((fPhase[0] > (3 * (MAXPHASE / 4))) && (fPhasVel[0] <= ((3 * (MAXPHASE / 4)) - fPhase[0]))))
+04279                                  sound(32, 64, (-100 * abs(fVel)), 0)
+04280                              end block
+04281                          end block
+04300                          fPhase[(4 - inloop())] += fPhasVel[(4 - inloop())]
+04329                          fPhase[(4 - inloop())] = ((fPhase[(4 - inloop())] + MAXPHASE) % MAXPHASE)
+04343                          fTemp = fPhase[(4 - inloop())]
+04355                          if (fTemp > (MAXPHASE / 2))
+04371                              fTemp = (MAXPHASE - fTemp)
+04372                          end block
+04384                          fTemp -= (MAXPHASE / 4)
+04416                          fTheta[(4 - inloop())] = ((fAmp[(4 - inloop())] * fTemp) * (4 / MAXPHASE))
+04417                      next
+                           // /*---------------------*
+                           // *  Set Leg Rotations  *
+                           // *---------------------*/
+04459                      xrot(PART[4]) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[0] + fTheta[0]))
+04497                      zrot(PART[4]) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[0] + fTheta[0]))
+04537                      xrot(PART[5]) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[0] - fTheta[0]))
+04575                      zrot(PART[5]) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[0] - fTheta[0]))
+                           // /*---------------------*
+                           // *  Set Arm Rotations  *
+                           // *---------------------*/
+04615                      xrot(PART[6]) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[1] + fTheta[1]))
+04653                      zrot(PART[6]) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[1] + fTheta[1]))
+04693                      xrot(PART[7]) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[1] - fTheta[1]))
+04731                      zrot(PART[7]) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[1] - fTheta[1]))
+                           // /*----------------------*
+                           // *  Set Tool Rotations  *
+                           // *----------------------*/
+04752                      xrot(PART[8]) = xrot(PART[6])
+04773                      zrot(PART[8]) = zrot(PART[6])
+04794                      xrot(PART[9]) = xrot(PART[7])
+04815                      zrot(PART[9]) = zrot(PART[7])
+                           // /*---------------------*
+                           // *  Set Head Rotation  *
+                           // *---------------------*/
+04854                      xrot(PART[0]) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[2] + fTheta[2]))
+04891                      zrot(PART[0]) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[2] + fTheta[2]))
+                           // /*--------------------------------------*
+                           // *  Set Body, BackPack & Hip Rotations  *
+                           // *--------------------------------------*/
+04894                      repeat 3
+04913                          xrot(PART[inloop()]) = xrot(PART[0])
+04932                          zrot(PART[inloop()]) = zrot(PART[0])
+04933                      next
+                           // /*-----------------*
+                           // *  Set Body Tilt  *
+                           // *-----------------*/
+04974                      zrot(MINIFIG) = ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (CENTROT[3] + fTheta[3]))
+05011                      xrot(MINIFIG) = (((ROTATE % 2) * (ROTATE - 2)) * (CENTROT[3] + fTheta[3]))
+05051                      fTemp = ((((ROTATE + 1) % 2) * xrot(PART[1])) - ((ROTATE % 2) * zrot(PART[1])))
+                           // /*----------------------------*
+                           // *  Set Arm & Tool Positions  *
+                           // *----------------------------*/
+05070                      nMove[0] = (-ROTDIST * fsin(fTemp))
+05095                      nMove[1] = (-ROTDIST * (1.0 - fcos(fTemp)))
+05098                      repeat 4
+05137                          xpos(PART[(NUMPARTS - inloop())]) = (nXInit[(4 - inloop())] + ((ROTATE % 2) * nMove[0]))
+05178                          zpos(PART[(NUMPARTS - inloop())]) = (nZInit[(4 - inloop())] + (((ROTATE + 1) % 2) * nMove[0]))
+05210                          ypos(PART[(NUMPARTS - inloop())]) = (nYInit[(4 - inloop())] + nMove[1])
+05211                      next
+05220                      if Intersct(MINIFIG)
+                               // /*-------------------------------------------------------*
+                               // *  Reset Minifigure Component Positions & Orientations  *
+                               // *-------------------------------------------------------*/
+05225                          repeat 4
+05253                              xpos(PART[(NUMPARTS - inloop())]) = nOldPos[(3 * (5 - inloop()))]
+05283                              ypos(PART[(NUMPARTS - inloop())]) = nOldPos[((3 * (5 - inloop())) + 1)]
+05313                              zpos(PART[(NUMPARTS - inloop())]) = nOldPos[((3 * (5 - inloop())) + 2)]
+05314                          next
+05321                          repeat NUMPARTS
+05352                              xrot(PART[(NUMPARTS - inloop())]) = fOldRot[(3 * ((NUMPARTS - inloop()) + 1))]
+05385                              yrot(PART[(NUMPARTS - inloop())]) = fOldRot[((3 * ((NUMPARTS - inloop()) + 1)) + 1)]
+05418                              zrot(PART[(NUMPARTS - inloop())]) = fOldRot[((3 * ((NUMPARTS - inloop()) + 1)) + 2)]
+05419                          next
+05422                      end block
+05423                  end block
+05424              end block
+05457              if (#1024_SCL_Viewpoint["ATTACHED"] == settype(child(gsibling(child(parent(me)), 3)), 0))
+                       // /*-------------------------------------------------------------------------------------*
+                       // *  Viewpoint Attached to Minifigure - Check Whether to Set Automatic or User Control  *
+                       // *-------------------------------------------------------------------------------------*/
+05491                  if ((CONTROL == 0) && (#1024_SCL_Viewpoint["USER-CONTROL"] == 1))
+05523                      strcpy(parent(me)["CONTROLLER"], "USER")
+05524                  end block
+05556                  if ((CONTROL == 1) && (#1024_SCL_Viewpoint["USER-CONTROL"] == 0))
+05593                      strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+05594                  end block
+05595              else
+                       // /*----------------------------------------------------------------------*
+                       // *  Viewpoint Not Attached to Minifigure - Return to Automatic Control  *
+                       // *----------------------------------------------------------------------*/
+05604                  if (CONTROL == 1)
+05641                      strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+05642                  end block
+05643              end block
+05644          end block
+05645      end block
+05646  end block
+05647  end

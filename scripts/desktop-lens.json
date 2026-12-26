@@ -1,0 +1,15 @@
+[
+ ["turn",226,"left",36,0],
+ ["tilt",256,"tilt",0,60],
+ ["rise",286,"right",0,-65],
+ ["first",316,"click",232,399],
+ ["look",330,"left",-42,0],
+ ["eye",360,"right",0,54],
+ ["track",390,"click",232,447],
+ ["drop",404,"right",0,60],
+ ["swing",434,"left",-38,0],
+ ["zoom",464,"click",355,435],
+ ["home",476,"click",736,422],
+ ["follow",488,"click",231,350],
+ ["leave",502,"click",187,58]
+]

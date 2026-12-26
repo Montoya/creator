@@ -1,0 +1,163 @@
+// SCL Track
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  XPos = 0
+   1  ZPos = 0
+   2  Vel = 0
+   3  MaxVel = -1
+   4  YRot = 0
+   5  Road = 0
+   6  Path = 0
+   7  PathFilt = -1
+   8  vtarg = 0
+   9  w = 0
+  10  x = 0
+  11  y = 0
+  12  z = 0
+  13  x1 = 0
+  14  z1 = 0
+  15  dmin = 0
+  16  maxcapt = 0
+  17  paths = 0
+  18  r = 0
+  19  nOldM1 = 0
+  20  ILOOP = 0
+  21  dir = 0.0
+  22  o = 0
+
+       // /*
+       // *  ROUTINE TO FORCE A POINT TO FOLLOW A PATH
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 03.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : XPos ...... X-position of point
+       // *                          ZPos ...... Z-position of point
+       // *                          YRot ...... Current direction of motion of point
+       // *                          RoadSeg ... Object number of road baseplate in which point lies
+       // *                          Path ...... Number of path being taken by point
+       // *
+       // *  VARIABLES CALCULATED  : RoadSeg ... Object number of road baseplate in which point lies
+       // *                          Path ...... Number of path being taken by point
+       // *                          YRot ...... New direction of motion
+       // *                          Vel ....... 'Recommended' speed of point motion
+       // *
+       // */
+00165  if ((marker(1) == 1) && (nOldM1 <> 1))
+00173      MaxVel = -1
+00179      PathFilt = -1
+00180  end block
+00187  if (MaxVel >= 0)
+00198      if (Road == #0_RootObject)
+00210          maxcapt = (Vel * 2)
+               // /*----------------------------------------*
+               // *  Check for Road Section Beneath Point  *
+               // *----------------------------------------*/
+00216          ILOOP = 0
+00217          do
+00219          while 1
+00235              o = RoadSeg(ILOOP, paths)
+00244              paths &= PathFilt
+00253              if (o == #0_RootObject)
+00256                  exit
+00259              end block
+00276              apos(0, 0, 0, o, x, y, z)
+00289              w = xsize(o)
+00335              if ((((XPos >= x) && (XPos <= (x + w))) && (ZPos >= z)) && (ZPos <= (z + w)))
+00338                  exit
+00341              end block
+00346              ILOOP++
+00347          end while
+00358          if (o <> #0_RootObject)
+                   // /*--------------------------------*
+                   // *  Find Nearest Path to Vehicle  *
+                   // *--------------------------------*/
+00366              r = 0
+00375              dmin = maxcapt
+00381              Path = -1
+00394              #1139_SCL_Path.var[1] = o
+00406              #1139_SCL_Path.var[2] = XPos
+00418              #1139_SCL_Path.var[3] = ZPos
+00421              repeat 20
+00433                  if (paths & (1 << r))
+00448                      #1139_SCL_Path.var[0] = r
+00452                      call(#1139_SCL_Path)
+00487                      if ((abs(#1139_SCL_Path.var[7]) + ((Path <> -1) * (random(maxcapt) - (maxcapt / 2)))) < dmin)
+00502                          dir = #1139_SCL_Path.var[4]
+00520                          dir = ((dir - YRot) + 360)
+00521                          do
+00532                          while (dir > 180.0)
+00544                              dir -= 180.0
+00545                          end while
+00564                          if ((dir <= 40) || (dir >= 140))
+00580                              dmin = abs(#1139_SCL_Path.var[7])
+00589                              Path = r
+00598                              Road = o
+00599                          end block
+00600                      end block
+00601                  end block
+00606                  r++
+00607              next
+00610          end block
+00611      end block
+00620      if (Road <> #0_RootObject)
+               // /*-------------------------------------------------------------*
+               // *  Check Whether Vehicle is Still 'Captured' by Road Segment  *
+               // *-------------------------------------------------------------*/
+00631          o = Road
+00648          apos(0, 0, 0, o, x, y, z)
+00661          w = xsize(o)
+00707          if ((((XPos < x) || (XPos > (x + w))) || (ZPos < z)) || (ZPos > (z + w)))
+00717              Road = #0_RootObject
+00723              Path = -1
+00738              y = (YRot + 765.5)
+00753              y = ((y / 90) & 3)
+00765              YRot = (90 * y)
+00766          end block
+00767      end block
+00776      vtarg = MaxVel
+00783      if (Path >= 0)
+               // /*-------------------------------*
+               // *  Calculate 'Suggested' Speed  *
+               // *-------------------------------*/
+00801          if ((Path >= 8) && (Path <= 15))
+00818              vtarg = ((3 * vtarg) / 4)
+00819          end block
+00835          if ((Path >= 4) && (Path <= 7))
+00849              vtarg = (vtarg / 4)
+00850          end block
+00858          if (Path >= 16)
+00871              vtarg = (vtarg / 2)
+00872          end block
+00873      end block
+00882      if (Road <> #0_RootObject)
+               // /*------------------------------*
+               // *  Calculate Vehicle Rotation  *
+               // *------------------------------*/
+00897          #1139_SCL_Path.var[1] = Road
+00909          #1139_SCL_Path.var[2] = XPos
+00921          #1139_SCL_Path.var[3] = ZPos
+00934          #1139_SCL_Path.var[0] = Path
+00938          call(#1139_SCL_Path)
+00951          dir = #1139_SCL_Path.var[4]
+00968          dmin = (abs(#1139_SCL_Path.var[7]) * 4)
+00979          if (dmin < (Vel * 2))
+00991              dmin = (Vel * 2)
+00992          end block
+01014          y = (((dir - YRot) + 720) % 360)
+01031          if ((y > 90) && (y < 270))
+01043              dir += 180.0
+01044          end block
+01069          x1 = (#1139_SCL_Path.var[5] + (dmin * fsin(dir)))
+01094          z1 = (#1139_SCL_Path.var[6] + (dmin * fcos(dir)))
+01116          YRot = atn((x1 - XPos), (z1 - ZPos))
+01117      end block
+01125      Vel = vtarg
+01131      MaxVel = -1
+01137      PathFilt = -1
+01138  end block
+01146  nOldM1 = marker(1)
+01147  end

@@ -1,0 +1,81 @@
+// L 431900 1 PART 2 D2[1052]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nPalette = 0
+   1  INVIS = 0
+   2  WHITE = 15
+   3  ON = 0
+   4  nOldM1 = 0
+   5  nColour = 0
+   6  RED = 11
+   7  nStTime = 0
+   8  nRandom = 0
+   9  LAMP = [0, 0]
+
+       // /*
+       // *  ROUTINE TO CONTROL LAMP
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 17.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00086  if (marker(1) == 1)
+00095      if (nOldM1 <> 1)
+               // /*------------------------------*
+               // *  Define Lamp Object Numbers  *
+               // *------------------------------*/
+00107          LAMP[0] = #6_L_431900_1_PART_2_D2_1052_
+00117          LAMP[1] = #7
+00118      end block
+00125      if actchild(parent(me), 0)
+               // /*-------------------------------------*
+               // *  Toggle Lamp On/Off By Mouse Click  *
+               // *-------------------------------------*/
+00128          do
+00131          while mouseb()
+00134              waitf()
+00135          end while
+00164          parent(me)["ON"] = (1 - parent(me)["ON"])
+00165      end block
+00180      if (parent(me)["ON"] == 1)
+00189          if (ON == 0)
+00223              if ((vrtime() - nStTime) > parent(me)["FLASHING RATE"])
+                       // /*------------------------------------*
+                       // *  Light Red Lamp & Hide Green Lamp  *
+                       // *------------------------------------*/
+00239                  setcols(RED, 1, 17, LAMP[0])
+00253                  setcols(INVIS, 1, 17, LAMP[1])
+00261                  nStTime = vrtime()
+00267                  ON = 1
+00268              end block
+00269          end block
+00276          if (ON == 1)
+00310              if ((vrtime() - nStTime) > parent(me)["FLASHING RATE"])
+                       // /*------------------------------------*
+                       // *  Light Green Lamp & Hide Red Lamp  *
+                       // *------------------------------------*/
+00325                  setcols(INVIS, 1, 17, LAMP[0])
+00340                  setcols(RED, 1, 17, LAMP[1])
+00348                  nStTime = vrtime()
+00354                  ON = 0
+00355              end block
+00356          end block
+00357      else
+00372          setcols(INVIS, 1, 17, LAMP[0])
+00386          setcols(INVIS, 1, 17, LAMP[1])
+00388      end block
+00389  else
+00398      if (nOldM1 == 1)
+00413          setcols(INVIS, 1, 17, LAMP[0])
+00427          setcols(INVIS, 1, 17, LAMP[1])
+00429      end block
+00430  end block
+       // /*----------------------*
+       // *  Clear Mouse Buffer  *
+       // *----------------------*/
+00437  if actchild(parent(me), 0)
+00440  end block
+00448  nOldM1 = marker(1)
+00449  end

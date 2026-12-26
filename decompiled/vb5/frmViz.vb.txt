@@ -1,0 +1,1517 @@
+' Creator.exe  /  frmViz
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Console_Click()  ' @005c2a80
+  If HelpMode = 1 Then  ' @005c2aeb
+    Call Module.sub_5B0550("10019")  ' @005c2aff
+  Else
+    Call frmViz.setnavball()  ' @005c2b12
+  End If
+End Sub
+
+Sub Detailslider_Click()  ' @005c2b70
+  If HelpMode = 1 Then  ' @005c2bdb
+    Call Module.sub_5B0550("10082")  ' @005c2bef
+  End If
+End Sub
+
+Sub detailslider_LostFocus()  ' @005c2c40
+  Me.field_A4 = 0  ' @005c2c82
+End Sub
+
+Sub Form_Click()  ' @005c2cb0
+  Call Module.sub_5B0A20()  ' @005c2cf0
+End Sub
+
+Sub Form_Load()  ' @005c2d20
+  If DisplayWidth >= 1024 Then  ' @005c2dea
+    Call frmViz.ScaleX((350 + DesktopLeft), 3, 1)  ' @005c2e98
+    Call frmViz.ScaleY(DesktopTop, 3, 1)  ' @005c2f52
+    Call frmViz.ScaleX(674, 3, 1)  ' @005c2ffc
+    Call frmViz.ScaleY(639, 3, 1)  ' @005c30a0
+    v_005c3380_edi = CInt(frmViz.ScaleX(674, 3, 1))  ' @005c30a8
+    v_005c3380_t108 = frmViz.ScaleY(639, 3, 1)  ' @005c30a8
+    v_005c3380_t24 = CInt(frmViz.ScaleX((350 + DesktopLeft), 3, 1))  ' @005c30a8
+L_005c3380:
+    v_005c338c_eax = CInt(v_005c3380_t108)  ' @005c3386
+    v_005c338c_edi = v_005c3380_edi  ' @005c3386
+    v_005c338c_t1C = CInt(frmViz.ScaleY(DesktopTop, 3, 1))  ' @005c3386
+    v_005c338c_t24 = v_005c3380_t24  ' @005c3386
+  Else
+    v_005c338c_eax = 0  ' @005c30b8
+    v_005c338c_edi = 0  ' @005c30b8
+    v_005c338c_t1C = 0  ' @005c30b8
+    v_005c338c_t24 = 0  ' @005c30b8
+    If DisplayWidth = 800 Then  ' @005c30b8
+      Call frmViz.ScaleX((273 + DesktopLeft), 3, 1)  ' @005c3166
+      Call frmViz.ScaleY(DesktopTop, 3, 1)  ' @005c3220
+      Call frmViz.ScaleX(527, 3, 1)  ' @005c32c0
+      Call frmViz.ScaleY(499, 3, 1)  ' @005c3364
+      v_005c3380_edi = CInt(frmViz.ScaleX(527, 3, 1))  ' @005c336c
+      v_005c3380_t108 = frmViz.ScaleY(499, 3, 1)  ' @005c336c
+      v_005c3380_t24 = CInt(frmViz.ScaleX((273 + DesktopLeft), 3, 1))  ' @005c336c
+      GoTo L_005c3380
+    End If
+  End If
+  Call frmViz.Move(v_005c338c_t24, v_005c338c_t1C, v_005c338c_edi, v_005c338c_eax)  ' @005c344a
+  Call Module.sub_5ACAB0(t94, Me)  ' @005c348a
+  LoadResPicture("BACKGROUND_VIZ_{width}")  ' @005c354b
+  frmViz.Picture = LoadResPicture("BACKGROUND_VIZ_{width}")  ' @005c3576
+  LoadResPicture("BACKGROUND_{width}_CONFIG")  ' @005c3684
+  frmViz.but_settings.Picture = LoadResPicture("BACKGROUND_{width}_CONFIG")  ' @005c36c7
+  For t44 = 1 To 5 Step 1  ' @005c3766
+L_005c376c:
+  If InRange(t44) <> 0 Then  ' @005c3773
+    LoadResPicture("BUT_{width}_SPEED-{n}")  ' @005c3856
+    frmViz.piclistConfig.ListImages()  ' @005c3878
+    frmViz.piclistConfig.ListImages.Add(t44, Missing, LoadResPicture("BUT_{width}_SPEED-{n}"))  ' @005c38ed
+    Next t44  ' @005c397f
+    GoTo L_005c376c
+  End If
+  LoadResPicture("BUT_{width}_HARDWARE-OFF")  ' @005c3a43
+  frmViz.piclistConfig.ListImages()  ' @005c3a65
+  frmViz.piclistConfig.ListImages.Add(6, Missing, LoadResPicture("BUT_{width}_HARDWARE-OFF"))  ' @005c3af1
+  LoadResPicture("BUT_{width}_HARDWARE-ON")  ' @005c3c2e
+  frmViz.piclistConfig.ListImages()  ' @005c3c50
+  frmViz.piclistConfig.ListImages.Add(7, Missing, LoadResPicture("BUT_{width}_HARDWARE-ON"))  ' @005c3cdc
+  LoadResPicture("BUT_{width}_EXAMINE_S-OFF")  ' @005c3e19
+  frmViz.Examine_list.ListImages()  ' @005c3e3b
+  frmViz.Examine_list.ListImages.Add(1, Missing, LoadResPicture("BUT_{width}_EXAMINE_S-OFF"))  ' @005c3ec7
+  LoadResPicture("BUT_{width}_EXAMINE_S-ON")  ' @005c4004
+  frmViz.Examine_list.ListImages()  ' @005c4026
+  frmViz.Examine_list.ListImages.Add(2, Missing, LoadResPicture("BUT_{width}_EXAMINE_S-ON"))  ' @005c40af
+  LoadResPicture("BUT_{width}_EXAMINE_SW-OFF")  ' @005c41ec
+  frmViz.Examine_list.ListImages()  ' @005c420e
+  frmViz.Examine_list.ListImages.Add(3, Missing, LoadResPicture("BUT_{width}_EXAMINE_SW-OFF"))  ' @005c429a
+  LoadResPicture("BUT_{width}_EXAMINE_SW-ON")  ' @005c43d7
+  frmViz.Examine_list.ListImages()  ' @005c43f9
+  frmViz.Examine_list.ListImages.Add(4, Missing, LoadResPicture("BUT_{width}_EXAMINE_SW-ON"))  ' @005c4485
+  LoadResPicture("BUT_{width}_EXAMINE_W-OFF")  ' @005c45c2
+  frmViz.Examine_list.ListImages()  ' @005c45e4
+  frmViz.Examine_list.ListImages.Add(5, Missing, LoadResPicture("BUT_{width}_EXAMINE_W-OFF"))  ' @005c4670
+  LoadResPicture("BUT_{width}_EXAMINE_W-ON")  ' @005c47ad
+  frmViz.Examine_list.ListImages()  ' @005c47cf
+  frmViz.Examine_list.ListImages.Add(6, Missing, LoadResPicture("BUT_{width}_EXAMINE_W-ON"))  ' @005c485b
+  LoadResPicture("BUT_{width}_EXAMINE_NW-OFF")  ' @005c4998
+  frmViz.Examine_list.ListImages()  ' @005c49ba
+  frmViz.Examine_list.ListImages.Add(7, Missing, LoadResPicture("BUT_{width}_EXAMINE_NW-OFF"))  ' @005c4a46
+  LoadResPicture("BUT_{width}_EXAMINE_NW-ON")  ' @005c4b83
+  frmViz.Examine_list.ListImages()  ' @005c4ba5
+  frmViz.Examine_list.ListImages.Add(8, Missing, LoadResPicture("BUT_{width}_EXAMINE_NW-ON"))  ' @005c4c31
+  LoadResPicture("BUT_{width}_EXAMINE_N-OFF")  ' @005c4d6e
+  frmViz.Examine_list.ListImages()  ' @005c4d90
+  frmViz.Examine_list.ListImages.Add(9, Missing, LoadResPicture("BUT_{width}_EXAMINE_N-OFF"))  ' @005c4e19
+  LoadResPicture("BUT_{width}_EXAMINE_N-ON")  ' @005c4f56
+  frmViz.Examine_list.ListImages()  ' @005c4f78
+  frmViz.Examine_list.ListImages.Add(10, Missing, LoadResPicture("BUT_{width}_EXAMINE_N-ON"))  ' @005c5001
+  LoadResPicture("BUT_{width}_EXAMINE_NE-OFF")  ' @005c513e
+  frmViz.Examine_list.ListImages()  ' @005c5160
+  frmViz.Examine_list.ListImages.Add(11, Missing, LoadResPicture("BUT_{width}_EXAMINE_NE-OFF"))  ' @005c51ec
+  LoadResPicture("BUT_{width}_EXAMINE_NE-ON")  ' @005c5329
+  frmViz.Examine_list.ListImages()  ' @005c534b
+  frmViz.Examine_list.ListImages.Add(12, Missing, LoadResPicture("BUT_{width}_EXAMINE_NE-ON"))  ' @005c53d7
+  LoadResPicture("BUT_{width}_EXAMINE_E-OFF")  ' @005c5514
+  frmViz.Examine_list.ListImages()  ' @005c5536
+  frmViz.Examine_list.ListImages.Add(13, Missing, LoadResPicture("BUT_{width}_EXAMINE_E-OFF"))  ' @005c55c2
+  LoadResPicture("BUT_{width}_EXAMINE_E-ON")  ' @005c56ff
+  frmViz.Examine_list.ListImages()  ' @005c5721
+  frmViz.Examine_list.ListImages.Add(14, Missing, LoadResPicture("BUT_{width}_EXAMINE_E-ON"))  ' @005c57ad
+  LoadResPicture("BUT_{width}_EXAMINE_SE-OFF")  ' @005c58ea
+  frmViz.Examine_list.ListImages()  ' @005c590c
+  frmViz.Examine_list.ListImages.Add(15, Missing, LoadResPicture("BUT_{width}_EXAMINE_SE-OFF"))  ' @005c5998
+  LoadResPicture("BUT_{width}_EXAMINE_SE-ON")  ' @005c5ad5
+  frmViz.Examine_list.ListImages()  ' @005c5af7
+  frmViz.Examine_list.ListImages.Add(16, Missing, LoadResPicture("BUT_{width}_EXAMINE_SE-ON"))  ' @005c5b83
+  frmViz.Examine_list.ListImages()  ' @005c5c24
+  Read frmViz.Examine_list.ListImages(1).Picture  ' @005c5c96
+  frmViz.but_examine.Picture = frmViz.Examine_list.ListImages(1).Picture  ' BUT_800_EXAMINE_S-OFF / BUT_1024_EXAMINE_S-OFF  ' @005c5cd9
+  LoadResPicture("BUT_{width}_TARGET-OFF")  ' @005c5de6
+  frmViz.Examine_list.ListImages()  ' @005c5e08
+  frmViz.Examine_list.ListImages.Add(17, Missing, LoadResPicture("BUT_{width}_TARGET-OFF"))  ' @005c5e94
+  LoadResPicture("BUT_{width}_TARGET-ON")  ' @005c5fd2
+  frmViz.Examine_list.ListImages()  ' @005c5ff4
+  frmViz.Examine_list.ListImages.Add(18, Missing, LoadResPicture("BUT_{width}_TARGET-ON"))  ' @005c6080
+  frmViz.Examine_list.ListImages()  ' @005c6121
+  Read frmViz.Examine_list.ListImages(18).Picture  ' @005c6193
+  frmViz.Pic_Centre.Picture = frmViz.Examine_list.ListImages(18).Picture  ' BUT_800_TARGET-ON / BUT_1024_TARGET-ON  ' @005c61d6
+  LoadResPicture("BUT_{width}_movedn-off")  ' @005c62e2
+  frmViz.Examine_list.ListImages()  ' @005c6304
+  frmViz.Examine_list.ListImages.Add(19, Missing, LoadResPicture("BUT_{width}_movedn-off"))  ' @005c6390
+  LoadResPicture("BUT_{width}_movedn-on")  ' @005c64cd
+  frmViz.Examine_list.ListImages()  ' @005c64ef
+  frmViz.Examine_list.ListImages.Add(20, Missing, LoadResPicture("BUT_{width}_movedn-on"))  ' @005c657b
+  LoadResPicture("BUT_{width}_moveleft-off")  ' @005c66b8
+  frmViz.Examine_list.ListImages()  ' @005c66da
+  frmViz.Examine_list.ListImages.Add(21, Missing, LoadResPicture("BUT_{width}_moveleft-off"))  ' @005c6766
+  LoadResPicture("BUT_{width}_moveleft-on")  ' @005c68a3
+  frmViz.Examine_list.ListImages()  ' @005c68c5
+  frmViz.Examine_list.ListImages.Add(22, Missing, LoadResPicture("BUT_{width}_moveleft-on"))  ' @005c6951
+  LoadResPicture("BUT_{width}_moveright-off")  ' @005c6a8e
+  frmViz.Examine_list.ListImages()  ' @005c6ab0
+  frmViz.Examine_list.ListImages.Add(23, Missing, LoadResPicture("BUT_{width}_moveright-off"))  ' @005c6b3c
+  LoadResPicture("BUT_{width}_moveright-on")  ' @005c6c79
+  frmViz.Examine_list.ListImages()  ' @005c6c9b
+  frmViz.Examine_list.ListImages.Add(24, Missing, LoadResPicture("BUT_{width}_moveright-on"))  ' @005c6d27
+  LoadResPicture("BUT_{width}_moveup-off")  ' @005c6e64
+  frmViz.Examine_list.ListImages()  ' @005c6e86
+  frmViz.Examine_list.ListImages.Add(25, Missing, LoadResPicture("BUT_{width}_moveup-off"))  ' @005c6f12
+  LoadResPicture("BUT_{width}_moveup-on")  ' @005c704f
+  frmViz.Examine_list.ListImages()  ' @005c7071
+  frmViz.Examine_list.ListImages.Add(26, Missing, LoadResPicture("BUT_{width}_moveup-on"))  ' @005c70fd
+  frmViz.Examine_list.ListImages()  ' @005c71c2
+  Read frmViz.Examine_list.ListImages(25).Picture  ' @005c7234
+  frmViz.Pan(0).Picture = frmViz.Examine_list.ListImages(25).Picture  ' BUT_800_MOVEUP-OFF / BUT_1024_MOVEUP-OFF  ' @005c727a
+  frmViz.Examine_list.ListImages()  ' @005c7315
+  Read frmViz.Examine_list.ListImages(19).Picture  ' @005c7387
+  frmViz.Pan(1).Picture = frmViz.Examine_list.ListImages(19).Picture  ' BUT_800_MOVEDN-OFF / BUT_1024_MOVEDN-OFF  ' @005c73cd
+  frmViz.Examine_list.ListImages()  ' @005c7468
+  Read frmViz.Examine_list.ListImages(21).Picture  ' @005c74da
+  frmViz.Pan(2).Picture = frmViz.Examine_list.ListImages(21).Picture  ' BUT_800_MOVELEFT-OFF / BUT_1024_MOVELEFT-OFF  ' @005c7520
+  frmViz.Examine_list.ListImages()  ' @005c75bb
+  Read frmViz.Examine_list.ListImages(23).Picture  ' @005c762d
+  frmViz.Pan(3).Picture = frmViz.Examine_list.ListImages(23).Picture  ' BUT_800_MOVERIGHT-OFF / BUT_1024_MOVERIGHT-OFF  ' @005c7673
+  LoadResPicture("BUT_{width}_home-off")  ' @005c7786
+  frmViz.Examine_list.ListImages()  ' @005c77a8
+  frmViz.Examine_list.ListImages.Add(27, Missing, LoadResPicture("BUT_{width}_home-off"))  ' @005c7834
+  LoadResPicture("BUT_{width}_home-on")  ' @005c7971
+  frmViz.Examine_list.ListImages()  ' @005c7993
+  frmViz.Examine_list.ListImages.Add(28, Missing, LoadResPicture("BUT_{width}_home-on"))  ' @005c7a1f
+  frmViz.Examine_list.ListImages()  ' @005c7ac0
+  Read frmViz.Examine_list.ListImages(27).Picture  ' @005c7b32
+  frmViz.HomeButton.Picture = frmViz.Examine_list.ListImages(27).Picture  ' BUT_800_HOME-OFF / BUT_1024_HOME-OFF  ' @005c7b75
+  LoadResPicture("BUT_{width}_zoomin-off")  ' @005c7c82
+  frmViz.Examine_list.ListImages()  ' @005c7ca4
+  frmViz.Examine_list.ListImages.Add(29, Missing, LoadResPicture("BUT_{width}_zoomin-off"))  ' @005c7d30
+  LoadResPicture("BUT_{width}_zoomin-on")  ' @005c7e6e
+  frmViz.Examine_list.ListImages()  ' @005c7e90
+  frmViz.Examine_list.ListImages.Add(30, Missing, LoadResPicture("BUT_{width}_zoomin-on"))  ' @005c7f1c
+  LoadResPicture("BUT_{width}_zoomout-off")  ' @005c805a
+  frmViz.Examine_list.ListImages()  ' @005c807c
+  frmViz.Examine_list.ListImages.Add(31, Missing, LoadResPicture("BUT_{width}_zoomout-off"))  ' @005c8108
+  LoadResPicture("BUT_{width}_zoomout-on")  ' @005c8246
+  frmViz.Examine_list.ListImages()  ' @005c8268
+  frmViz.Examine_list.ListImages.Add(32, Missing, LoadResPicture("BUT_{width}_zoomout-on"))  ' @005c82f4
+  frmViz.Examine_list.ListImages()  ' @005c83b9
+  Read frmViz.Examine_list.ListImages(31).Picture  ' @005c842b
+  frmViz.pic_Zoom(0).Picture = frmViz.Examine_list.ListImages(31).Picture  ' BUT_800_ZOOMOUT-OFF / BUT_1024_ZOOMOUT-OFF  ' @005c8471
+  frmViz.Examine_list.ListImages()  ' @005c850c
+  Read frmViz.Examine_list.ListImages(29).Picture  ' @005c857e
+  frmViz.pic_Zoom(1).Picture = frmViz.Examine_list.ListImages(29).Picture  ' BUT_800_ZOOMIN-OFF / BUT_1024_ZOOMIN-OFF  ' @005c85c4
+  LoadResPicture("BUT_{width}_hardware-off")  ' @005c86ee
+  frmViz.Cycledisplay.Picture = LoadResPicture("BUT_{width}_hardware-off")  ' @005c8731
+  Me.field_C8 = 1  ' @005c877c
+  LoadResPicture("BUT_{width}_CONFIGOK")  ' @005c887b
+  frmViz.But_selector(4).Picture = LoadResPicture("BUT_{width}_CONFIGOK")  ' @005c88be
+  LoadResPicture("NAV_{width}_BALL")  ' @005c89c9
+  frmViz.Navlist.ListImages()  ' @005c89eb
+  frmViz.Navlist.ListImages.Add(1, Missing, LoadResPicture("NAV_{width}_BALL"))  ' @005c8a77
+  LoadResPicture("NAV_{width}_XHAIR")  ' @005c8bb5
+  frmViz.Navlist.ListImages()  ' @005c8bd7
+  frmViz.Navlist.ListImages.Add(2, Missing, LoadResPicture("NAV_{width}_XHAIR"))  ' @005c8c60
+  Call frmViz.settiltbar()  ' @005c8ce2
+  Call frmViz.setnavball()  ' @005c8d01
+  LoadResPicture("NAV_{width}_BEZEL")  ' @005c8df2
+  frmViz.Image1.Picture = LoadResPicture("NAV_{width}_BEZEL")  ' @005c8e35
+  frmViz.Navlist.ListImages()  ' @005c8e89
+  Read frmViz.Navlist.ListImages(2).Picture  ' @005c8ef8
+  Set frmViz.Navclip.Picture = frmViz.Navlist.ListImages(2).Picture  ' @005c8f4a
+  frmViz.Navclip.ClipX = Me.field_124  ' @005c8fe1
+  frmViz.Navclip.ClipY = Me.field_134  ' @005c9040
+  LoadResPicture("NAV_{width}_ROAD")  ' @005c9118
+  frmViz.consolelist.ListImages()  ' @005c913a
+  frmViz.consolelist.ListImages.Add(1, Missing, LoadResPicture("NAV_{width}_ROAD"))  ' @005c91c6
+  LoadResPicture("NAV_{width}_HORIZON")  ' @005c9304
+  frmViz.consolelist.ListImages()  ' @005c9326
+  frmViz.consolelist.ListImages.Add(2, Missing, LoadResPicture("NAV_{width}_HORIZON"))  ' @005c93b5
+  frmViz.Navclip.Clip()  ' @005c9441
+  frmViz.consolelist.ListImages()  ' @005c9467
+  frmViz.consolelist.ListImages.Add(3, Missing, frmViz.Navclip.Clip())  ' @005c94f7
+  frmViz.consolelist.Overlay(1, 3)  ' @005c95f5
+  frmViz.Console.Picture = frmViz.consolelist.Overlay(1, 3)  ' @005c9635
+  frmViz.Navlist.ListImages()  ' @005c967a
+  Read frmViz.Navlist.ListImages(1).Picture  ' @005c96ec
+  Set frmViz.Navclip.Picture = frmViz.Navlist.ListImages(1).Picture  ' @005c973e
+  frmViz.consolelist.ListImages()  ' @005c9799
+  frmViz.consolelist.ListImages.Remove(3)  ' @005c97e5
+  frmViz.Navclip.Clip()  ' @005c982e
+  frmViz.consolelist.ListImages()  ' @005c985a
+  frmViz.consolelist.ListImages.Add(3, Missing, frmViz.Navclip.Clip())  ' @005c98ea
+  frmViz.consolelist.Overlay(1, 3)  ' @005c99e8
+  frmViz.Console.Picture = frmViz.consolelist.Overlay(1, 3)  ' @005c9a28
+  frmViz.ClipPitch.Clip()  ' @005c9a85
+  frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005c9ac5
+  frmViz.Viz.SRC = (InstallPath & "\content\world\creator.vrt")  ' @005c9b44
+  frmViz.Viz.Left()  ' @005c9b73
+  frmViz.Viz.Top()  ' @005c9b9d
+  frmViz.Viz.Width()  ' @005c9bc1
+  frmViz.Viz.Height()  ' @005c9bf7
+  Call frmViz.Tutorial_backdrop.Move(frmViz.Viz.Left(), frmViz.Viz.Top(), frmViz.Viz.Width(), frmViz.Viz.Height())  ' @005c9ce7
+End Sub
+
+Sub but_examine_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005c9e30
+  If HelpMode = 1 Then  ' @005c9ea1
+    Call Module.sub_5B0550("10007")  ' @005c9eb5
+  Else
+    If (Button <> 1) And (Button <> 2) Then  ' @005c9ee2
+      Button = 1  ' @005c9ee4
+    End If
+    frmButsounds.Butsnder.IsPlaying(Sound_I0507)  ' @005c9f3f
+    If frmButsounds.Butsnder.IsPlaying(Sound_I0507) = 0 Then  ' @005c9f89
+      Call frmButsounds.Play(Sound_I0507)  ' @005c9fbf
+    End If
+    Read frmViz.tmr_examine.Enabled  ' @005c9ffd
+    If frmViz.tmr_examine.Enabled = 0 Then  ' @005ca02c
+      If Button <> 1 Then  ' @005ca039
+        If (Button - 1) = 1 Then  ' @005ca03c
+          v_005ca04e_t34 = 0  ' @005ca045
+L_005ca04e:
+          Me.field_64 = v_005ca04e_t34  ' @005ca05b
+        End If
+      Else
+        v_005ca04e_t34 = -1  ' @005ca047
+        GoTo L_005ca04e
+      End If
+      frmViz.tmr_examine.Tag = "0"  ' @005ca07b
+      frmViz.tmr_examine.Enabled = True  ' @005ca0b1
+    End If
+  End If
+End Sub
+
+Sub but_examine_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005ca120
+  ' No recovered effects. See assembly/frmViz.but_examine_MouseUp.asm
+End Sub
+
+Sub Detailslider_Cursormoved()  ' @005ca190
+  If HelpMode <> 1 Then  ' @005ca204
+    If Me.field_A4 = 0 Then  ' @005ca211
+      Call frmButsounds.Play(Sound_I0034)  ' @005ca246
+    End If
+    Me.field_A4 = -1  ' @005ca27a
+    frmViz.detailslider.Value()  ' @005ca292
+    frmViz.Viz.SetLongProperty("SCL Stud Display", "SPEED", (100 - frmViz.detailslider.Value()))  ' @005ca342
+  End If
+End Sub
+
+Sub HomeButton_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005ca3d0
+  If HelpMode <> 1 Then  ' @005ca450
+    If Shift <> 0 Then  ' @005ca45c
+      frmViz.Viz.SetMarker(15, 1)  ' @005ca4cc
+    End If
+    frmViz.Examine_list.ListImages()  ' @005ca518
+    Read frmViz.Examine_list.ListImages(28).Picture  ' @005ca57e
+    frmViz.HomeButton.Picture = frmViz.Examine_list.ListImages(28).Picture  ' BUT_800_HOME-ON / BUT_1024_HOME-ON  ' @005ca5a9
+  End If
+End Sub
+
+Sub HomeButton_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005ca660
+  frmViz.Examine_list.ListImages()  ' @005ca6de
+  Read frmViz.Examine_list.ListImages(27).Picture  ' @005ca744
+  frmViz.HomeButton.Picture = frmViz.Examine_list.ListImages(27).Picture  ' BUT_800_HOME-OFF / BUT_1024_HOME-OFF  ' @005ca77a
+End Sub
+
+Sub speedslider_Click()  ' @005ca830
+  If HelpMode = 1 Then  ' @005ca89b
+    Call Module.sub_5B0550("10022")  ' @005ca8af
+  End If
+End Sub
+
+Sub speedslider_Cursormoved()  ' @005ca900
+  If HelpMode <> 1 Then  ' @005ca986
+    If Me.field_A4 = 0 Then  ' @005ca993
+      Call frmButsounds.Play(Sound_I0034)  ' @005ca9c8
+    End If
+    Me.field_A4 = -1  ' @005ca9f6
+    frmViz.speedslider.Value()  ' @005ca9ff
+    NavigationSpeed = (CInt((frmViz.speedslider.Value() * 3.75)) + 25)  ' @005caa77
+    frmViz.speedslider.Value()  ' @005caa99
+    frmViz.piclistConfig.ListImages()  ' @005caad2
+    Read frmViz.piclistConfig.ListImages((Int(((frmViz.speedslider.Value() * 4) / 100)) - -1)).Picture  ' @005caba5
+    frmViz.SpeedImage.Picture = frmViz.piclistConfig.ListImages((Int(((frmViz.speedslider.Value() * 4) / 100)) - -1)).Picture  ' @005cabde
+  End If
+End Sub
+
+Sub speedslider_LostFocus()  ' @005cacb0
+  Me.field_A4 = 0  ' @005cacf2
+End Sub
+
+Sub unknown_13()  ' @005cad20
+  ' Inferred purpose — Update a timer tag and interval
+  Read t20.Tag  ' @005cad6e
+  t20.Tag = CStr((Val(t20.Tag) - -1))  ' @005cadd8
+  t20.Interval = 500  ' @005cae22
+End Sub
+
+Sub unknown_14()  ' @005cae70
+  ' Inferred purpose — Restore the editor controls
+  Read Opening.Iscompleted  ' @005caeb3
+  If Opening.Iscompleted = -1 Then  ' @005caee0
+    FormSaved = -1  ' @005caee6
+    Screen.MousePointer = 0  ' @005caf37
+    Opening = Nothing  ' @005caf65
+    frmButsEd.Visible = True  ' @005caf8b
+    frmWiz.Visible = True  ' @005cafc3
+    frmPDAEditmain.Visible = True  ' @005caffb
+    frmPDAEditmain.Enabled = True  ' @005cb033
+    frmViz.Visible = True  ' @005cb06b
+    frmViz.Enabled = True  ' @005cb0a3
+    frmWiz.wizardtimer.Enabled = True  ' @005cb0f0
+    frmWiz.modeswitch.Enabled = True  ' @005cb140
+    t20.Enabled = 0  ' @005cb18e
+  End If
+End Sub
+
+Sub tmr_target_Timer()  ' @005cb1d0
+  Read frmViz.Pic_Centre.Tag  ' @005cb253
+  If frmViz.Pic_Centre.Tag = "0" Then  ' @005cb29b
+    frmViz.Examine_list.ListImages()  ' @005cb2bf
+    Read frmViz.Examine_list.ListImages(18).Picture  ' @005cb325
+    frmViz.Pic_Centre.Picture = frmViz.Examine_list.ListImages(18).Picture  ' BUT_800_TARGET-ON / BUT_1024_TARGET-ON  ' @005cb362
+    frmViz.Pic_Centre.Tag = "1"  ' @005cb3d3
+  Else
+    If frmViz.Pic_Centre.Tag = "1" Then  ' @005cb3f7
+      frmViz.Examine_list.ListImages()  ' @005cb41b
+      Read frmViz.Examine_list.ListImages(17).Picture  ' @005cb481
+      frmViz.Pic_Centre.Picture = frmViz.Examine_list.ListImages(17).Picture  ' BUT_800_TARGET-OFF / BUT_1024_TARGET-OFF  ' @005cb4be
+      frmViz.Pic_Centre.Tag = "0"  ' @005cb52f
+    End If
+  End If
+End Sub
+
+Sub Viz_BeforeFirstFrame()  ' @005cb5e0
+  Read frmViz.Left  ' @005cb6ae
+  frmViz.Viz.Width()  ' @005cb6eb
+  Call frmViz.ScaleX(frmViz.Viz.Width(), 3, 1)  ' @005cb777
+  Read frmExit.Width  ' @005cb7bc
+  Read frmViz.Top  ' @005cb801
+  frmViz.Viz.Height()  ' @005cb83f
+  Call frmViz.ScaleY(frmViz.Viz.Height(), 3, 1)  ' @005cb8c5
+  Read frmExit.Height  ' @005cb90a
+  Call frmViz.ScaleX(250, 3, 1)  ' @005cb981
+  Call frmViz.ScaleY(200, 3, 1)  ' @005cba24
+  Call frmExit.Move(((frmViz.Left + DesktopLeft) + CInt(((frmViz.ScaleX(frmViz.Viz.Width(), 3, 1) / 2) - (frmExit.Width / 2)))), ((frmViz.Top + DesktopTop) + CInt(((frmViz.ScaleY(frmViz.Viz.Height(), 3, 1) / 2) - (frmExit.Height / 2)))), frmViz.ScaleX(250, 3, 1), frmViz.ScaleY(200, 3, 1))  ' @005cbc26
+  Read frmViz.Left  ' @005cbc99
+  frmViz.Viz.Width()  ' @005cbcd7
+  Call frmViz.ScaleX(frmViz.Viz.Width(), 3, 1)  ' @005cbd64
+  Read frmError.Width  ' @005cbda9
+  Read frmViz.Top  ' @005cbdee
+  frmViz.Viz.Height()  ' @005cbe2c
+  Call frmViz.ScaleY(frmViz.Viz.Height(), 3, 1)  ' @005cbeb2
+  Read frmError.Height  ' @005cbef7
+  Call frmViz.ScaleX(250, 3, 1)  ' @005cbf6e
+  Call frmViz.ScaleY(200, 3, 1)  ' @005cc011
+  Call frmError.Move(((frmViz.Left + DesktopLeft) + CInt(((frmViz.ScaleX(frmViz.Viz.Width(), 3, 1) / 2) - (frmError.Width / 2)))), ((frmViz.Top + DesktopTop) + CInt(((frmViz.ScaleY(frmViz.Viz.Height(), 3, 1) / 2) - (frmError.Height / 2)))), frmViz.ScaleX(250, 3, 1), frmViz.ScaleY(200, 3, 1))  ' @005cc209
+  GetSetting("LEGOCreator", "Configuration", "Renderer", "0")  ' @005cc288
+  RendererSetting = GetSetting("LEGOCreator", "Configuration", "Renderer", "0")  ' @005cc295
+  If RendererSetting = "0" Then  ' @005cc2c3
+    v_005cc3b5_eax = 0  ' @005cc32e
+L_005cc3b5:
+    frmViz.Viz.SetLongProperty("SCL Change Graphics Mode", "graphicmode", v_005cc3b5_eax)  ' @005cc3c8
+  Else
+    If RendererSetting = "1" Then  ' @005cc343
+      v_005cc3b5_eax = 1  ' @005cc3b0
+      GoTo L_005cc3b5
+    End If
+  End If
+  Me.field_A4 = -1  ' @005cc424
+  GetSetting("LEGOCreator", "Configuration", "Navigationspeed", 80)  ' @005cc430
+  frmViz.speedslider.Value = GetSetting("LEGOCreator", "Configuration", "Navigationspeed", 80)  ' @005cc47e
+  Me.field_A4 = -1  ' @005cc4d2
+  GetSetting("LEGOCreator", "Configuration", "Detail", 50)  ' @005cc4de
+  frmViz.detailslider.Value = GetSetting("LEGOCreator", "Configuration", "Detail", 50)  ' @005cc52c
+  frmViz.Viz.SetStringProperty("SCL Load User Sounds", "LOAD SOUND", (InstallPath & "\content\Av\"))  ' @005cc5da
+  If RendererSetting = "2" Then  ' @005cc612
+    frmViz.piclistConfig.ListImages()  ' @005cc63a
+    Read frmViz.piclistConfig.ListImages(6).Picture  ' @005cc6ae
+    frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(6).Picture  ' BUT_800_HARDWARE-OFF / BUT_1024_HARDWARE-OFF  ' @005cc6f7
+  Else
+    frmViz.piclistConfig.ListImages()  ' @005cc73b
+    Read frmViz.piclistConfig.ListImages((Val(RendererSetting) - -6)).Picture  ' @005cc7c3
+    frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages((Val(RendererSetting) - -6)).Picture  ' @005cc80c
+  End If
+  frmViz.Viz.EnableGetMovementValues(True)  ' @005cc87f
+End Sub
+
+Sub Viz_MouseEnter()  ' @005cc930
+  If PendingImport = 1 Then  ' @005cc9b6
+    frmViz.Viz.SetMarker(15, 0)  ' @005cca03
+    PendingImport = 0  ' @005cca3d
+    frmViz.Viz.SetMarker(0, 7)  ' @005cca87
+    Call Module.sub_5B5B40(-1)  ' @005ccab6
+    FormSaved = 0  ' @005ccabb
+  Else
+    If PendingImport = 2 Then  ' @005ccae4
+      frmViz.Viz.SetMarker(15, 0)  ' @005ccb30
+      frmPDAEditmain.MousePointer = 0  ' @005ccb7a
+      PendingImport = 0  ' @005ccbac
+      frmViz.Viz.GetMarker(13)  ' @005ccbdf
+      If (frmViz.Viz.GetMarker(13) = 1) Or (FormSaved = 0) Then  ' @005ccc35
+        frmExit.lblReason.Caption = "You have not saved your world..are you sure?"  ' @005ccc7d
+        frmExit.Tag = "Import"  ' @005cccbf
+        Call Module.sub_5B50F0("Arrow")  ' @005ccced
+        Call frmExit.Show()  ' @005ccd5a
+      Else
+        Call Module.sub_5B5B40(-1)  ' @005ccd8a
+        frmViz.Viz.SetMarker(0, 13)  ' @005ccdd9
+        FormSaved = -1  ' @005ccdf9
+      End If
+    End If
+  End If
+End Sub
+
+Sub Viz_SCLEvent(ByVal arg1 As Long, ByVal arg2 As Long)  ' @005cce60
+  If arg1 = 0 Then  ' @005cceec
+    If arg2 = 0 Then  ' @005ccef5
+      frmPDAEditmain.tmr_propertybutton.Tag = "1"  ' @005ccf39
+      frmPDAEditmain.tmr_propertybutton.Enabled = False  ' @005ccf8f
+      Read frmPDAEditmain.Prop_off.Picture  ' @005cd011
+      frmPDAEditmain.But_PropChange.Picture = frmPDAEditmain.Prop_off.Picture  ' @005cd03c
+      frmPDAEditmain.But_PropChange.Visible = False  ' @005cd09e
+    End If
+  End If
+  If arg1 = 666 Then  ' @005cd0d4
+    frmViz.Viz.SetMarker(0, 13)  ' @005cd138
+  End If
+  If arg1 = 0 Then  ' @005cd15d
+    If arg2 > 0 Then  ' @005cd166
+      Me.field_B8 = 0  ' @005cd193
+      Me.field_A8 = arg2  ' @005cd1af
+      Read frmViz.field_A8  ' @005cd1f4
+      frmViz.Viz.GetStringProperty(frmViz.field_A8, "VB DIALOGUE")  ' @005cd294
+      frmViz.field_B8 = frmViz.Viz.GetStringProperty(frmViz.field_A8, "VB DIALOGUE")  ' @005cd2c7
+      Read frmWiz.modeswitch.Tag  ' @005cd344
+      If frmWiz.modeswitch.Tag = "Build" Then  ' @005cd389
+        If (-1 And Me.field_A8 = 0) <> 0 Then  ' @005cd3f1
+          ShowActionButton = 0  ' @005cd3f3
+L_005cd529:
+          Call Module.sub_5B0B60(-1, -1)  ' @005cd537
+        Else
+          ShowActionButton = -1  ' @005cd445
+          frmViz.Viz.GetMarker(1)  ' @005cd45b
+          frmViz.Viz.GetMarker(1)  ' @005cd4ba
+          If (frmViz.Viz.GetMarker(1) <> 103) And (frmViz.Viz.GetMarker(1) <> 3) Then  ' @005cd51b
+            GoTo L_005cd529
+          End If
+        End If
+      End If
+    End If
+  End If
+  If arg1 = 0 Then  ' @005cd549
+    If arg2 = -1 Then  ' @005cd54f
+      ShowActionButton = 0  ' @005cd55f
+      Call Module.sub_5B0B60(0, -1)  ' @005cd576
+    End If
+    If arg1 = 0 Then  ' @005cd57d
+      If arg2 = 0 Then  ' @005cd582
+        ShowActionButton = 0  ' @005cd58b
+        If EditToolsDisabled = 0 Then  ' @005cd592
+          Call Module.sub_5B0B60(-1, -1)  ' @005cd5b1
+        End If
+      End If
+    End If
+  End If
+  If arg1 = 1 Then  ' @005cd5b9
+    If arg2 = 0 Then  ' @005cd5c2
+      If RefreshShelf <> 1 Then  ' @005cd5ce
+        If (RefreshShelf - 1) = 1 Then  ' @005cd5d1
+          ToyBoxTopic = "My Models"  ' @005cd5f3
+L_005cd649:
+          Call Module.sub_5B8AC0(t44, "Seed")  ' @005cd649
+          RefreshShelf = 0  ' @005cd660
+        End If
+      Else
+        ToyBoxTopic = "My Worlds"  ' @005cd62d
+        GoTo L_005cd649
+      End If
+      Me.field_54 = 0  ' @005cd67f
+      Call Module.sub_5B20F0(0)  ' @005cd692
+      Call Module.sub_5B50F0("Arrow")  ' @005cd6a9
+    End If
+  End If
+  If arg1 = 2 Then  ' @005cd6ba
+    If FileControlsLocked = -1 Then  ' @005cd6c4
+      Call Module.sub_5B5B40(0)  ' @005cd6d3
+    End If
+    Call Module.sub_5B50F0("Arrow")  ' @005cd6ea
+  End If
+  If arg1 = 3 Then  ' @005cd6fb
+    If arg2 > 0 Then  ' @005cd704
+      frmDetonators.explosivepanel(arg2).Visible = False  ' @005cd76b
+    End If
+  End If
+  If arg1 = 4 Then  ' @005cd7a0
+    frmWalker.View_list.ListImages()  ' @005cd822
+    Read frmWalker.View_list.ListImages(2).Picture  ' @005cd885
+    frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(2).Picture  ' BUT_800_VIEWS-2 / BUT_1024_VIEWS-2  ' @005cd8b0
+    frmWalker.View_list.ListImages()  ' @005cd978
+    Read frmWalker.View_list.ListImages(3).Picture  ' @005cd9de
+    frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(3).Picture  ' BUT_800_VIEWS-3 / BUT_1024_VIEWS-3  ' @005cda09
+    frmWalker.View_list.ListImages()  ' @005cdad1
+    Read frmWalker.View_list.ListImages(5).Picture  ' @005cdb37
+    frmWalker.But_viewpoints(2).Picture = frmWalker.View_list.ListImages(5).Picture  ' BUT_800_VIEWS-5 / BUT_1024_VIEWS-5  ' @005cdb62
+    frmWalker.View_list.ListImages()  ' @005cdc2a
+    Read frmWalker.View_list.ListImages(8).Picture  ' @005cdc90
+    frmWalker.led_radio(0).Picture = frmWalker.View_list.ListImages(8).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005cdcd4
+    frmWalker.View_list.ListImages()  ' @005cdd9c
+    Read frmWalker.View_list.ListImages(7).Picture  ' @005cde02
+    frmWalker.led_radio(1).Picture = frmWalker.View_list.ListImages(7).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @005cde46
+    Select Case arg2  ' @005cde98
+      Case 0
+        frmWalker.tmr_compass.Enabled = False  ' @005cdeda
+        frmWalker.tmr_pilot.Enabled = False  ' @005cdf38
+        frmWalker.tmr_dials.Enabled = False  ' @005cdf88
+        frmWalker.Enabled = False  ' @005cdfc7
+        frmWalker.Visible = False  ' @005ce003
+      Case 1
+        frmWalker.field_34 = "Walker"  ' @005ce04b
+        frmWalker.tmr_compass.Enabled = True  ' @005ce0a6
+        frmWalker.tmr_pilot.Enabled = False  ' @005ce0f6
+        frmWalker.tmr_dials.Enabled = False  ' @005ce146
+        frmWalker.viewcontrol(0).Visible = True  ' @005ce1b6
+        frmWalker.viewcontrol(1).Visible = True  ' @005ce236
+        frmWalker.picboxCompass.Visible = True  ' @005ce296
+        frmWalker.picboxCompass.Enabled = True  ' @005ce2ec
+        frmWalker.picboxDashboard.Visible = False  ' @005ce342
+        frmWalker.picboxDashboard.Enabled = False  ' @005ce398
+        If HRESULT_005ce398 < 0 Then  ' @005ce3a0
+          CheckHRESULT frmWalker.picboxDashboard  ' @005ce3b2
+          If frmWalker Is Nothing Then  ' @005ce3c4
+            Initialize 4219144  ' @005ce3d4
+            frmWalker.flightdeck.Visible = False  ' @005ce3f6
+            If HRESULT_005ce3f6 < 0 Then  ' @005ce3fe
+              CheckHRESULT frmWalker.flightdeck  ' @005ce410
+              If frmWalker Is Nothing Then  ' @005ce422
+                Initialize 4219144  ' @005ce432
+                frmWalker.flightdeck.Enabled = False  ' @005ce454
+                If HRESULT_005ce454 < 0 Then  ' @005ce45c
+                  CheckHRESULT frmWalker.flightdeck  ' @005ce46e
+                  If frmWalker Is Nothing Then  ' @005ce480
+                    Initialize 4219144  ' @005ce490
+                    frmWalker.ImgSLRview.Visible = False  ' @005ce4b2
+                    If HRESULT_005ce4b2 < 0 Then  ' @005ce4ba
+                      CheckHRESULT frmWalker.ImgSLRview  ' @005ce4cc
+                      If frmWalker Is Nothing Then  ' @005ce4de
+                        Initialize 4219144  ' @005ce4ee
+                        If HRESULT_005ce514 < 0 Then  ' @005ce519
+                          CheckHRESULT frmWalker.led_radio  ' @005ce528
+                          frmWalker.led_radio(0).Visible = True  ' @005ce534
+                          If HRESULT_005ce534 < 0 Then  ' @005ce53c
+                            CheckHRESULT frmWalker.led_radio(0)  ' @005ce54e
+                            If frmWalker Is Nothing Then  ' @005ce56a
+                              Initialize 4219144  ' @005ce57a
+                              If HRESULT_005ce5a0 < 0 Then  ' @005ce5a5
+                                CheckHRESULT frmWalker.led_radio  ' @005ce5b4
+                                frmWalker.led_radio(1).Visible = True  ' @005ce5c0
+                                If HRESULT_005ce5c0 < 0 Then  ' @005ce5c8
+                                  CheckHRESULT frmWalker.led_radio(1)  ' @005ce5da
+                                  If frmWalker Is Nothing Then  ' @005ce5f6
+                                    Initialize 4219144  ' @005ce606
+                                    frmWalker.Visible = True  ' @005ce617
+                                    If HRESULT_005ce617 < 0 Then  ' @005ce61f
+                                      CheckHRESULT frmWalker  ' @005ce631
+                                    End If
+                                  Else
+L_005cf256:
+                                    frmWalker.Visible = True  ' @005cf261
+                                  End If
+                                Else
+                                  GoTo L_005cf256
+                                End If
+                              Else
+L_005cf208:
+                                frmWalker.led_radio(1).Visible = True  ' @005cf212
+                                GoTo L_005cf256
+                              End If
+                            Else
+                              GoTo L_005cf208
+                            End If
+                          Else
+                            GoTo L_005cf208
+                          End If
+                        Else
+L_005cf188:
+                          frmWalker.led_radio(0).Visible = True  ' @005cf192
+                          GoTo L_005cf208
+                        End If
+                      Else
+                        GoTo L_005cf188
+                      End If
+                    Else
+                      GoTo L_005cf188
+                    End If
+                  Else
+L_005cf105:
+                    frmWalker.ImgSLRview.Visible = False  ' @005cf11c
+                    GoTo L_005cf188
+                  End If
+                Else
+                  GoTo L_005cf105
+                End If
+              Else
+L_005cea4e:
+                frmWalker.flightdeck.Enabled = False  ' @005cea65
+                If HRESULT_005cea65 < 0 Then  ' @005cea6d
+                  CheckHRESULT frmWalker.flightdeck  ' @005cea7f
+                  If frmWalker Is Nothing Then  ' @005cea91
+                    Initialize 4219144  ' @005ceaa1
+                    frmWalker.ImgSLRview.Visible = False  ' @005ceac3
+                    If HRESULT_005ceac3 < 0 Then  ' @005ceacb
+                      CheckHRESULT frmWalker.ImgSLRview  ' @005ceadd
+                      If frmWalker Is Nothing Then  ' @005ceaef
+                        Initialize 4219144  ' @005ceaff
+                        If HRESULT_005ceb25 < 0 Then  ' @005ceb2a
+                          CheckHRESULT frmWalker.led_radio  ' @005ceb39
+                          frmWalker.led_radio(0).Visible = True  ' @005ceb45
+                          If HRESULT_005ceb45 < 0 Then  ' @005ceb4d
+                            CheckHRESULT frmWalker.led_radio(0)  ' @005ceb5f
+                            If frmWalker Is Nothing Then  ' @005ceb7b
+                              Initialize 4219144  ' @005ceb8b
+                              If HRESULT_005cebb1 < 0 Then  ' @005cebb6
+                                CheckHRESULT frmWalker.led_radio  ' @005cebc5
+                                frmWalker.led_radio(1).Visible = True  ' @005cebd1
+                                If HRESULT_005cebd1 < 0 Then  ' @005cebd9
+                                  CheckHRESULT frmWalker.led_radio(1)  ' @005cebeb
+                                  If frmWalker Is Nothing Then  ' @005cec07
+                                    Initialize 4219144  ' @005cec17
+                                    frmWalker.Visible = True  ' @005cec28
+                                    If HRESULT_005cec28 < 0 Then  ' @005cec30
+                                      CheckHRESULT frmWalker  ' @005cec42
+                                    End If
+                                  Else
+                                    GoTo L_005cf256
+                                  End If
+                                Else
+                                  GoTo L_005cf256
+                                End If
+                              Else
+                                GoTo L_005cf208
+                              End If
+                            Else
+                              GoTo L_005cf208
+                            End If
+                          Else
+                            GoTo L_005cf208
+                          End If
+                        Else
+                          GoTo L_005cf188
+                        End If
+                      Else
+                        GoTo L_005cf188
+                      End If
+                    Else
+                      GoTo L_005cf188
+                    End If
+                  Else
+                    GoTo L_005cf105
+                  End If
+                Else
+                  GoTo L_005cf105
+                End If
+              End If
+            Else
+              GoTo L_005cea4e
+            End If
+          Else
+L_005ce9f8:
+            frmWalker.flightdeck.Visible = False  ' @005cea0f
+            GoTo L_005cea4e
+          End If
+        Else
+          GoTo L_005ce9f8
+        End If
+L_005cfef3:
+        frmWalker.Enabled = True  ' @005cfefe
+      Case 2
+        frmWalker.field_34 = "Driver"  ' @005ce66c
+        frmWalker.tmr_compass.Enabled = False  ' @005ce6c7
+        frmWalker.tmr_pilot.Enabled = False  ' @005ce717
+        frmWalker.tmr_dials.Enabled = True  ' @005ce767
+        frmWalker.viewcontrol(0).Visible = True  ' @005ce7d7
+        frmWalker.viewcontrol(1).Visible = True  ' @005ce857
+        frmWalker.picboxCompass.Visible = False  ' @005ce8b7
+        frmWalker.picboxCompass.Enabled = False  ' @005ce90d
+        frmWalker.picboxDashboard.Visible = True  ' @005ce963
+        frmWalker.picboxDashboard.Enabled = True  ' @005ce9b9
+        GoTo L_005ce9f8
+      Case 3
+        frmWalker.field_34 = "Pilot"  ' @005cec7d
+        frmWalker.tmr_compass.Enabled = False  ' @005cecd8
+        frmWalker.tmr_pilot.Enabled = True  ' @005ced28
+        frmWalker.tmr_dials.Enabled = False  ' @005ced78
+        frmWalker.tmr_compass.Enabled = True  ' @005cedc8
+        frmWalker.viewcontrol(0).Visible = True  ' @005cee38
+        frmWalker.viewcontrol(1).Visible = True  ' @005ceeb8
+        frmWalker.picboxCompass.Visible = False  ' @005cef18
+        frmWalker.picboxCompass.Enabled = False  ' @005cef6e
+        frmWalker.picboxDashboard.Visible = False  ' @005cefc4
+        frmWalker.picboxDashboard.Enabled = False  ' @005cf01a
+        frmWalker.flightdeck.Visible = True  ' @005cf070
+        frmWalker.flightdeck.Enabled = True  ' @005cf0c6
+        GoTo L_005cf105
+      Case 4
+        frmWalker.field_34 = "Driver"  ' @005cf2b2
+        frmWalker.tmr_compass.Enabled = True  ' @005cf30d
+        frmWalker.tmr_compass.Enabled = False  ' @005cf35d
+        frmWalker.tmr_pilot.Enabled = False  ' @005cf3ad
+        frmWalker.tmr_dials.Enabled = True  ' @005cf3fd
+        frmWalker.viewcontrol(0).Visible = True  ' @005cf46d
+        frmWalker.viewcontrol(1).Visible = True  ' @005cf4ed
+        frmWalker.picboxCompass.Visible = False  ' @005cf54d
+        frmWalker.picboxCompass.Enabled = False  ' @005cf5a3
+        frmWalker.picboxDashboard.Visible = True  ' @005cf5f9
+        frmWalker.picboxDashboard.Enabled = True  ' @005cf64f
+        frmWalker.flightdeck.Visible = False  ' @005cf6a5
+        frmWalker.flightdeck.Enabled = False  ' @005cf6fb
+        frmWalker.ImgSLRview.Visible = False  ' @005cf751
+        frmWalker.led_radio(0).Visible = True  ' @005cf7c7
+        frmWalker.led_radio(1).Visible = True  ' @005cf847
+        If HRESULT_005cf847 < 0 Then  ' @005cf84f
+          CheckHRESULT frmWalker.led_radio(1)  ' @005cf861
+          If frmWalker Is Nothing Then  ' @005cf87d
+            Initialize 4219144  ' @005cf88d
+            frmWalker.Visible = True  ' @005cf89e
+            If HRESULT_005cf89e < 0 Then  ' @005cf8a6
+              CheckHRESULT frmWalker  ' @005cf8b8
+              If frmWalker Is Nothing Then  ' @005cf8c1
+                Initialize 4219144  ' @005cf8d1
+                frmWalker.Enabled = True  ' @005cf8e2
+              Else
+                GoTo L_005cfef3
+              End If
+            Else
+              GoTo L_005cfef3
+            End If
+          Else
+L_005cfeb7:
+            frmWalker.Visible = True  ' @005cfec2
+            GoTo L_005cfef3
+          End If
+        Else
+          GoTo L_005cfeb7
+        End If
+      Case 5
+        frmWalker.field_34 = "Camera"  ' @005cf92e
+        frmWalker.tmr_compass.Enabled = False  ' @005cf989
+        frmWalker.tmr_pilot.Enabled = False  ' @005cf9d9
+        frmWalker.tmr_dials.Enabled = False  ' @005cfa29
+        frmWalker.picboxCompass.Visible = False  ' @005cfa79
+        frmWalker.picboxCompass.Enabled = False  ' @005cfacf
+        frmWalker.picboxDashboard.Visible = False  ' @005cfb25
+        frmWalker.picboxDashboard.Enabled = False  ' @005cfb7b
+        frmWalker.flightdeck.Visible = False  ' @005cfbd1
+        frmWalker.flightdeck.Enabled = False  ' @005cfc27
+        frmWalker.ImgSLRview.Visible = True  ' @005cfc7d
+        frmWalker.viewcontrol(0).Visible = False  ' @005cfcf3
+        frmWalker.viewcontrol(1).Visible = False  ' @005cfd73
+        frmWalker.led_radio(0).Visible = False  ' @005cfdf3
+        frmWalker.led_radio(1).Visible = False  ' @005cfe73
+        GoTo L_005cfeb7
+      Case 6
+        frmWalker.Visible = False  ' @005cff47
+        frmWalker.field_34 = ""  ' @005cff94
+        frmWalker.tmr_compass.Enabled = False  ' @005cffe1
+        frmWalker.tmr_pilot.Enabled = False  ' @005d0031
+        frmWalker.tmr_dials.Enabled = False  ' @005d0081
+        frmWalker.Visible = False  ' @005d00c0
+        frmWalker.Enabled = False  ' @005d00fc
+        frmWalker.picboxCompass.Visible = False  ' @005d0149
+        frmWalker.picboxCompass.Enabled = False  ' @005d019f
+        frmWalker.picboxDashboard.Visible = False  ' @005d01f5
+        frmWalker.picboxDashboard.Enabled = False  ' @005d024b
+        frmWalker.flightdeck.Visible = False  ' @005d02a1
+        frmWalker.flightdeck.Enabled = False  ' @005d02f7
+        frmWalker.ImgSLRview.Visible = False  ' @005d034d
+      Case Else
+    End Select
+    Call frmblankscreen.Hide()  ' @005d0390
+  End If
+  If arg1 = 5 Then  ' @005d03b4
+    Me.field_A8 = arg2  ' @005d03d5
+  End If
+  If arg1 = 6 Then  ' @005d03de
+    If arg2 <> 17 Then  ' @005d03ea
+      If arg2 < 1 Then  ' @005d03ef
+L_005d03f1:
+        arg2 = 1  ' @005d03f1
+      End If
+    Else
+      GoTo L_005d03f1
+    End If
+    frmViz.Examine_list.ListImages()  ' @005d0419
+    Read frmViz.Examine_list.ListImages(arg2).Picture  ' @005d0484
+    frmViz.but_examine.Picture = frmViz.Examine_list.ListImages(arg2).Picture  ' @005d04af
+    Me.field_C8 = arg2  ' @005d04fc
+    frmViz.tmr_target.Enabled = False  ' @005d0517
+    frmViz.Examine_list.ListImages()  ' @005d0557
+    Read frmViz.Examine_list.ListImages(18).Picture  ' @005d05bd
+    frmViz.Pic_Centre.Picture = frmViz.Examine_list.ListImages(18).Picture  ' BUT_800_TARGET-ON / BUT_1024_TARGET-ON  ' @005d05e8
+    frmViz.Pic_Centre.Tag = "0"  ' @005d065c
+  End If
+  If arg1 = 7 Then  ' @005d0690
+    frmDetonators.Tag = "{n}"  ' @005d06cd
+    Read frmDetonators.Tag  ' @005d0722
+    If Val(frmDetonators.Tag) = 0 Then  ' @005d0777
+      frmButsEd.Explode_list.ListImages()  ' @005d07ce
+      Read frmButsEd.Explode_list.ListImages(12).Picture  ' @005d0834
+      frmButsEd.But_explode.Picture = frmButsEd.Explode_list.ListImages(12).Picture  ' DEADBUT_800_EXPLODE / DEADBUT_1024_EXPLODE  ' @005d085f
+      frmButsEd.But_explode.Enabled = False  ' @005d08dc
+    Else
+      frmButsEd.Explode_list.ListImages()  ' @005d0940
+      Read frmButsEd.Explode_list.ListImages(1).Picture  ' @005d09a6
+      frmButsEd.But_explode.Picture = frmButsEd.Explode_list.ListImages(1).Picture  ' BUT_800_DETONATOR-1 / BUT_1024_DETONATOR-1  ' @005d09d1
+      frmButsEd.But_explode.Enabled = True  ' @005d0a4e
+    End If
+  End If
+  If arg1 = 8 Then  ' @005d0a79
+    If arg2 <> 0 Then  ' @005d0a84
+      If arg2 <> 1 Then  ' @005d0a8b
+        If (arg2 - 1) = 1 Then  ' @005d0a92
+          frmViz.piclistConfig.ListImages()  ' @005d0ab9
+          Read frmViz.piclistConfig.ListImages(6).Picture  ' @005d0b1f
+          frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(6).Picture  ' BUT_800_HARDWARE-OFF / BUT_1024_HARDWARE-OFF  ' @005d0b4a
+        End If
+      Else
+        frmViz.piclistConfig.ListImages()  ' @005d0b7b
+        Read frmViz.piclistConfig.ListImages(7).Picture  ' @005d0be1
+        frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(7).Picture  ' BUT_800_HARDWARE-ON / BUT_1024_HARDWARE-ON  ' @005d0c0c
+      End If
+    Else
+      frmViz.piclistConfig.ListImages()  ' @005d0c6f
+      Read frmViz.piclistConfig.ListImages(6).Picture  ' @005d0cd5
+      frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(6).Picture  ' BUT_800_HARDWARE-OFF / BUT_1024_HARDWARE-OFF  ' @005d0d00
+    End If
+  End If
+  If arg1 = 9 Then  ' @005d0d4e
+    Read frmMinifig.Visible  ' @005d0d7c
+    Read frmdestructa.Visible  ' @005d0dc0
+    Read frmHinge.Visible  ' @005d0e04
+    If (frmHinge.Visible = -1) Or ((frmMinifig.Visible = -1) Or (frmdestructa.Visible = -1)) Then  ' @005d0e51
+      frmPDAEditmain.Visible = True  ' @005d0e7a
+      frmButsEd.Enabled = True  ' @005d0eb9
+      frmPDAEditmain.PdaEditPane.Enabled = True  ' @005d0f0a
+      frmWiz.modeswitch.Enabled = True  ' @005d0f64
+      frmPDAEditmain.Enabled = True  ' @005d0fac
+      Call frmMinifig.Hide()  ' @005d0fe9
+      Call frmdestructa.Hide()  ' @005d1026
+      Call frmHinge.Hide()  ' @005d1063
+      Call Module.sub_5B20F0(0)  ' @005d108c
+    End If
+  End If
+  If arg1 = 10 Then  ' @005d1095
+    If arg2 = 0 Then  ' @005d109e
+      Opening = Nothing  ' @005d10b6
+      FormSaved = -1  ' @005d10be
+      Call frmButsEd.Show()  ' @005d113b
+      Call frmWiz.Show()  ' @005d11d2
+      Call frmPDAEditmain.Show()  ' @005d1269
+      Call frmPDAEditmain.Show()  ' @005d1300
+      frmViz.Enabled = True  ' @005d1340
+      Call frmViz.Show()  ' @005d13d7
+      Call frmButsounds.CreateSounds()  ' @005d141f
+      frmWiz.wizardtimer.Enabled = True  ' @005d1472
+      frmWiz.modeswitch.Enabled = True  ' @005d14c4
+      Screen.MousePointer = 0  ' @005d1531
+    End If
+  End If
+  If arg1 = 11 Then  ' @005d1554
+    If arg2 = 1 Then  ' @005d155e
+      Call frmblankscreen.Show()  ' @005d15de
+      Call frmViz.SetFocus()  ' @005d161d
+    End If
+    If arg2 = 0 Then  ' @005d1642
+      Unload frmblankscreen  ' @005d168f
+    End If
+  End If
+  If arg1 = 12 Then  ' @005d16b2
+    Select Case arg2  ' @005d16be
+      Case 0
+        Me.field_34 = -1  ' @005d16ee
+        Me.field_44 = -1  ' @005d170a
+        frmButsEd.Undo_list.ListImages()  ' @005d1766
+        Read frmButsEd.Undo_list.ListImages(8).Picture  ' @005d17cc
+        frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(8).Picture  ' DEADBUT_800_UNDO / DEADBUT_1024_UNDO  ' @005d17f7
+        frmButsEd.Redo_list.ListImages()  ' @005d1899
+        Read frmButsEd.Redo_list.ListImages(8).Picture  ' @005d18ff
+        frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(8).Picture  ' DEADBUT_800_REDO / DEADBUT_1024_REDO  ' @005d192a
+        frmButsEd.but_undo.Enabled = False  ' @005d19a7
+        frmButsEd.but_redo.Enabled = False  ' @005d1a03
+      Case 1
+        Me.field_34 = 0  ' @005d1a4c
+        Me.field_44 = -1  ' @005d1a68
+        frmButsEd.but_undo.Enabled = True  ' @005d1a9f
+        frmButsEd.Undo_list.ListImages()  ' @005d1b1e
+        Read frmButsEd.Undo_list.ListImages(1).Picture  ' @005d1b84
+        frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(1).Picture  ' BUT_800_UNDO-1 / BUT_1024_UNDO-1  ' @005d1baf
+        frmButsEd.Redo_list.ListImages()  ' @005d1c51
+        Read frmButsEd.Redo_list.ListImages(8).Picture  ' @005d1cb7
+        frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(8).Picture  ' DEADBUT_800_REDO / DEADBUT_1024_REDO  ' @005d1ce2
+        frmButsEd.but_redo.Enabled = False  ' @005d1d5f
+        If HRESULT_005d1d5f < 0 Then  ' @005d1d67
+          CheckHRESULT frmButsEd.but_redo  ' @005d1d79
+        End If
+      Case 2
+        Me.field_34 = -1  ' @005d1db0
+        Me.field_44 = 0  ' @005d1dcc
+        frmButsEd.but_redo.Enabled = True  ' @005d1e03
+        frmButsEd.Undo_list.ListImages()  ' @005d1e82
+        Read frmButsEd.Undo_list.ListImages(8).Picture  ' @005d1ee8
+        frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(8).Picture  ' DEADBUT_800_UNDO / DEADBUT_1024_UNDO  ' @005d1f13
+        frmButsEd.Redo_list.ListImages()  ' @005d1fb5
+        Read frmButsEd.Redo_list.ListImages(1).Picture  ' @005d201b
+        frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(1).Picture  ' BUT_800_REDO-1 / BUT_1024_REDO-1  ' @005d2046
+        frmButsEd.but_undo.Enabled = False  ' @005d20c3
+      Case 3
+        Me.field_34 = 0  ' @005d2110
+        Me.field_44 = 0  ' @005d212c
+        frmButsEd.but_undo.Enabled = True  ' @005d2163
+        frmButsEd.but_redo.Enabled = True  ' @005d21bf
+        frmButsEd.Undo_list.ListImages()  ' @005d223a
+        Read frmButsEd.Undo_list.ListImages(1).Picture  ' @005d22a0
+        frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(1).Picture  ' BUT_800_UNDO-1 / BUT_1024_UNDO-1  ' @005d22cb
+        frmButsEd.Redo_list.ListImages()  ' @005d236d
+        Read frmButsEd.Redo_list.ListImages(1).Picture  ' @005d23d3
+        frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(1).Picture  ' BUT_800_REDO-1 / BUT_1024_REDO-1  ' @005d23fe
+      Case Else
+    End Select
+  End If
+End Sub
+
+Sub Viz_GetMovementValues(ByRef x As Integer, ByRef y As Integer, ByRef z As Integer, ByRef pitch As Integer, ByRef yaw As Integer, ByRef roll As Integer)  ' @005d24f0
+  If NavigationMode = 1 Then  ' @005d2564
+    yaw = Me.field_148  ' @005d257f
+    z = Me.field_178  ' @005d2587
+  End If
+  If NavigationMode = 2 Then  ' @005d25b2
+    x = Me.field_158  ' @005d25c7
+    y = Me.field_168  ' @005d25cf
+  End If
+  pitch = ((Me.field_188 * (NavigationSpeed + 200)) * -1)  ' @005d2630
+End Sub
+
+Sub cycledisplay_Click()  ' @005d2680
+  If HelpMode = 1 Then  ' @005d270f
+    Call Module.sub_5B0550("10083")  ' @005d2723
+  Else
+    Call frmButsounds.Play(Sound_I0506)  ' @005d2769
+    If RendererSetting = "0" Then  ' @005d27b6
+      frmViz.Viz.GetLongProperty("SCL Change Graphics Mode", "graphicmode")  ' @005d2806
+      If frmViz.Viz.GetLongProperty("SCL Change Graphics Mode", "graphicmode") = 2 Then  ' @005d284f
+        frmViz.piclistConfig.ListImages()  ' @005d2877
+        Read frmViz.piclistConfig.ListImages(6).Picture  ' @005d28dd
+        frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(6).Picture  ' BUT_800_HARDWARE-OFF / BUT_1024_HARDWARE-OFF  ' @005d2920
+        frmViz.Viz.SetLongProperty("SCL Change Graphics Mode", "graphicmode", 0)  ' @005d29d2
+      Else
+        frmViz.Viz.SetLongProperty("SCL Change Graphics Mode", "graphicmode", 1)  ' @005d2a64
+        RendererSetting = "1"  ' @005d2a8e
+        frmViz.piclistConfig.ListImages()  ' @005d2ab2
+        Read frmViz.piclistConfig.ListImages(7).Picture  ' @005d2b18
+        frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(7).Picture  ' BUT_800_HARDWARE-ON / BUT_1024_HARDWARE-ON  ' @005d2b43
+      End If
+    Else
+      If RendererSetting = "1" Then  ' @005d2b63
+        frmViz.Viz.SetLongProperty("SCL Change Graphics Mode", "graphicmode", 0)  ' @005d2bd0
+        RendererSetting = "0"  ' @005d2c00
+        frmViz.piclistConfig.ListImages()  ' @005d2c24
+        Read frmViz.piclistConfig.ListImages(6).Picture  ' @005d2c8a
+        frmViz.Cycledisplay.Picture = frmViz.piclistConfig.ListImages(6).Picture  ' BUT_800_HARDWARE-OFF / BUT_1024_HARDWARE-OFF  ' @005d2cb5
+      End If
+    End If
+  End If
+End Sub
+
+Sub But_selector_Click(ByRef Index As Integer)  ' @005d2d80
+  If HelpMode = 1 Then  ' @005d2dfa
+    Call Module.sub_5B0550("10102")  ' @005d2e0e
+  Else
+    frmViz.tmr_config.Enabled = False  ' @005d2e3b
+    Call frmButsounds.Play(Sound_I0025)  ' @005d2e97
+    frmViz.Tutorial_backdrop.Visible = True  ' @005d2ef1
+    If DisplayWidth = 1024 Then  ' @005d2f29
+      frmViz.Viz.Move(12, 42, 607, 452)  ' @005d2fd4
+    Else
+      frmViz.Viz.Move(12, 32, 477, 354)  ' @005d30a6
+    End If
+    frmViz.setupmain.Visible = False  ' @005d30f0
+    frmViz.Tutorial_backdrop.Visible = False  ' @005d3146
+    Call Module.sub_5B20F0(0)  ' @005d3172
+  End If
+End Sub
+
+Sub tmr_examine_Timer()  ' @005d31c0
+  Read frmViz.tmr_examine.Tag  ' @005d3259
+  frmViz.tmr_examine.Tag = CStr((Val(frmViz.tmr_examine.Tag) - -1))  ' @005d32b9
+  If Me.field_64 = -1 Then  ' @005d3314
+    frmViz.Viz.SetMarker(6, 9)  ' @005d3389
+    Me.field_C8 = (Me.field_C8 + 1)  ' @005d33c4
+    If Me.field_C8 = 17 Then  ' @005d33c7
+      Me.field_C8 = 1  ' @005d33c9
+    End If
+    frmViz.Examine_list.ListImages()  ' @005d33ed
+    Read frmViz.Examine_list.ListImages(Me.field_C8).Picture  ' @005d3453
+    frmViz.but_examine.Picture = frmViz.Examine_list.ListImages(Me.field_C8).Picture  ' @005d3490
+  Else
+    If Me.field_64 = 0 Then  ' @005d34bc
+      frmViz.Viz.SetMarker(6, 8)  ' @005d3531
+      Me.field_C8 = (Me.field_C8 - 1)  ' @005d356b
+      If Me.field_C8 = 0 Then  ' @005d356e
+        Me.field_C8 = 16  ' @005d3570
+      End If
+      frmViz.Examine_list.ListImages()  ' @005d3594
+      Read frmViz.Examine_list.ListImages(Me.field_C8).Picture  ' @005d35fa
+      frmViz.but_examine.Picture = frmViz.Examine_list.ListImages(Me.field_C8).Picture  ' @005d3637
+    End If
+  End If
+  Read frmViz.tmr_examine.Tag  ' @005d368e
+  If frmViz.tmr_examine.Tag = "2" Then  ' @005d36d1
+    frmViz.tmr_examine.Tag = "0"  ' @005d36ed
+    frmViz.tmr_examine.Enabled = False  ' @005d3725
+  End If
+End Sub
+
+Sub unknown_23()  ' @005d37c0
+  ' Inferred purpose — Update a tag and send marker 2
+  Dim t4C(0 To 9) As Variant  ' @005d382a
+  t4C(1) = 2  ' @005d3853
+  t4C(2) = 3  ' @005d3871
+  t4C(3) = 4  ' @005d388f
+  t4C(4) = 5  ' @005d38ad
+  t4C(5) = 4  ' @005d38cb
+  t4C(6) = 3  ' @005d38e9
+  t4C(7) = 2  ' @005d3903
+  t4C(8) = 1  ' @005d3924
+  Read t20.Tag  ' @005d393d
+  If Val(t20.Tag) = 0 Then  ' @005d3998
+    t20.Tag = 1  ' @005d39d7
+    frmViz.Viz.SetMarker(2, 1)  ' @005d3a5b
+  End If
+  Read t20.Tag  ' @005d3a90
+  If Val(t20.Tag) = 9 Then  ' @005d3aeb
+    t20.Tag = 0  ' @005d3b2b
+    t20.Enabled = 0  ' @005d3b66
+  Else
+    Read t20.Tag  ' @005d3b8a
+    If (AddressOf(t4C(CLng(Val(t20.Tag)))) And 16384) = 0 Then  ' @005d3bc9
+      Read t20.Tag  ' @005d3bdc
+    End If
+    Read t40.ListImages(t4C(CLng(Val(t20.Tag))))  ' @005d3c64
+    Read t40.ListImages(t4C(CLng(Val(t20.Tag)))).Picture  ' @005d3c74
+    t30.Picture = t40.ListImages(t4C(CLng(Val(t20.Tag)))).Picture  ' @005d3c9a
+    Read t20.Tag  ' @005d3cd7
+    t20.Tag = (Val(t20.Tag) - -1)  ' @005d3d3d
+  End If
+End Sub
+
+Sub HomeButton_Click()  ' @005d3de0
+  If HelpMode = 1 Then  ' @005d3e51
+    Call Module.sub_5B0550("10015")  ' @005d3e65
+  Else
+    Call frmButsounds.Play(Sound_I0035)  ' @005d3eab
+    frmViz.Viz.SetMarker(6, 10)  ' @005d3f3b
+    frmViz.tmr_config.Enabled = False  ' @005d3f7a
+  End If
+End Sub
+
+Sub Pan_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d3fe0
+  If HelpMode = 1 Then  ' @005d4069
+    Call Module.sub_5B0550("10017")  ' @005d407d
+  Else
+    Call frmButsounds.Play(Sound_I0004)  ' @005d40c3
+    Select Case Index  ' @005d40f1
+      Case 0
+        frmViz.Examine_list.ListImages()  ' @005d4144
+        Read frmViz.Examine_list.ListImages(26).Picture  ' @005d41aa
+        frmViz.Pan(0).Picture = frmViz.Examine_list.ListImages(26).Picture  ' BUT_800_MOVEUP-ON / BUT_1024_MOVEUP-ON  ' @005d41d5
+        frmViz.Viz.SetMarker(6, 4)  ' @005d428b
+      Case 1
+        frmViz.Examine_list.ListImages()  ' @005d42e3
+        Read frmViz.Examine_list.ListImages(20).Picture  ' @005d4349
+        frmViz.Pan(1).Picture = frmViz.Examine_list.ListImages(20).Picture  ' BUT_800_MOVEDN-ON / BUT_1024_MOVEDN-ON  ' @005d4374
+        v_005d46d1_esi = 5  ' @005d43da
+L_005d46d1:
+        frmViz.Viz.SetMarker(6, v_005d46d1_esi)  ' @005d470a
+      Case 2
+        frmViz.Examine_list.ListImages()  ' @005d442b
+        Read frmViz.Examine_list.ListImages(22).Picture  ' @005d4491
+        frmViz.Pan(2).Picture = frmViz.Examine_list.ListImages(22).Picture  ' BUT_800_MOVELEFT-ON / BUT_1024_MOVELEFT-ON  ' @005d44bc
+        frmViz.Viz.SetMarker(6, 6)  ' @005d456d
+      Case 3
+        frmViz.Examine_list.ListImages()  ' @005d45c3
+        Read frmViz.Examine_list.ListImages(24).Picture  ' @005d4629
+        frmViz.Pan(3).Picture = frmViz.Examine_list.ListImages(24).Picture  ' BUT_800_MOVERIGHT-ON / BUT_1024_MOVERIGHT-ON  ' @005d4654
+        v_005d46d1_esi = 7  ' @005d46ba
+        GoTo L_005d46d1
+      Case Else
+    End Select
+  End If
+End Sub
+
+Sub Pan_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d47b0
+  Select Case Index  ' @005d4819
+    Case 0
+      frmViz.Examine_list.ListImages()  ' @005d486c
+      Read frmViz.Examine_list.ListImages(25).Picture  ' @005d48d2
+      frmViz.Pan(0).Picture = frmViz.Examine_list.ListImages(25).Picture  ' BUT_800_MOVEUP-OFF / BUT_1024_MOVEUP-OFF  ' @005d48fd
+    Case 1
+      frmViz.Examine_list.ListImages()  ' @005d495b
+      Read frmViz.Examine_list.ListImages(19).Picture  ' @005d49c1
+      frmViz.Pan(1).Picture = frmViz.Examine_list.ListImages(19).Picture  ' BUT_800_MOVEDN-OFF / BUT_1024_MOVEDN-OFF  ' @005d49ec
+    Case 2
+      frmViz.Examine_list.ListImages()  ' @005d4a42
+      Read frmViz.Examine_list.ListImages(21).Picture  ' @005d4aa8
+      frmViz.Pan(2).Picture = frmViz.Examine_list.ListImages(21).Picture  ' BUT_800_MOVELEFT-OFF / BUT_1024_MOVELEFT-OFF  ' @005d4ad3
+    Case 3
+      frmViz.Examine_list.ListImages()  ' @005d4b5f
+      Read frmViz.Examine_list.ListImages(23).Picture  ' @005d4bc5
+      frmViz.Pan(3).Picture = frmViz.Examine_list.ListImages(23).Picture  ' BUT_800_MOVERIGHT-OFF / BUT_1024_MOVERIGHT-OFF  ' @005d4bf0
+    Case Else
+  End Select
+End Sub
+
+Sub Pic_Centre_Click()  ' @005d4cc0
+  If HelpMode = 1 Then  ' @005d4d31
+    Call Module.sub_5B0550("10006")  ' @005d4d45
+  Else
+    frmButsounds.Butsnder.StopAllSounds()  ' @005d4d7c
+    Call frmButsounds.Play(Sound_I0036)  ' @005d4dd5
+    frmViz.Viz.SetMarker(6, 1)  ' @005d4e65
+    frmViz.tmr_target.Enabled = True  ' @005d4ea1
+  End If
+End Sub
+
+Sub pic_Zoom_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d4f10
+  If HelpMode = 1 Then  ' @005d4f99
+    Call Module.sub_5B0550("10014")  ' @005d4fad
+  Else
+    If Index <> 0 Then  ' @005d4fc8
+      If Index = 1 Then  ' @005d4fcf
+        frmButsounds.Butsnder.IsPlaying(Sound_I0508)  ' @005d502b
+        If frmButsounds.Butsnder.IsPlaying(Sound_I0508) = 0 Then  ' @005d5075
+          Call frmButsounds.Play(Sound_I0508)  ' @005d50ab
+        End If
+        frmViz.Examine_list.ListImages()  ' @005d5116
+        Read frmViz.Examine_list.ListImages(30).Picture  ' @005d517c
+        frmViz.pic_Zoom(1).Picture = frmViz.Examine_list.ListImages(30).Picture  ' BUT_800_ZOOMIN-ON / BUT_1024_ZOOMIN-ON  ' @005d51ad
+        v_005d5470_esi = 3  ' @005d5213
+L_005d5470:
+        frmViz.Viz.SetMarker(6, v_005d5470_esi)  ' @005d54a9
+      End If
+    Else
+      frmButsounds.Butsnder.IsPlaying(Sound_I0508)  ' @005d5274
+      If frmButsounds.Butsnder.IsPlaying(Sound_I0508) = 0 Then  ' @005d52be
+        Call frmButsounds.Play(Sound_I0508)  ' @005d52f4
+      End If
+      frmViz.Examine_list.ListImages()  ' @005d535f
+      Read frmViz.Examine_list.ListImages(32).Picture  ' @005d53c5
+      frmViz.pic_Zoom(0).Picture = frmViz.Examine_list.ListImages(32).Picture  ' BUT_800_ZOOMOUT-ON / BUT_1024_ZOOMOUT-ON  ' @005d53f6
+      v_005d5470_esi = 2  ' @005d5459
+      GoTo L_005d5470
+    End If
+  End If
+End Sub
+
+Sub pic_Zoom_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d5540
+  frmViz.Examine_list.ListImages()  ' @005d55eb
+  Read frmViz.Examine_list.ListImages(31).Picture  ' @005d5651
+  frmViz.pic_Zoom(0).Picture = frmViz.Examine_list.ListImages(31).Picture  ' BUT_800_ZOOMOUT-OFF / BUT_1024_ZOOMOUT-OFF  ' @005d568e
+  frmViz.Examine_list.ListImages()  ' @005d571a
+  Read frmViz.Examine_list.ListImages(29).Picture  ' @005d5780
+  frmViz.pic_Zoom(1).Picture = frmViz.Examine_list.ListImages(29).Picture  ' BUT_800_ZOOMIN-OFF / BUT_1024_ZOOMIN-OFF  ' @005d57ab
+End Sub
+
+Sub console_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d5860
+  If HelpMode <> 1 Then  ' @005d58fe
+    If Me.field_84 = -1 Then  ' @005d592f
+      Call frmViz.setnavball()  ' @005d5934
+    Else
+      Me.field_84 = -1  ' @005d597b
+      t24 = 15  ' @005d599a
+      Read frmViz.Console.Width  ' @005d59c2
+      If Abs((X - (frmViz.Console.Width / 2))) < 15 Then  ' @005d5a5a
+        If Button <> 1 Then  ' @005d5a67
+          If (Button - 1) = 1 Then  ' @005d5a6e
+            NavigationMode = 2  ' @005d5a90
+            frmViz.Navlist.ListImages()  ' @005d5a9e
+            Read frmViz.Navlist.ListImages(2).Picture  ' @005d5b01
+            Set frmViz.Navclip.Picture = frmViz.Navlist.ListImages(2).Picture  ' @005d5b47
+            Read frmViz.Console.Width  ' @005d5baf
+            frmViz.Navclip.ClipWidth = CInt(frmViz.Console.Width)  ' @005d5c13
+            Read frmViz.Console.Width  ' @005d5c56
+            frmViz.Navclip.ClipHeight = CInt(frmViz.Console.Width)  ' @005d5cba
+            frmViz.Navclip.ClipX = Me.field_124  ' @005d5d20
+            frmViz.Navclip.ClipY = Me.field_134  ' @005d5d7c
+            Me.field_CC = X  ' @005d5dbd
+            Me.field_DC = Y  ' @005d5ddc
+            Call frmViz.unknown_33()  ' @005d5de1
+          End If
+        Else
+          NavigationMode = 1  ' @005d5e0b
+          frmViz.Navlist.ListImages()  ' @005d5e19
+          Read frmViz.Navlist.ListImages(1).Picture  ' @005d5e7f
+          Set frmViz.Navclip.Picture = frmViz.Navlist.ListImages(1).Picture  ' @005d5ec5
+          Read frmViz.Console.Height  ' @005d5f27
+          Read frmViz.Console.Height  ' @005d5f5f
+          Me.field_CC = X  ' @005d6033
+          Me.field_DC = Y  ' @005d6053
+          Call frmViz.unknown_34()  ' @005d6058
+        End If
+      Else
+        NavigationMode = 0  ' @005d607f
+        Call frmViz.setnavball()  ' @005d6084
+      End If
+    End If
+  End If
+End Sub
+
+Sub console_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d6120
+  For t24 = 1 To 5 Step 1  ' @005d6277
+L_005d627d:
+  If InRange(t24) <> 0 Then  ' @005d627f
+    Me.field_EC = (Me.field_EC - (Me.field_EC / 5))  ' @005d62a7
+    Me.field_FC = (Me.field_FC - CInt((Me.field_FC / 5)))  ' @005d62e1
+    If Me.field_100 = "Traverse" Then  ' @005d62ef
+      Call frmViz.unknown_33()  ' @005d62f4
+    End If
+    If Me.field_100 = "Move" Then  ' @005d630e
+      Call frmViz.unknown_34()  ' @005d6313
+    End If
+    Next t24  ' @005d632b
+    GoTo L_005d627d
+  End If
+  For t24 = 1 To 2 Step 1  ' @005d6376
+L_005d6382:
+  If InRange(t24) <> 0 Then  ' @005d6384
+    Me.field_EC = (Me.field_EC / 5)  ' @005d638f
+    Me.field_FC = CInt((Me.field_FC / 5))  ' @005d63a8
+    If NavigationMode = 2 Then  ' @005d63c1
+      Call frmViz.unknown_33()  ' @005d63c6
+    End If
+    If NavigationMode = 1 Then  ' @005d63e8
+      Call frmViz.unknown_34()  ' @005d63ed
+    End If
+    Me.field_EC = ((Me.field_EC / 5) * -1)  ' @005d6417
+    Me.field_FC = (CInt((Me.field_FC / 5)) * -1)  ' @005d644d
+    If NavigationMode = 2 Then  ' @005d6466
+      Call frmViz.unknown_33()  ' @005d646b
+    End If
+    If NavigationMode = 1 Then  ' @005d648d
+      Call frmViz.unknown_34()  ' @005d6492
+    End If
+    Me.field_EC = 0  ' @005d64ab
+    Me.field_FC = 0  ' @005d64ba
+    If NavigationMode = 2 Then  ' @005d64d7
+      Call frmViz.unknown_33()  ' @005d64dc
+    End If
+    If NavigationMode = 1 Then  ' @005d64fe
+      Call frmViz.unknown_34()  ' @005d6503
+    End If
+    NavigationMode = 0  ' @005d651f
+    Next t24  ' @005d6537
+    GoTo L_005d6382
+  End If
+  Me.field_84 = 0  ' @005d6559
+End Sub
+
+Sub console_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d65e0
+  If (Button = 1) And (NavigationMode = 1) Then  ' @005d668c
+    Me.field_EC = (X - Me.field_CC)  ' @005d66bd
+    Me.field_FC = (Y - Me.field_DC)  ' @005d66e6
+    Call frmViz.unknown_34()  ' @005d66ef
+  End If
+  If NavigationMode = 2 Then  ' @005d6722
+    Me.field_EC = (X - Me.field_CC)  ' @005d6748
+    Me.field_FC = (Y - Me.field_DC)  ' @005d6771
+    Call frmViz.unknown_33()  ' @005d677a
+  End If
+End Sub
+
+Sub unknown_33()  ' @005d67d0
+  ' Inferred purpose — Position and draw the console overlay
+  Read frmViz.Console.Width  ' @005d6857
+  If Abs(Me.field_EC) > (frmViz.Console.Width / 2) Then  ' @005d68ea
+    Read frmViz.Console.Width  ' @005d6910
+    Me.field_EC = ((frmViz.Console.Width / 2) * Sgn(Me.field_EC))  ' @005d69aa
+  End If
+  Read frmViz.Console.Height  ' @005d69d5
+  If (frmViz.Console.Height / 2) < Abs(Me.field_FC) Then  ' @005d6a65
+    Read frmViz.Console.Height  ' @005d6a87
+    Me.field_FC = CLng(((frmViz.Console.Height / 2) * Sgn(Me.field_FC)))  ' @005d6aff
+  End If
+  frmViz.consolelist.ListImages()  ' @005d6b17
+  frmViz.consolelist.ListImages.Remove(3)  ' @005d6b5d
+  frmViz.Navclip.ClipX = (Me.field_124 - Me.field_EC)  ' @005d6bf7
+  frmViz.Navclip.ClipY = (Me.field_134 - Me.field_FC)  ' @005d6c82
+  frmViz.Navclip.Clip()  ' @005d6ca6
+  frmViz.consolelist.ListImages()  ' @005d6cc9
+  frmViz.consolelist.ListImages.Add(3, Missing, frmViz.Navclip.Clip())  ' @005d6d38
+  frmViz.consolelist.Overlay(2, 3)  ' @005d6e24
+  frmViz.Console.Picture = frmViz.consolelist.Overlay(2, 3)  ' @005d6e55
+  Me.field_158 = (Me.field_EC * NavigationSpeed)  ' @005d6eb1
+  Me.field_168 = ((Me.field_FC * NavigationSpeed) * -1)  ' @005d6f05
+End Sub
+
+Sub unknown_34()  ' @005d6f70
+  ' Inferred purpose — Position and draw the second console overlay
+  Read frmViz.Console.Width  ' @005d6ffd
+  If Abs(Me.field_EC) > (frmViz.Console.Width / 2) Then  ' @005d7090
+    Read frmViz.Console.Width  ' @005d70b6
+    Me.field_EC = ((frmViz.Console.Width / 2) * Sgn(Me.field_EC))  ' @005d7154
+  End If
+  Read frmViz.Console.Height  ' @005d7183
+  If (frmViz.Console.Height / 2) < Abs(Me.field_FC) Then  ' @005d7226
+    Read frmViz.Console.Height  ' @005d724c
+    Me.field_FC = CLng(((frmViz.Console.Height / 2) * Sgn(Me.field_FC)))  ' @005d72ca
+  End If
+  frmViz.Navclip.ClipX = (Me.field_124 - Me.field_EC)  ' @005d7330
+  frmViz.Navclip.ClipY = (Me.field_134 - Me.field_FC)  ' @005d73b7
+  frmViz.consolelist.ListImages()  ' @005d73e0
+  frmViz.consolelist.ListImages.Remove(3)  ' @005d7420
+  frmViz.Navclip.Clip()  ' @005d7463
+  frmViz.consolelist.ListImages()  ' @005d748c
+  frmViz.consolelist.ListImages.Add(3, Missing, frmViz.Navclip.Clip())  ' @005d74fb
+  frmViz.consolelist.Overlay(1, 3)  ' @005d75ea
+  frmViz.Console.Picture = frmViz.consolelist.Overlay(1, 3)  ' @005d761b
+  Me.field_148 = (Me.field_EC * (-400 - ((NavigationSpeed - 50) * 0.6)))  ' @005d76ea
+  Me.field_178 = ((Me.field_FC * NavigationSpeed) * -1)  ' @005d773e
+End Sub
+
+Sub imgPitch_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d77b0
+  If HelpMode = 1 Then  ' @005d781b
+    Call Module.sub_5B0550("10016")  ' @005d782f
+  Else
+    NavigationMode = 3  ' @005d785e
+    If DisplayWidth <> 800 Then  ' @005d786c
+      If DisplayWidth = 1024 Then  ' @005d7873
+        If Abs((Y - 34)) < 15 Then  ' @005d78b1
+L_005d78ef:
+          Me.field_94 = -1  ' @005d7906
+          Me.field_144 = CInt(Y)  ' @005d7910
+        End If
+      End If
+    Else
+      If Abs((Y - 34)) < 15 Then  ' @005d78ed
+        GoTo L_005d78ef
+      End If
+    End If
+  End If
+End Sub
+
+Sub imgPitch_MouseMove(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d7960
+  If (Me.field_94 = -1) And (Button = 1) Then  ' @005d7a1e
+    If DisplayWidth <> 800 Then  ' @005d7a30
+      If DisplayWidth = 1024 Then  ' @005d7a3b
+        v_005d7ae6_t24 = (Y - Me.field_144)  ' @005d7ab1
+        If Abs((Y - Me.field_144)) > 35 Then  ' @005d7ab1
+          v_005d7ae6_t24 = (Sgn((Y - Me.field_144)) * 35)  ' @005d7ae4
+        End If
+        frmViz.ClipPitch.ClipY = (55 - v_005d7ae6_t24)  ' @005d7b37
+        frmViz.ClipPitch.Clip()  ' @005d7b80
+        frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d7bb4
+        frmViz.ClipPitch.ClipY()  ' @005d7bf3
+        v_005d7e26_fp0 = (55 - frmViz.ClipPitch.ClipY())  ' @005d7c31
+L_005d7e26:
+        Me.field_188 = v_005d7e26_fp0  ' @005d7e29
+      End If
+    Else
+      v_005d7cdb_t24 = (Y - Me.field_144)  ' @005d7ca6
+      If Abs((Y - Me.field_144)) > 25 Then  ' @005d7ca6
+        v_005d7cdb_t24 = (Sgn((Y - Me.field_144)) * 25)  ' @005d7cd9
+      End If
+      frmViz.ClipPitch.ClipY = (43 - v_005d7cdb_t24)  ' @005d7d2c
+      frmViz.ClipPitch.Clip()  ' @005d7d75
+      frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d7da9
+      frmViz.ClipPitch.ClipY()  ' @005d7de8
+      v_005d7e26_fp0 = (43 - frmViz.ClipPitch.ClipY())  ' @005d7e20
+      GoTo L_005d7e26
+    End If
+  End If
+End Sub
+
+Sub imgPitch_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005d7eb0
+  NavigationMode = 0  ' @005d7f40
+  If DisplayWidth <> 800 Then  ' @005d7f4e
+    If DisplayWidth = 1024 Then  ' @005d7f59
+      frmViz.ClipPitch.ClipY()  ' @005d7f65
+      For t34 = 1 To 5 Step 1  ' @005d803f
+L_005d8045:
+      If InRange(t34) <> 0 Then  ' @005d8047
+        frmViz.ClipPitch.ClipY = (55 + ((55 - frmViz.ClipPitch.ClipY()) / 5))  ' @005d809e
+        frmViz.ClipPitch.Clip()  ' @005d80e4
+        frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d8121
+        Next t34  ' @005d816b
+        GoTo L_005d8045
+      End If
+      frmViz.ClipPitch.ClipY = 55  ' @005d81a1
+      frmViz.ClipPitch.Clip()  ' @005d81e2
+      frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d8213
+L_005d84ed:
+      Me.field_94 = 0  ' @005d8524
+    End If
+  Else
+    frmViz.ClipPitch.ClipY()  ' @005d8229
+    For t34 = 1 To 5 Step 1  ' @005d8303
+L_005d8309:
+    If InRange(t34) <> 0 Then  ' @005d830b
+      frmViz.ClipPitch.ClipY = (43 + ((43 - frmViz.ClipPitch.ClipY()) / 5))  ' @005d8362
+      frmViz.ClipPitch.Clip()  ' @005d83a8
+      frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d83e5
+      Next t34  ' @005d842f
+      GoTo L_005d8309
+    End If
+    frmViz.ClipPitch.ClipY = 43  ' @005d8465
+    frmViz.ClipPitch.Clip()  ' @005d84a6
+    frmViz.imgPitch.Picture = frmViz.ClipPitch.Clip()  ' @005d84d7
+    GoTo L_005d84ed
+  End If
+  Me.field_188 = 0  ' @005d852c
+End Sub
+
+Sub setnavball()  ' @005d85c0
+  If DisplayWidth >= 1024 Then  ' @005d8606
+    Me.field_114 = 400  ' @005d8623
+    frmViz.Console.Width = 100.0  ' @005d8649
+    frmViz.Console.Height = 100.0  ' @005d868b
+    frmViz.Navclip.ClipWidth = 100  ' @005d86da
+    frmViz.Navclip.ClipHeight = 100  ' @005d871e
+    v_005d8871_ebx = 150  ' @005d873c
+  Else
+    Me.field_114 = 312  ' @005d8758
+    frmViz.Console.Width = 78.0  ' @005d877e
+    frmViz.Console.Height = 78.0  ' @005d87c0
+    frmViz.Navclip.ClipWidth = 78  ' @005d880f
+    frmViz.Navclip.ClipHeight = 78  ' @005d8853
+    v_005d8871_ebx = 116  ' @005d886c
+  End If
+  Me.field_124 = v_005d8871_ebx  ' @005d888a
+  Me.field_134 = v_005d8871_ebx  ' @005d889f
+End Sub
+
+Sub settiltbar()  ' @005d88e0
+  LoadResPicture("NAV_{width}_TILT")  ' @005d89f0
+  frmViz.Tiltbar.Picture = LoadResPicture("NAV_{width}_TILT")  ' @005d8a2d
+  LoadResPicture("NAV_{width}_TILTCLIP")  ' @005d8b19
+  Set frmViz.ClipPitch.Picture = LoadResPicture("NAV_{width}_TILTCLIP")  ' @005d8b5f
+  frmViz.ClipPitch.ClipX = 0  ' @005d8bc6
+  frmViz.ClipPitch.ClipY = 0  ' @005d8c04
+  frmViz.ClipPitch.Width()  ' @005d8c24
+  frmViz.ClipPitch.ClipWidth = frmViz.ClipPitch.Width()  ' @005d8c6d
+  If DisplayWidth = 1024 Then  ' @005d8ca6
+    frmViz.Tiltbar.Width = 27.0  ' @005d8cc7
+    frmViz.Tiltbar.Height = 115.0  ' @005d8d06
+    frmViz.ClipPitch.ClipHeight = 90  ' @005d8d4f
+    frmViz.ClipPitch.ClipY = 55  ' @005d8d8d
+    frmViz.imgPitch.Top = 14.0  ' @005d8dc1
+    frmViz.imgPitch.Height = 86.0  ' @005d8df9
+  Else
+    frmViz.Tiltbar.Width = 21.0  ' @005d8e39
+    frmViz.Tiltbar.Height = 89.0  ' @005d8e78
+    frmViz.imgPitch.Top = 11.0  ' @005d8eb7
+    frmViz.imgPitch.Height = 67.0  ' @005d8ef0
+    frmViz.ClipPitch.ClipHeight = 70  ' @005d8f39
+    frmViz.ClipPitch.ClipY = 43  ' @005d8f77
+  End If
+End Sub

@@ -1,0 +1,101 @@
+// Destructor Brick
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+   1  nOldM4 = 0
+   2  nOldM1 = 0
+   3  nTime = 0
+   4  nCol = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL DESTRUCTOR BRICK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 22.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET    : Checks whether [marker(4)-1] is equal to the brick colour
+       // *
+       // */
+00061  if (((marker(1) <> 1) && (nOldM1 == 1)) || (dflags(me) & 0x4000))
+           // /*-------------------------------------*
+           // *  Reset Destructor Brick Properties  *
+           // *-------------------------------------*/
+00080      me["EXPLODE"] = 0
+00089      if (dflags(me) & 0x4000)
+00103          if ((marker(1) == 1) && (nActive <> 2))
+                   // /*-----------------------------*
+                   // *  Detonate Destructor Brick  *
+                   // *-----------------------------*/
+00114              nCol = ColBrick(me, -1)
+00129              if ((nCol >= 0) && (nCol <= 7))
+00141                  counter((21 + nCol))--
+00153                  if (counter((21 + nCol)) == 0)
+00164                      fireevnt(3, (nCol + 1))
+00166                  end block
+00167              end block
+00182              dflags(me) = (dflags(me) & ~0x4000)
+00187              nActive = 0
+00211              Explode(me, (100 + (100 * me["STRENGTH"])))
+00213          end block
+00228          dflags(me) = (dflags(me) & ~0x4000)
+00233          nActive = 0
+00235          kill(me)
+00236      end block
+00241      nActive = 0
+00242  end block
+00252  if ((marker(1) == 1) && !dead?(me))
+00260      if (nActive == 0)
+00279          me["EXPLODE"] = 0
+00284          nActive = 1
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00289          if actchild(me, 0)
+00292          end block
+00293      end block
+00299      if (nActive == 1)
+00310          if (marker(4) <> nOldM4)
+                   // /*----------------------*
+                   // *  Check Brick Colour  *
+                   // *----------------------*/
+00342              if ((me["EXPLODE"] == 0) && (ColBrick(me, -1) == (marker(4) - 1)))
+                       // /*----------------------------------------------------------------------------*
+                       // *  Check Whether Explosion is Instantaneous or After a Random Time Interval  *
+                       // *----------------------------------------------------------------------------*/
+00351                  if (marker(5) == 1)
+00370                      me["EXPLODE"] = 2
+00371                  else
+                           // /*----------------------------*
+                           // *  Set Random Time Interval  *
+                           // *----------------------------*/
+00385                      nTime = (vrtime() + random(10000))
+00402                      me["EXPLODE"] = 1
+00403                  end block
+00404              end block
+00405          end block
+00431          if ((me["EXPLODE"] == 1) && (vrtime() > nTime))
+00450              me["EXPLODE"] = 2
+00451          end block
+00479          if ((me["EXPLODE"] == 2) || (actchild(me, 0) && (getcons() == 1)))
+                   // /*------------------*
+                   // *  Detonate Brick  *
+                   // *------------------*/
+00490              nCol = ColBrick(me, -1)
+00505              if ((nCol >= 0) && (nCol <= 7))
+00517                  counter((21 + nCol))--
+00529                  if (counter((21 + nCol)) == 0)
+00540                      fireevnt(3, (nCol + 1))
+00542                  end block
+00543              end block
+00567              Explode(me, (100 + (100 * me["STRENGTH"])))
+00573              nActive = 2
+00590              me["EXPLODE"] = 0
+00591          end block
+00592      end block
+00593  end block
+00601  nOldM4 = marker(4)
+00608  nOldM1 = marker(1)
+00609  end

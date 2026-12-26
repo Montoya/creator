@@ -1,0 +1,44 @@
+// SCL Undo
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  DO = 0
+   1  REDO = 1
+   2  FLUSH = 2
+   3  START = 3
+   4  END = 4
+   5  ABORT = 5
+   6  INUNDO = 6
+   7  nTime = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL UNDO/REDO
+       // *
+       // *  AUTHOR  : Chris Andrew
+       // *  VERSION : 0.1
+       // *  CREATED : 15.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00102  if first()
+00106      kill(me)
+00107  else
+00129      if (((marker(1) == 0) || (marker(1) == 2)) && (vrtime() > nTime))
+00138          if (marker(0) == 21)
+00146              LegoUndo(DO)
+00147          end block
+00154          if (marker(0) == 22)
+00162              LegoUndo(REDO)
+00163          end block
+00175          #889_SCL_Select.var[0] = #0_RootObject
+00185          HiLite(#889_SCL_Select.var[0], 1)
+00197          #889_SCL_Select.var[0] = Unlink()
+00207          HiLite(#889_SCL_Select.var[0], 1)
+               // /*-----------------------*
+               // *  Update Path Display  *
+               // *-----------------------*/
+00226          #998_SCL_Standard_Path["CHANGE"] = 1
+00244          #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+00255          nTime = (vrtime() + counter(1))
+00256      end block
+00257  end block
+00258  end

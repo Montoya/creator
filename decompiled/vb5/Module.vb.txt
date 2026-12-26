@@ -1,0 +1,1476 @@
+' Creator.exe  /  Module
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub sub_5ABB80()  ' @005abb80
+  ' Inferred purpose — Restore the arrow pointer
+  Call Module.sub_5B50F0("Arrow")  ' @005abbc9
+  PendingImport = 0  ' @005abbed
+End Sub
+
+Sub sub_5ABC20()  ' @005abc20
+  ' Inferred purpose — Re-enable the editor and viewer after a tutorial
+  frmButsEd.Enabled = True  ' @005abc7e
+  frmPDAEditmain.Enabled = True  ' @005abcc4
+  frmPDAEditmain.Playmenu.Enabled = True  ' @005abd13
+  frmWiz.Enabled = True  ' @005abd58
+  frmPDAEditmain.But_Tools.Enabled = True  ' @005abda5
+  frmPDAEditmain.But_LEGOBOX.Enabled = True  ' @005abdfb
+  frmPDAEditmain.BUT_MYLEGO.Enabled = True  ' @005abe51
+  frmWiz.wizardtimer.Enabled = False  ' @005abea7
+  Load frmSound  ' @005abf11
+  Load frmButsounds  ' @005abf84
+  frmViz.Console.Enabled = True  ' @005abfda
+  frmViz.imgPitch.Enabled = True  ' @005ac03e
+  frmViz.but_examine.Enabled = True  ' @005ac094
+  frmViz.HomeButton.Enabled = True  ' @005ac0ea
+  frmViz.Pic_Centre.Enabled = True  ' @005ac140
+  frmViz.Viz.Visible = True  ' @005ac1a5
+  frmViz.Enabled = True  ' @005ac1e8
+  frmViz.Tutorial_backdrop.Visible = False  ' @005ac239
+  frmViz.Viz.SetMarker(0, 96)  ' @005ac2bc
+End Sub
+
+Sub sub_5AC310(Arg1, Arg2, Arg3)  ' @005ac310
+  ' Inferred purpose — Read a string from the Windows registry
+  result_005ac3ac = advapi32.dll.RegOpenKeyExA(Arg1, Ansi(Arg2), 0, 1, AddressOf(t2C))  ' @005ac3ac
+  Arg2 = Unicode(Ansi(Arg2))  ' @005ac3c8
+  If result_005ac3ac = 0 Then  ' @005ac408
+    t18 = Len(Space(255))  ' @005ac480
+    t5C = Ansi(Space(255))  ' @005ac480
+    result_005ac480 = advapi32.dll.RegQueryValueExA(t2C, Ansi(Arg3), 0, AddressOf(t104), t5C, AddressOf(t18))  ' @005ac480
+    Arg3 = Unicode(Ansi(Arg3))  ' @005ac495
+    If result_005ac480 = 0 Then  ' @005ac500
+      If t18 > 1 Then  ' @005ac508
+        Result = Left(Unicode(t5C), (t18 - 1))  ' @005ac54b
+      End If
+    Else
+      Call Err.Raise(1, "GetRegString", "RegQueryValueEx failed!")  ' @005ac62d
+    End If
+  End If
+End Sub
+
+Sub sub_5AC710(Arg1)  ' @005ac710
+  ' Inferred purpose — Display an error message from the resource table
+  v_005aca3d_t1C = 0  ' @005ac75a
+  Select Case Arg1  ' @005ac75a
+    Case 1
+      LoadResString(105)  ' @005ac78e
+      ErrorMode = 1  ' @005ac7c4
+      frmError.ImgRetry(0).Visible = False  ' @005ac81d
+      Call frmError.Show()  ' @005ac8a8
+      v_005aca3d_t1C = LoadResString(105)  ' @005ac8b0
+    Case 2
+      LoadResString(106)  ' @005ac8f4
+      ErrorMode = 1  ' @005ac919
+      v_005aca3d_t1C = LoadResString(106)  ' @005ac922
+    Case 3
+      LoadResString(107)  ' @005ac94e
+      ErrorMode = 2  ' @005ac97a
+      frmError.lblReason.Caption = LoadResString(107)  ' @005ac9b7
+      v_005aca3d_t1C = LoadResString(107)  ' @005ac9d6
+    Case 4
+      LoadResString(108)  ' @005ac9ff
+      v_005aca3d_t1C = LoadResString(108)  ' @005aca24
+    Case 5
+      ErrorMode = 3  ' @005aca34
+      v_005aca3d_t1C = "This  module is disabled at this time"  ' @005aca34
+    Case Else
+  End Select
+  Result = v_005aca3d_t1C  ' @005aca43
+End Sub
+
+Sub sub_5ACAB0(Arg1, Arg2)  ' @005acab0
+  ' Inferred purpose — Scale and position a form for the selected layout
+  Read Screen.TwipsPerPixelX  ' @005acbaa
+  Read Screen.TwipsPerPixelY  ' @005acc25
+  If ((DisplayWidth <> 1024) Or (Screen.TwipsPerPixelX <> 15)) Or (Screen.TwipsPerPixelY <> 15) Then  ' @005acc86
+    Read Arg2.Controls  ' @005acc98
+    Read Screen.Count  ' @005accd6
+    v_005acd1c_eax = 0  ' @005acd19
+    v_005acd1c_t18 = 0  ' @005acd19
+L_005acd1c:
+    If v_005acd1c_eax <= (Screen.Count - 1) Then  ' @005acd23
+      Read Arg2.Controls  ' @005acd45
+      Read Arg2.Controls  ' @005acd7d
+      Read Arg2.Controls  ' @005acda2
+      Read Arg2.Controls  ' @005acdd1
+      Read Arg2.Controls  ' @005acdf6
+      Read Arg2.Controls  ' @005ace1b
+      Read Arg2.Controls  ' @005ace43
+      If ((((((Arg2.Controls(v_005acd1c_t18) Is IID_40DEC4) Or (Arg2.Controls(v_005acd1c_t18) Is IID_40C980)) Or (Arg2.Controls(v_005acd1c_t18) Is IID_40D8E0)) Or (Arg2.Controls(v_005acd1c_t18) Is IID_411B70)) Or (Arg2.Controls(v_005acd1c_t18) Is IID_411BA0)) Or (Arg2.Controls(v_005acd1c_t18) Is IID_411B80)) Or (Arg2.Controls(v_005acd1c_t18) Is IID_411B90) Then  ' @005ad0a4
+        Read Screen.TwipsPerPixelX  ' @005ad0ff
+        v_005ad137_t18C = 1  ' @005ad12b
+        If Screen.TwipsPerPixelX = 15 Then  ' @005ad12b
+          v_005ad137_t18C = 0  ' @005ad12d
+        End If
+        Read Screen.TwipsPerPixelY  ' @005ad17e
+        If (-v_005ad137_t18C Or Screen.TwipsPerPixelY <> 15) <> 0 Then  ' @005ad1cd
+          Read Arg2.Controls  ' @005ad1f2
+          Read Screen.TwipsPerPixelY  ' @005ad251
+          Read Arg2.Controls(v_005acd1c_t18).Width  ' @005ad2f6
+          Read Arg2.Controls  ' @005ad366
+          Read Screen.TwipsPerPixelX  ' @005ad3cd
+          Read Arg2.Controls(v_005acd1c_t18).Height  ' @005ad470
+          Read Arg2.Controls  ' @005ad4e0
+          Read Screen.TwipsPerPixelX  ' @005ad547
+          Read Arg2.Controls(v_005acd1c_t18).Left  ' @005ad5ea
+          Read Arg2.Controls  ' @005ad65a
+          Read Screen.TwipsPerPixelY  ' @005ad6c1
+          Read Arg2.Controls(v_005acd1c_t18).Top  ' @005ad764
+          v_005ada70_t1C = (Arg2.Controls(v_005acd1c_t18).Top * (Screen.TwipsPerPixelY / 15))  ' @005ad79f
+          v_005ada70_t20 = (Arg2.Controls(v_005acd1c_t18).Height * (Screen.TwipsPerPixelX / 15))  ' @005ad79f
+          v_005ada70_t24 = (Arg2.Controls(v_005acd1c_t18).Left * (Screen.TwipsPerPixelX / 15))  ' @005ad79f
+          v_005ada70_t28 = (Arg2.Controls(v_005acd1c_t18).Width * (Screen.TwipsPerPixelY / 15))  ' @005ad79f
+        Else
+          Read Arg2.Controls  ' @005ad7c3
+          Read Arg2.Controls(v_005acd1c_t18).Width  ' @005ad82c
+          Read Arg2.Controls  ' @005ad87d
+          Read Arg2.Controls(v_005acd1c_t18).Height  ' @005ad8e4
+          Read Arg2.Controls  ' @005ad935
+          Read Arg2.Controls(v_005acd1c_t18).Left  ' @005ad99c
+          Read Arg2.Controls  ' @005ad9ed
+          Read Arg2.Controls(v_005acd1c_t18).Top  ' @005ada54
+          v_005ada70_t1C = Arg2.Controls(v_005acd1c_t18).Top  ' @005ada6a
+          v_005ada70_t20 = Arg2.Controls(v_005acd1c_t18).Height  ' @005ada6a
+          v_005ada70_t24 = Arg2.Controls(v_005acd1c_t18).Left  ' @005ada6a
+          v_005ada70_t28 = Arg2.Controls(v_005acd1c_t18).Width  ' @005ada6a
+        End If
+        If DisplayWidth = 1024 Then  ' @005ada90
+          Read Arg2.Controls  ' @005adac5
+          v_005addac_var_0_value = v_005ada70_t24  ' @005adbb0
+          v_005addac_var_1_value = v_005ada70_t1C  ' @005adbb0
+          v_005addac_var_2_value = v_005ada70_t28  ' @005adbb0
+          v_005addac_var_3_value = v_005ada70_t20  ' @005adbb0
+L_005addac:
+          Call Arg2.Controls(v_005acd1c_t18).Move(v_005addac_var_0_value, v_005addac_var_1_value, v_005addac_var_2_value, v_005addac_var_3_value)  ' @005addb5
+        Else
+          If DisplayWidth = 800 Then  ' @005adbb9
+            Read Arg2.Controls  ' @005adcb7
+            v_005addac_var_0_value = (v_005ada70_t24 * 0.7813)  ' @005addab
+            v_005addac_var_1_value = (v_005ada70_t1C * 0.7813)  ' @005addab
+            v_005addac_var_2_value = (v_005ada70_t28 * 0.7813)  ' @005addab
+            v_005addac_var_3_value = (v_005ada70_t20 * 0.7813)  ' @005addab
+            GoTo L_005addac
+          End If
+        End If
+      End If
+      v_005acd1c_eax = (1 + v_005acd1c_t18)  ' @005adde5
+      v_005acd1c_t18 = (1 + v_005acd1c_t18)  ' @005adde5
+      GoTo L_005acd1c
+    End If
+  End If
+  Arg1 = 0  ' @005ade68
+End Sub
+
+Sub sub_5ADEA0()  ' @005adea0
+  ' Inferred purpose — Select the screen layout and start the opening sequence
+  SaveSetting("LEGOCreator", "Configuration", "Logostate", "Started")  ' @005adf0c
+  DisplayWidth = -1  ' @005adf21
+  result_005adf30 = Kernel32.OpenEventA(1, 0, Ansi("LEGO CREATOR EVENT"))  ' @005adf30
+  InstanceEvent = result_005adf30  ' @005adf4d
+  If InstanceEvent = 0 Then  ' @005adf5f
+    result_005adf70 = Kernel32.CreateEventA(0, 0, 0, Ansi("LEGO CREATOR EVENT"))  ' @005adf70
+    InstanceEvent = result_005adf70  ' @005adf8a
+  Else
+    result_005adf94 = Kernel32.CloseHandle(InstanceEvent)  ' @005adf94
+  End If
+  Read Screen.TwipsPerPixelX  ' @005adff3
+  Read Screen.Width  ' @005ae052
+  Read Screen.TwipsPerPixelY  ' @005ae0f8
+  Read Screen.Height  ' @005ae157
+  If CInt((Screen.Width / Screen.TwipsPerPixelX)) >= 1024 Then  ' @005ae1b5
+    If CInt((Screen.Height / Screen.TwipsPerPixelY)) >= 768 Then  ' @005ae1c0
+      DisplayWidth = 1024  ' @005ae1ee
+      DesktopLeft = ((CInt((Screen.Width / Screen.TwipsPerPixelX)) - 1024) / 2)  ' @005ae233
+      v_005ae316_fp0 = (CInt((Screen.Height / Screen.TwipsPerPixelY)) - 768)  ' @005ae25b
+L_005ae33c:
+      DesktopTop = CLng((v_005ae316_fp0 / 2))  ' @005ae342
+    Else
+      If CInt((Screen.Width / Screen.TwipsPerPixelX)) < 1024 Then  ' @005ae265
+L_005ae26b:
+        If CInt((Screen.Width / Screen.TwipsPerPixelX)) >= 800 Then  ' @005ae270
+          If CInt((Screen.Height / Screen.TwipsPerPixelY)) >= 600 Then  ' @005ae27b
+            DisplayWidth = 800  ' @005ae2a9
+            DesktopLeft = ((CInt((Screen.Width / Screen.TwipsPerPixelX)) - 800) / 2)  ' @005ae2ee
+            v_005ae316_fp0 = (CInt((Screen.Height / Screen.TwipsPerPixelY)) - 600)  ' @005ae310
+            GoTo L_005ae33c
+          End If
+        End If
+      End If
+    End If
+  Else
+    GoTo L_005ae26b
+  End If
+  result_005ae351 = user32.GetDC(0)  ' @005ae351
+  result_005ae38a = gdi32.GetDeviceCaps(result_005ae351, 24)  ' @005ae38a
+  result_005ae3b8 = user32.ReleaseDC(0, result_005ae351)  ' @005ae3b8
+  If (DisplayWidth = -1) Or (result_005ae38a <> -1) Then  ' @005ae42b
+    frmExit.Tag = "Abort"  ' @005ae458
+    Call frmExit.abort()  ' @005ae496
+  Else
+    Screen.MousePointer = 11  ' @005ae507
+    Call Module.sub_5AE740(result_005ae38a <> -1)  ' @005ae52a
+    Call frmstart.Show()  ' @005ae5a0
+    DoEvents  ' @005ae5c6
+    Opening = New JUGGLER  ' @005ae5dd
+    Call Opening.ShowForm(1)  ' @005ae5fc
+    Screen.MousePointer = 0  ' @005ae660
+    Load frmTimer  ' @005ae6c0
+  End If
+End Sub
+
+Sub sub_5AE740(Arg1)  ' @005ae740
+  ' Inferred purpose — Read Creator settings and build the catalogue paths
+  result_005ae7b7 = Kernel32.GetWindowsDirectoryA(Ansi(WindowsDirectoryBuffer), 255)  ' @005ae7b7
+  LSet WindowsDirectoryBuffer = Unicode(Ansi(WindowsDirectoryBuffer))  ' @005ae7e7
+  LSet WindowsDirectoryBuffer = WindowsDirectoryBuffer  ' @005ae84e
+  LSet WindowsDirectoryBuffer = (Left$(WindowsDirectoryBuffer, result_005ae7b7) & "")  ' @005ae86d
+  LSet WindowsDirectoryBuffer = WindowsDirectoryBuffer  ' @005ae8c4
+  WindowsDirectory = (Left$(WindowsDirectoryBuffer, result_005ae7b7) & "")  ' @005ae8f3
+  GetSetting("LEGOCreator", "Configuration", "Language", "Language not found")  ' @005ae959
+  GameLanguage = GetSetting("LEGOCreator", "Configuration", "Language", "Language not found")  ' @005ae962
+  If GameLanguage = "Path not found" Then  ' @005ae978
+    Call Module.sub_5AF3F0((Left$(WindowsDirectoryBuffer, result_005ae7b7) & ""), "Language")  ' @005ae999
+  End If
+  GetSetting("LEGOCreator", "Configuration", "CDdrive", "Not Assigned")  ' @005ae9f7
+  CDDrive = GetSetting("LEGOCreator", "Configuration", "CDdrive", "Not Assigned")  ' @005aea00
+  If CDDrive = "Not Assigned" Then  ' @005aea16
+    Call Module.sub_5AF3F0(tA0, "CDdrive")  ' @005aea37
+  End If
+  GetSetting("LEGOCreator", "Configuration", "Path", "Path not found")  ' @005aea95
+  InstallPath = GetSetting("LEGOCreator", "Configuration", "Path", "Path not found")  ' @005aea9e
+  If InstallPath = "Path not found" Then  ' @005aeab4
+    Call Module.sub_5AF3F0(tA0, "Path")  ' @005aead5
+  End If
+  BrickFolder = (InstallPath & "\content\Bricks\")  ' @005aeb07
+  ActionFolder = (InstallPath & "\content\Action\")  ' @005aeb4c
+  MyWorldsFolder = (InstallPath & "\content\myworlds\")  ' @005aeb63
+  MyModelsFolder = (InstallPath & "\content\mymodels\")  ' @005aeb7a
+  TransportFolder = (InstallPath & "\content\transport\")  ' @005aeb90
+  WorldFolder = (InstallPath & "\content\world\")  ' @005aeba7
+  MinifigFolder = (InstallPath & "\content\Minifig\")  ' @005aebbe
+  SceneryFolder = (InstallPath & "\content\scenery\")  ' @005aebd4
+  AssemblyFolder = (InstallPath & "\content\models\")  ' @005aebeb
+  ColourFolder = (InstallPath & "\content\color\")  ' @005aec02
+  g_5E013C = "Single"  ' @005aec9b
+  ToyBoxTopic = "New Start"  ' @005aecb8
+  Arg1 = 0  ' @005aed26
+End Sub
+
+Sub sub_5AED50(Arg1)  ' @005aed50
+  ' Inferred purpose — Store the display settings and unload the forms
+  Call Module.sub_5B50F0("Hourglass")  ' @005aedbd
+  frmViz.Viz.SetMarker(15, 1)  ' @005aee40
+  Call frmblankscreen.Show()  ' @005aeecc
+  Call frmPDAEditmain.Hide()  ' @005aef1e
+  Call frmButsEd.Hide()  ' @005aef54
+  Call frmblankscreen.Refresh()  ' @005aef8a
+  SaveSetting("LEGOCreator", "Configuration", "Renderer", RendererSetting)  ' @005aefbd
+  frmViz.detailslider.Value()  ' @005aefe3
+  SaveSetting("LEGOCreator", "Configuration", "Detail", frmViz.detailslider.Value())  ' @005af02f
+  frmViz.speedslider.Value()  ' @005af074
+  SaveSetting("LEGOCreator", "Configuration", "NavigationSpeed", frmViz.speedslider.Value())  ' @005af0b4
+  frmSound.Audio.StopAllSounds()  ' @005af0f8
+  frmButsounds.Butsnder.StopAllSounds()  ' @005af141
+  Read Forms.Count  ' @005af1d8
+  For t24 = (Forms.Count - 1) To 0 Step -1  ' @005af203
+L_005af219:
+  If InRange(t24) <> 0 Then  ' @005af21b
+    Unload Forms(t24)  ' @005af300
+    Next t24  ' @005af345
+    GoTo L_005af219
+  End If
+  Call Module.sub_5B0530()  ' @005af352
+  Arg1 = 0  ' @005af3c7
+End Sub
+
+Sub sub_5AF3F0(Arg1, Arg2)  ' @005af3f0
+  ' Inferred purpose — Report a missing installation setting
+  If Arg2 = "Path" Then  ' @005af454
+    LoadResString(106)  ' @005af487
+L_005af51c:
+    frmError.lblReason.Caption = LoadResString(106)  ' @005af544
+    Call frmError.Show(1)  ' @005af5ca
+  Else
+    If Arg2 = "Language" Then  ' @005af499
+      LoadResString(106)  ' @005af4d0
+      GoTo L_005af51c
+    Else
+      If Arg2 = "Host" Then  ' @005af5ea
+        LoadResString(106)  ' @005af621
+        frmError.lblReason.Caption = LoadResString(106)  ' @005af695
+        Call frmError.Show(1)  ' @005af71b
+      End If
+    End If
+  End If
+  Arg1 = 0  ' @005af784
+End Sub
+
+Sub sub_5AF7B0()  ' @005af7b0
+  ' Inferred purpose — Load the editor, audio and Play forms
+  Load frmSound  ' @005af832
+  Load frmButsounds  ' @005af896
+  Load frmButsEd  ' @005af8fa
+  Load frmPDAEditmain  ' @005af95d
+  Load frmWiz  ' @005af9c1
+  Load frmWalker  ' @005afa25
+  Load frmTutlauncher  ' @005afa88
+  Unload frmTimer  ' @005afaec
+  Load frmMinifig  ' @005afb50
+  Load frmHinge  ' @005afbb3
+  Load frmHinge  ' @005afc17
+  FormSaved = -1  ' @005afc3f
+  Load frmViz  ' @005afc86
+End Sub
+
+Sub sub_5AFCD0(Arg1)  ' @005afcd0
+  ' Inferred purpose — Enable or disable slider movement
+  If DisplayWidth <> -1 Then  ' @005afd0b
+    If Arg1 <> -1 Then  ' @005afd19
+      If Arg1 = 0 Then  ' @005afd21
+        frmHinge.MinAngslider.TheSliderMoves = True  ' @005afd68
+        frmHinge.MaxAngslider.TheSliderMoves = True  ' @005afdc9
+        frmHinge.speedslider.TheSliderMoves = True  ' @005afe24
+        frmHinge.startslider.TheSliderMoves = True  ' @005afe7f
+        frmViz.detailslider.TheSliderMoves = True  ' @005afeda
+        frmViz.speedslider.TheSliderMoves = True  ' @005aff35
+        frmdestructa.Blast_radius_slider.TheSliderMoves = True  ' @005aff90
+        frmMinifig.Pathlength.TheSliderMoves = True  ' @005affeb
+        frmMinifig.Pathwidth.TheSliderMoves = True  ' @005b0046
+        frmMinifig.Pathradius.TheSliderMoves = True  ' @005b00a1
+        frmMinifig.Pathswivel.TheSliderMoves = True  ' @005b0108
+      End If
+    Else
+      frmHinge.MinAngslider.TheSliderMoves = False  ' @005b015b
+      frmHinge.MaxAngslider.TheSliderMoves = False  ' @005b01bb
+      frmHinge.speedslider.TheSliderMoves = False  ' @005b0215
+      frmHinge.startslider.TheSliderMoves = False  ' @005b026f
+      frmViz.detailslider.TheSliderMoves = False  ' @005b02c9
+      frmViz.speedslider.TheSliderMoves = False  ' @005b0323
+      frmdestructa.Blast_radius_slider.TheSliderMoves = False  ' @005b037d
+      frmMinifig.Pathlength.TheSliderMoves = False  ' @005b03d7
+      frmMinifig.Pathwidth.TheSliderMoves = False  ' @005b0431
+      frmMinifig.Pathradius.TheSliderMoves = False  ' @005b048b
+      frmMinifig.Pathswivel.TheSliderMoves = False  ' @005b04ea
+    End If
+  End If
+End Sub
+
+Sub sub_5B0530()  ' @005b0530
+  ' Inferred purpose — Close the instance handle and exit
+  result_005b0536 = Kernel32.CloseHandle(InstanceEvent)  ' @005b0536
+  End  ' @005b0541
+End Sub
+
+Sub sub_5B0550(Arg1)  ' @005b0550
+  ' Inferred purpose — Request a WinHelp topic and play its Wizard recording
+  If SpeakingHelp = -1 Then  ' @005b05a1
+    If WizardPrompt = 0 Then  ' @005b05aa
+      Call Module.sub_5B0A20()  ' @005b05ac
+    Else
+L_005b05ef:
+      frmSound.Audio.Stop(WizardSound)  ' @005b0612
+      HelpTopic = Val(Arg1)  ' @005b0654
+      Call Module.sub_5AFCD0(0)  ' @005b0661
+      Read frmButsEd.hWnd  ' @005b068b
+      result_005b06de = user32.WinHelpA(frmButsEd.hWnd, Ansi((InstallPath & "\ctxlego.hlp")), 8, CLng(Arg1))  ' @005b06de
+      frmSound.Audio.CreateSound((((InstallPath & "\wav\help\") & Arg1) & ".wav"))  ' @005b0776
+      WizardSound = frmSound.Audio.CreateSound((((InstallPath & "\wav\help\") & Arg1) & ".wav"))  ' @005b07b1
+      frmSound.Audio.PlayMs(WizardSound, -1, -1)  ' @005b0867
+      frmWiz.field_36 = 0  ' @005b08bb
+      frmWiz.wizardtimer.Enabled = True  ' @005b0908
+      frmWiz.Wizard.Tag = "2"  ' @005b096a
+      SpeakingHelp = -1  ' @005b09a2
+      WizardPrompt = 0  ' @005b09ab
+      Call Module.sub_5B50F0("Hourglass")  ' @005b09be
+    End If
+  Else
+    GoTo L_005b05ef
+  End If
+End Sub
+
+Sub sub_5B0A20()  ' @005b0a20
+  ' Inferred purpose — Cancel spoken help and restore the arrow pointer
+  frmSound.Audio.Stop(WizardSound)  ' @005b0aad
+  SpeakingHelp = 0  ' @005b0adf
+  HelpMode = 0  ' @005b0af0
+  Call Module.sub_5AFCD0(0)  ' @005b0af9
+  HelpMode = 0  ' @005b0b10
+  Call Module.sub_5B50F0("Arrow")  ' @005b0b24
+End Sub
+
+Sub sub_5B0B60(Arg1, Arg2)  ' @005b0b60
+  ' Inferred purpose — Update editing buttons for the current selection
+  If Arg1 = 0 Then  ' @005b0bbd
+    frmButsEd.But_buildinstr.Enabled = False  ' @005b0bf8
+    frmButsEd.listSteps.ListImages()  ' @005b0c77
+    Read frmButsEd.listSteps.ListImages(12).Picture  ' @005b0cdd
+    frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(12).Picture  ' DEADBUT_800_STEPS / DEADBUT_1024_STEPS  ' @005b0d08
+    frmButsEd.but_rotate.Enabled = False  ' @005b0d85
+    frmButsEd.Rotate_list.ListImages()  ' @005b0e04
+    Read frmButsEd.Rotate_list.ListImages(9).Picture  ' @005b0e6a
+    frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(9).Picture  ' DEADBUT_800_ROTATE / DEADBUT_1024_ROTATE  ' @005b0e95
+    frmButsEd.but_copy.Enabled = False  ' @005b0f12
+    frmButsEd.Copy_list.ListImages()  ' @005b0f91
+    Read frmButsEd.Copy_list.ListImages(8).Picture  ' @005b0ff7
+    frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(8).Picture  ' DEADBUT_800_CLONE / DEADBUT_1024_CLONE  ' @005b1022
+    frmButsEd.but_bin.Enabled = False  ' @005b109f
+    frmButsEd.bin_list.ListImages()  ' @005b111e
+    Read frmButsEd.bin_list.ListImages(8).Picture  ' @005b1184
+    frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(8).Picture  ' DEADBUT_800_BIN / DEADBUT_1024_BIN  ' @005b11af
+    frmPDAEditmain.But_PropChange.Visible = False  ' @005b122c
+    frmPDAEditmain.tmr_propertybutton.Enabled = False  ' @005b1288
+  Else
+    frmButsEd.But_buildinstr.Enabled = True  ' @005b12ce
+    frmButsEd.listSteps.ListImages()  ' @005b134d
+    Read frmButsEd.listSteps.ListImages(1).Picture  ' @005b13b3
+    frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(1).Picture  ' BUT_800_STEP-1 / BUT_1024_STEP-1  ' @005b13de
+    frmButsEd.but_rotate.Enabled = True  ' @005b145b
+    frmButsEd.Rotate_list.ListImages()  ' @005b14da
+    Read frmButsEd.Rotate_list.ListImages(1).Picture  ' @005b1540
+    frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(1).Picture  ' BUT_800_ROTATE-1 / BUT_1024_ROTATE-1  ' @005b156b
+    frmButsEd.but_copy.Enabled = True  ' @005b15e8
+    frmButsEd.Copy_list.ListImages()  ' @005b1667
+    Read frmButsEd.Copy_list.ListImages(5).Picture  ' @005b16cd
+    frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(5).Picture  ' BUT_800_COPY-5 / BUT_1024_COPY-5  ' @005b16f8
+    frmButsEd.but_bin.Enabled = True  ' @005b1775
+    frmButsEd.bin_list.ListImages()  ' @005b17f4
+    Read frmButsEd.bin_list.ListImages(5).Picture  ' @005b185a
+    frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(5).Picture  ' BUT_800_BIN-5 / BUT_1024_BIN-5  ' @005b1885
+    If ShowActionButton = -1 Then  ' @005b18d5
+      frmPDAEditmain.But_PropChange.Visible = True  ' @005b1910
+      frmPDAEditmain.tmr_propertybutton.Enabled = True  ' @005b196c
+    End If
+  End If
+  If Arg2 = -1 Then  ' @005b1993
+    frmWiz.modeswitch.Enabled = True  ' @005b19c9
+    Read frmWiz.modeswitch.Tag  ' @005b1a2f
+    If frmWiz.modeswitch.Tag = "Build" Then  ' @005b1a78
+      frmWiz.Modepicturelist.ListImages()  ' @005b1ad4
+      Read frmWiz.Modepicturelist.ListImages(1).Picture  ' @005b1b3a
+      frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(1).Picture  ' BUT_800_ROCKER_BUILD / BUT_1024_ROCKER_BUILD  ' @005b1b65
+    End If
+    Read frmWiz.modeswitch.Tag  ' @005b1be6
+    If frmWiz.modeswitch.Tag = "Play" Then  ' @005b1c2f
+      frmWiz.Modepicturelist.ListImages()  ' @005b1c8b
+      Read frmWiz.Modepicturelist.ListImages(2).Picture  ' @005b1cee
+      frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(2).Picture  ' BUT_800_ROCKER_PLAY / BUT_1024_ROCKER_PLAY  ' @005b1d19
+    End If
+  Else
+    frmWiz.modeswitch.Enabled = False  ' @005b1d8b
+    Read frmWiz.modeswitch.Tag  ' @005b1df1
+    If frmWiz.modeswitch.Tag = "Build" Then  ' @005b1e3a
+      Read t20.ListImages(3)  ' @005b1eb0
+      Read t20.ListImages(3).Picture  ' @005b1ec5
+      frmWiz.modeswitch.Picture = t20.ListImages(3).Picture  ' @005b1ede
+    End If
+    Read frmWiz.modeswitch.Tag  ' @005b1f53
+    If frmWiz.modeswitch.Tag = "Play" Then  ' @005b1f9c
+      Read t20.ListImages(4)  ' @005b2012
+      Read t20.ListImages(4).Picture  ' @005b2027
+      frmWiz.modeswitch.Picture = t20.ListImages(4).Picture  ' @005b2040
+    End If
+  End If
+End Sub
+
+Sub sub_5B20F0(Arg1)  ' @005b20f0
+  ' Inferred purpose — Enable or dim the editing tools
+  If Arg1 <> -1 Then  ' @005b214e
+    If Arg1 = 0 Then  ' @005b2156
+      EditToolsDisabled = 0  ' @005b2163
+      Read frmButsEd.But_select.Tag  ' @005b21aa
+      If frmButsEd.But_select.Tag = "wasalive" Then  ' @005b21f3
+        frmButsEd.But_select.Enabled = True  ' @005b222a
+        If SelectMode = 0 Then  ' @005b2285
+          frmButsEd.Select_list.ListImages()  ' @005b22e6
+          Read frmButsEd.Select_list.ListImages(5).Picture  ' @005b2356
+          frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(5).Picture  ' BUT_800_SELECT_SINGLE / BUT_1024_SELECT_SINGLE  ' @005b238f
+        Else
+          If SelectMode = 1 Then  ' @005b23b9
+            frmButsEd.Select_list.ListImages()  ' @005b241a
+            Read frmButsEd.Select_list.ListImages(8).Picture  ' @005b248a
+            frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(8).Picture  ' BUT_800_SELECT_RECUP / BUT_1024_SELECT_RECUP  ' @005b24c3
+          Else
+            If SelectMode = 2 Then  ' @005b24ed
+              frmButsEd.Select_list.ListImages()  ' @005b254e
+              Read frmButsEd.Select_list.ListImages(9).Picture  ' @005b25be
+              frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(9).Picture  ' BUT_800_SELECT_RECDN / BUT_1024_SELECT_RECDN  ' @005b25f7
+            Else
+              If SelectMode = 3 Then  ' @005b2621
+                frmButsEd.Select_list.ListImages()  ' @005b2682
+                Read frmButsEd.Select_list.ListImages(6).Picture  ' @005b26f2
+                frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(6).Picture  ' BUT_800_SELECT_PYRUP / BUT_1024_SELECT_PYRUP  ' @005b272b
+              Else
+                If SelectMode = 4 Then  ' @005b2755
+                  frmButsEd.Select_list.ListImages()  ' @005b27b6
+                  Read frmButsEd.Select_list.ListImages(7).Picture  ' @005b2826
+                  frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(7).Picture  ' BUT_800_SELECT_PYRDN / BUT_1024_SELECT_PYRDN  ' @005b285f
+                Else
+                  If SelectMode = 5 Then  ' @005b2889
+                    frmButsEd.Select_list.ListImages()  ' @005b28ea
+                    Read frmButsEd.Select_list.ListImages(11).Picture  ' @005b295a
+                    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(11).Picture  ' BUT_800_SELECT_STRUCTURE / BUT_1024_SELECT_STRUCTURE  ' @005b2993
+                  Else
+                    If SelectMode = 6 Then  ' @005b29bd
+                      frmButsEd.Select_list.ListImages()  ' @005b2a1e
+                      Read frmButsEd.Select_list.ListImages(10).Picture  ' @005b2a8e
+                      frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(10).Picture  ' BUT_800_SELECT_COLOR / BUT_1024_SELECT_COLOR  ' @005b2ac7
+                    End If
+                  End If
+                End If
+              End If
+            End If
+          End If
+        End If
+      End If
+      Read frmButsEd.but_rotate.Tag  ' @005b2b44
+      If frmButsEd.but_rotate.Tag = "wasalive" Then  ' @005b2b8d
+        frmButsEd.but_rotate.Enabled = True  ' @005b2bc4
+        frmButsEd.Rotate_list.ListImages()  ' @005b2c3f
+        Read frmButsEd.Rotate_list.ListImages(1).Picture  ' @005b2ca5
+        frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(1).Picture  ' BUT_800_ROTATE-1 / BUT_1024_ROTATE-1  ' @005b2cd0
+      End If
+      Read frmButsEd.but_copy.Tag  ' @005b2d51
+      If frmButsEd.but_copy.Tag = "wasalive" Then  ' @005b2d9a
+        frmButsEd.but_copy.Enabled = True  ' @005b2dd1
+        frmButsEd.Copy_list.ListImages()  ' @005b2e4c
+        Read frmButsEd.Copy_list.ListImages(1).Picture  ' @005b2eb2
+        frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(1).Picture  ' BUT_800_COPY-1 / BUT_1024_COPY-1  ' @005b2edd
+      End If
+      Read frmButsEd.but_undo.Tag  ' @005b2f5e
+      If frmButsEd.but_undo.Tag = "wasalive" Then  ' @005b2fa7
+        frmButsEd.but_undo.Enabled = True  ' @005b2fde
+        frmButsEd.Undo_list.ListImages()  ' @005b3059
+        Read frmButsEd.Undo_list.ListImages(1).Picture  ' @005b30bf
+        frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(1).Picture  ' BUT_800_UNDO-1 / BUT_1024_UNDO-1  ' @005b30ea
+      End If
+      Read frmButsEd.but_redo.Tag  ' @005b316b
+      If frmButsEd.but_redo.Tag = "wasalive" Then  ' @005b31b4
+        frmButsEd.but_redo.Enabled = True  ' @005b31eb
+        frmButsEd.Redo_list.ListImages()  ' @005b3266
+        Read frmButsEd.Redo_list.ListImages(1).Picture  ' @005b32cc
+        frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(1).Picture  ' BUT_800_REDO-1 / BUT_1024_REDO-1  ' @005b32f7
+      End If
+      Read frmButsEd.But_buildinstr.Tag  ' @005b3378
+      If frmButsEd.But_buildinstr.Tag = "wasalive" Then  ' @005b33c1
+        frmButsEd.But_buildinstr.Enabled = True  ' @005b33f8
+        frmButsEd.listSteps.ListImages()  ' @005b3473
+        Read frmButsEd.listSteps.ListImages(1).Picture  ' @005b34d9
+        frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(1).Picture  ' BUT_800_STEP-1 / BUT_1024_STEP-1  ' @005b3504
+      End If
+      Read frmButsEd.but_bin.Tag  ' @005b3585
+      If frmButsEd.but_bin.Tag = "wasalive" Then  ' @005b35ce
+        frmButsEd.but_bin.Enabled = True  ' @005b3605
+        frmButsEd.bin_list.ListImages()  ' @005b3680
+        Read frmButsEd.bin_list.ListImages(5).Picture  ' @005b36e6
+        frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(5).Picture  ' BUT_800_BIN-5 / BUT_1024_BIN-5  ' @005b3711
+      End If
+      frmWiz.modeswitch.Enabled = True  ' @005b3790
+      Read frmWiz.modeswitch.Tag  ' @005b37e8
+      If frmWiz.modeswitch.Tag = "Build" Then  ' @005b3836
+        frmWiz.Modepicturelist.ListImages()  ' @005b388d
+        Read frmWiz.Modepicturelist.ListImages(1).Picture  ' @005b38f3
+        frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(1).Picture  ' BUT_800_ROCKER_BUILD / BUT_1024_ROCKER_BUILD  ' @005b391e
+      Else
+        frmWiz.Modepicturelist.ListImages()  ' @005b397f
+        Read frmWiz.Modepicturelist.ListImages(2).Picture  ' @005b39e2
+        frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(2).Picture  ' BUT_800_ROCKER_PLAY / BUT_1024_ROCKER_PLAY  ' @005b3a0d
+      End If
+      frmPDAEditmain.Enabled = True  ' @005b3a79
+      frmPDAEditmain.Visible = True  ' @005b3ab9
+    End If
+  Else
+    EditToolsDisabled = -1  ' @005b3aea
+    Read frmWiz.modeswitch.Enabled  ' @005b3b29
+    If frmWiz.modeswitch.Enabled = -1 Then  ' @005b3b6a
+      ModeSwitchWasEnabled = -1  ' @005b3b6c
+    End If
+    Read frmButsEd.Gotowebbutton.Enabled  ' @005b3bac
+    If frmButsEd.Gotowebbutton.Enabled = -1 Then  ' @005b3bdf
+      frmButsEd.Gotowebbutton.Tag = "wasalive"  ' @005b3c19
+    End If
+    Read frmButsEd.But_select.Enabled  ' @005b3c71
+    If frmButsEd.But_select.Enabled = -1 Then  ' @005b3ca4
+      frmButsEd.But_select.Tag = "wasalive"  ' @005b3cde
+    End If
+    Read frmButsEd.but_rotate.Enabled  ' @005b3d36
+    If frmButsEd.but_rotate.Enabled = -1 Then  ' @005b3d69
+      frmButsEd.but_rotate.Tag = "wasalive"  ' @005b3da3
+    End If
+    Read frmButsEd.but_copy.Enabled  ' @005b3dfb
+    If frmButsEd.but_copy.Enabled = -1 Then  ' @005b3e2e
+      frmButsEd.but_copy.Tag = "wasalive"  ' @005b3e68
+    End If
+    Read frmButsEd.but_undo.Enabled  ' @005b3ec0
+    If frmButsEd.but_undo.Enabled = -1 Then  ' @005b3ef3
+      frmButsEd.but_undo.Tag = "wasalive"  ' @005b3f2d
+    End If
+    Read frmButsEd.but_redo.Enabled  ' @005b3f85
+    If frmButsEd.but_redo.Enabled = -1 Then  ' @005b3fb8
+      frmButsEd.but_redo.Tag = "wasalive"  ' @005b3ff2
+    End If
+    Read frmButsEd.But_buildinstr.Enabled  ' @005b404a
+    If frmButsEd.But_buildinstr.Enabled = -1 Then  ' @005b407d
+      frmButsEd.But_buildinstr.Tag = "wasalive"  ' @005b40b7
+    End If
+    Read frmButsEd.but_bin.Enabled  ' @005b410f
+    If frmButsEd.but_bin.Enabled = -1 Then  ' @005b4142
+      frmButsEd.but_bin.Tag = "wasalive"  ' @005b417c
+    End If
+    Read frmButsEd.but_quit.Enabled  ' @005b41d4
+    If frmButsEd.but_quit.Enabled = -1 Then  ' @005b4207
+      frmButsEd.but_quit.Tag = "wasalive"  ' @005b4241
+    End If
+    frmPDAEditmain.Enabled = False  ' @005b4286
+    Read frmWiz.modeswitch.Tag  ' @005b42d5
+    If frmWiz.modeswitch.Tag = "Build" Then  ' @005b431f
+      frmWiz.Modepicturelist.ListImages()  ' @005b437a
+      Read frmWiz.Modepicturelist.ListImages(3).Picture  ' @005b43e0
+      frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(3).Picture  ' DEADROCKER_BUILD_800 / DEADROCKER_BUILD_1024  ' @005b440b
+    Else
+      frmWiz.Modepicturelist.ListImages()  ' @005b4470
+      Read frmWiz.Modepicturelist.ListImages(4).Picture  ' @005b44d6
+      frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(4).Picture  ' DEADROCKER_PLAY_800 / DEADROCKER_PLAY_1024  ' @005b4501
+    End If
+    frmWiz.modeswitch.Enabled = False  ' @005b457e
+    frmButsEd.But_select.Enabled = False  ' @005b45da
+    frmButsEd.Select_list.ListImages()  ' @005b4655
+    Read frmButsEd.Select_list.ListImages(14).Picture  ' @005b46bb
+    frmButsEd.But_select.Picture = frmButsEd.Select_list.ListImages(14).Picture  ' DEADBUT_800_SELECT / DEADBUT_1024_SELECT  ' @005b46e6
+    frmButsEd.but_rotate.Enabled = False  ' @005b4763
+    frmButsEd.Rotate_list.ListImages()  ' @005b47e2
+    Read frmButsEd.Rotate_list.ListImages(9).Picture  ' @005b4848
+    frmButsEd.but_rotate.Picture = frmButsEd.Rotate_list.ListImages(9).Picture  ' DEADBUT_800_ROTATE / DEADBUT_1024_ROTATE  ' @005b4873
+    frmButsEd.but_copy.Enabled = False  ' @005b48f0
+    frmButsEd.Copy_list.ListImages()  ' @005b496f
+    Read frmButsEd.Copy_list.ListImages(8).Picture  ' @005b49d5
+    frmButsEd.but_copy.Picture = frmButsEd.Copy_list.ListImages(8).Picture  ' DEADBUT_800_CLONE / DEADBUT_1024_CLONE  ' @005b4a00
+    frmButsEd.but_undo.Enabled = False  ' @005b4a7d
+    frmButsEd.Undo_list.ListImages()  ' @005b4afc
+    Read frmButsEd.Undo_list.ListImages(8).Picture  ' @005b4b62
+    frmButsEd.but_undo.Picture = frmButsEd.Undo_list.ListImages(8).Picture  ' DEADBUT_800_UNDO / DEADBUT_1024_UNDO  ' @005b4b8d
+    frmButsEd.but_redo.Enabled = False  ' @005b4c0a
+    frmButsEd.Redo_list.ListImages()  ' @005b4c89
+    Read frmButsEd.Redo_list.ListImages(8).Picture  ' @005b4cef
+    frmButsEd.but_redo.Picture = frmButsEd.Redo_list.ListImages(8).Picture  ' DEADBUT_800_REDO / DEADBUT_1024_REDO  ' @005b4d1a
+    frmButsEd.but_bin.Enabled = False  ' @005b4d97
+    frmButsEd.bin_list.ListImages()  ' @005b4e16
+    Read frmButsEd.bin_list.ListImages(8).Picture  ' @005b4e7c
+    frmButsEd.but_bin.Picture = frmButsEd.bin_list.ListImages(8).Picture  ' DEADBUT_800_BIN / DEADBUT_1024_BIN  ' @005b4ea7
+    frmButsEd.But_buildinstr.Enabled = False  ' @005b4f24
+    frmButsEd.listSteps.ListImages()  ' @005b4fa3
+    Read frmButsEd.listSteps.ListImages(12).Picture  ' @005b5009
+    frmButsEd.But_buildinstr.Picture = frmButsEd.listSteps.ListImages(12).Picture  ' DEADBUT_800_STEPS / DEADBUT_1024_STEPS  ' @005b5034
+  End If
+End Sub
+
+Sub sub_5B50F0(Arg1)  ' @005b50f0
+  ' Inferred purpose — Choose the arrow, brick, wand or hourglass pointer
+  If Arg1 = "Hourglass" Then  ' @005b5166
+    Read Forms.Count  ' @005b51c3
+    v_005b51fa_eax = (Forms.Count - 1)  ' @005b51f7
+    v_005b51fa_t14 = (Forms.Count - 1)  ' @005b51f7
+L_005b51fa:
+    If v_005b51fa_eax >= 0 Then  ' @005b51ff
+      Forms(v_005b51fa_t14).MousePointer = 11  ' @005b52ac
+      PointerName = "Hourglass"  ' @005b52ce
+      v_005b51fa_eax = (-1 + v_005b51fa_t14)  ' @005b52e4
+      v_005b51fa_t14 = (-1 + v_005b51fa_t14)  ' @005b52e4
+      GoTo L_005b51fa
+    End If
+  Else
+    If Arg1 = "Brick" Then  ' @005b52f9
+      Read Forms.Count  ' @005b5360
+      v_005b5397_eax = (Forms.Count - 1)  ' @005b5394
+      v_005b5397_t14 = (Forms.Count - 1)  ' @005b5394
+L_005b5397:
+      If v_005b5397_eax >= 0 Then  ' @005b539c
+        PointerName = "Brick"  ' @005b53ac
+        LoadResPicture("ZBRICK")  ' @005b53fb
+        Forms(v_005b5397_t14).MouseIcon = LoadResPicture("ZBRICK")  ' @005b54b9
+        Forms(v_005b5397_t14).MousePointer = 99  ' @005b5582
+        v_005b5397_eax = (-1 + v_005b5397_t14)  ' @005b55b2
+        v_005b5397_t14 = (-1 + v_005b5397_t14)  ' @005b55b2
+        GoTo L_005b5397
+      End If
+    Else
+      If Arg1 = "Arrow" Then  ' @005b55c7
+        Read Forms.Count  ' @005b5624
+        v_005b565b_eax = (Forms.Count - 1)  ' @005b5658
+        v_005b565b_t14 = (Forms.Count - 1)  ' @005b5658
+L_005b565b:
+        If v_005b565b_eax >= 0 Then  ' @005b5660
+          Forms(v_005b565b_t14).MousePointer = 0  ' @005b5708
+          v_005b565b_eax = (-1 + v_005b565b_t14)  ' @005b5732
+          v_005b565b_t14 = (-1 + v_005b565b_t14)  ' @005b5732
+          GoTo L_005b565b
+        End If
+        PointerName = "Arrow"  ' @005b5741
+      Else
+        If Arg1 = "Wand" Then  ' @005b5761
+          LoadResPicture("WAND")  ' @005b57e5
+          frmWiz.Image_Wand.Picture = LoadResPicture("WAND")  ' @005b581e
+          Read Forms.Count  ' @005b58a2
+          v_005b58d9_eax = (Forms.Count - 1)  ' @005b58d6
+          v_005b58d9_t14 = (Forms.Count - 1)  ' @005b58d6
+L_005b58d9:
+          If v_005b58d9_eax >= 0 Then  ' @005b58de
+            Read frmWiz.Image_Wand.Picture  ' @005b591b
+            Forms(v_005b58d9_t14).MouseIcon = frmWiz.Image_Wand.Picture  ' @005b59e1
+            Forms(v_005b58d9_t14).MousePointer = 99  ' @005b5ab0
+            v_005b58d9_eax = (-1 + v_005b58d9_t14)  ' @005b5ae0
+            v_005b58d9_t14 = (-1 + v_005b58d9_t14)  ' @005b5ae0
+            GoTo L_005b58d9
+          End If
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub sub_5B5B40(Arg1)  ' @005b5b40
+  ' Inferred purpose — Lock or release the editor during a file operation
+  If Arg1 = -1 Then  ' @005b5b78
+    Call Module.sub_5B50F0("Hourglass")  ' @005b5b90
+    frmButsEd.Enabled = False  ' @005b5bca
+    frmWiz.modeswitch.Enabled = False  ' @005b5c25
+    frmPDAEditmain.Enabled = False  ' @005b5c66
+    FileControlsLocked = -1  ' @005b5c7e
+  Else
+    Call Module.sub_5B50F0("Arrow")  ' @005b5ca3
+    frmButsEd.Enabled = True  ' @005b5cde
+    frmWiz.modeswitch.Enabled = True  ' @005b5d39
+    frmPDAEditmain.Enabled = True  ' @005b5d7a
+    FileControlsLocked = 0  ' @005b5d92
+  End If
+End Sub
+
+Sub sub_5B5DD0()  ' @005b5dd0
+  ' Inferred purpose — Show Settings and resize the viewport
+  If HelpMode = 1 Then  ' @005b5e30
+    Call Module.sub_5B0550("10025")  ' @005b5e44
+  Else
+    Call frmButsounds.Play(Sound_I0011)  ' @005b5e9a
+    Call Module.sub_5B20F0(-1)  ' @005b5eca
+    frmViz.Tutorial_backdrop.Visible = True  ' @005b5f06
+    frmViz.Viz.Visible = False  ' @005b5f79
+    If DisplayWidth = 1024 Then  ' @005b5f9b
+      frmViz.Viz.Move(18, 47, 597, 325)  ' @005b6054
+    Else
+      frmViz.Viz.Move(15, 36, 465, 252)  ' @005b612e
+    End If
+    frmViz.setupmain.Visible = True  ' @005b6189
+    frmViz.detailslider.Visible = True  ' @005b61fa
+    frmViz.speedslider.Visible = True  ' @005b6265
+    frmViz.setupmain.Enabled = True  ' @005b62af
+    frmViz.but_settings.Enabled = True  ' @005b6305
+    frmViz.but_settings.Visible = True  ' @005b635b
+    frmViz.Viz.Visible = True  ' @005b63cc
+    frmViz.Tutorial_backdrop.Visible = False  ' @005b641a
+    Call frmViz.Refresh()  ' @005b645d
+    frmViz.tmr_config.Enabled = True  ' @005b64ae
+  End If
+End Sub
+
+Sub sub_5B6500(Arg1)  ' @005b6500
+  ' Inferred purpose — Toggle the backdrop and main forms
+  If Arg1 = -1 Then  ' @005b653b
+    Read frmTutlauncher.Visible  ' @005b6570
+    If frmTutlauncher.Visible = 0 Then  ' @005b659b
+      frmblankscreen.Visible = True  ' @005b65bd
+      Call frmblankscreen.Refresh()  ' @005b65f3
+    End If
+    frmPDAEditmain.Visible = False  ' @005b662b
+    frmButsEd.Visible = False  ' @005b6663
+    frmWiz.Visible = False  ' @005b669b
+    frmViz.Visible = False  ' @005b66d3
+  Else
+    frmPDAEditmain.Visible = True  ' @005b6726
+    frmButsEd.Visible = True  ' @005b676c
+    frmWiz.Visible = True  ' @005b67a4
+    frmViz.Visible = True  ' @005b67dc
+    frmblankscreen.Visible = False  ' @005b6814
+    frmblankscreen.ImgBackdrop.Picture = Nothing  ' @005b6876
+    Unload frmblankscreen  ' @005b68ec
+  End If
+End Sub
+
+Sub sub_5B6940(Arg1)  ' @005b6940
+  ' Inferred purpose — Switch between Build and Play
+  If Arg1 = "Build" Then  ' @005b6a04
+    frmWalker.Enabled = False  ' @005b6a36
+    frmWalker.Visible = False  ' @005b6a70
+    frmViz.Viz.SetMarker(1, 0)  ' @005b6b29
+    frmDetonators.Enabled = False  ' @005b6b75
+    frmButsEd.EditButtons.Visible = True  ' @005b6bc6
+    frmButsEd.Playbuttons.Visible = False  ' @005b6c1c
+    frmPDAEditmain.PlayPDA.Visible = False  ' @005b6c72
+    Read frmPDAEditmain.Width  ' @005b6cbc
+    Read frmPDAEditmain.Warepane.Height  ' @005b6d42
+    Call frmPDAEditmain.Warepane.Move(0, 0, frmPDAEditmain.Width, frmPDAEditmain.Warepane.Height)  ' @005b6e06
+    frmWiz.Modepicturelist.ListImages()  ' @005b6e95
+    Read frmWiz.Modepicturelist.ListImages(1).Picture  ' @005b6f07
+    frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(1).Picture  ' BUT_800_ROCKER_BUILD / BUT_1024_ROCKER_BUILD  ' @005b6f32
+    frmWiz.modeswitch.Tag = "Build"  ' @005b6fb8
+    frmViz.Viz.SetMarker(4, 0)  ' @005b7079
+    frmViz.Viz.SetBoolProperty("SCL Viewpoint", "COLLIDING", False)  ' @005b716d
+  Else
+    If Arg1 = "Play" Then  ' @005b71a0
+      frmWiz.modeswitch.Tag = "Play"  ' @005b71e0
+      frmButsEd.Playbuttons.Visible = True  ' @005b723c
+      frmButsEd.EditButtons.Visible = False  ' @005b7292
+      frmPDAEditmain.PlayPDA.Visible = True  ' @005b72e8
+      frmViz.Viz.GetMarker(1)  ' @005b736b
+      Read frmPDAEditmain.Width  ' @005b73f0
+      Read frmPDAEditmain.Warepane.Height  ' @005b7476
+      Call frmPDAEditmain.Warepane.Move(350, 0, frmPDAEditmain.Width, frmPDAEditmain.Warepane.Height)  ' @005b753d
+      frmWiz.Modepicturelist.ListImages()  ' @005b75cc
+      Read frmWiz.Modepicturelist.ListImages(2).Picture  ' @005b763b
+      frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(2).Picture  ' BUT_800_ROCKER_PLAY / BUT_1024_ROCKER_PLAY  ' @005b7666
+      LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @005b77a2
+      frmWalker.led_radio(0).Picture = LoadResPicture("led_{width}_RADIO_BIG-ON")  ' @005b77f8
+      LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @005b793d
+      frmWalker.led_radio(1).Picture = LoadResPicture("led_{width}_RADIO_BIG-OFF")  ' @005b7993
+      frmWalker.View_list.ListImages()  ' @005b7a64
+      Read frmWalker.View_list.ListImages(2).Picture  ' @005b7ad3
+      frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(2).Picture  ' BUT_800_VIEWS-2 / BUT_1024_VIEWS-2  ' @005b7afe
+      frmWalker.View_list.ListImages()  ' @005b7bcc
+      Read frmWalker.View_list.ListImages(3).Picture  ' @005b7c3e
+      frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(3).Picture  ' BUT_800_VIEWS-3 / BUT_1024_VIEWS-3  ' @005b7c69
+      frmWalker.View_list.ListImages()  ' @005b7d37
+      Read frmWalker.View_list.ListImages(5).Picture  ' @005b7da9
+      frmWalker.But_viewpoints(2).Picture = frmWalker.View_list.ListImages(5).Picture  ' BUT_800_VIEWS-5 / BUT_1024_VIEWS-5  ' @005b7dde
+      Read Forms.Count  ' @005b7ec0
+      For t20 = (Forms.Count - 1) To 0 Step -1  ' @005b7ef1
+L_005b7f16:
+      If InRange(t20) <> 0 Then  ' @005b7f18
+        Forms(t20).MousePointer = 0  ' @005b7ffc
+        Next t20  ' @005b802b
+        GoTo L_005b7f16
+      End If
+      frmViz.Viz.SetMarker(1, 101)  ' @005b80ce
+      frmViz.Viz.SetBoolProperty("SCL Viewpoint", "COLLIDING", True)  ' @005b81c6
+      For t50 = 1 To 8 Step 1  ' @005b823b
+L_005b8241:
+      If InRange(t50) <> 0 Then  ' @005b8243
+        frmDetonators.explosivepanel(t50).Visible = True  ' @005b82af
+        Next t50  ' @005b82f0
+        GoTo L_005b8241
+      End If
+    End If
+  End If
+End Sub
+
+Sub sub_5B83C0(Arg1)  ' @005b83c0
+  ' Inferred purpose — Size the Toy Box scroll track
+  t44 = 4  ' @005b8427
+  t54 = 1  ' @005b8439
+  frmPDAEditmain.Scrollerclip.ClipX = 0  ' @005b8480
+  If DisplayWidth <> 800 Then  ' @005b84b1
+    If DisplayWidth = 1024 Then  ' @005b84bc
+      t34 = 601  ' @005b84d6
+      frmPDAEditmain.Scrollbackgrnd.Width = 61.0  ' @005b8514
+      frmPDAEditmain.Scrollbackgrnd.Height = 315.0  ' @005b8577
+      ScrollHandleHeight = 50  ' @005b85b4
+      ScrollTrackHeight = 235  ' @005b85cc
+      frmPDAEditmain.Scrollerclip.ClipY = 275  ' @005b861b
+      frmPDAEditmain.Scrollerclip.ClipWidth = 61  ' @005b8683
+      v_005b88d2_t78 = 235  ' @005b86ad
+L_005b88d2:
+      frmPDAEditmain.Scrollerclip.ClipHeight = v_005b88d2_t78  ' @005b88f3
+    End If
+  Else
+    t34 = 468  ' @005b86cc
+    ScrollTrackWidth = 47  ' @005b86e4
+    frmPDAEditmain.Scrollbackgrnd.Width = 47.0  ' @005b8722
+    frmPDAEditmain.Scrollbackgrnd.Height = 246.0  ' @005b8785
+    ScrollHandleHeight = 43  ' @005b87c2
+    ScrollTrackHeight = 185  ' @005b87da
+    frmPDAEditmain.Scrollerclip.ClipY = 214  ' @005b8829
+    frmPDAEditmain.Scrollerclip.ClipWidth = 47  ' @005b8891
+    v_005b88d2_t78 = 185  ' @005b88bb
+    GoTo L_005b88d2
+  End If
+  Read frmPDAEditmain.Scrollbackgrnd.Width  ' @005b8942
+  ScrollTrackWidth = frmPDAEditmain.Scrollbackgrnd.Width  ' @005b8976
+  frmPDAEditmain.Scrollerclip.Clip()  ' @005b89dd
+  frmPDAEditmain.Warescroller.Picture = frmPDAEditmain.Scrollerclip.Clip()  ' @005b8a08
+  Arg1 = 0  ' @005b8a94
+End Sub
+
+Sub sub_5B8AC0(Arg1, Arg2)  ' @005b8ac0
+  ' Inferred purpose — Fill the four Toy Box slots and scroll the list
+  frmPDAEditmain.hilite.Visible = False  ' @005b8b85
+  frmPDAEditmain.warehouse.Visible = True  ' @005b8bdf
+  frmPDAEditmain.PdaEditPane.Visible = False  ' @005b8c38
+  If ToyBoxTopic = "Colours" Then  ' @005b8c8d
+    frmPDAEditmain.Warelist.Pattern = "*.gif"  ' @005b8cc6
+  Else
+    frmPDAEditmain.Warelist.Pattern = "*.bmp"  ' @005b8d09
+  End If
+  If Arg2 = "Seed" Then  ' @005b8d41
+    If PendingImport > 0 Then  ' @005b8d6e
+      PendingImport = 0  ' @005b8d8f
+      Call Module.sub_5B50F0("Arrow")  ' @005b8da7
+      frmPDAEditmain.hilite.Visible = False  ' @005b8dee
+    End If
+    If ToyBoxTopic <> "Colours" Then  ' @005b8e39
+      frmViz.Viz.SetMarker(1, 100)  ' @005b8ed3
+    End If
+    For t34 = 0 To 3 Step 1  ' @005b8f4e
+L_005b8f5a:
+    If InRange(t34) <> 0 Then  ' @005b8f5c
+      frmPDAEditmain.Warepicture(t34).Visible = False  ' @005b8fc8
+      Next t34  ' @005b9009
+      GoTo L_005b8f5a
+    End If
+    Call Module.sub_5C0AF0(-1)  ' @005b9021
+    Call frmPDAEditmain.Warelist.Refresh()  ' @005b905f
+    If FirstWare < 0 Then  ' @005b90ad
+      FirstWare = 0  ' @005b90ca
+    End If
+    Read frmPDAEditmain.Warelist.ListCount  ' @005b910a
+    LastWarePage = (frmPDAEditmain.Warelist.ListCount - 4)  ' @005b9153
+    Call Module.sub_5B8AC0(0, "Fill")  ' @005b9174
+  End If
+  If Arg2 = "Fill" Then  ' @005b919e
+    For t34 = 0 To 3 Step 1  ' @005b9200
+L_005b920c:
+    If InRange(t34) <> 0 Then  ' @005b920e
+      If (FirstWare + t34) > (LastWarePage + 3) Then  ' @005b926f
+        frmPDAEditmain.Warepicture(t34).Visible = False  ' @005b92d6
+      Else
+        Read frmPDAEditmain.Warelist.Path  ' @005b93c2
+        Read frmPDAEditmain.Warelist.List  ' @005b9430
+        LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005b94a1
+        frmPDAEditmain.Warepicture(t34).Picture = LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005b94d2
+        frmPDAEditmain.Warelist.MousePointer = -1  ' @005b958f
+      End If
+      Next t34  ' @005b95d2
+      GoTo L_005b920c
+    End If
+  End If
+  If Arg2 = "Wind forward" Then  ' @005b95f6
+    If FirstWare < LastWarePage Then  ' @005b960f
+      FirstWare = (FirstWare + 1)  ' @005b9642
+      Read frmPDAEditmain.Warepicture(1).Picture  ' @005b9703
+      frmPDAEditmain.Warepicture(0).Picture = frmPDAEditmain.Warepicture(1).Picture  ' @005b972e
+      Read frmPDAEditmain.Warepicture(2).Picture  ' @005b980c
+      frmPDAEditmain.Warepicture(1).Picture = frmPDAEditmain.Warepicture(2).Picture  ' @005b9837
+      Read frmPDAEditmain.Warepicture(3).Picture  ' @005b9915
+      frmPDAEditmain.Warepicture(2).Picture = frmPDAEditmain.Warepicture(3).Picture  ' @005b9940
+      Read frmPDAEditmain.Warelist.Path  ' @005b9a23
+      Read frmPDAEditmain.Warelist.List  ' @005b9aa8
+      LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005b9b19
+      frmPDAEditmain.Warepicture(3).Picture = LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005b9b4a
+    End If
+  End If
+  If (Arg2 = "Wind back") And (FirstWare > 0) Then  ' @005b9c2b
+    FirstWare = (FirstWare - 1)  ' @005b9c62
+    Read frmPDAEditmain.Warepicture(2).Picture  ' @005b9d15
+    frmPDAEditmain.Warepicture(3).Picture = frmPDAEditmain.Warepicture(2).Picture  ' @005b9d40
+    Read frmPDAEditmain.Warepicture(1).Picture  ' @005b9e1e
+    frmPDAEditmain.Warepicture(2).Picture = frmPDAEditmain.Warepicture(1).Picture  ' @005b9e49
+    Read frmPDAEditmain.Warepicture(0).Picture  ' @005b9f27
+    frmPDAEditmain.Warepicture(1).Picture = frmPDAEditmain.Warepicture(0).Picture  ' @005b9f52
+    Read frmPDAEditmain.Warelist.Path  ' @005ba035
+    Read frmPDAEditmain.Warelist.List  ' @005ba094
+    LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005ba105
+    frmPDAEditmain.Warepicture(0).Picture = LoadPicture(((frmPDAEditmain.Warelist.Path & "\") & t3C))  ' @005ba136
+  End If
+  Call Module.sub_5BA280(FirstWare)  ' @005ba19f
+  Arg1 = 0  ' @005ba248
+End Sub
+
+Sub sub_5BA280(Arg1)  ' @005ba280
+  ' Inferred purpose — Position the Toy Box scroll handle
+  If LastWarePage > 0 Then  ' @005ba2d9
+    ScrollStep = ((ScrollTrackHeight - ScrollHandleHeight) / LastWarePage)  ' @005ba306
+    frmPDAEditmain.Warescroller.Visible = True  ' @005ba347
+  Else
+    frmPDAEditmain.Warescroller.Visible = False  ' @005ba38d
+  End If
+  If (Arg1 <= LastWarePage) And (Arg1 > -1) Then  ' @005ba411
+    frmPDAEditmain.Scrollerclip.ClipX = 0  ' @005ba464
+    If DisplayWidth = 1024 Then  ' @005ba48f
+      v_005ba540_t44 = CInt((275 - Int((Arg1 * ScrollStep))))  ' @005ba4db
+    Else
+      v_005ba540_t44 = CInt((214 - Int((Arg1 * ScrollStep))))  ' @005ba529
+    End If
+    frmPDAEditmain.Scrollerclip.ClipY = v_005ba540_t44  ' @005ba561
+    frmPDAEditmain.Scrollerclip.Clip()  ' @005ba5d6
+    frmPDAEditmain.Warescroller.Picture = frmPDAEditmain.Scrollerclip.Clip()  ' @005ba601
+  End If
+End Sub
+
+Sub sub_5BA690(Arg1, Arg2, Arg3, Arg4)  ' @005ba690
+  ' Inferred purpose — Convert the scroll position to the first visible item
+  If (Arg2 = 1) And (ScrollStep <> 0) Then  ' @005ba706
+    v_005ba767_t18 = (Arg4 - (ScrollHandleHeight / 2))  ' @005ba762
+    If Arg4 < (ScrollHandleHeight / 2) Then  ' @005ba762
+      v_005ba767_t18 = 0  ' @005ba764
+    End If
+    Read frmPDAEditmain.Warescroller.Height  ' @005ba7b2
+    v_005ba89c_t18 = v_005ba767_t18  ' @005ba80a
+    v_005ba89c_t50 = (frmPDAEditmain.Warescroller.Height - ScrollHandleHeight)  ' @005ba80a
+    If v_005ba767_t18 > (frmPDAEditmain.Warescroller.Height - ScrollHandleHeight) Then  ' @005ba80a
+      Read frmPDAEditmain.Warescroller.Height  ' @005ba84e
+      v_005ba89c_t18 = (frmPDAEditmain.Warescroller.Height - g_5E0754)  ' @005ba89a
+      v_005ba89c_t50 = (frmPDAEditmain.Warescroller.Height - g_5E0754)  ' @005ba89a
+    End If
+    FirstWare = Int((v_005ba89c_t18 / ScrollStep))  ' @005ba8ef
+    If FirstWare > LastWarePage Then  ' @005ba900
+      FirstWare = LastWarePage  ' @005ba90c
+    End If
+    Call Module.sub_5B8AC0(v_005ba89c_t50, "Fill")  ' @005ba924
+  End If
+  Arg1 = 0  ' @005ba98a
+End Sub
+
+Sub sub_5BA9C0(Arg1, Arg2)  ' @005ba9c0
+  ' Inferred purpose — Dispatch the selected brick, model, colour or world
+  Read frmPDAEditmain.Warelist.List  ' @005baa90
+  WareFilename = 0  ' @005baac9
+  If ToyBoxTopic = "Bricks" Then  ' @005bab1f
+    v_005baf59_t54 = ((BrickFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca")  ' @005bac0f
+L_005baf59:
+    frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", v_005baf59_t54)  ' @005bafcc
+L_005bc153:
+    frmViz.Viz.SetMarker(15, 1)  ' @005bc1aa
+    Call Module.sub_5B50F0("Brick")  ' @005bc1d4
+L_005bc1e2:
+    v_005bc1f6_tA4 = 1  ' @005bc1ec
+L_005bc1f6:
+    PendingImport = v_005bc1f6_tA4  ' @005bc201
+  Else
+    If ToyBoxTopic = "Action Bricks" Then  ' @005bac45
+      v_005baf59_t54 = ((ActionFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca")  ' @005bad35
+      If frmViz Is Nothing Then  ' @005bad35
+        Initialize 4231416  ' @005bad45
+        frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", ((ActionFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005badc3
+      Else
+        GoTo L_005baf59
+      End If
+      GoTo L_005bc153
+    Else
+      If ToyBoxTopic = "Chassis" Then  ' @005bae52
+        v_005baf59_t54 = ((TransportFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca")  ' @005baf42
+        GoTo L_005baf59
+      Else
+        If ToyBoxTopic = "LEGO Models" Then  ' @005bb05b
+          Call Module.sub_5B50F0("Hourglass")  ' @005bb073
+          v_005bb3b1_t54 = ((SceneryFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca")  ' @005bb16c
+          If frmViz Is Nothing Then  ' @005bb16c
+            Initialize 4231416  ' @005bb17c
+            frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", ((SceneryFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005bb1fa
+          Else
+L_005bb3b1:
+            frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", v_005bb3b1_t54)  ' @005bb424
+          End If
+          GoTo L_005bc153
+        Else
+          If ToyBoxTopic = "Assemblies" Then  ' @005bb289
+            Call Module.sub_5B50F0("Hourglass")  ' @005bb2a1
+            v_005bb3b1_t54 = ((AssemblyFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca")  ' @005bb39a
+            GoTo L_005bb3b1
+          Else
+            If ToyBoxTopic = "LEGO Worlds" Then  ' @005bb4b3
+              Call Module.sub_5B50F0("Hourglass")  ' @005bb4cb
+              frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadWorld", ((WorldFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005bb64e
+              If frmViz Is Nothing Then  ' @005bb6a7
+                Initialize 4231416  ' @005bb6b7
+                frmViz.Viz.SetMarker(15, 1)  ' @005bb719
+                Call Module.sub_5B50F0("Brick")  ' @005bb743
+                v_005bc1f6_tA4 = 2  ' @005bb762
+              Else
+L_005bbe78:
+                frmViz.Viz.SetMarker(15, 1)  ' @005bbecf
+                Call Module.sub_5B50F0("Brick")  ' @005bbef9
+                v_005bc1f6_tA4 = 2  ' @005bbf18
+              End If
+              GoTo L_005bc1f6
+            Else
+              If ToyBoxTopic = "Minifigs" Then  ' @005bb792
+                frmViz.Viz.SetMarker(15, 1)  ' @005bb8e3
+                Call Module.sub_5B50F0("Brick")  ' @005bb917
+                frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", ((MinifigFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005bb9e6
+                GoTo L_005bc1e2
+              Else
+                If ToyBoxTopic = "Colours" Then  ' @005bba3b
+                  frmViz.Viz.SetLongProperty("SCL Master Controller", "DefaultColour", (Val(WareFilename) - 1))  ' @005bbb66
+                  frmViz.Viz.SetMarker(0, 2)  ' @005bbc20
+                Else
+                  If ToyBoxTopic = "My Worlds" Then  ' @005bbc6e
+                    Call Module.sub_5B50F0("Hourglass")  ' @005bbc86
+                    frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadWorld", ((MyWorldsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005bbe08
+                    GoTo L_005bbe78
+                  Else
+                    If ToyBoxTopic = "My Models" Then  ' @005bbf48
+                      Call Module.sub_5B50F0("Hourglass")  ' @005bbf60
+                      frmViz.Viz.SetStringProperty("SCL Master Controller", "LoadBrick", ((MyModelsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @005bc0e3
+                      GoTo L_005bc153
+                    End If
+                  End If
+                End If
+              End If
+            End If
+          End If
+        End If
+      End If
+    End If
+  End If
+  Arg1 = 0  ' @005bc277
+End Sub
+
+Sub sub_5BC2B0(Arg1)  ' @005bc2b0
+  ' Inferred purpose — Position the highlight over a Toy Box slot
+  For t34 = 0 To 3 Step 1  ' @005bc333
+L_005bc33f:
+  If InRange(t34) <> 0 Then  ' @005bc346
+    frmPDAEditmain.Warepicture(t34).Visible = False  ' @005bc3aa
+    Next t34  ' @005bc3e7
+    GoTo L_005bc33f
+  End If
+  frmPDAEditmain.hilite.Visible = False  ' @005bc425
+  Arg1 = 0  ' @005bc49b
+End Sub
+
+Sub sub_5BC4D0(Arg1, Arg2)  ' @005bc4d0
+  ' Inferred purpose — Update the Toy Box category buttons
+  For t24 = 0 To 3 Step 1  ' @005bc5e4
+L_005bc5f0:
+  If InRange(t24) <> 0 Then  ' @005bc5f2
+    frmPDAEditmain.TopicSelector(t24).Visible = False  ' @005bc65b
+    Next t24  ' @005bc6a0
+    GoTo L_005bc5f0
+  End If
+  For t24 = 1 To 4 Step 1  ' @005bc6ff
+L_005bc705:
+  If InRange(t24) <> 0 Then  ' @005bc707
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bc7c1
+    Read frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bc877
+    frmPDAEditmain.TopicSelector((t24 - 1)).Picture = frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bc8a8
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bc9ae
+    Read frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bca64
+    frmPDAEditmain.TopicSelector((t24 - 1)).Picture = frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bca95
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bcb9b
+    Read frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bcc51
+    frmPDAEditmain.TopicSelector((t24 - 1)).Picture = frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bcc82
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bcd88
+    Read frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bce3e
+    frmPDAEditmain.TopicSelector((t24 - 1)).Picture = frmPDAEditmain.Topic_but_list.ListImages((((Arg2 - 1) * 8) + t24)).Picture  ' @005bce6f
+    Next t24  ' @005bced3
+    GoTo L_005bc705
+  End If
+  If Arg2 = 1 Then  ' @005bcf1d
+    frmPDAEditmain.warehouse.Tag = "LEGO PAGE 1"  ' @005bcf5b
+    frmPDAEditmain.TopicSelector(0).Tag = "LEGO Worlds"  ' @005bcfe2
+    frmPDAEditmain.TopicSelector(1).Tag = "LEGO Models"  ' @005bd065
+    frmPDAEditmain.TopicSelector(2).Tag = "Bricks"  ' @005bd0e8
+    frmPDAEditmain.TopicSelector(3).Tag = "Colours"  ' @005bd16b
+    frmPDAEditmain.But_Topicscroll(0).Visible = True  ' @005bd1eb
+    frmPDAEditmain.But_Topicscroll(1).Visible = True  ' @005bd26b
+    ToyBoxPage = 1  ' @005bd296
+  Else
+    If Arg2 = 2 Then  ' @005bd2c7
+      frmPDAEditmain.warehouse.Tag = "LEGO PAGE 2"  ' @005bd305
+      frmPDAEditmain.TopicSelector(0).Tag = "Chassis"  ' @005bd38c
+      frmPDAEditmain.TopicSelector(1).Tag = "Assemblies"  ' @005bd40f
+      frmPDAEditmain.TopicSelector(2).Tag = "Action Bricks"  ' @005bd492
+      frmPDAEditmain.TopicSelector(3).Tag = "Minifigs"  ' @005bd515
+      frmPDAEditmain.But_Topicscroll(0).Visible = True  ' @005bd595
+      frmPDAEditmain.But_Topicscroll(1).Visible = True  ' @005bd615
+      ToyBoxPage = 2  ' @005bd640
+    Else
+      If Arg2 = 3 Then  ' @005bd671
+        frmPDAEditmain.warehouse.Tag = "USER PAGE 1"  ' @005bd6af
+        frmPDAEditmain.TopicSelector(0).Tag = "My Worlds"  ' @005bd736
+        frmPDAEditmain.TopicSelector(1).Tag = "My Models"  ' @005bd7b9
+        frmPDAEditmain.TopicSelector(2).Tag = "Save"  ' @005bd83c
+        frmPDAEditmain.TopicSelector(3).Tag = "Erase"  ' @005bd8bf
+        frmPDAEditmain.But_Topicscroll(0).Visible = False  ' @005bd93f
+        frmPDAEditmain.But_Topicscroll(1).Visible = False  ' @005bd9bf
+      End If
+    End If
+  End If
+  For t24 = 0 To 3 Step 1  ' @005bda46
+L_005bda4c:
+  If InRange(t24) <> 0 Then  ' @005bda59
+    frmPDAEditmain.TopicSelector(t24).Visible = True  ' @005bdab8
+    Next t24  ' @005bdaf9
+    GoTo L_005bda4c
+  End If
+  frmPDAEditmain.warehouse.Visible = True  ' @005bdb30
+  frmPDAEditmain.Warepane.Visible = True  ' @005bdb86
+  frmPDAEditmain.PdaEditPane.Visible = False  ' @005bdbdc
+  Arg1 = 0  ' @005bdcbc
+End Sub
+
+Sub sub_5BDCF0(Arg1, Arg2)  ' @005bdcf0
+  ' Inferred purpose — Choose a save slot and request a world or model save
+  If Arg2 = "Save file" Then  ' @005bdd7a
+    Read frmViz.field_54  ' @005bddb3
+    If (ToyBoxTopic = "My Models") And (frmViz.field_54 = 0) Then  ' @005bde27
+      frmViz.Viz.GetLongProperty("SCL Master Controller", "Save")  ' @005bdeb5
+      If frmViz.Viz.GetLongProperty("SCL Master Controller", "Save") = 0 Then  ' @005bdefd
+        Call Module.sub_5B20F0(-1)  ' @005bdf14
+        Call Module.sub_5B50F0("Hourglass")  ' @005bdf2b
+        PendingImport = 0  ' @005bdf4f
+        frmPDAEditmain.Warelist.Path = MyModelsFolder  ' @005bdf8f
+        frmViz.Viz.SetStringProperty("SCL Master Controller", "SavePic", MyModelsFolder)  ' @005be05e
+        FirstWare = MyModelStart  ' @005be094
+        RefreshShelf = 2  ' @005be09f
+        frmViz.Viz.SetLongProperty("SCL Master Controller", "Save", 2)  ' @005be153
+      End If
+    End If
+    Read frmViz.field_54  ' @005be1c4
+    If (ToyBoxTopic = "My Worlds") And (frmViz.field_54 = 0) Then  ' @005be23c
+      frmViz.Viz.GetLongProperty("SCL Master Controller", "Save")  ' @005be2ca
+      If frmViz.Viz.GetLongProperty("SCL Master Controller", "Save") = 0 Then  ' @005be306
+        Call Module.sub_5B20F0(-1)  ' @005be31d
+        Call Module.sub_5B50F0("Hourglass")  ' @005be334
+        PendingImport = 0  ' @005be358
+        frmPDAEditmain.Warelist.Path = MyWorldsFolder  ' @005be398
+        frmViz.Viz.SetStringProperty("SCL Master Controller", "SavePic", MyWorldsFolder)  ' @005be467
+        FirstWare = MyWorldStart  ' @005be48d
+        RefreshShelf = 1  ' @005be4ad
+        frmViz.Viz.SetLongProperty("SCL Master Controller", "Save", 1)  ' @005be547
+        FormSaved = -1  ' @005be563
+      End If
+    End If
+  Else
+    If Arg2 = "Erase file" Then  ' @005be586
+      If PendingImport = 1 Then  ' @005be5ac
+        PendingImport = 0  ' @005be5c4
+        Call Module.sub_5B50F0("Arrow")  ' @005be5d8
+        LoadResString(113)  ' @005be641
+        frmExit.lblReason.Caption = "Arrow"  ' @005be668
+        frmExit.Tag = "Erase Model"  ' @005be6bd
+        frmExit.Image1(0).Visible = True  ' @005be72a
+        frmExit.Image1(1).Visible = True  ' @005be7aa
+        Call frmExit.Show()  ' @005be84a
+      End If
+      If PendingImport = 2 Then  ' @005be891
+        PendingImport = 0  ' @005be8a9
+        Call Module.sub_5B50F0("Arrow")  ' @005be8c1
+        LoadResString(112)  ' @005be92b
+        frmExit.lblReason.Caption = "Arrow"  ' @005be944
+        frmExit.Tag = "Erase World"  ' @005be98f
+        frmExit.Image1(0).Visible = True  ' @005bea00
+        frmExit.Image1(1).Visible = True  ' @005bea84
+        Call frmExit.Show()  ' @005beb24
+      End If
+    End If
+  End If
+  Arg1 = 0  ' @005beba3
+End Sub
+
+Sub sub_5BEBD0(Arg1, Arg2)  ' @005bebd0
+  ' Inferred purpose — Refresh the Toy Box tabs for the active category
+  If Arg2 = 1 Then  ' @005bec30
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005becc8
+    Read frmPDAEditmain.Topic_but_list.ListImages(1).Picture  ' @005bed2a
+    frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(1).Picture  ' BUT_800_WARE_WORLD / BUT_1024_WARE_WORLD  ' @005bed69
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bee29
+    Read frmPDAEditmain.Topic_but_list.ListImages(2).Picture  ' @005bee8c
+    frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(2).Picture  ' BUT_800_WARE_MODEL / BUT_1024_WARE_MODEL  ' @005beeb7
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bef7f
+    Read frmPDAEditmain.Topic_but_list.ListImages(3).Picture  ' @005befe5
+    frmPDAEditmain.TopicSelector(2).Picture = frmPDAEditmain.Topic_but_list.ListImages(3).Picture  ' BUT_800_WARE_BRICK / BUT_1024_WARE_BRICK  ' @005bf010
+    frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf0d8
+    Read frmPDAEditmain.Topic_but_list.ListImages(4).Picture  ' @005bf13e
+    frmPDAEditmain.TopicSelector(3).Picture = frmPDAEditmain.Topic_but_list.ListImages(4).Picture  ' BUT_800_WARE_PALETTE / BUT_1024_WARE_PALETTE  ' @005bf169
+    If LastLegoTopic = "LEGO Worlds" Then  ' @005bf1c8
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf24a
+      Read frmPDAEditmain.Topic_but_list.ListImages(5).Picture  ' @005bf2b0
+      frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(5).Picture  ' BUT_800_WARE_WORLD_ON / BUT_1024_WARE_WORLD_ON  ' @005bf2db
+    End If
+    If LastLegoTopic = "LEGO Models" Then  ' @005bf33a
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf3bc
+      Read frmPDAEditmain.Topic_but_list.ListImages(6).Picture  ' @005bf422
+      frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(6).Picture  ' BUT_800_WARE_MODEL_ON / BUT_1024_WARE_MODEL_ON  ' @005bf44d
+    End If
+    If LastLegoTopic = "Bricks" Then  ' @005bf4ac
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf52e
+      Read frmPDAEditmain.Topic_but_list.ListImages(7).Picture  ' @005bf594
+      frmPDAEditmain.TopicSelector(2).Picture = frmPDAEditmain.Topic_but_list.ListImages(7).Picture  ' BUT_800_WARE_BRICK_ON / BUT_1024_WARE_BRICK_ON  ' @005bf5bf
+    End If
+    If LastLegoTopic = "Colours" Then  ' @005bf61e
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf6a0
+      v_005c0185_t58 = 8  ' @005bf6d2
+L_005c01ad:
+      Read frmPDAEditmain.Topic_but_list.ListImages(v_005c0185_t58).Picture  ' @005c01b9
+      frmPDAEditmain.TopicSelector(3).Picture = frmPDAEditmain.Topic_but_list.ListImages(v_005c0185_t58).Picture  ' @005c01e4
+    End If
+  Else
+    If Arg2 = 2 Then  ' @005bf6e0
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf778
+      Read frmPDAEditmain.Topic_but_list.ListImages(9).Picture  ' @005bf7da
+      frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(9).Picture  ' BUT_800_WARE_VEHICLE / BUT_1024_WARE_VEHICLE  ' @005bf819
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bf8d9
+      Read frmPDAEditmain.Topic_but_list.ListImages(10).Picture  ' @005bf93f
+      frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(10).Picture  ' BUT_800_WARE_ASSEMBLY / BUT_1024_WARE_ASSEMBLY  ' @005bf96a
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bfa32
+      Read frmPDAEditmain.Topic_but_list.ListImages(11).Picture  ' @005bfa98
+      frmPDAEditmain.TopicSelector(2).Picture = frmPDAEditmain.Topic_but_list.ListImages(11).Picture  ' BUT_800_WARE_ACTIONBRICK / BUT_1024_WARE_ACTIONBRICK  ' @005bfac3
+      frmPDAEditmain.Topic_but_list.ListImages()  ' @005bfb8b
+      Read frmPDAEditmain.Topic_but_list.ListImages(12).Picture  ' @005bfbf1
+      frmPDAEditmain.TopicSelector(3).Picture = frmPDAEditmain.Topic_but_list.ListImages(12).Picture  ' BUT_800_WARE_MINIFIG / BUT_1024_WARE_MINIFIG  ' @005bfc1c
+      If LastLegoTopic = "Chassis" Then  ' @005bfc7b
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005bfcfd
+        Read frmPDAEditmain.Topic_but_list.ListImages(13).Picture  ' @005bfd63
+        frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(13).Picture  ' BUT_800_WARE_VEHICLE_ON / BUT_1024_WARE_VEHICLE_ON  ' @005bfd8e
+      End If
+      If LastLegoTopic = "Assemblies" Then  ' @005bfded
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005bfe6f
+        Read frmPDAEditmain.Topic_but_list.ListImages(14).Picture  ' @005bfed5
+        frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(14).Picture  ' BUT_800_WARE_ASSEMBLY_ON / BUT_1024_WARE_ASSEMBLY_ON  ' @005bff00
+      End If
+      If LastLegoTopic = "Action Bricks" Then  ' @005bff5f
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005bffe1
+        Read frmPDAEditmain.Topic_but_list.ListImages(15).Picture  ' @005c0047
+        frmPDAEditmain.TopicSelector(2).Picture = frmPDAEditmain.Topic_but_list.ListImages(15).Picture  ' BUT_800_WARE_ACTIONBRICK_ON / BUT_1024_WARE_ACTIONBRICK_ON  ' @005c0072
+      End If
+      If LastLegoTopic = "Minifigs" Then  ' @005c00d1
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005c0153
+        v_005c0185_t58 = 16  ' @005c017e
+        GoTo L_005c01ad
+      End If
+    Else
+      If Arg2 = 3 Then  ' @005c01fd
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005c0295
+        Read frmPDAEditmain.Topic_but_list.ListImages(17).Picture  ' @005c02f7
+        frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(17).Picture  ' BUT_800_WARE_WORLD / BUT_1024_WARE_WORLD  ' @005c0336
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005c03f6
+        Read frmPDAEditmain.Topic_but_list.ListImages(18).Picture  ' @005c045c
+        frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(18).Picture  ' BUT_800_WARE_ASSEMBLY / BUT_1024_WARE_ASSEMBLY  ' @005c0487
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005c054f
+        Read frmPDAEditmain.Topic_but_list.ListImages(19).Picture  ' @005c05b5
+        frmPDAEditmain.TopicSelector(2).Picture = frmPDAEditmain.Topic_but_list.ListImages(19).Picture  ' BUT_800_WARE_SAVE / BUT_1024_WARE_SAVE  ' @005c05e0
+        frmPDAEditmain.Topic_but_list.ListImages()  ' @005c06a8
+        Read frmPDAEditmain.Topic_but_list.ListImages(20).Picture  ' @005c070e
+        frmPDAEditmain.TopicSelector(3).Picture = frmPDAEditmain.Topic_but_list.ListImages(20).Picture  ' BUT_800_WARE_BIN / BUT_1024_WARE_BIN  ' @005c0739
+        If LastSavedTopic = "My Worlds" Then  ' @005c0798
+          frmPDAEditmain.Topic_but_list.ListImages()  ' @005c081a
+          Read frmPDAEditmain.Topic_but_list.ListImages(21).Picture  ' @005c0880
+          frmPDAEditmain.TopicSelector(0).Picture = frmPDAEditmain.Topic_but_list.ListImages(21).Picture  ' BUT_800_WARE_WORLD_ON / BUT_1024_WARE_WORLD_ON  ' @005c08ab
+        End If
+        If LastSavedTopic = "My Models" Then  ' @005c090a
+          frmPDAEditmain.Topic_but_list.ListImages()  ' @005c098c
+          Read frmPDAEditmain.Topic_but_list.ListImages(22).Picture  ' @005c09f2
+          frmPDAEditmain.TopicSelector(1).Picture = frmPDAEditmain.Topic_but_list.ListImages(22).Picture  ' BUT_800_WARE_ASSEMBLY_ON / BUT_1024_WARE_ASSEMBLY_ON  ' @005c0a1d
+        End If
+      End If
+    End If
+  End If
+  Arg1 = 0  ' @005c0ac3
+End Sub
+
+Sub sub_5C0AF0(Arg1)  ' @005c0af0
+  ' Inferred purpose — Choose a catalogue folder for the current topic
+  If ToyBoxTopic = "LEGO Worlds" Then  ' @005c0b62
+    LastLegoTopic = ToyBoxTopic  ' @005c0b7a
+    FirstWare = WorldStart  ' @005c0b8a
+    frmPDAEditmain.Warelist.Path = WorldFolder  ' @005c0bca
+    v_005c134c_t4C = 1  ' @005c0c05
+L_005c134c:
+    Call Module.sub_5BEBD0(0, v_005c134c_t4C)  ' @005c134c
+  Else
+    If ToyBoxTopic = "LEGO Models" Then  ' @005c0c21
+      LastLegoTopic = ToyBoxTopic  ' @005c0c41
+      FirstWare = ModelKitStart  ' @005c0c4d
+      frmPDAEditmain.Warelist.Path = SceneryFolder  ' @005c0c8d
+      Call Module.sub_5BEBD0(0, 1)  ' @005c0cc8
+      LastLegoTopic = ToyBoxTopic  ' @005c0ce4
+    Else
+      If ToyBoxTopic = "Bricks" Then  ' @005c0d07
+        LastLegoTopic = ToyBoxTopic  ' @005c0d1f
+        FirstWare = BrickColourStart  ' @005c0d2f
+        frmPDAEditmain.Warelist.Path = BrickFolder  ' @005c0d6f
+        v_005c133b_ecx = 1  ' @005c0d99
+L_005c133b:
+        v_005c134c_t4C = v_005c133b_ecx  ' @005c134b
+        GoTo L_005c134c
+      Else
+        If ToyBoxTopic = "Colours" Then  ' @005c0db5
+          LastLegoTopic = ToyBoxTopic  ' @005c0dcd
+          FirstWare = BrickColourStart  ' @005c0ddd
+          frmPDAEditmain.Warelist.Path = ColourFolder  ' @005c0e1f
+          Call Module.sub_5BEBD0(0, 1)  ' @005c0e5a
+          If Arg1 = -1 Then  ' @005c0e6f
+            frmViz.Viz.SetMarker(1, 102)  ' @005c0ee0
+            frmButsEd.Basic_select_holder.Tag = "5"  ' @005c0f49
+            Call frmButsEd.Select_Flip()  ' @005c0f95
+          End If
+        Else
+          If ToyBoxTopic = "Chassis" Then  ' @005c0fd6
+            LastLegoTopic = ToyBoxTopic  ' @005c0fea
+            FirstWare = ChassisStart  ' @005c0ffa
+            v_005c10b3_ecx = TransportFolder  ' @005c1038
+L_005c10b3:
+            frmPDAEditmain.Warelist.Path = v_005c10b3_ecx  ' @005c10b5
+L_005c11de:
+            v_005c133b_ecx = 2  ' @005c11ec
+            GoTo L_005c133b
+          Else
+            If ToyBoxTopic = "Assemblies" Then  ' @005c1051
+              LastLegoTopic = ToyBoxTopic  ' @005c1065
+              FirstWare = ModelKitStart  ' @005c1075
+              v_005c10b3_ecx = AssemblyFolder  ' @005c10b1
+              GoTo L_005c10b3
+            Else
+              If ToyBoxTopic = "Action Bricks" Then  ' @005c10df
+                LastLegoTopic = ToyBoxTopic  ' @005c10f3
+                FirstWare = ActionBrickStart  ' @005c1103
+                v_005c11c0_ecx = ActionFolder  ' @005c1141
+L_005c11c0:
+                frmPDAEditmain.Warelist.Path = v_005c11c0_ecx  ' @005c11c2
+                GoTo L_005c11de
+              Else
+                If ToyBoxTopic = "Minifigs" Then  ' @005c115a
+                  LastLegoTopic = ToyBoxTopic  ' @005c1172
+                  FirstWare = MinifigStart  ' @005c1182
+                  v_005c11c0_ecx = MinifigFolder  ' @005c11be
+                  GoTo L_005c11c0
+                Else
+                  If ToyBoxTopic = "My Worlds" Then  ' @005c1208
+                    LastSavedTopic = ToyBoxTopic  ' @005c121c
+                    FirstWare = MyWorldStart  ' @005c122c
+                    frmPDAEditmain.Warelist.Path = MyWorldsFolder  ' @005c126c
+L_005c132d:
+                    v_005c133b_ecx = 3  ' @005c1336
+                    GoTo L_005c133b
+                  Else
+                    If ToyBoxTopic = "My Models" Then  ' @005c1296
+                      LastSavedTopic = ToyBoxTopic  ' @005c12ae
+                      FirstWare = MyModelStart  ' @005c12cd
+                      frmPDAEditmain.Warelist.Path = MyModelsFolder  ' @005c1311
+                      GoTo L_005c132d
+                    End If
+                  End If
+                End If
+              End If
+            End If
+          End If
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub sub_5C13A0()  ' @005c13a0
+  ' Inferred purpose — Refresh the list after the catalogue changes
+  Call frmPDAEditmain.Warelist.Refresh()  ' @005c1413
+  If FirstWare < 0 Then  ' @005c1454
+    FirstWare = 0  ' @005c1468
+  End If
+  Read frmPDAEditmain.Warelist.ListCount  ' @005c14a5
+  LastWarePage = (frmPDAEditmain.Warelist.ListCount - 4)  ' @005c14e2
+  Call Module.sub_5B8AC0(0, "Fill")  ' @005c1507
+End Sub

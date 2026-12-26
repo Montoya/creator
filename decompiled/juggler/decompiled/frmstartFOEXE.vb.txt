@@ -1,0 +1,69 @@
+' Juggler.exe  /  frmstartFOEXE
+' Recovered VB5 pseudocode for normal execution. See ../<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @004b7210
+  ' Inferred purpose — Center the 640 by 480 movie and the 800 by 600 loading screen separately.
+  GetSetting("LEGOCreator", "Configuration", "Path", "notFound")  ' @004b72c3
+  Read Screen.Width  ' @004b7329
+  frmstartFOEXE.Width = Screen.Width  ' @004b734f
+  Read Screen.Height  ' @004b73cf
+  frmstartFOEXE.Height = Screen.Height  ' @004b73f5
+  frmstartFOEXE.Movie.Filename = (GetSetting("LEGOCreator", "Configuration", "Path", "notFound") + "\ident.avi")  ' @004b7462
+  frmstartFOEXE.Movie.hMCIWnd()  ' @004b7485
+  result_004b74c2 = user32.SendMessageA(frmstartFOEXE.Movie.hMCIWnd(), 2054, 0, AddressOf(t114))  ' @004b74c2
+  Call frmstartFOEXE.ScaleX(320, 3, 1)  ' @004b752a
+  Call frmstartFOEXE.ScaleX(240, 3, 1)  ' @004b7595
+  Read Screen.Width  ' @004b7602
+  Read Screen.Height  ' @004b7699
+  Call frmstartFOEXE.ScaleX(640, 3, 1)  ' @004b7738
+  Call frmstartFOEXE.ScaleX(480, 3, 1)  ' @004b77bc
+  frmstartFOEXE.Movie.Move(((Screen.Width / 2) - frmstartFOEXE.ScaleX(320, 3, 1)), ((Screen.Height / 2) - frmstartFOEXE.ScaleX(240, 3, 1)), frmstartFOEXE.ScaleX(640, 3, 1), frmstartFOEXE.ScaleX(480, 3, 1))  ' @004b786f
+  Read Screen.Width  ' @004b78ec
+  Call frmstartFOEXE.ScaleX(400, 3, 1)  ' @004b7957
+  Read Screen.Height  ' @004b79c4
+  Call frmstartFOEXE.ScaleY(300, 3, 1)  ' @004b7a25
+  Call frmstartFOEXE.ScaleX(800, 3, 1)  ' @004b7a96
+  Call frmstartFOEXE.ScaleY(600, 3, 1)  ' @004b7b2a
+  Call frmstartFOEXE.Logo.Move(((Screen.Width / 2) - frmstartFOEXE.ScaleX(400, 3, 1)), ((Screen.Height / 2) - frmstartFOEXE.ScaleY(300, 3, 1)), frmstartFOEXE.ScaleX(800, 3, 1), frmstartFOEXE.ScaleY(600, 3, 1))  ' @004b7c33
+  Call frmstartFOEXE.ImgJuggler.Move(683, 0, 117, 162)  ' @004b7cea
+  frmstartFOEXE.MousePointer = 11  ' @004b7d20
+  frmstartFOEXE.Visible = True  ' @004b7d3d
+  frmstartFOEXE.Movie.Visible = True  ' @004b7d81
+End Sub
+
+Sub Form_Terminate()  ' @004b7e10
+  frmstartFOEXE.ImgJuggler.Visible = False  ' @004b7e74
+  frmstartFOEXE.Logo.Visible = False  ' @004b7eb2
+End Sub
+
+Sub Movie_ExtendedModeChange(ByVal Mode As Long)  ' @004b7f10
+  ' Inferred purpose — Handle the first MCI_MODE_STOP notification (525).
+  If Mode = 525 Then  ' @004b7f61
+    If Me.field_3C = 0 Then  ' @004b7f6b
+      Me.field_3C = 1  ' @004b7f93
+      frmstartFOEXE.Movie.Filename = ""  ' @004b7f9c
+      frmstartFOEXE.Movie.Visible = False  ' @004b7fe1
+      frmstartFOEXE.Logo.Visible = True  ' @004b8015
+      frmstartFOEXE.ImgJuggler.Visible = True  ' @004b8053
+      Call Module.sub_4B8370()  ' @004b8074
+    End If
+  End If
+End Sub
+
+Sub tmrJuggler_Timer()  ' @004b80b0
+  ' Inferred purpose — Show the twelve images in a loop at 40 ms per frame.
+  frmstartFOEXE.lstJuggler.ListImages()  ' @004b812e
+  Read frmstartFOEXE.lstJuggler.ListImages((Me.field_3E + 1)).Picture  ' @004b819f
+  frmstartFOEXE.ImgJuggler.Picture = frmstartFOEXE.lstJuggler.ListImages((Me.field_3E + 1)).Picture  ' @004b81dc
+  Me.field_3E = (Me.field_3E + 1)  ' @004b8236
+  If Me.field_3E = 12 Then  ' @004b823a
+    Me.field_3E = 0  ' @004b823f
+    frmstartFOEXE.tmrJuggler.Tag = "Running"  ' @004b825e
+  End If
+End Sub

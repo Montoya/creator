@@ -1,0 +1,196 @@
+// L 462900
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOpen = 0
+   1  nActive = 0
+   2  ILOOP = 0
+   3  ROTATE = 0
+   4  nSign = 0
+   5  nStTime = 0
+   6  nSteps = 0
+   7  nHandle = -1
+   8  ROTSTEP = 5.0
+   9  MAXHROT = 65.0
+  10  MAXBROT = 25.0
+  11  OPENTIME = 1.0
+  12  fOldRot = 0.0
+  13  fRot = 0.0
+  14  fTime = 0.0
+  15  HANDLE = 0
+  16  BASE = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL JACK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 11.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00153  if (marker(1) == 1)
+00161      if (nActive == 0)
+               // /*------------------------------*
+               // *  Define Jack Object Numbers  *
+               // *------------------------------*/
+00171          HANDLE = #4
+00179          BASE = #2
+00184          nOpen = 0
+00189          nActive = 1
+               // /*---------------------------------*
+               // *  Calculate Build Mode Rotation  *
+               // *---------------------------------*/
+00210          fRot = ((yrot(child(child(me))) + 360) % 360)
+00229          ROTATE = (int((fRot + 0.5)) / 90)
+00230      end block
+00235      if actchild(me, 0)
+               // /*--------------------------*
+               // *  Set Jack to Open/Close  *
+               // *--------------------------*/
+00238          do
+00241          while mouseb()
+00244              waitf()
+00245          end while
+00259          if ((nOpen == 0) || (nOpen == 2))
+00266              nOpen += 1
+00267          end block
+00268      end block
+00274      if (nOpen == 1)
+               // /*-------------*
+               // *  Open Jack  *
+               // *-------------*/
+00282          fOldRot = 0
+00289          nStTime = vrtime()
+00304          nHandle = sound(64, 64, -1000, 0)
+00305          do
+00350          while ((fabs(((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))) < MAXHROT) && (marker(1) == 1))
+00370              fTime = ((vrtime() - nStTime) / 1000.0)
+00377              nStTime = vrtime()
+00396              fRot = (fTime * (MAXHROT / OPENTIME))
+00412              nSteps = (1 + (fRot / ROTSTEP))
+00417              ILOOP = 0
+00418              do
+00433              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*-------------------------------------------*
+                       // *  Rotate Handle (Checking for Collisions)  *
+                       // *-------------------------------------------*/
+00446                  if (ILOOP == (nSteps - 1))
+00481                      xrot(HANDLE) -= ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (fRot % ROTSTEP))
+00512                      zrot(HANDLE) -= (((ROTATE % 2) * (ROTATE - 2)) * (fRot % ROTSTEP))
+00513                  else
+00543                      xrot(HANDLE) -= ((((ROTATE + 1) % 2) * (1 - ROTATE)) * ROTSTEP)
+00569                      zrot(HANDLE) -= (((ROTATE % 2) * (ROTATE - 2)) * ROTSTEP)
+00570                  end block
+00609                  if (fabs(((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))) > MAXHROT)
+00640                      xrot(HANDLE) = ((-MAXHROT * ((ROTATE + 1) % 2)) * (1 - ROTATE))
+00667                      zrot(HANDLE) = ((-MAXHROT * (ROTATE % 2)) * (ROTATE - 2))
+00668                      exit
+                       // /*---------------*
+                       // *  Rotate Base  *
+                       // *---------------*/
+00671                  end block
+00696                  xrot(BASE) = (xrot(HANDLE) * (MAXBROT / MAXHROT))
+00721                  zrot(BASE) = (zrot(HANDLE) * (MAXBROT / MAXHROT))
+00725                  if Intersct(me)
+                           // /*------------------------------------------------------*
+                           // *  Collision Has Occured - Restore Previous Rotations  *
+                           // *------------------------------------------------------*/
+00748                      xrot(HANDLE) = (fOldRot * ((ROTATE + 1) % 2))
+00767                      zrot(HANDLE) = (fOldRot * (ROTATE % 2))
+00792                      xrot(BASE) = (xrot(HANDLE) * (MAXBROT / MAXHROT))
+00817                      zrot(BASE) = (zrot(HANDLE) * (MAXBROT / MAXHROT))
+00825                      modvol(nHandle, 0)
+00836                      sound(17, 64, -1000, 0)
+00837                      exit
+00840                  end block
+00876                  fOldRot = ((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))
+00880                  ILOOP++
+00881              end while
+00892              if (ILOOP < nSteps)
+00895                  exit
+00898              end block
+00899              waitf()
+00900          end while
+00907          nOpen = 2
+00908      end block
+00915      if (nOpen == 3)
+               // /*-------------*
+               // *  Open Jack  *
+               // *-------------*/
+00923          fOldRot = 0
+00959          nSign = ((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))
+00966          if (nSign >= 0)
+00974              nSign = 1
+00975          else
+00983              nSign = -1
+00984          end block
+00991          nStTime = vrtime()
+01014          if ((fabs(xrot(HANDLE)) + fabs(zrot(HANDLE))) > 10)
+01031              nHandle = sound(64, 64, -1000, 0)
+01032          end block
+01033          do
+01075          while ((fabs(((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))) > 0) && (marker(1) == 1))
+01095              fTime = ((vrtime() - nStTime) / 1000.0)
+01102              nStTime = vrtime()
+01121              fRot = (fTime * (MAXHROT / OPENTIME))
+01137              nSteps = (1 + (fRot / ROTSTEP))
+01142              ILOOP = 0
+01143              do
+01158              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*-------------------------------------------*
+                       // *  Rotate Handle (Checking for Collisions)  *
+                       // *-------------------------------------------*/
+01171                  if (ILOOP == (nSteps - 1))
+01206                      xrot(HANDLE) += ((((ROTATE + 1) % 2) * (1 - ROTATE)) * (fRot % ROTSTEP))
+01237                      zrot(HANDLE) += (((ROTATE % 2) * (ROTATE - 2)) * (fRot % ROTSTEP))
+01238                  else
+01268                      xrot(HANDLE) += ((((ROTATE + 1) % 2) * (1 - ROTATE)) * ROTSTEP)
+01294                      zrot(HANDLE) += (((ROTATE % 2) * (ROTATE - 2)) * ROTSTEP)
+01295                  end block
+01377                  if (((nSign == 1) && (((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE))) < 0)) || ((nSign == -1) && (((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE))) > 0)))
+01388                      xrot(HANDLE) = 0
+01397                      zrot(HANDLE) = 0
+01398                      exit
+                       // /*---------------*
+                       // *  Rotate Base  *
+                       // *---------------*/
+01401                  end block
+01426                  xrot(BASE) = (xrot(HANDLE) * (MAXBROT / MAXHROT))
+01451                  zrot(BASE) = (zrot(HANDLE) * (MAXBROT / MAXHROT))
+01455                  if Intersct(me)
+                           // /*------------------------------------------------------*
+                           // *  Collision Has Occured - Restore Previous Rotations  *
+                           // *------------------------------------------------------*/
+01478                      xrot(HANDLE) = (fOldRot * ((ROTATE + 1) % 2))
+01497                      zrot(HANDLE) = (fOldRot * (ROTATE % 2))
+01522                      xrot(BASE) = (xrot(HANDLE) * (MAXBROT / MAXHROT))
+01547                      zrot(BASE) = (zrot(HANDLE) * (MAXBROT / MAXHROT))
+01555                      modvol(nHandle, 0)
+01566                      sound(17, 64, -1000, 0)
+01567                      exit
+01570                  end block
+01606                  fOldRot = ((((ROTATE + 1) % 2) * xrot(HANDLE)) + ((ROTATE % 2) * zrot(HANDLE)))
+01610                  ILOOP++
+01611              end while
+01622              if (ILOOP < nSteps)
+01625                  exit
+01628              end block
+01629              waitf()
+01630          end while
+01637          nOpen = 0
+01638      end block
+01643      if actchild(me, 0)
+01646      end block
+01647  else
+           // /*-------------------------------------------*
+           // *  Reset Sound Handle & Clear Mouse Buffer  *
+           // *-------------------------------------------*/
+01655      if (nActive <> 0)
+01662          nActive = 0
+01668          nHandle = -1
+01669      end block
+01680      if (actchild(me, 0) || actchild(me, 13))
+01683      end block
+01684  end block
+01685  end

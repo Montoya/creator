@@ -1,0 +1,46 @@
+// SCL Select
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  CurSel = 0
+   1  SelMode = 0
+
+       // /*
+       // *  ROUTINE TO SELECT BRICK(S)
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00018  if first()
+           // /*-------------------*
+           // *  Clear Selection  *
+           // *-------------------*/
+00027      CurSel = #0_RootObject
+00032      HiLite(CurSel, 0)
+00035      kill(me)
+00036  else
+00049      if ((SelMode & 0x7ff) >= 100)
+00057          SelMode -= 100
+00064          if (SelMode > 6)
+00071              SelMode = 0
+00072          end block
+00073      else
+               // /*---------------------------*
+               // *  Re-Calculate Highlights  *
+               // *---------------------------*/
+00080          HiLite(#0_RootObject, 0)
+00092          LegoUndo(#1038_SCL_Undo.var[3])
+00101          Select(CurSel, SelMode)
+00112          LegoUndo(#1038_SCL_Undo.var[4])
+00118          CurSel = Unlink()
+00123          HiLite(CurSel, 1)
+               // /*-----------------------*
+               // *  Update Path Display  *
+               // *-----------------------*/
+00142          #998_SCL_Standard_Path["CHANGE"] = 1
+00160          #1007_SCL_Figure_of_Eight_Path["CHANGE"] = 1
+00161      end block
+00162  end block
+00163  end

@@ -1,0 +1,233 @@
+{
+ "module": "ss3dnp.dll",
+ "description": "Viewer browser interface",
+ "source": "3d control/ss3dnp.dll",
+ "sha256": "82b06490b479acfd200b47cb381ba054d8edc4db6946077ae01c7ddaa594f25a",
+ "entries": 15,
+ "decompiled": 14,
+ "missing": [],
+ "thunks": 1,
+ "noBody": [],
+ "origins": {
+  "analyzer": 15
+ },
+ "globals": {},
+ "functions": {
+  "10001000": {
+   "origin": "analyzer",
+   "name": "LinkTo",
+   "bytes": 96,
+   "calls": [
+    "@GlobalAddAtomA",
+    "@PostMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 1,
+   "asmLast": 42,
+   "line": 9,
+   "last": 27
+  },
+  "10001060": {
+   "origin": "analyzer",
+   "name": "StatusBar",
+   "bytes": 26,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 44,
+   "asmLast": 51,
+   "line": 30,
+   "last": 36
+  },
+  "10001080": {
+   "origin": "analyzer",
+   "name": "URLOpen",
+   "bytes": 92,
+   "calls": [
+    "@GlobalAddAtomA",
+    "@GlobalDeleteAtom",
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 53,
+   "asmLast": 90,
+   "line": 39,
+   "last": 56
+  },
+  "100010e0": {
+   "origin": "analyzer",
+   "name": "URLClose",
+   "bytes": 35,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 92,
+   "asmLast": 103,
+   "line": 59,
+   "last": 70
+  },
+  "10001110": {
+   "origin": "analyzer",
+   "name": "URLRead",
+   "bytes": 379,
+   "calls": [
+    "100012c0",
+    "@CloseHandle",
+    "@CreateFileMappingA",
+    "@GlobalAddAtomA",
+    "@GlobalAlloc",
+    "@GlobalDeleteAtom",
+    "@GlobalFree",
+    "@GlobalLock",
+    "@GlobalUnlock",
+    "@MapViewOfFile",
+    "@SendMessageA",
+    "@UnmapViewOfFile",
+    "@wsprintfA"
+   ],
+   "thunk": false,
+   "asmLine": 105,
+   "asmLast": 239,
+   "line": 73,
+   "last": 146
+  },
+  "10001290": {
+   "origin": "analyzer",
+   "name": "URLGetC",
+   "bytes": 35,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 241,
+   "asmLast": 252,
+   "line": 149,
+   "last": 160
+  },
+  "100012c0": {
+   "origin": "analyzer",
+   "name": "BrowserCaps",
+   "bytes": 35,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 254,
+   "asmLast": 265,
+   "line": 163,
+   "last": 174
+  },
+  "100012f0": {
+   "origin": "analyzer",
+   "name": "BrowserOpen",
+   "bytes": 92,
+   "calls": [
+    "@GlobalAddAtomA",
+    "@GlobalDeleteAtom",
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 267,
+   "asmLast": 304,
+   "line": 177,
+   "last": 194
+  },
+  "10001350": {
+   "origin": "analyzer",
+   "name": "BrowserClose",
+   "bytes": 35,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 306,
+   "asmLast": 317,
+   "line": 197,
+   "last": 208
+  },
+  "10001380": {
+   "origin": "analyzer",
+   "name": "BrowserPutC",
+   "bytes": 39,
+   "calls": [
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 319,
+   "asmLast": 331,
+   "line": 211,
+   "last": 222
+  },
+  "100013b0": {
+   "origin": "analyzer",
+   "name": "BrowserPutS",
+   "bytes": 71,
+   "calls": [
+    "@GlobalAddAtomA",
+    "@GlobalDeleteAtom",
+    "@SendMessageA"
+   ],
+   "thunk": false,
+   "asmLine": 333,
+   "asmLast": 359,
+   "line": 225,
+   "last": 239
+  },
+  "10001400": {
+   "origin": "analyzer",
+   "name": "FUN_10001400",
+   "bytes": 205,
+   "calls": [
+    "10001580",
+    "@free",
+    "@malloc"
+   ],
+   "thunk": false,
+   "asmLine": 361,
+   "asmLast": 420,
+   "line": 242,
+   "last": 284,
+   "warnings": 1
+  },
+  "100014d0": {
+   "origin": "analyzer",
+   "name": "entry",
+   "bytes": 173,
+   "calls": [
+    "10001400",
+    "10001590"
+   ],
+   "thunk": false,
+   "asmLine": 422,
+   "asmLast": 505,
+   "line": 287,
+   "last": 322
+  },
+  "10001580": {
+   "origin": "analyzer",
+   "name": "initterm",
+   "bytes": 6,
+   "calls": [],
+   "thunk": true,
+   "asmLine": 507,
+   "asmLast": 507,
+   "line": 325,
+   "last": 325
+  },
+  "10001590": {
+   "origin": "analyzer",
+   "name": "FUN_10001590",
+   "bytes": 35,
+   "calls": [
+    "@DisableThreadLibraryCalls"
+   ],
+   "thunk": false,
+   "asmLine": 509,
+   "asmLast": 518,
+   "line": 328,
+   "last": 335
+  }
+ }
+}

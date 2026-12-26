@@ -1,0 +1,52 @@
+// models/6422-telecom truck object 792
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = -1
+   2  v2 = 0
+   3  v3 = 0.0
+   4  v4 = 0.0
+   5  v5 = 0
+
+00072  dflags(me) |= 0x8000
+00093  if (((marker(1) <> 1) && (v0 == 1)) || (dflags(me) & 0x4000))
+00102      setloop(v1, 0)
+00109      modvol(v1, 0)
+00114      v1 = -1
+00123      if (dflags(me) & 0x4000)
+00140          dflags(me) = (dflags(me) & ~0x4000)
+00142          kill(me)
+00143      end block
+00144  end block
+00150  if (marker(1) == 1)
+00158      if (v0 <> 1)
+00168          v5 = #833
+00174          v2 = vrtime()
+00179          if actchild(me, 0)
+00182          end block
+00196          v1 = sound(8, 64, -250, 0)
+00203          setloop(v1, 1)
+00204      end block
+00209      if actchild(me, 0)
+00212          do
+00215          while mouseb()
+00218              waitf()
+00219          end while
+00252          me["ROTATE"] = (1 - me["ROTATE"])
+00257          if actchild(me, 0)
+00260          end block
+00266          v2 = vrtime()
+00278          v3 = yrot(v5)
+00279      end block
+00296      if (me["ROTATE"] == 1)
+00310          v4 = yrot(v5)
+00355          yrot(v5) = ((v3 + ((vrtime() - v2) * me["ROTATION RATE"])) % 360)
+00359          if Intersct(me)
+00373              yrot(v5) = v4
+00374          end block
+00383          modvol(v1, -250)
+00384      else
+00393          modvol(v1, 0)
+00394      end block
+00395  end block
+00402  v0 = marker(1)
+00403  end

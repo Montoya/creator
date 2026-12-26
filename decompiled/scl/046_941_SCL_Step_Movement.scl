@@ -1,0 +1,180 @@
+// SCL Step Movement
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nX = 0
+   1  nY = 0
+   2  nZ = 0
+   3  GRIDXZ = 80
+   4  GRIDY = 32
+   5  nOldX = 0
+   6  nOldY = 0
+   7  nOldZ = 0
+   8  nXObj = 0
+   9  nZObj = 0
+  10  nDelay = 0
+  11  nStTime = 0
+  12  nTemp = 0
+  13  fTheta = 0.0
+  14  ANGLE = 45.0
+  15  VIEWPT = 1024
+
+       // /*
+       // *  ROUTINE TO MOVE BRICKS IN SMALL STEPS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 10.07.98
+       // *
+       // *  UPDATED : 10.08.98 (PAG) To prevent step movement while brick is being dragged with mouse
+       // *            10.08.98 (PAG) to set world changed marker (13)
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00147  if first()
+00157      VIEWPT = #1024_SCL_Viewpoint
+00158  end block
+00184  if (((marker(11) > 0) && (#889_SCL_Select.var[0] <> #0_RootObject)) && (marker(1) <> 1))
+00197      if (#913_SCL_Master_Controller.var[21] == 0)
+00202          if IsLinked()
+                   // /*------------------------------*
+                   // *  Play De-Attach Brick Sound  *
+                   // *------------------------------*/
+00215              sound(9, 64, 127, 8)
+00226              sound(9, 65, 127, 9)
+               // /*---------------------------*
+               // *  Calculate Viewing Angle  *
+               // *---------------------------*/
+00227          end block
+00247          fTheta = ((360 + yrot(VIEWPT)) % 360)
+00274          fTheta = (ANGLE * int(((fTheta + (ANGLE / 2)) / ANGLE)))
+00287          fTheta = (fTheta % 360)
+               // /*---------------------------*
+               // *  Get Movement Increments  *
+               // *---------------------------*/
+00292          switch marker(11)
+00295              case 1
+00316              nX = (GRIDXZ * fsin(fTheta))
+00321              nY = 0
+00336              nZ = (GRIDXZ * fcos(fTheta))
+00337              case 2
+00359              nX = (-GRIDXZ * fsin(fTheta))
+00364              nY = 0
+00380              nZ = (-GRIDXZ * fcos(fTheta))
+00381              case 3
+00405              nX = (GRIDXZ * fsin((fTheta + 90)))
+00410              nY = 0
+00428              nZ = (GRIDXZ * fcos((fTheta + 90)))
+00429              case 4
+00454              nX = (-GRIDXZ * fsin((fTheta + 90)))
+00459              nY = 0
+00478              nZ = (-GRIDXZ * fcos((fTheta + 90)))
+00479              case 5
+00505              nX = (GRIDXZ * fsin((fTheta + ANGLE)))
+00510              nY = 0
+00530              nZ = (GRIDXZ * fcos((fTheta + ANGLE)))
+00531              case 6
+00558              nX = (-GRIDXZ * fsin((fTheta + ANGLE)))
+00563              nY = 0
+00584              nZ = (-GRIDXZ * fcos((fTheta + ANGLE)))
+00585              case 7
+00614              nX = (GRIDXZ * fsin(((fTheta + ANGLE) + 90)))
+00619              nY = 0
+00642              nZ = (GRIDXZ * fcos(((fTheta + ANGLE) + 90)))
+00643              case 8
+00673              nX = (-GRIDXZ * fsin(((fTheta + ANGLE) + 90)))
+00678              nY = 0
+00702              nZ = (-GRIDXZ * fcos(((fTheta + ANGLE) + 90)))
+00703              case 9
+00714              nX = 0
+00722              nY = GRIDY
+00727              nZ = 0
+00728              case 10
+00739              nX = 0
+00748              nY = -GRIDY
+00753              nZ = 0
+00754          end block
+00762          if (abs(nX) > 10)
+00781              nX = (GRIDXZ * (nX / abs(nX)))
+00782          end block
+00790          if (abs(nZ) > 10)
+00809              nZ = (GRIDXZ * (nZ / abs(nZ)))
+               // /*---------------------------*
+               // *  Record Current Position  *
+               // *---------------------------*/
+00810          end block
+00818          nDelay = 250
+               // /*----------------------*
+               // *  Update Undo Buffer  *
+               // *----------------------*/
+00829          LegoUndo(#1038_SCL_Undo.var[3])
+00838          nTemp = marker(11)
+00844          marker(13) = 1
+               // /*------------------*
+               // *  Turn Shadow On  *
+               // *------------------*/
+00855          HiLite(#889_SCL_Select.var[0], 3)
+00857          do
+00867          while (marker(11) == nTemp)
+00885              nOldX = xpos(#889_SCL_Select.var[0])
+00901              nOldY = ypos(#889_SCL_Select.var[0])
+00917              nOldZ = zpos(#889_SCL_Select.var[0])
+00929              if ((nX <> 0) && (nZ <> 0))
+                       // /*----------------------------------------------------*
+                       // *  Diagonal Movement - Try Half-Stud Position First  *
+                       // *----------------------------------------------------*/
+00940                  nX = (nX / 2)
+00949                  nZ = (nZ / 2)
+00967                  MoveBy(#889_SCL_Select.var[0], nX, 0, nZ)
+01001                  if ((xpos(#889_SCL_Select.var[0]) == nOldX) || (zpos(#889_SCL_Select.var[0]) == nOldZ))
+                           // /*--------------------------*
+                           // *  Try Full-Stud Movement  *
+                           // *--------------------------*/
+01020                      xpos(#889_SCL_Select.var[0]) = nOldX
+01037                      zpos(#889_SCL_Select.var[0]) = nOldZ
+01046                      nX = (nX * 2)
+01055                      nZ = (nZ * 2)
+01073                      MoveBy(#889_SCL_Select.var[0], nX, 0, nZ)
+01074                  end block
+01075              else
+                       // /*-------------------------*
+                       // *  Movement in X, Y or Z  *
+                       // *-------------------------*/
+01097                  MoveBy(#889_SCL_Select.var[0], nX, nY, nZ)
+01098              end block
+01149              if (((xpos(#889_SCL_Select.var[0]) <> nOldX) || (ypos(#889_SCL_Select.var[0]) <> nOldY)) || (zpos(#889_SCL_Select.var[0]) <> nOldZ))
+                       // /*-----------------------------------------*
+                       // *  Check Whether to Play Collision Sound  *
+                       // *-----------------------------------------*/
+01170                  xpos(#889_SCL_Select.var[0]) += (nX / 10)
+01189                  ypos(#889_SCL_Select.var[0]) += (nY / 10)
+01208                  zpos(#889_SCL_Select.var[0]) += (nZ / 10)
+01219                  if Intersct(#889_SCL_Select.var[0])
+01232                      sound(10, 64, 127, 8)
+01243                      sound(10, 65, 127, 9)
+01244                  end block
+01263                  xpos(#889_SCL_Select.var[0]) -= (nX / 10)
+01282                  ypos(#889_SCL_Select.var[0]) -= (nY / 10)
+01301                  zpos(#889_SCL_Select.var[0]) -= (nZ / 10)
+01302              end block
+01308              marker(11) = 0
+01315              nStTime = vrtime()
+01316              do
+01317                  waitf()
+01330              until ((vrtime() - nStTime) > nDelay)
+01339              if (nDelay >= 0)
+01349                  nDelay -= 250
+01350              end block
+01351          end while
+01364          LegoUndo(#1038_SCL_Undo.var[4])
+01374          if ((nDelay < 0) && IsLinked())
+                   // /*----------------------------*
+                   // *  Play Brick Linking Sound  *
+                   // *----------------------------*/
+01387              sound(6, 64, 127, 8)
+01398              sound(6, 65, 127, 9)
+01399          end block
+01409          HiLite(#889_SCL_Select.var[0], 1)
+01411      end block
+01412  end block
+01418  marker(11) = 0
+01419  end

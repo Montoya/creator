@@ -1,0 +1,571 @@
+' Creator.exe  /  frmWalker
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Click()  ' @0059e100
+  Call Module.sub_5B0A20()  ' @0059e140
+End Sub
+
+Sub Form_Load()  ' @0059e170
+  If DisplayWidth >= 1024 Then  ' @0059e254
+    Call frmWalker.ScaleY((DesktopTop + 180), 3, 1)  ' @0059e2f5
+    Call frmWalker.ScaleX((0 + DesktopLeft), 3, 1)  ' @0059e3c4
+    Call frmWalker.ScaleX(350, 3, 1)  ' @0059e470
+    Call frmWalker.ScaleY(459, 3, 1)  ' @0059e514
+    v_0059e808_edi = CInt(frmWalker.ScaleX(350, 3, 1))  ' @0059e51c
+    v_0059e808_t118 = frmWalker.ScaleY(459, 3, 1)  ' @0059e51c
+    v_0059e808_t1C = CInt(frmWalker.ScaleY((DesktopTop + 180), 3, 1))  ' @0059e51c
+L_0059e808:
+    v_0059e814_eax = CInt(v_0059e808_t118)  ' @0059e80e
+    v_0059e814_edi = v_0059e808_edi  ' @0059e80e
+    v_0059e814_t1C = v_0059e808_t1C  ' @0059e80e
+    v_0059e814_t24 = CInt(frmWalker.ScaleX((0 + DesktopLeft), 3, 1))  ' @0059e80e
+  Else
+    v_0059e814_eax = 0  ' @0059e52c
+    v_0059e814_edi = 0  ' @0059e52c
+    v_0059e814_t1C = 0  ' @0059e52c
+    v_0059e814_t24 = 0  ' @0059e52c
+    If DisplayWidth = 800 Then  ' @0059e52c
+      Call frmWalker.ScaleY((DesktopTop + 140), 3, 1)  ' @0059e5cd
+      Call frmWalker.ScaleX((0 + DesktopLeft), 3, 1)  ' @0059e69c
+      Call frmWalker.ScaleX(273, 3, 1)  ' @0059e748
+      Call frmWalker.ScaleY(359, 3, 1)  ' @0059e7ec
+      v_0059e808_edi = CInt(frmWalker.ScaleX(273, 3, 1))  ' @0059e7f4
+      v_0059e808_t118 = frmWalker.ScaleY(359, 3, 1)  ' @0059e7f4
+      v_0059e808_t1C = CInt(frmWalker.ScaleY((DesktopTop + 140), 3, 1))  ' @0059e7f4
+      GoTo L_0059e808
+    End If
+  End If
+  Call frmWalker.Move(v_0059e814_t24, v_0059e814_t1C, v_0059e814_edi, v_0059e814_eax)  ' @0059e8d2
+  Call Module.sub_5ACAB0(tA4, Me)  ' @0059e912
+  LoadResPicture("BUT_{width}_MINICAM")  ' @0059ea03
+  frmWalker.but_playpda2.Picture = LoadResPicture("BUT_{width}_MINICAM")  ' @0059ea46
+  LoadResPicture("BACKGROUND_COMPASS_{width}")  ' @0059eb52
+  frmWalker.picboxCompass.Picture = LoadResPicture("BACKGROUND_COMPASS_{width}")  ' @0059eb95
+  LoadResPicture("BACKGROUND_DASHBOARD_{width}")  ' @0059ec97
+  frmWalker.picboxDashboard.Picture = LoadResPicture("BACKGROUND_DASHBOARD_{width}")  ' @0059ecda
+  LoadResPicture("BACKGROUND_FLIGHTDECK_{width}")  ' @0059eddc
+  frmWalker.flightdeck.Picture = LoadResPicture("BACKGROUND_FLIGHTDECK_{width}")  ' @0059ee1f
+  LoadResPicture("BACKGROUND_PDA5_{width}")  ' @0059ef07
+  frmWalker.Picture = LoadResPicture("BACKGROUND_PDA5_{width}")  ' @0059ef32
+  LoadResPicture("BACKGROUND_{width}_SLRPANE")  ' @0059f044
+  frmWalker.ImgSLRview.Picture = LoadResPicture("BACKGROUND_{width}_SLRPANE")  ' @0059f087
+  For t44 = 1 To 6 Step 1  ' @0059f129
+L_0059f12f:
+  If InRange(t44) <> 0 Then  ' @0059f136
+    LoadResPicture("BUT_{width}_VIEWS-{n}")  ' @0059f219
+    frmWalker.View_list.ListImages()  ' @0059f23b
+    frmWalker.View_list.ListImages.Add(t44, Missing, LoadResPicture("BUT_{width}_VIEWS-{n}"))  ' @0059f2b6
+    Next t44  ' @0059f351
+    GoTo L_0059f12f
+  End If
+  LoadResPicture("LED_{width}_RADIO_BIG-OFF")  ' @0059f416
+  frmWalker.View_list.ListImages()  ' @0059f438
+  frmWalker.View_list.ListImages.Add(7, Missing, LoadResPicture("LED_{width}_RADIO_BIG-OFF"))  ' @0059f4ca
+  LoadResPicture("LED_{width}_RADIO_BIG-ON")  ' @0059f611
+  frmWalker.View_list.ListImages()  ' @0059f633
+  frmWalker.View_list.ListImages.Add(8, Missing, LoadResPicture("LED_{width}_RADIO_BIG-ON"))  ' @0059f6c5
+  LoadResPicture("Background_{width}_SLRPANE")  ' @0059f80c
+  frmWalker.View_list.ListImages()  ' @0059f82e
+  frmWalker.View_list.ListImages.Add(9, Missing, LoadResPicture("Background_{width}_SLRPANE"))  ' @0059f8bd
+  For t44 = 1 To 19 Step 1  ' @0059f99c
+L_0059f9a2:
+  If InRange(t44) <> 0 Then  ' @0059f9a4
+    LoadResPicture("AH_{width}-{n}")  ' @0059fa8d
+    frmWalker.AIimages.ListImages()  ' @0059faaf
+    frmWalker.AIimages.ListImages.Add(t44, Missing, LoadResPicture("AH_{width}-{n}"))  ' @0059fb2a
+    Next t44  ' @0059fbc5
+    GoTo L_0059f9a2
+  End If
+  frmWalker.View_list.ListImages()  ' @0059fc1f
+  Read frmWalker.View_list.ListImages(2).Picture  ' @0059fc97
+  frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(2).Picture  ' BUT_800_VIEWS-2 / BUT_1024_VIEWS-2  ' @0059fce3
+  frmWalker.View_list.ListImages()  ' @0059fd90
+  Read frmWalker.View_list.ListImages(3).Picture  ' @0059fe0b
+  frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(3).Picture  ' BUT_800_VIEWS-3 / BUT_1024_VIEWS-3  ' @0059fe57
+  frmWalker.View_list.ListImages()  ' @0059ff04
+  Read frmWalker.View_list.ListImages(5).Picture  ' @0059ff7f
+  frmWalker.But_viewpoints(2).Picture = frmWalker.View_list.ListImages(5).Picture  ' BUT_800_VIEWS-5 / BUT_1024_VIEWS-5  ' @0059ffcb
+  If DisplayWidth = 800 Then  ' @005a003c
+    Read frmWalker.But_viewpoints(0).Left  ' @005a00d5
+    frmWalker.But_viewpoints(0).Left = (frmWalker.But_viewpoints(0).Left - 4)  ' @005a0110
+    Read frmWalker.But_viewpoints(1).Left  ' @005a01dc
+    frmWalker.But_viewpoints(1).Left = (frmWalker.But_viewpoints(1).Left - 4)  ' @005a0217
+    Read frmWalker.But_viewpoints(2).Left  ' @005a02e3
+    frmWalker.But_viewpoints(2).Left = (frmWalker.But_viewpoints(2).Left - 4)  ' @005a031e
+    Read frmWalker.But_viewpoints(0).Top  ' @005a03ea
+    frmWalker.But_viewpoints(0).Top = (frmWalker.But_viewpoints(0).Top - 9)  ' @005a0425
+    Read frmWalker.But_viewpoints(1).Top  ' @005a04f1
+    frmWalker.But_viewpoints(1).Top = (frmWalker.But_viewpoints(1).Top - 9)  ' @005a052c
+    Read frmWalker.But_viewpoints(2).Top  ' @005a05f8
+    frmWalker.But_viewpoints(2).Top = (frmWalker.But_viewpoints(2).Top - 9)  ' @005a0633
+  End If
+  LoadResPicture("BUT_{width}_VIEWFOLLOW")  ' @005a0771
+  frmWalker.viewcontrol(0).Picture = LoadResPicture("BUT_{width}_VIEWFOLLOW")  ' @005a07b7
+  LoadResPicture("BUT_{width}_VIEWCONTROL")  ' @005a0907
+  frmWalker.viewcontrol(1).Picture = LoadResPicture("BUT_{width}_VIEWCONTROL")  ' @005a094d
+  Me.field_90 = 100  ' @005a09bf
+  frmWalker.AIimages.ListImages()  ' @005a09d1
+  Read frmWalker.AIimages.ListImages(1).Picture  ' @005a0a4c
+  Set frmWalker.AIclip.Picture = frmWalker.AIimages.ListImages(1).Picture  ' @005a0aa4
+  If DisplayWidth <> 800 Then  ' @005a0b0a
+    If DisplayWidth = 1024 Then  ' @005a0b15
+      frmWalker.AIclip.ClipX = 0  ' @005a0b4f
+      frmWalker.AIclip.ClipY = 121  ' @005a0b9f
+      frmWalker.AIclip.ClipHeight = 108  ' @005a0bef
+      v_005a0cb7_eax = 108  ' @005a0c0d
+L_005a0cb7:
+      frmWalker.AIclip.ClipWidth = v_005a0cb7_eax  ' @005a0ce9
+    End If
+  Else
+    frmWalker.AIclip.ClipY = 94  ' @005a0c49
+    frmWalker.AIclip.ClipHeight = 84  ' @005a0c99
+    v_005a0cb7_eax = 84  ' @005a0cb2
+    GoTo L_005a0cb7
+  End If
+  Me.field_48 = 10  ' @005a0d1f
+  frmWalker.AIclip.Clip()  ' @005a0d2c
+  frmWalker.AIclip2.ListImages()  ' @005a0d58
+  frmWalker.AIclip2.ListImages.Add(1, "", frmWalker.AIclip.Clip())  ' @005a0e00
+  LoadResPicture("ART_HOR_{width}")  ' @005a0f21
+  frmWalker.AIclip2.ListImages()  ' @005a0f43
+  frmWalker.AIclip2.ListImages.Add(2, "AH", LoadResPicture("ART_HOR_{width}"))  ' @005a0fe4
+  frmWalker.AIclip2.Overlay(1, 2)  ' @005a10f0
+  frmWalker.glassAH.Picture = frmWalker.AIclip2.Overlay(1, 2)  ' @005a1130
+  If DisplayWidth = 800 Then  ' @005a1175
+    Read frmWalker.dial(0).X1  ' @005a11d4
+    frmWalker.gnomon.X1 = Int((frmWalker.dial(0).X1 * 0.78))  ' @005a1231
+    Read frmWalker.dial(0).X2  ' @005a12ba
+    frmWalker.gnomon.X2 = Int((frmWalker.dial(0).X2 * 0.78))  ' @005a1317
+    Read frmWalker.dial(0).Y1  ' @005a13a0
+    frmWalker.gnomon.Y1 = Int((frmWalker.dial(0).Y1 * 0.78))  ' @005a13fd
+    Read frmWalker.dial(0).Y2  ' @005a1486
+    frmWalker.gnomon.Y2 = Int((frmWalker.dial(0).Y2 * 0.78))  ' @005a14e3
+    Read frmWalker.dial(0).X1  ' @005a1596
+    frmWalker.dial(0).X1 = Int((frmWalker.dial(0).X1 * 0.78))  ' @005a15f3
+    Read frmWalker.dial(0).X2  ' @005a16ad
+    frmWalker.dial(0).X2 = Int((frmWalker.dial(0).X2 * 0.78))  ' @005a170a
+    Read frmWalker.dial(0).Y1  ' @005a17c4
+    frmWalker.dial(0).Y1 = Int((frmWalker.dial(0).Y1 * 0.78))  ' @005a1821
+    Read frmWalker.dial(0).Y2  ' @005a18db
+    frmWalker.dial(0).Y2 = Int((frmWalker.dial(0).Y2 * 0.78))  ' @005a1938
+    Read frmWalker.dial(2).X1  ' @005a19f2
+    frmWalker.dial(2).X1 = Int((frmWalker.dial(2).X1 * 0.78))  ' @005a1a4f
+    Read frmWalker.dial(2).X2  ' @005a1b09
+    frmWalker.dial(2).X2 = Int((frmWalker.dial(2).X2 * 0.78))  ' @005a1b66
+    Read frmWalker.dial(2).Y1  ' @005a1c20
+    frmWalker.dial(2).Y1 = Int((frmWalker.dial(2).Y1 * 0.78))  ' @005a1c7d
+    Read frmWalker.dial(2).Y2  ' @005a1d37
+    frmWalker.dial(2).Y2 = Int((frmWalker.dial(2).Y2 * 0.78))  ' @005a1d94
+    Read frmWalker.dial(3).X1  ' @005a1e4e
+    frmWalker.dial(3).X1 = Int((frmWalker.dial(3).X1 * 0.78))  ' @005a1eab
+    Read frmWalker.dial(3).X2  ' @005a1f65
+    frmWalker.dial(3).X2 = Int((frmWalker.dial(3).X2 * 0.78))  ' @005a1fc2
+    Read frmWalker.dial(3).Y1  ' @005a207c
+    frmWalker.dial(3).Y1 = Int((frmWalker.dial(3).Y1 * 0.78))  ' @005a20d9
+    Read frmWalker.dial(3).Y2  ' @005a2193
+    frmWalker.dial(3).Y2 = Int((frmWalker.dial(3).Y2 * 0.78))  ' @005a21f0
+    Read frmWalker.powerminus.Top  ' @005a2259
+    frmWalker.powerminus.Top = Int((frmWalker.powerminus.Top * 0.78))  ' @005a22b6
+    Read frmWalker.powerminus.Left  ' @005a2311
+    frmWalker.powerminus.Left = Int((frmWalker.powerminus.Left * 0.78))  ' @005a236e
+    Read frmWalker.powerminus.Width  ' @005a23c9
+    frmWalker.powerminus.Width = Int((frmWalker.powerminus.Width * 0.78))  ' @005a2426
+    Read frmWalker.powerminus.Height  ' @005a2481
+    frmWalker.powerminus.Height = Int((frmWalker.powerminus.Height * 0.78))  ' @005a24e4
+    Read frmWalker.powerplus.Top  ' @005a2545
+    frmWalker.powerplus.Top = Int((frmWalker.powerplus.Top * 0.78))  ' @005a25a2
+    Read frmWalker.powerplus.Left  ' @005a25fd
+    frmWalker.powerplus.Left = Int((frmWalker.powerplus.Left * 0.78))  ' @005a265a
+    Read frmWalker.powerplus.Width  ' @005a26b5
+    frmWalker.powerplus.Width = Int((frmWalker.powerplus.Width * 0.78))  ' @005a2712
+    Read frmWalker.powerplus.Height  ' @005a2769
+    frmWalker.powerplus.Height = Int((frmWalker.powerplus.Height * 0.78))  ' @005a27b4
+  End If
+End Sub
+
+Sub but_playpda2_Click()  ' @005a28f0
+  If HelpMode = 1 Then  ' @005a2964
+    Call Module.sub_5B0550("10020")  ' @005a2978
+  Else
+    Call frmButsounds.Play(Sound_I0009)  ' @005a29be
+    Call frmblankscreen.Show()  ' @005a2a45
+    frmWalker.tmr_dials.Enabled = False  ' @005a2a81
+    frmWalker.tmr_compass.Enabled = False  ' @005a2ab7
+    Call frmblankscreen.Show()  ' @005a2b3f
+    Call frmViz.SetFocus()  ' @005a2b7d
+    frmViz.Viz.GetLongProperty("SCL Minifigure/Camera List", "DISPLAY VIEWPOINTS")  ' @005a2c01
+    If frmViz.Viz.GetLongProperty("SCL Minifigure/Camera List", "DISPLAY VIEWPOINTS") = 0 Then  ' @005a2c45
+      frmViz.Viz.SetLongProperty("SCL Minifigure/Camera List", "DISPLAY VIEWPOINTS", 1)  ' @005a2cd5
+      frmViz.Viz.SetLongProperty("SCL Viewpoint", "TYPE", 1)  ' @005a2d8b
+    End If
+  End If
+End Sub
+
+Sub unknown_3()  ' @005a2e00
+  ' Inferred purpose — Send marker 8 with value 1
+  frmViz.Viz.SetMarker(8, 1)  ' @005a2e95
+End Sub
+
+Sub But_viewpoints_Click(ByRef Index As Integer)  ' @005a2ee0
+  If HelpMode = 1 Then  ' @005a2f6f
+    If Index = 0 Then  ' @005a2f77
+      Call Module.sub_5B0550("10074")  ' @005a2f8d
+    End If
+    If Index = 1 Then  ' @005a2faf
+      Call Module.sub_5B0550("10075")  ' @005a2fbf
+    End If
+    If Index = 2 Then  ' @005a2fcd
+      Call Module.sub_5B0550("10076")  ' @005a2fe1
+    End If
+  Else
+    Call frmButsounds.Play(Sound_I0030)  ' @005a3023
+    frmViz.Viz.SetLongProperty("SCL Viewpoint", "TYPE", Index)  ' @005a30da
+    If Index <> 0 Then  ' @005a3109
+      If Index <> 1 Then  ' @005a3110
+        If (Index - 1) = 1 Then  ' @005a3117
+          frmWalker.View_list.ListImages()  ' @005a3163
+          Read frmWalker.View_list.ListImages(1).Picture  ' @005a31c9
+          frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(1).Picture  ' BUT_800_VIEWS-1 / BUT_1024_VIEWS-1  ' @005a320c
+          frmWalker.View_list.ListImages()  ' @005a329e
+          Read frmWalker.View_list.ListImages(3).Picture  ' @005a3304
+          frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(3).Picture  ' BUT_800_VIEWS-3 / BUT_1024_VIEWS-3  ' @005a3347
+          frmWalker.View_list.ListImages()  ' @005a33d3
+          v_005a36ef_t4C = 6  ' @005a3405
+L_005a3717:
+          Read frmWalker.View_list.ListImages(v_005a36ef_t4C).Picture  ' @005a3723
+          frmWalker.But_viewpoints(2).Picture = frmWalker.View_list.ListImages(v_005a36ef_t4C).Picture  ' @005a374e
+        End If
+      Else
+        frmWalker.View_list.ListImages()  ' @005a3450
+        Read frmWalker.View_list.ListImages(2).Picture  ' @005a34b3
+        frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(2).Picture  ' BUT_800_VIEWS-2 / BUT_1024_VIEWS-2  ' @005a34f6
+        frmWalker.View_list.ListImages()  ' @005a3588
+        Read frmWalker.View_list.ListImages(3).Picture  ' @005a35ee
+        frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(3).Picture  ' BUT_800_VIEWS-3 / BUT_1024_VIEWS-3  ' @005a3631
+        frmWalker.View_list.ListImages()  ' @005a36bd
+        v_005a36ef_t4C = 5  ' @005a36e8
+        GoTo L_005a3717
+      End If
+    Else
+      frmWalker.View_list.ListImages()  ' @005a37a4
+      Read frmWalker.View_list.ListImages(1).Picture  ' @005a380a
+      frmWalker.But_viewpoints(1).Picture = frmWalker.View_list.ListImages(1).Picture  ' BUT_800_VIEWS-1 / BUT_1024_VIEWS-1  ' @005a384d
+      frmWalker.View_list.ListImages()  ' @005a38df
+      Read frmWalker.View_list.ListImages(4).Picture  ' @005a3945
+      frmWalker.But_viewpoints(0).Picture = frmWalker.View_list.ListImages(4).Picture  ' BUT_800_VIEWS-4 / BUT_1024_VIEWS-4  ' @005a3988
+      frmWalker.View_list.ListImages()  ' @005a3a14
+      Read frmWalker.View_list.ListImages(5).Picture  ' @005a3a7a
+      frmWalker.But_viewpoints(2).Picture = frmWalker.View_list.ListImages(5).Picture  ' BUT_800_VIEWS-5 / BUT_1024_VIEWS-5  ' @005a3aa5
+    End If
+  End If
+End Sub
+
+Sub viewcontrol_Click(ByRef Index As Integer)  ' @005a3b70
+  If Index <> 0 Then  ' @005a3beb
+    If Index = 1 Then  ' @005a3bf2
+      If HelpMode = 1 Then  ' @005a3c14
+        If Me.field_34 = "Walker" Then  ' @005a3c2b
+          Call Module.sub_5B0550("10086")  ' @005a3c41
+        End If
+        If Me.field_34 = "Driver" Then  ' @005a3c68
+          Call Module.sub_5B0550("10088")  ' @005a3c78
+        End If
+        If Me.field_34 = "Pilot" Then  ' @005a3c97
+          Call Module.sub_5B0550("10090")  ' @005a3cab
+        End If
+      Else
+        Call frmButsounds.Play(Sound_I0030)  ' @005a3cf1
+        frmWalker.View_list.ListImages()  ' @005a3d62
+        Read frmWalker.View_list.ListImages(7).Picture  ' @005a3dc8
+        frmWalker.led_radio(0).Picture = frmWalker.View_list.ListImages(7).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @005a3e15
+        frmWalker.View_list.ListImages()  ' @005a3ea1
+        Read frmWalker.View_list.ListImages(8).Picture  ' @005a3f07
+        frmWalker.led_radio(1).Picture = frmWalker.View_list.ListImages(8).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005a3f4b
+        frmViz.Viz.SetMarker(15, 0)  ' @005a3fff
+        frmViz.Viz.Refresh()  ' @005a404b
+L_005a4095:
+        frmViz.Viz.GetBoolProperty("SCL Viewpoint", "USER-CONTROL")  ' @005a40ce
+        If frmViz.Viz.GetBoolProperty("SCL Viewpoint", "USER-CONTROL") <> -1 Then  ' @005a4112
+          frmViz.Viz.SetBoolProperty("SCL Viewpoint", "USER-CONTROL", True)  ' @005a41a7
+          GoTo L_005a4095
+        End If
+        frmViz.Viz.SetBoolProperty("SCL Update Speed", "Joystick", True)  ' @005a4268
+      End If
+    End If
+  Else
+    If HelpMode = 1 Then  ' @005a42a9
+      If Me.field_34 = "Walker" Then  ' @005a42c0
+        Call Module.sub_5B0550("10085")  ' @005a42d6
+      End If
+      If Me.field_34 = "Driver" Then  ' @005a4305
+        Call Module.sub_5B0550("10087")  ' @005a4315
+      End If
+      If Me.field_34 = "Pilot" Then  ' @005a4330
+        Call Module.sub_5B0550("10089")  ' @005a4344
+      End If
+    Else
+      Call frmButsounds.Play(Sound_I0030)  ' @005a4386
+      frmViz.Viz.SetBoolProperty("SCL Viewpoint", "USER-CONTROL", False)  ' @005a4439
+      frmWalker.View_list.ListImages()  ' @005a44a5
+      Read frmWalker.View_list.ListImages(8).Picture  ' @005a450b
+      frmWalker.led_radio(0).Picture = frmWalker.View_list.ListImages(8).Picture  ' LED_800_RADIO_BIG-ON / LED_1024_RADIO_BIG-ON  ' @005a4558
+      frmWalker.View_list.ListImages()  ' @005a45e4
+      Read frmWalker.View_list.ListImages(7).Picture  ' @005a4654
+      frmWalker.led_radio(1).Picture = frmWalker.View_list.ListImages(7).Picture  ' LED_800_RADIO_BIG-OFF / LED_1024_RADIO_BIG-OFF  ' @005a4694
+    End If
+  End If
+End Sub
+
+Sub tmr_pilot_Timer()  ' @005a4750
+  Read frmWiz.modeswitch.Tag  ' @005a482d
+  If frmWiz.modeswitch.Tag <> "Play" Then  ' @005a4886
+    frmWalker.tmr_pilot.Enabled = False  ' @005a48a2
+  End If
+  Me.field_64(1) = (Me.field_64(1) + 0.2)  ' @005a4907
+  Me.field_64(2) = (Me.field_64(2) + 0.5)  ' @005a4950
+  Me.field_64(3) = (Me.field_64(3) + 0.1)  ' @005a4999
+  Me.field_64(4) = (Me.field_64(4) + 0.2)  ' @005a49e2
+  For t24 = 2 To 3 Step 1  ' @005a4a49
+L_005a4a4f:
+  If InRange(t24) <> 0 Then  ' @005a4a51
+    If Me.field_64(t24) > 360 Then  ' @005a4a9b
+      Me.field_64(t24) = 0  ' @005a4ad8
+    End If
+    Read frmWalker.dial(t24).X1  ' @005a4bce
+    frmWalker.dial(t24).X2 = ((Cos(Me.field_64(t24)) * 20) + frmWalker.dial(t24).X1)  ' @005a4c19
+    Read frmWalker.dial(t24).Y1  ' @005a4d3a
+    frmWalker.dial(t24).Y2 = ((Sin(Me.field_64(t24)) * 20) + frmWalker.dial(t24).Y1)  ' @005a4d85
+    Next t24  ' @005a4dc8
+    GoTo L_005a4a4f
+  End If
+  Read frmViz.field_A8  ' @005a4df9
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "ROLL")  ' @005a4ea3
+  Me.field_48 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "ROLL")  ' @005a4ee0
+  If Abs(Me.field_48) > 45 Then  ' @005a4f39
+    Me.field_48 = (Sgn(Me.field_48) * 45)  ' @005a4f75
+  End If
+  Me.field_48 = Int((Me.field_48 / 5))  ' @005a4fb4
+  If Me.field_48 = 9 Then  ' @005a4ff4
+    frmWalker.AIimages.ListImages()  ' @005a5002
+    v_005a571b_t44 = frmWalker.AIimages.ListImages(10)  ' @005a5045
+L_005a572e:
+    Read v_005a571b_t44.Picture  ' @005a573a
+    v_005a5868_t48 = v_005a571b_t44.Picture  ' @005a573f
+L_005a5868:
+    Set frmWalker.AIclip.Picture = v_005a5868_t48  ' @005a5898
+  Else
+    If Me.field_48 = 8 Then  ' @005a5075
+      frmWalker.AIimages.ListImages()  ' @005a5083
+      v_005a5706_t64 = 9  ' @005a50b1
+L_005a5706:
+      v_005a570d_t64 = v_005a5706_t64  ' @005a5706
+L_005a570d:
+      v_005a571b_t44 = frmWalker.AIimages.ListImages(v_005a570d_t64)  ' @005a5718
+      GoTo L_005a572e
+    Else
+      If Me.field_48 = 7 Then  ' @005a50e1
+        frmWalker.AIimages.ListImages()  ' @005a50ef
+        v_005a5706_t64 = 8  ' @005a511d
+        GoTo L_005a5706
+      Else
+        If Me.field_48 = 6 Then  ' @005a514d
+          frmWalker.AIimages.ListImages()  ' @005a515b
+          v_005a5706_t64 = 7  ' @005a5189
+          GoTo L_005a5706
+        Else
+          If Me.field_48 = 5 Then  ' @005a51b9
+            frmWalker.AIimages.ListImages()  ' @005a51c7
+            v_005a5706_t64 = 6  ' @005a51f5
+            GoTo L_005a5706
+          Else
+            If Me.field_48 = 4 Then  ' @005a5225
+              frmWalker.AIimages.ListImages()  ' @005a5233
+              v_005a5706_t64 = 5  ' @005a5261
+              GoTo L_005a5706
+            Else
+              If Me.field_48 = 3 Then  ' @005a5291
+                frmWalker.AIimages.ListImages()  ' @005a529f
+                v_005a5706_t64 = 4  ' @005a52cd
+                GoTo L_005a5706
+              Else
+                If Me.field_48 = 2 Then  ' @005a52fd
+                  frmWalker.AIimages.ListImages()  ' @005a530b
+                  v_005a5706_t64 = 3  ' @005a5339
+                  GoTo L_005a5706
+                Else
+                  If Me.field_48 = 1 Then  ' @005a5369
+                    frmWalker.AIimages.ListImages()  ' @005a5377
+                    v_005a570d_t64 = 2  ' @005a53a9
+                    GoTo L_005a570d
+                  Else
+                    If Me.field_48 = 0 Then  ' @005a53d9
+                      frmWalker.AIimages.ListImages()  ' @005a53e7
+                      v_005a5706_t64 = 1  ' @005a5415
+                      GoTo L_005a5706
+                    Else
+                      If Me.field_48 = -1 Then  ' @005a5445
+                        frmWalker.AIimages.ListImages()  ' @005a5453
+                        v_005a5706_t64 = 11  ' @005a5481
+                        GoTo L_005a5706
+                      Else
+                        If Me.field_48 = -2 Then  ' @005a54b1
+                          frmWalker.AIimages.ListImages()  ' @005a54bf
+                          v_005a5706_t64 = 12  ' @005a54ed
+                          GoTo L_005a5706
+                        Else
+                          If Me.field_48 = -3 Then  ' @005a551d
+                            frmWalker.AIimages.ListImages()  ' @005a552b
+                            v_005a5706_t64 = 13  ' @005a5559
+                            GoTo L_005a5706
+                          Else
+                            If Me.field_48 = -4 Then  ' @005a5589
+                              frmWalker.AIimages.ListImages()  ' @005a5597
+                              v_005a5706_t64 = 14  ' @005a55c5
+                              GoTo L_005a5706
+                            Else
+                              If Me.field_48 = -5 Then  ' @005a55f5
+                                frmWalker.AIimages.ListImages()  ' @005a5603
+                                v_005a5706_t64 = 15  ' @005a5631
+                                GoTo L_005a5706
+                              Else
+                                If Me.field_48 = -6 Then  ' @005a5661
+                                  frmWalker.AIimages.ListImages()  ' @005a566f
+                                  v_005a5706_t64 = 16  ' @005a569d
+                                  GoTo L_005a5706
+                                Else
+                                  If Me.field_48 = -7 Then  ' @005a56ca
+                                    frmWalker.AIimages.ListImages()  ' @005a56d8
+                                    v_005a5706_t64 = 17  ' @005a56ff
+                                    GoTo L_005a5706
+                                  Else
+                                    If Me.field_48 = -8 Then  ' @005a5775
+                                      frmWalker.AIimages.ListImages()  ' @005a5783
+                                      v_005a581e_t64 = 18  ' @005a57b1
+L_005a5846:
+                                      Read frmWalker.AIimages.ListImages(v_005a581e_t64).Picture  ' @005a5852
+                                      v_005a5868_t48 = frmWalker.AIimages.ListImages(v_005a581e_t64).Picture  ' @005a5857
+                                      GoTo L_005a5868
+                                    Else
+                                      If Me.field_48 = -9 Then  ' @005a57de
+                                        frmWalker.AIimages.ListImages()  ' @005a57f0
+                                        v_005a581e_t64 = 19  ' @005a5817
+                                        GoTo L_005a5846
+                                      End If
+                                    End If
+                                  End If
+                                End If
+                              End If
+                            End If
+                          End If
+                        End If
+                      End If
+                    End If
+                  End If
+                End If
+              End If
+            End If
+          End If
+        End If
+      End If
+    End If
+  End If
+  Read frmViz.field_A8  ' @005a5913
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "PITCH")  ' @005a59c3
+  Me.field_38 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "PITCH")  ' @005a59fe
+  If Abs(Me.field_38) > 60 Then  ' @005a5a57
+    Me.field_38 = (Sgn(Me.field_38) * 60)  ' @005a5a93
+  End If
+  If DisplayWidth = 800 Then  ' @005a5aa2
+    frmWalker.AIclip.ClipY = (94 - (Me.field_38 * 2))  ' @005a5b30
+  End If
+  If DisplayWidth = 1024 Then  ' @005a5b52
+    frmWalker.AIclip.ClipY = (121 - (Me.field_38 * 2))  ' @005a5be0
+  End If
+  frmWalker.AIclip2.ListImages()  ' @005a5c05
+  frmWalker.AIclip2.ListImages.Remove(1)  ' @005a5c45
+  frmWalker.AIclip.Clip()  ' @005a5c88
+  frmWalker.AIclip2.ListImages()  ' @005a5cb1
+  frmWalker.AIclip2.ListImages.Add(1, "", frmWalker.AIclip.Clip())  ' @005a5d44
+  frmWalker.AIclip2.Overlay(1, 2)  ' @005a5e35
+  frmWalker.glassAH.Picture = frmWalker.AIclip2.Overlay(1, 2)  ' @005a5e72
+  Read frmViz.field_A8  ' @005a5ece
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "HEIGHT")  ' @005a5f78
+  Me.field_80 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "HEIGHT")  ' @005a5fb8
+  frmWalker.altitudeneedle.Top = (206 - Int(((Me.field_80 / Me.field_90) * 100)))  ' @005a6073
+End Sub
+
+Sub tmr_dials_Timer()  ' @005a6150
+  Read frmWiz.modeswitch.Tag  ' @005a620c
+  If frmWiz.modeswitch.Tag <> "Play" Then  ' @005a6256
+    frmWalker.tmr_dials.Enabled = False  ' @005a6272
+  End If
+  Me.field_64(1) = (Me.field_64(1) + 0.2)  ' @005a62d5
+  If Me.field_64(1) > 360 Then  ' @005a630b
+    Me.field_64(1) = 0  ' @005a6329
+  End If
+  Me.field_C0 = 50  ' @005a634b
+  Read frmViz.field_A8  ' @005a6372
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "SPEED")  ' @005a6425
+  Me.field_B0 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "SPEED")  ' @005a646c
+  Me.field_B0 = Abs(((Me.field_B0 / Me.field_C0) * 3.142))  ' @005a64eb
+  Read frmWalker.dial(2).X1  ' @005a6588
+  frmWalker.dial(2).X2 = (frmWalker.dial(2).X1 - (Cos(Me.field_B0) * 35))  ' @005a65d5
+  Read frmWalker.dial(2).Y1  ' @005a669b
+  frmWalker.dial(2).Y2 = (frmWalker.dial(2).Y1 - (Sin(Me.field_B0) * 35))  ' @005a66e2
+  Read frmViz.field_A8  ' @005a6743
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "FRICTION")  ' @005a67f2
+  Read frmViz.field_A8  ' @005a6884
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "MAXIMUM SPEED")  ' @005a6937
+  Me.field_C0 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "MAXIMUM SPEED")  ' @005a697e
+  t54 = 20  ' @005a6a00
+  frmViz.Viz.GetCounter(10)  ' @005a6a63
+  If ((frmViz.Viz.GetFloatProperty(frmViz.field_A8, "FRICTION") * Me.field_C0) * 10) > 0 Then  ' @005a6ade
+    v_005a6b76_t44 = Int(((frmViz.Viz.GetCounter(10) / ((frmViz.Viz.GetFloatProperty(frmViz.field_A8, "FRICTION") * Me.field_C0) * 10)) * 20))  ' @005a6b35
+    If Abs(Int(((frmViz.Viz.GetCounter(10) / ((frmViz.Viz.GetFloatProperty(frmViz.field_A8, "FRICTION") * Me.field_C0) * 10)) * 20))) > 20 Then  ' @005a6b35
+      v_005a6b76_t44 = (20 * Sgn(20))  ' @005a6b74
+    End If
+    If v_005a6b76_t44 > 0 Then  ' @005a6b9e
+      frmWalker.powerminus.Height = 0.0  ' @005a6bc1
+      frmWalker.powerplus.Top = (126 - v_005a6b76_t44)  ' @005a6c45
+      frmWalker.powerplus.Height = v_005a6b76_t44  ' @005a6c9d
+    End If
+    If v_005a6b76_t44 < 0 Then  ' @005a6cf2
+      frmWalker.powerplus.Height = 0.0  ' @005a6d0f
+      frmWalker.powerplus.Top = 126.0  ' @005a6d4e
+      frmWalker.powerminus.Height = Abs(v_005a6b76_t44)  ' @005a6db1
+    End If
+    If v_005a6b76_t44 = 0 Then  ' @005a6dfe
+      frmWalker.powerplus.Height = 0.0  ' @005a6e1b
+      frmWalker.powerplus.Top = 126.0  ' @005a6e5a
+      frmWalker.powerminus.Height = 0.0  ' @005a6e92
+    End If
+  End If
+End Sub
+
+Sub tmr_compass_Timer()  ' @005a6f50
+  Read frmWiz.modeswitch.Tag  ' @005a6fe1
+  If frmWiz.modeswitch.Tag <> "Play" Then  ' @005a702b
+    frmWalker.tmr_compass.Enabled = False  ' @005a7044
+  End If
+  Read frmViz.field_A8  ' @005a7089
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "BEARING")  ' @005a711c
+  Me.field_D0 = frmViz.Viz.GetFloatProperty(frmViz.field_A8, "BEARING")  ' @005a7144
+  Me.field_D0 = ((Me.field_D0 * 3.1412) / 180)  ' @005a71b1
+  If DisplayWidth = 1024 Then  ' @005a71c8
+    frmWalker.gnomon.X1 = CInt((74 - (Cos(Me.field_D0) * 20)))  ' @005a7237
+    frmWalker.gnomon.Y1 = CInt((110 - (Sin(Me.field_D0) * 20)))  ' @005a72cd
+    frmWalker.gnomon.X2 = CInt((74 - (Cos(Me.field_D0) * 50)))  ' @005a7363
+    frmWalker.gnomon.Y2 = CInt((110 - (Sin(Me.field_D0) * 50)))  ' @005a73eb
+  Else
+    frmWalker.gnomon.X1 = CInt((56 - (Cos(Me.field_D0) * 11)))  ' @005a7464
+    frmWalker.gnomon.Y1 = CInt((88 - (Sin(Me.field_D0) * 11)))  ' @005a74fa
+    frmWalker.gnomon.X2 = CInt((56 - (Cos(Me.field_D0) * 39)))  ' @005a7590
+    frmWalker.gnomon.Y2 = CInt((88 - (Sin(Me.field_D0) * 39)))  ' @005a7618
+  End If
+End Sub

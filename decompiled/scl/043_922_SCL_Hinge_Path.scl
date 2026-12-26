@@ -1,0 +1,358 @@
+// SCL Hinge Path
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  SHOW = 0
+   1  nTop = 0
+   2  nSwap = 0
+   3  INVIS = 0
+   4  FACCOL = 9
+   5  LINECOL = 11
+   6  nMin = 0
+   7  nRange = 0
+   8  nStart = 0
+   9  nSwing = 0
+  10  NUMSEG = 360
+  11  nOldM1 = 0
+  12  nOldM12 = 0
+  13  nAxis = 0
+  14  nMode = 0
+  15  YROT = 0
+  16  nX = 0
+  17  nY = 0
+  18  nZ = 0
+  19  nRotOff = 0
+  20  nSize = 0
+  21  nStTime = 0
+  22  fYRot = 0.0
+  23  fPhase = 0.0
+  24  fPeriod = 0.0
+  25  fCycle = 0.0
+  26  oSelect = 0
+  27  PATH = 922
+  28  DISC = 930
+  29  START = 931
+  30  SPEED = 1
+
+       // /*
+       // *  ROUTINE TO DISPLAY HINGE PATH
+       // *
+       // *  AUTHOR  : Jon Grove & Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.07.98
+       // *
+       // *  UPDATED : 11.08.98 (PAG) To restrict path display to when hinge editor is active
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00197  if first()
+           // /*-------------------------*
+           // *  Define Object Numbers  *
+           // *-------------------------*/
+00205      PATH = me
+00213      DISC = child(me)
+00224      START = sibling(DISC)
+00235      SPEED = sibling(START)
+00236  end block
+00269  if (((#889_SCL_Select.var[0] <> oSelect) || (marker(1) <> nOldM1)) || (marker(12) <> nOldM12))
+           // /*-------------------------------------*
+           // *  Check Whether a Hinge is Selected  *
+           // *-------------------------------------*/
+00276      SHOW = 0
+00281      invis(PATH)
+00294      oSelect = #889_SCL_Select.var[0]
+00302      nOldM1 = marker(1)
+00311      nOldM12 = marker(12)
+00332      if (((marker(1) == 0) && (marker(12) == 1)) && attr?(oSelect, 31))
+00370          if !strncmp(oSelect["VB DIALOGUE"], "hinge", 5)
+00379              nStTime = vrtime()
+00384              SHOW = 1
+00385          end block
+00386      end block
+00387  end block
+00393  if (SHOW == 1)
+00402      if prpchng?(oSelect)
+00411          nStTime = vrtime()
+           // /*-----------------------------------------*
+           // *  Calculate Which Part of Hinge Rotates  *
+           // *-----------------------------------------*/
+00412      end block
+00424      nTop = (2 - ActHinge(oSelect))
+           // /*---------------------------------------------------------------*
+           // *  Don't Show Path if Hinge is Locked or if it is in Drag Mode  *
+           // *---------------------------------------------------------------*/
+00448      if ((nTop == 2) || (oSelect["Mode"] < 2))
+00455          invis(PATH)
+00456      else
+00463          vis(PATH)
+00464      end block
+           // /*--------------------------------------*
+           // *  Get Angle Values From Hinge Object  *
+           // *--------------------------------------*/
+00484      nMode = oSelect["Mode"]
+00508      nMin = oSelect["AutoRMin"]
+00534      nRange = oSelect["AutoRRange"]
+00555      fPhase = oSelect["Phase"]
+00577      fPeriod = oSelect["Period"]
+           // /*----------------------------------------------*
+           // *  Calculate Absolute Axis Direction of Hinge  *
+           // *----------------------------------------------*/
+00586      xrot(PATH) = 0
+00595      yrot(PATH) = 0
+00604      zrot(PATH) = 0
+00628      fYRot = ((yrot(gchild(oSelect, 3)) + 360) % 360)
+00647      YROT = (int((fYRot + 0.5)) / 90)
+00652      nSwap = 1
+00668      switch oSelect["Axis"]
+00671          case 0
+00690          nAxis = (2 * (YROT % 2))
+00704          if ((YROT == 1) || (YROT == 2))
+00711              nSwap = -1
+00712          end block
+00713          case 1
+00725          nAxis = 1
+00726          case 2
+00747          nAxis = (2 * ((YROT + 1) % 2))
+00762          if ((YROT == 2) || (YROT == 3))
+00769              nSwap = -1
+               // /*-----------------*
+               // *  Set Path Size  *
+               // *-----------------*/
+00770          end block
+00771      end block
+00776      switch nAxis
+00779          case 0
+               // /*---------------------*
+               // *  Use Y and Z Sizes  *
+               // *---------------------*/
+00805          nSize = (ysize(oSelect) - ycent(oSelect))
+00826          if ((zsize(oSelect) - zcent(oSelect)) > nSize)
+00848              nSize = (zsize(oSelect) - zcent(oSelect))
+00849          end block
+00862          if (ycent(oSelect) > nSize)
+00876              nSize = ycent(oSelect)
+00877          end block
+00890          if (zcent(oSelect) > nSize)
+00904              nSize = zcent(oSelect)
+00905          end block
+00906          case 1
+               // /*---------------------*
+               // *  Use X and Z Sizes  *
+               // *---------------------*/
+00932          nSize = (xsize(oSelect) - xcent(oSelect))
+00953          if ((zsize(oSelect) - zcent(oSelect)) > nSize)
+00975              nSize = (zsize(oSelect) - zcent(oSelect))
+00976          end block
+00989          if (xcent(oSelect) > nSize)
+01003              nSize = xcent(oSelect)
+01004          end block
+01017          if (zcent(oSelect) > nSize)
+01031              nSize = zcent(oSelect)
+01032          end block
+01033          case 2
+               // /*---------------------*
+               // *  Use X and Y Sizes  *
+               // *---------------------*/
+01059          nSize = (xsize(oSelect) - xcent(oSelect))
+01080          if ((ysize(oSelect) - ycent(oSelect)) > nSize)
+01102              nSize = (ysize(oSelect) - ycent(oSelect))
+01103          end block
+01116          if (xcent(oSelect) > nSize)
+01130              nSize = xcent(oSelect)
+01131          end block
+01144          if (ycent(oSelect) > nSize)
+01158              nSize = ycent(oSelect)
+01159          end block
+01160      end block
+01172      nSize = (3 * nSize)
+01185      xsize(PATH) = nSize
+01198      ysize(PATH) = nSize
+01211      zsize(PATH) = nSize
+01226      xcent(PATH) = (nSize / 2)
+01241      ycent(PATH) = (nSize / 2)
+01256      zcent(PATH) = (nSize / 2)
+           // /*---------------------------------------*
+           // *  Set Position & Size of Path Objects  *
+           // *---------------------------------------*/
+01269      xsize(DISC) = nSize
+01282      ysize(DISC) = nSize
+01295      zsize(DISC) = nSize
+01304      zrot(START) = 0
+01330      xpos(START) = (xsize(PATH) - (xsize(START) / 2))
+01358      ypos(START) = ((ysize(PATH) / 2) - (ysize(START) / 2))
+01386      zpos(START) = ((zsize(PATH) / 2) - (zsize(START) / 2))
+01412      xpos(SPEED) = (xsize(PATH) - (xsize(SPEED) / 2))
+01440      ypos(SPEED) = ((ysize(PATH) / 2) - (ysize(SPEED) / 2))
+01468      zpos(SPEED) = ((zsize(PATH) / 2) - (zsize(SPEED) / 2))
+01495      xcent(START) = -(xpos(START) - (xsize(PATH) / 2))
+01522      xcent(SPEED) = -(xpos(SPEED) - (xsize(PATH) / 2))
+           // /*---------------------*
+           // *  Set Path Position  *
+           // *---------------------*/
+01557      apos(xcent(oSelect), ycent(oSelect), zcent(oSelect), oSelect, nX, nY, nZ)
+01579      xpos(PATH) = (nX - xcent(PATH))
+01600      ypos(PATH) = (nY - ycent(PATH))
+01621      zpos(PATH) = (nZ - zcent(PATH))
+           // /*-------------------------------------------------------*
+           // *  Calculate Disc Rotation (Include Rotational Offset)  *
+           // *-------------------------------------------------------*/
+01627      if (nTop == 1)
+01655          nRotOff = oSelect["RotOff Top"]
+01663          nSwap = -nSwap
+01664      else
+01695          nRotOff = oSelect["RotOff Bottom"]
+01696      end block
+01701      switch nAxis
+01704          case 0
+01724          yrot(PATH) = (nSwap * 90)
+01736          zrot(PATH) = nRotOff
+01737          case 1
+01753          xrot(PATH) = 90
+01773          yrot(PATH) = (nRotOff + (YROT * 90))
+01774          case 2
+01797          yrot(PATH) = (90 - (nSwap * 90))
+01809          zrot(PATH) = nRotOff
+01810      end block
+01816      nSwing = 1
+           // /*---------------------------------------*
+           // *  Calculate Direction of Swing at T=0  *
+           // *---------------------------------------*/
+01823      if (nMode == 2)
+01832          if (nRange < 0)
+01844              nSwing = -nSwing
+01845          end block
+01867          if ((fPhase > 0.25) && (fPhase < 0.75))
+01879              nSwing = -nSwing
+01880          end block
+01881      end block
+01888      if (fPeriod < 0)
+01900          nSwing = -nSwing
+           // /*----------------------------*
+           // *  Calculate Starting Angle  *
+           // *----------------------------*/
+01901      end block
+01906      switch nMode
+01909          case 1
+01943          nStart = (oSelect["LastRot"] * nSwing)
+01944          case 2
+01989          nStart = (nMin + ((0.5 * nRange) * (1.0 + fsin((360.0 * fPhase)))))
+01990          case 3
+02009          nStart = (fPhase * 360)
+           // /*------------------------------------------------------------*
+           // *  Ensure Minimum & Start Angles Lie in Range 0 to 360 Deg.  *
+           // *------------------------------------------------------------*/
+02010      end block
+02011      do
+02018      while (nMin <= 0)
+02028          nMin += 360
+02029      end while
+02032      do
+02039      while (nStart <= 0)
+02049          nStart += 360
+02050      end while
+           // /*-------------------------------------------*
+           // *  Set Position & Direction of Start Arrow  *
+           // *-------------------------------------------*/
+02065      zrot(START) = -nStart
+02072      if (nSwing == 1)
+02087          zrot(child(START)) = 180
+02088      else
+02101          zrot(child(START)) = 0
+02102      end block
+           // /*----------------------------------------------------------*
+           // *  Check for Current Time Exceeding Period of Oscillation  *
+           // *----------------------------------------------------------*/
+02117      if ((vrtime() - nStTime) > fabs(fPeriod))
+02141          nStTime = (vrtime() - ((vrtime() - nStTime) % fabs(fPeriod)))
+02142      end block
+02164      fCycle = (fPhase + ((vrtime() - nStTime) / fPeriod))
+02171      if (fCycle > 1)
+02179          fCycle -= 1
+02180      end block
+02187      if (fCycle < 0)
+02195          fCycle += 1
+02196      end block
+02201      switch nMode
+02204          case 2
+               // /*-------------------------------------------------------*
+               // *  Set Position & Direction of Speed Arrow (Flap Mode)  *
+               // *-------------------------------------------------------*/
+02253          zrot(SPEED) = -(nMin + ((0.5 * nRange) * (1.0 + fsin((360.0 * fCycle)))))
+02259          nSwing = 1
+02266          if (nRange < 0)
+02278              nSwing = -nSwing
+02279          end block
+02308          if (((nMode == 2) && (fCycle > 0.25)) && (fCycle < 0.75))
+02320              nSwing = -nSwing
+02321          end block
+02328          if (fPeriod < 0)
+02340              nSwing = -nSwing
+02341          end block
+02348          if (nSwing == 1)
+02363              zrot(child(SPEED)) = 180
+02364          else
+02377              zrot(child(SPEED)) = 0
+02378          end block
+02379          case 3
+               // /*-------------------------------------------------------*
+               // *  Set Position & Direction of Speed Arrow (Spin Mode)  *
+               // *-------------------------------------------------------*/
+02401          zrot(SPEED) = (-360 * fCycle)
+02408          if (nSwing == 1)
+02423              zrot(child(SPEED)) = 180
+02424          else
+02437              zrot(child(SPEED)) = 0
+02438          end block
+           // /*--------------------------------------------*
+           // *  Invisiblise Circumference & Radial Lines  *
+           // *--------------------------------------------*/
+02439      end block
+02455      setcols(INVIS, 1, (NUMSEG * 2), DISC)
+02461      switch nMode
+02464          case 2
+02475          vis(START)
+               // /*------------------------------*
+               // *  Colour Circumference Lines  *
+               // *------------------------------*/
+02482          if (nRange > 0)
+02498              if ((nMin + nRange) > 361)
+02517                  setcols(FACCOL, nMin, NUMSEG, DISC)
+02541                  setcols(FACCOL, 1, (nMin + (nRange - 361)), DISC)
+02543              else
+02569                  setcols(FACCOL, nMin, (nMin + (nRange - 1)), DISC)
+02571              end block
+02572          else
+02586              if ((nMin + nRange) > 0)
+02610                  setcols(FACCOL, (nMin + nRange), nMin, DISC)
+02612              else
+02640                  setcols(FACCOL, ((nMin + nRange) + 360), NUMSEG, DISC)
+02655                  setcols(FACCOL, 1, nMin, DISC)
+02657              end block
+02658          end block
+               // /*-----------------------*
+               // *  Colour Radial Lines  *
+               // *-----------------------*/
+02665          if (nRange > 0)
+02676              if (nRange < 360)
+02696                  setcol(FACCOL, (nMin + NUMSEG), DISC)
+02711                  if ((nMin + nRange) < 361)
+02736                      setcol(FACCOL, ((nMin + nRange) + NUMSEG), DISC)
+02738                  else
+02767                      setcol(FACCOL, ((nMin + nRange) + (NUMSEG - 360)), DISC)
+02769                  end block
+02770              end block
+02771          else
+02782              if (nRange > -360)
+02802                  setcol(FACCOL, (nMin + NUMSEG), DISC)
+02815                  if ((nMin + nRange) > 0)
+02840                      setcol(FACCOL, ((nMin + nRange) + NUMSEG), DISC)
+02842                  else
+02871                      setcol(FACCOL, (((nMin + nRange) + NUMSEG) + 360), DISC)
+02873                  end block
+02874              end block
+02875          end block
+02876          case 3
+02887          vis(START)
+02901          setcols(FACCOL, 1, NUMSEG, DISC)
+02903      end block
+02904  end block
+02905  end

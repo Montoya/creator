@@ -1,0 +1,54 @@
+name: Deploy enhanced Creator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore verified browser resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download creator-assets-v1 --repo "$GITHUB_REPOSITORY" --pattern creator-assets-v1.zip
+          echo '278f98476eb8323d3eb7ea1f16fc1f580a1dd95287618c852c4901cd130f837b  creator-assets-v1.zip' | sha256sum --check
+          unzip -q creator-assets-v1.zip -d public
+      - run: npm run build:pages
+      - name: Include notices
+        run: |
+          cp -r public/Licenses dist/
+          cp node_modules/three/LICENSE dist/Licenses/Three.txt
+          cp scripts/fflate-LICENSE.txt dist/Licenses/fflate.txt
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

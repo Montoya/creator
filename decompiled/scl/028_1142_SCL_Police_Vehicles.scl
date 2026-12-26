@@ -1,0 +1,83 @@
+// SCL Police Vehicles
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  CHASE = 0
+   2  MODE = 0
+   3  MAXOBJ = 99
+   4  ILOOP = 0
+   5  nNumObj = 0
+   6  oSpVeh = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+       // /*
+       // *  ROUTINE TO RAISE OR LOWER THE BOTTOM OF A MINIFIGURE GROUP
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Object number of speeding vehicle
+       // *                          MODE ...... 0 = Add object to 'speeding vehicle' list
+       // *                                      1 = Select vehicle to chase
+       // *                                      2 = Remove object from 'speeding vehicle' list
+       // *
+       // *  VARIABLES CALCULATED  : CHASE ..... Object number of vehicle to chase
+       // *
+       // */
+00248  if first()
+00252      kill(me)
+00253  else
+00263      if (OBJECT <> #0_RootObject)
+00271          if (MODE == 0)
+00283              if (nNumObj < MAXOBJ)
+                       // /*------------------------------------------*
+                       // *  Add Vehicle to 'Speeding Vehicle' List  *
+                       // *------------------------------------------*/
+00298                  oSpVeh[nNumObj] = OBJECT
+00303                  nNumObj++
+00304              end block
+00305          end block
+00311          if (MODE == 1)
+                   // /*--------------------------------------------------------*
+                   // *  Select a Random Vehicle from 'Speeding Vehicle' List  *
+                   // *--------------------------------------------------------*/
+00320              if (nNumObj > 0)
+00336                  CHASE = oSpVeh[random(nNumObj)]
+                       // /*-------------------------------------------------------------------*
+                       // *  Ensure Selected Vehicle is Removed from 'Speeding Vehicle' List  *
+                       // *-------------------------------------------------------------------*/
+00343                  OBJECT = CHASE
+00348                  MODE = 2
+00349              else
+00358                  CHASE = #0_RootObject
+00359              end block
+00360          end block
+00366          if (MODE == 2)
+00375              if (nNumObj > 0)
+                       // /*-----------------------------------------------*
+                       // *  Remove Vehicle from 'Speeding Vehicle' List  *
+                       // *-----------------------------------------------*/
+00383                  ILOOP = 0
+00384                  do
+00394                  while (ILOOP < nNumObj)
+00410                      if (oSpVeh[ILOOP] == OBJECT)
+00413                          exit
+00416                      end block
+00421                      ILOOP++
+00422                  end while
+00434                  if (ILOOP < nNumObj)
+00437                      do
+00447                      while (ILOOP < nNumObj)
+00470                          oSpVeh[ILOOP] = oSpVeh[(ILOOP + 1)]
+00475                          ILOOP++
+00476                      end while
+00483                      nNumObj--
+00484                  end block
+00485              end block
+00486          end block
+00487      end block
+00494      OBJECT = #0_RootObject
+00495  end block
+00496  end

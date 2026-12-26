@@ -1,0 +1,123 @@
+// Aerial
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nType = 0
+   1  nActive = 0
+   2  nOldM1 = 0
+   3  ROTATE = 0
+   4  nYSize = 0
+   5  nX = [0, 0]
+   6  nY = [0, 0]
+   7  nZ = [0, 0]
+   8  nHandle = -1
+   9  fTemp = 0.0
+  10  fTime = 0.0
+  11  RATIO = 0.0
+  12  CONTROL = [0, 0, 0]
+
+       // /*
+       // *  ROUTINE TO EDIT AERIAL PROPERTIES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00135  if (nActive == 0)
+00150      RATIO = -log(0.1999969482421875)
+           // /*----------------------------------*
+           // *  Get SCL Control Object Numbers  *
+           // *----------------------------------*/
+00153      repeat 3
+00172          CONTROL[(3 - inloop())] = gsibling(child(me), (3 - inloop()))
+00173      next
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+00193      #998["CHANGE"] = 1
+00211      #1007["CHANGE"] = 1
+           // /*---------------------------------------*
+           // *  Calculate Speed/Acceleration Factor  *
+           // *---------------------------------------*/
+00239      me["SPEED/ACCEL FACTOR"] = 1
+00305      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+00381      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+           // /*--------------------------------*
+           // *  Calculate Dynamic Properties  *
+           // *--------------------------------*/
+00424      fTime = (me["TOP SPEED"] / me["ACCELERATION"])
+00450      me["FRICTION"] = (RATIO / fTime)
+00511      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+00526      me["SPEED"] = 0
+           // /*----------------------------------------*
+           // *  Turn Controlling SCL Programs On/Off  *
+           // *----------------------------------------*/
+00529      repeat 3
+00539          kill(CONTROL[(3 - inloop())])
+00540      next
+00557      if (me["TYPE"] > 0)
+00579          unkill(CONTROL[(me["TYPE"] - 1)])
+00580      end block
+00596      nType = me["TYPE"]
+           // /*--------------------*
+           // *  Set Aerial Flags  *
+           // *--------------------*/
+00602      if (nType == 0)
+00614          dflags(me) &= ~0x1020
+00615      end block
+00621      if (nType == 1)
+00632          dflags(me) |= 0x1020
+00633      end block
+00639      if (nType > 1)
+00649          dflags(me) |= 0x20
+00659          dflags(me) &= ~0x1000
+00660      end block
+00665      nActive = 1
+00666  end block
+00670  if prpchng?(me)
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+00690      #998["CHANGE"] = 1
+00708      #1007["CHANGE"] = 1
+00725      if (nType <> me["TYPE"])
+               // /*----------------------------------------*
+               // *  Turn Controlling SCL Programs On/Off  *
+               // *----------------------------------------*/
+00730          repeat 3
+00740              kill(CONTROL[(3 - inloop())])
+00741          next
+00758          if (me["TYPE"] > 0)
+00780              unkill(CONTROL[(me["TYPE"] - 1)])
+00781          end block
+00797          nType = me["TYPE"]
+               // /*------------------------*
+               // *  Set Minifigure Flags  *
+               // *------------------------*/
+00803          if (nType == 0)
+00815              dflags(me) &= ~0x1020
+00816          end block
+00822          if (nType == 1)
+00833              dflags(me) |= 0x1020
+00834          end block
+00840          if (nType > 1)
+00850              dflags(me) |= 0x20
+00860              dflags(me) &= ~0x1000
+               // /*---------------------------------------*
+               // *  Calculate Speed/Acceleration Factor  *
+               // *---------------------------------------*/
+00861          end block
+00862      end block
+00890      me["SPEED/ACCEL FACTOR"] = 1
+00956      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+01032      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+           // /*--------------------------------*
+           // *  Calculate Dynamic Properties  *
+           // *--------------------------------*/
+01075      fTime = (me["TOP SPEED"] / me["ACCELERATION"])
+01101      me["FRICTION"] = (RATIO / fTime)
+01162      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+01163  end block
+01170  nOldM1 = marker(1)
+01171  end

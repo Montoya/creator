@@ -1,0 +1,9 @@
+// SCL Mouse in Window
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00043  if ((((mousex() > (xconcent() - xconsize())) && (mousex() < (xconcent() + xconsize()))) && (mousey() > (yconcent() - yconsize()))) && (mousey() < (yconcent() + yconsize())))
+00060      me["Mouse"] = 1
+00061  else
+00078      me["Mouse"] = 0
+00079  end block
+00080  end

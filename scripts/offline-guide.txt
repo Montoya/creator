@@ -1,0 +1,34 @@
+LEGO Creator
+Offline browser edition
+
+Extract the whole ZIP first. Open Play Creator.html with a desktop
+browser that supports WebGL 2. Keep the art folder next to the HTML file.
+You can play without an internet connection or a local server.
+
+Click to play the opening films or press Esc to skip. Press ? for the
+manual, movies, full screen and file commands. Click the Wizard and
+then a control for a spoken tip.
+
+To build, open the top Toy Box, choose a brick and move it into the
+world. Left-drag to move it. Right-drag to lift. Press Return to turn
+the brick and Tab to paint it. Press Home to reset the view. Switch
+to Play to drive, fly, operate models and use the cameras.
+
+For a trackpad, press ? and choose Trackpad shortcuts, then Enable
+shortcuts. Option-drag in the world to lift a brick. Option-drag the
+red ball to move sideways or change height. Option-click Examine to
+reverse direction. For the mouse camera, hold Shift and Option, drag
+a little in the world, let go and move again. Repeat to stop. On a
+PC, use Alt in place of Option.
+
+Save your work before closing this page. In Build, press ? and choose
+Save to file. Choose Browser backup (.json) for the current build or
+a ZIP to keep a Creator world or model together with its preview.
+Choose Open file to load a saved copy.
+
+Browser storage can be different for each file, folder or browser.
+Private browsing can also clear saves. If you use the local server
+edition, transfer builds with Save to file and Open file.
+
+This private copy uses game data from your original PC CD-ROM.
+The original agreement and library notices are in Licenses.

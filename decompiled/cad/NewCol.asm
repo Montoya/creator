@@ -1,0 +1,20 @@
+10004520  push esi
+10004521  push 0
+10004523  mov dword ptr [0x1001bbf0], 1
+1000452d  call 0x10001240
+10004532  add esp, 4
+10004535  mov esi, eax
+10004537  push 1
+10004539  call 0x10001240
+1000453e  add esp, 4
+10004541  push esi
+10004542  push eax
+10004543  call 0x100055c0
+10004548  add esp, 8
+1000454b  push eax
+1000454c  push 0
+1000454e  call 0x10001220
+10004553  add esp, 8
+10004556  mov dword ptr [0x1001bbf0], 0
+10004560  pop esi
+10004561  ret 

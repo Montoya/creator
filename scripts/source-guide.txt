@@ -1,0 +1,108 @@
+LEGO Creator
+Source and recovered Windows code
+
+This is the editable project and an offline reference for your copy of
+the English PC CD. Extract this folder before opening the files.
+
+Explore the original game
+
+Open analysis/decompiled/index.html. Try these searches.
+
+  frmViz.Console_Click    Follow a Visual Basic form event.
+  003:00159               Follow Rotate into the construction engine.
+  0045bff0                See how the original viewer imports a file.
+  UpdatePlayAudio         Choose Sound update to trace two footsteps.
+
+The Keyboard section links the controls to the configuration scripts.
+Use Control map to select a button on an original Windows screen.
+Compare with web shows the same view in Chromium, WebKit or Firefox.
+
+The indexed source is reconstructed from the binaries. Some labels,
+types and branch conditions are inferred. Check important details
+against the assembly listings and the original program.
+
+  analysis/decompiled/         Visual Basic procedures and form data
+  analysis/assembly/           Creator.exe assembly by procedure
+  analysis/juggler/            Opening films and launcher procedures
+  analysis/decompiled/native/  Native C pseudocode, assembly and indexes
+  analysis/scl/                Object scripts and initial variables
+
+Edit the web port
+
+Start with main.js and src/. These files run in the browser. The
+scripts/ folder contains the importer, analysis tools and tests.
+The original disc image is separate. To build a playable copy from
+your CD, follow Rebuild from the CD image in README.md.
+
+Build both editions and extract analysis/Creator Offline.zip into
+analysis/. Run npm run smoke -- --edition-transfer to reopen a world
+across the launcher and HTML file. The test compares the returned
+world and its preview with the matching Windows save.
+
+Open analysis/comparison.html for 182 Windows comparisons. Search for
+"cupboards" to follow a saved world through seven turns or "street"
+to see the driver's view. There are 42 control map views and 140
+additional gameplay examples. Search for "return from play" to see
+the same 40 constructions after using the rocker.
+
+To open the cupboard world in the game, choose ? and then Add to My
+Toy Box. Pick analysis/frames/cabinets-800/scene.zip. Select the new
+world card and move the pointer into the 3D window. After rebuilding
+from your CD, you can run the 17-screen comparison against Windows
+with npm run smoke -- --production-cd --only-cabinets.
+
+In the same way, open analysis/frames/painted-800/scene.zip. Click
+the third door from the left. Press F7, F6, F7, F7 to paint it red,
+turn it and cycle through blue and green. Save it as a model. Put
+another copy on the ground and press F7. The copy will go red.
+Search for "repaint" in the comparison gallery to see each step.
+Use npm run smoke -- --production-cd --only-painted to repeat it.
+
+The ten worlds in analysis/frames/display-800/ contain every Toy Box
+piece and model. Select one ZIP at a time. For example, display0.zip
+is Set 01 at its starting angles in the gallery. Search for "mixed
+catalogue" to see all ten sets and their three other orientations.
+The forklift and catapult world is analysis/frames/springs-800/scene.zip.
+
+After importing the disc, these tests run locally without Windows.
+
+    npm run test:catalogue:play
+    npm run test:catalogue:combined
+    npm run test:catalogue:return
+    npm run test:catalogue:settings
+    npm run test:catalogue:traffic
+    npm run test:catalogue:handoff
+    npm run test:catalogue:spatial
+    npm run test:catalogue:walking
+    npm run test:catalogue:ignition
+    npm run test:catalogue:landings
+    npm run test:catalogue:approach
+    npm run test:catalogue:views -- --frames
+
+The first plays all 40 scenes after import and after restoring a
+local save. Combined checks all 522 placeable entries together against
+the Windows construction DLL. Return and settings check the objects
+and scripts after switching to Build.
+
+Traffic and handoff compare driving and flying
+under automatic control, keyboard and joystick. Spatial also runs
+the mixer against the original driver commands, with silent output.
+Walking assigns roles, drags across the figures and checks the gait
+and held tools for every frame. To repeat the overlapping footsteps,
+run npm run test:catalogue:walking -- 32.
+
+Ignition returns to Build during startup. Landings checks the first
+clear height for each aircraft. Approach tests the free camera.
+
+The last test checks the monitors and the 3D view. To check one set,
+add its index after --frames. For example, --frames 5 checks four
+views of the sixth set, including the window viewed from behind.
+
+After importing your CD, follow the model reload checks in README.md.
+The included Windows colour tables let you run both browser checks
+without recording the original game again. Larger test recordings,
+the emulator and the Windows installation stay in the original
+workspace. Tests that use those recordings need a local copy.
+
+Keep this private copy with your disc. The original agreement and
+library notices are under Licenses.

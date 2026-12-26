@@ -1,0 +1,88 @@
+' Creator.exe  /  frmButsounds
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub CreateSounds()  ' @005c1560
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0013.wav"))  ' @005c15e5
+  Sound_I0013 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0013.wav"))  ' @005c161f
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0500.wav"))  ' @005c1676
+  Sound_I0500 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0500.wav"))  ' @005c16aa
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0001.wav"))  ' @005c1701
+  Sound_I0001 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0001.wav"))  ' @005c1735
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0002.wav"))  ' @005c178c
+  Sound_I0002 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0002.wav"))  ' @005c17c0
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0003.wav"))  ' @005c1817
+  Sound_I0003 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0003.wav"))  ' @005c184b
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0004.wav"))  ' @005c18a2
+  Sound_I0004 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0004.wav"))  ' @005c18d6
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0005.wav"))  ' @005c192d
+  Sound_I0005 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0005.wav"))  ' @005c1961
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0006.wav"))  ' @005c19b8
+  Sound_I0006 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0006.wav"))  ' @005c19ec
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0007.wav"))  ' @005c1a43
+  Sound_I0007 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0007.wav"))  ' @005c1a77
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0008.wav"))  ' @005c1ace
+  Sound_I0008 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0008.wav"))  ' @005c1b02
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0009.wav"))  ' @005c1b59
+  Sound_I0009 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0009.wav"))  ' @005c1b8d
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0010.wav"))  ' @005c1be4
+  Sound_I0010 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0010.wav"))  ' @005c1c18
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0011.wav"))  ' @005c1c6f
+  Sound_I0011 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0011.wav"))  ' @005c1ca3
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0012.wav"))  ' @005c1cfa
+  Sound_I0012 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0012.wav"))  ' @005c1d2e
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0019.wav"))  ' @005c1d85
+  Sound_I0019 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0019.wav"))  ' @005c1db9
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0021.wav"))  ' @005c1e10
+  Sound_I0021 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0021.wav"))  ' @005c1e44
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0025.wav"))  ' @005c1e9b
+  Sound_I0025 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0025.wav"))  ' @005c1ecf
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0030.wav"))  ' @005c1f26
+  Sound_I0030 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0030.wav"))  ' @005c1f5a
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0031.wav"))  ' @005c1fb1
+  Sound_I0031 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0031.wav"))  ' @005c1fe5
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0034.wav"))  ' @005c203c
+  Sound_I0034 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0034.wav"))  ' @005c2070
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0035.wav"))  ' @005c20c7
+  Sound_I0035 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0035.wav"))  ' @005c20fb
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0036.wav"))  ' @005c2152
+  Sound_I0036 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0036.wav"))  ' @005c2186
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0506.wav"))  ' @005c21dd
+  Sound_I0506 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0506.wav"))  ' @005c2211
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0507.wav"))  ' @005c2268
+  Sound_I0507 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0507.wav"))  ' @005c229c
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0508.wav"))  ' @005c22f3
+  Sound_I0508 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0508.wav"))  ' @005c2327
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0509.wav"))  ' @005c237e
+  Sound_I0509 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0509.wav"))  ' @005c23b2
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0510.wav"))  ' @005c2409
+  Sound_I0510 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0510.wav"))  ' @005c243d
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0511.wav"))  ' @005c2494
+  Sound_I0511 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0511.wav"))  ' @005c24c8
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0512.wav"))  ' @005c251f
+  Sound_I0512 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0512.wav"))  ' @005c2553
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0513.wav"))  ' @005c25aa
+  Sound_I0513 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0513.wav"))  ' @005c25de
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0514.wav"))  ' @005c2635
+  Sound_I0514 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0514.wav"))  ' @005c2669
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0515.wav"))  ' @005c26c0
+  Sound_I0515 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0515.wav"))  ' @005c26f4
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0516.wav"))  ' @005c274b
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0517.wav"))  ' @005c27d4
+  Sound_I0517 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0517.wav"))  ' @005c2808
+  frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0518.wav"))  ' @005c285f
+  Sound_I0518 = frmButsounds.Butsnder.CreateSound((InstallPath & "\wav\iface\I0518.wav"))  ' @005c2893
+  Read frmButsounds.Tag  ' @005c28bc
+  If frmButsounds.Tag = "" Then  ' @005c28fc
+    frmButsounds.Tag = "1"  ' @005c2906
+  End If
+End Sub
+
+Sub Play(Arg1)  ' @005c2980
+  frmButsounds.Butsnder.PlayMs(Arg1, -1, -1)  ' @005c2a27
+End Sub

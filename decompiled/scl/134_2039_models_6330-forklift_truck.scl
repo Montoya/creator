@@ -1,0 +1,71 @@
+// models/6330-forklift truck object 2039
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = [0, 0]
+   2  v2 = [0, 0]
+   3  v3 = [0, 0]
+   4  v4 = [0, 0, 0, 0]
+   5  v5 = [336, 0]
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0.0
+   9  v9 = 0.0
+  10  v10 = 0.0
+  11  v11 = 0.0
+  12  v12 = 0.0
+  13  v13 = 0.0
+  14  v14 = [0, 0]
+  15  v15 = 0
+  16  v16 = 0
+
+00187  if (marker(1) == 1)
+00195      if (v0 <> 1)
+00207          v14[0] = #2045
+00217          v14[1] = #2044
+00225          v16 = #2047
+00226      end block
+00246      if (actchild(v14[0], 0) || actchild(v14[1], 0))
+00259          v15 = v14[1]
+00280          Mouse3D(3, v15, v1[0], v2[0], v3[0])
+00296          v4[0] = ypos(v14[0])
+00312          v4[1] = ypos(v14[1])
+00326          v4[2] = ypos(v16)
+00327          do
+00330          while mouseb()
+00350              if Mouse3D(1, null(), v1[0], v2[1], v3[0])
+00381                  ypos(v14[0]) = (v4[0] + (v2[1] - v2[0]))
+00398                  if (ypos(v14[0]) > v5[0])
+00417                      ypos(v14[0]) = v5[0]
+00418                  end block
+00435                  if (ypos(v14[0]) < v5[1])
+00454                      ypos(v14[0]) = v5[1]
+00455                  end block
+00489                  ypos(v14[1]) = (v4[1] + (ypos(v14[0]) - v4[0]))
+00521                  ypos(v16) = (v4[2] + (ypos(v14[0]) - v4[0]))
+00553                  ysize(v16) = (iysize(v16) + (iypos(v16) - ypos(v16)))
+00554              end block
+00555              waitf()
+00556          end while
+00575          if (ypos(v14[0]) <> v4[0])
+00583              v8 = 0
+00590              v7 = vrtime()
+00591              do
+00608              while (ypos(v14[0]) <> v4[0])
+00628                  v10 = ((vrtime() - v7) / 1000.0)
+00656                  v9 = (500 * ((v4[0] - ypos(v14[0])) + 100))
+00670                  v8 += (v9 * v10)
+00685                  v6 = int((v8 * v10))
+00707                  if (v6 > (v4[0] - ypos(v14[0])))
+00730                      v6 = (v4[0] - ypos(v14[0]))
+00731                  end block
+00746                  ypos(v14[0]) += v6
+00761                  ypos(v14[1]) += v6
+00774                  ypos(v16) += v6
+00787                  ysize(v16) -= v6
+00788                  waitf()
+00789              end while
+00792          end block
+00793      end block
+00794  end block
+00801  v0 = marker(1)
+00802  end

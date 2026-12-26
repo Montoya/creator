@@ -1,0 +1,92 @@
+// SCL Tilt Horizon
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  x = 0
+   1  y = 0
+   2  z = 0
+   3  dy = 0
+   4  horz = 0
+   5  sy = 0
+   6  sy1 = 0
+   7  wy = 0.0
+   8  wz = 0.0
+   9  f = 0.0
+  10  MARGIN = 120
+
+       // /*
+       // *  ROUTINE TO TILT HORIZON
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 19.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00083  if first()
+00087      kill(me)
+00088  else
+           // /*--------------------------------------------------------*
+           // *  Calculate Distance of Mouse From Horizon (in Pixels)  *
+           // *--------------------------------------------------------*/
+00096      dy = 0
+00105      f = ftan(xvroff())
+00126      f = (((f * yconsize()) * yscale()) / zscale())
+00139      horz = (yconcent() - f)
+00146      f = yviewr()
+00179      wz = ((-(x - xview()) * fsin(f)) + ((z - zview()) * fcos(f)))
+00186      f = xvroff()
+00216      wy = (((y - yview()) * fcos(f)) + (wz * fsin(f)))
+00246      sy = (yconcent() - (yconsize() * ((wy * yscale()) / (wz * zscale()))))
+00271      if ((sy > horz) && (sy < (horz + MARGIN)))
+               // /*---------------------------------------------------------*
+               // *  Mouse Cursor Too Close to Horizon - Tilt Viewpoint Up  *
+               // *---------------------------------------------------------*/
+00282          xvroff() += 1.0
+00289          f = xvroff()
+00319          wy = (((y - yview()) * fcos(f)) + (wz * fsin(f)))
+00349          sy1 = (yconcent() - (yconsize() * ((wy * yscale()) / (wz * zscale()))))
+00350          do
+00360          while (sy1 < sy)
+                   // /*-----------------------------------------------------*
+                   // *  Raise Viewpoint Until Brick is Under Mouse Cursor  *
+                   // *-----------------------------------------------------*/
+00371              ypos(#1023_VIEWPOINT_DYNAMIC) += 1
+00374              yview()++
+00379              dy++
+00386              f = xvroff()
+00416              wy = (((y - yview()) * fcos(f)) + (wz * fsin(f)))
+00446              sy1 = (yconcent() - (yconsize() * ((wy * yscale()) / (wz * zscale()))))
+00447          end while
+00458          f = ftan(xvroff())
+00479          f = (((f * yconsize()) * yscale()) / zscale())
+00492          horz = (yconcent() - f)
+00501          sy = sy1
+00502      else
+00538          if (((sy <= horz) && (sy > (horz - MARGIN))) && (ypos(#1023_VIEWPOINT_DYNAMIC) > 0))
+                   // /*-----------------------------------------------------------*
+                   // *  Mouse Cursor Too Close to Horizon - Tilt Viewpoint Down  *
+                   // *-----------------------------------------------------------*/
+00549              xvroff() -= 1.0
+00556              f = xvroff()
+00586              wy = (((y - yview()) * fcos(f)) + (wz * fsin(f)))
+00616              sy1 = (yconcent() - (yconsize() * ((wy * yscale()) / (wz * zscale()))))
+00617              do
+00627              while (sy1 > sy)
+                       // /*-----------------------------------------------------*
+                       // *  Lower Viewpoint Until Brick is Under Mouse Cursor  *
+                       // *-----------------------------------------------------*/
+00638                  ypos(#1023_VIEWPOINT_DYNAMIC) -= 1
+00641                  yview()--
+00646                  dy--
+00653                  f = xvroff()
+00683                  wy = (((y - yview()) * fcos(f)) + (wz * fsin(f)))
+00713                  sy1 = (yconcent() - (yconsize() * ((wy * yscale()) / (wz * zscale()))))
+00714              end while
+00725              f = ftan(xvroff())
+00746              f = (((f * yconsize()) * yscale()) / zscale())
+00759              horz = (yconcent() - f)
+00768              sy = sy1
+00769          end block
+00770      end block
+00771  end block
+00772  end

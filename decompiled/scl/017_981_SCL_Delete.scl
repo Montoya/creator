@@ -1,0 +1,39 @@
+// SCL Delete
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  BIN = 821
+
+       // /*
+       // *  ROUTINE TO DELETE REMOVED BRICKS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 30.04.98
+       // *
+       // *  UPDATED : 27.08.98 (JG)  To only delete objects if the 3-D world is static
+       // *            28.08.98 (PG)  To kill objects as they are passed into the delete bin
+       // *            09.09.98 (JG)  To delete all objects in the delete bin at once
+       // *
+       // *  (c) Copyright Superscape Ltd
+       // *
+       // */
+00016  if first()
+00025      BIN = child(me)
+00029      kill(BIN)
+00030  end block
+00038  if (OBJECT <> #0_RootObject)
+           // /*--------------------------------*
+           // *  Adopt Object into Delete Bin  *
+           // *--------------------------------*/
+00049      adopt(BIN, OBJECT)
+00056      OBJECT = #0_RootObject
+00057  end block
+00067  if (child(BIN) <> #0_RootObject)
+           // /*------------------------*
+           // *  Empty the Delete Bin  *
+           // *------------------------*/
+00072      setmsimg(-68)
+00077      DelMulti(BIN)
+00080      setmsimg(-1)
+00082  end block
+00083  end

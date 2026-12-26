@@ -1,0 +1,998 @@
+{
+ "firstbuild": {
+  "Contents": [
+   [500,"h_firstworld",135,95]
+  ],
+  "build_intro": [
+   [2850,"title"]
+  ],
+  "build_firstworld": [
+   [8500],
+   [1100,"tutorial"],
+   [6800,"first-world"],
+   [9800,"h_nextscreen",294,318]
+  ],
+  "build_mode": [
+   [1300,"mode"],
+   [5175,"mode-arrow"],
+   [6500,"h_playbuild",67,71],
+   [7540,"build"],
+   [11980,"h_nextscreen",294,318]
+  ],
+  "build_warehouse": [
+   [1200,"box"],
+   [4050,"box-arrow"],
+   [5200,"h_pdatowarehouse",125,103],
+   [6510,"open"],
+   [10200,"h_nextscreen",294,318]
+  ],
+  "build_template_fade": [
+   [4000,"scenery"]
+  ],
+  "build_template": [
+   [8000],
+   [1470,"worlds"],
+   [3620,"worlds-arrow"],
+   [6150,"h_selectworld",127,74],
+   [7300,"choose-world"],
+   [11000,"h_buildings",343,199],
+   [13250,"show-world"],
+   [16200,"h_nextscreen",294,318]
+  ],
+  "build_model_fade": [
+   [3800,"model-title"]
+  ],
+  "Build_model": [
+   [8000],
+   [3200,"models"],
+   [6200,"h_modelbutton",61,120],
+   [7420,"browse-models"],
+   [9040,"h_bricktoselect",130,128],
+   [10100,"choose-model"],
+   [13750,"h_groundclick",343,181],
+   [17750,"place-model"],
+   [18250,"model-next"],
+   [18550,"h_nextscreen",294,318]
+  ],
+  "build_brick_fade": [
+   [3800,"brick-title"]
+  ],
+  "build_add_brick": [
+   [7500],
+   [2800,"bricks"],
+   [6500,"h_brickbutton",63,166],
+   [7560,"browse-bricks"],
+   [9350,"h_bricktoselect",128,73],
+   [10210,"choose-brick"],
+   [13500,"h_groundclick",340,182],
+   [14740,"place-brick"],
+   [17200,"h_nextscreen",294,318]
+  ],
+  "Build_paint_fade": [
+   [3600,"paint-title"]
+  ],
+  "build_paint": [
+   [6500],
+   [3300,"paint"],
+   [6750,"h_paintpalette",65,211],
+   [8100,"palette"],
+   [11100,"h_redbrick",135,122],
+   [12410,"red"],
+   [15730,"h_brickclick",347,185],
+   [16750,"recolour"],
+   [19200,"h_nextscreen",294,318]
+  ],
+  "build_save_world": [
+   [1600,"save"],
+   [8500,"world-save"],
+   [9470,"h_console",187,41],
+   [10800,"console"],
+   [13200,"h_mywarehouse",125,176],
+   [19550,"my-box"],
+   [21430,"h_worldslist",62,73],
+   [23000,"world-list"],
+   [26700,"h_save",62,171],
+   [30580,"saved"],
+   [32180,"next-step"],
+   [34500,"h_nextscreen",294,318]
+  ],
+  "Build_playmode": [
+   [5100,"play"],
+   [6700,"h_buildplay",135,77],
+   [8350,"switch"],
+   [11200,"h_nextscreen",294,318]
+  ],
+  "build_congrats": [
+   [1500,"cheers"],
+   [5300,"finished"],
+   [9700,"finish-exit"],
+   [13700,"more"],
+   [15800,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [4300,"index"],
+   [5900,"b_exit",449,324]
+  ]
+ },
+ "moveclass": {
+  "Contents": [
+   [500,"h_movingaround",139,136]
+  ],
+  "admove_intro": [
+   [2100,"world-title"]
+  ],
+  "admove_Intro_left": [
+   [5500],
+   [1400,"ball-left"],
+   [6470,"hold-left"],
+   [11710,"h_nextscreen",294,318]
+  ],
+  "admove_forward": [
+   [1200,"movement"],
+   [4120,"forward"],
+   [9000,"back"],
+   [11680,"h_nextscreen",294,318]
+  ],
+  "admove_intro_right": [
+   [1100,"ball-right"],
+   [6480,"hold-right"],
+   [8900,"h_nextscreen",294,318]
+  ],
+  "admove_UpDown": [
+   [450,"rise-title"],
+   [3250,"rise"],
+   [8510,"lower"],
+   [10600,"h_nextscreen",294,318]
+  ],
+  "admove_home": [
+   [2100,"home"],
+   [4750,"h_home",72,202],
+   [4750,"movie-home",null,null,1821],
+   [8710,"at-home"],
+   [14000,"h_nextscreen",294,318]
+  ],
+  "admove_congrats": [
+   [2390,"done"],
+   [5340,"finished"],
+   [9150,"more"],
+   [13600,"find-more"],
+   [15100,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [3380,"h_movearoundbricks",141,178]
+  ],
+  "object_intro": [
+   [2560,"brick-title"]
+  ],
+  "object_intro_left": [
+   [5000],
+   [3700,"look"],
+   [7100,"h_nextscreen",294,318]
+  ],
+  "object_goto": [
+   [2030,"magnify"],
+   [5500,"h_goto",104,207],
+   [7310,"pick-object"],
+   [9300,"h_zoomin",341,129],
+   [9300,"movie-zoom",null,null,421],
+   [12880,"at-object"],
+   [17200,"h_nextscreen",294,318]
+  ],
+  "object_forward": [
+   [3100,"approach"],
+   [4200,"h_in1",140,128],
+   [5350,"zoom-1"],
+   [6880,"h_in2",140,128],
+   [8030,"zoom-2"],
+   [9560,"h_in3",140,128],
+   [10710,"zoom-3"],
+   [12240,"h_in4",140,128],
+   [13390,"zoom-4"],
+   [14920,"h_out1",140,160],
+   [16070,"zoom-5"],
+   [17600,"h_out2",140,160],
+   [18750,"zoom-6"],
+   [20280,"h_out3",140,160],
+   [21430,"zoom-7"],
+   [22960,"h_out4",140,160],
+   [24110,"zoom-8"],
+   [27100,"h_nextscreen",294,318]
+  ],
+  "Object_rotate_left": [
+   [2180,"left"],
+   [4200,"h_object1",100,205],
+   [5350,"orbit-1"],
+   [6880,"h_object2",100,205],
+   [8030,"orbit-2"],
+   [9560,"h_object3",100,205],
+   [10710,"orbit-3"],
+   [12240,"h_object4",100,205],
+   [13390,"orbit-4"],
+   [17350,"h_nextscreen",294,318]
+  ],
+  "object_rotate_right": [
+   [2200,"right"],
+   [4200,"h_object4",100,205,"right"],
+   [5350,"back-1"],
+   [6880,"h_object3",100,205,"right"],
+   [8030,"back-2"],
+   [9560,"h_object2",100,205,"right"],
+   [10710,"back-3"],
+   [12240,"h_object1",100,205,"right"],
+   [13390,"back-4"],
+   [17350,"h_nextscreen",294,318]
+  ],
+  "Object_Up_Down": [
+   [3510,"lift"],
+   [4200,"h_move_up1",103,109],
+   [5350,"height-1"],
+   [6880,"h_move_up2",103,109],
+   [8030,"height-2"],
+   [9560,"h_move_up3",103,109],
+   [10710,"height-3"],
+   [12240,"h_move_up4",103,109],
+   [13390,"height-4"],
+   [14920,"h_move_up5",103,195],
+   [16070,"height-5"],
+   [17600,"h_move_up6",103,195],
+   [18750,"height-6"],
+   [20280,"h_move_up7",103,195],
+   [21430,"height-7"],
+   [22960,"h_move_up8",103,195],
+   [24110,"height-8"],
+   [27400,"h_nextscreen",294,318]
+  ],
+  "Object_Left_Right": [
+   [3300,"side"],
+   [4200,"h_move_up1",61,149],
+   [5350,"shift-1"],
+   [6880,"h_move_up2",61,149],
+   [8030,"shift-2"],
+   [9560,"h_move_up3",61,149],
+   [10710,"shift-3"],
+   [12240,"h_move_up5",148,147],
+   [13390,"shift-4"],
+   [14920,"h_move_up6",148,147],
+   [16070,"shift-5"],
+   [17600,"h_move_up7",148,147],
+   [18750,"shift-6"],
+   [21700,"h_nextscreen",294,318]
+  ],
+  "Object_Space": [
+   [2150,"centre"],
+   [4550,"h_centre",105,195],
+   [5850,"point"],
+   [7800,"h_centreavi",400,64],
+   [9880,"focus"],
+   [12300,"h_nextscreen",294,318]
+  ],
+  "object_congrats": [
+   [2920,"final"],
+   [6880,"end"],
+   [10500,"exit"],
+   [14500,"next"],
+   [15430,"b_introscreen",30,325]
+  ],
+  "Contents#3": [
+   [6000,"b_exit",449,324]
+  ]
+ },
+ "chooseclass": {
+  "Contents": [
+   [1500,"h_choosingbricks",144,219]
+  ],
+  "select_intro": [
+   [3050,"title"]
+  ],
+  "Select_SingleOrStructure": [
+   [6000],
+   [5500,"single"],
+   [7200,"h_showsingle",249,144],
+   [8860,"group"],
+   [12800,"h_showstructure",249,144],
+   [15850,"single-again"],
+   [18600,"h_nextscreen",294,318]
+  ],
+  "Select_SingleBrick": [
+   [960,"brick-title"],
+   [3820,"pick"],
+   [6140,"h_brick",388,130],
+   [7440,"one"],
+   [12200,"h_structure",311,243],
+   [14230,"several"],
+   [16870,"h_nextscreen",294,318]
+  ],
+  "Select_Structure": [
+   [1100,"group-title"],
+   [3530,"select-group"],
+   [6210,"h_structure",342,142],
+   [7640,"whole"],
+   [12500,"h_nextscreen",294,318]
+  ],
+  "select_leftright_fade": [
+   [2390,"move-title"],
+   [6240,"left"],
+   [9420,"right"]
+  ],
+  "select_leftmove": [
+   [16000],
+   [2660,"move"],
+   [7230,"before-move"],
+   [8000,"move-4",null,null,281],
+   [8000,"move-34",null,null,2282],
+   [8000,"move-64",null,null,4282],
+   [8000,"move-96",null,null,6425],
+   [9460,"after-move"],
+   [12530,"move-next"],
+   [16540,"h_nextscreen",294,318]
+  ],
+  "select_rightmove": [
+   [3210,"lift"],
+   [7340,"before-lift"],
+   [8500,"lift-0",null,null,45],
+   [8500,"lift-23",null,null,2350],
+   [8500,"lift-43",null,null,4350],
+   [9930,"after-lift"],
+   [14730,"lift-next"],
+   [16210,"h_nextscreen",294,318]
+  ],
+  "Select_join_fade": [
+   [1240,"join-title"],
+   [4610,"join-now"]
+  ],
+  "select_join": [
+   [7000],
+   [2740,"join"],
+   [6700,"join-17",null,null,1750],
+   [8270,"second"],
+   [10310,"third"],
+   [12750,"joined"],
+   [15250,"join-next"],
+   [17900,"h_nextscreen",294,318]
+  ],
+  "select_join_tips": [
+   [1770,"tips"],
+   [4640,"first-tip"],
+   [6500,"demo-7",null,null,750],
+   [6500,"demo-25",null,null,2550],
+   [6500,"demo-46",null,null,4650],
+   [6500,"demo-67",null,null,6750],
+   [9540,"last-tip"],
+   [15750,"tips-next"],
+   [17600,"h_nextscreen",294,318]
+  ],
+  "select_congrats": [
+   [2230,"done"],
+   [4730,"finish"],
+   [8230,"exit"],
+   [13720,"more"],
+   [15670,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [2800,"h_moreaboutbricks",144,269]
+  ],
+  "more_intro": [
+   [2670,"tools"],
+   [5070,"rotate-title"],
+   [6300,"copy-title"],
+   [8730,"delete-title"]
+  ],
+  "more_rotate": [
+   [11000],
+   [3350,"turn"],
+   [6130,"h_selectbrick",348,133],
+   [7970,"select-turn"],
+   [11750,"h_rotate",111,146],
+   [15250,"turn-brick"],
+   [17450,"h_nextscreen",294,318]
+  ],
+  "more_rotatecollide": [
+   [2110,"collision"],
+   [5541,"blocked"],
+   [7710,"h_rotate",84,202],
+   [11120,"turn-blocked"],
+   [13200,"h_nextscreen",294,318]
+  ],
+  "more_copy_fade": [
+   [3250,"copy"]
+  ],
+  "more_copy": [
+   [5500],
+   [3370,"copy-one"],
+   [6200,"h_selectbrick",340,131],
+   [8940,"selection"],
+   [11300,"h_copy",110,119],
+   [13900,"pick-copy"],
+   [15400,"h_clickwindow",346,114],
+   [20270,"place-copy"],
+   [21700,"h_nextscreen",294,318]
+  ],
+  "more_delete_fade": [
+   [3940,"delete"],
+   [7230,"how"]
+  ],
+  "more_delete": [
+   [9500],
+   [2620,"delete-one"],
+   [6570,"h_selectbrick",346,137],
+   [8570,"select-delete"],
+   [11350,"h_delete",110,151],
+   [14500,"deleted"],
+   [17530,"h_nextscreen",294,318]
+  ],
+  "more_undo_fade": [
+   [3570,"undo"]
+  ],
+  "more_undo": [
+   [7500],
+   [3800,"restore"],
+   [7250,"h_undo",117,142],
+   [9490,"restored"],
+   [15300,"h_nextscreen",294,318]
+  ],
+  "more_congrats": [
+   [3410,"tools-done"],
+   [6250,"tools-finish"],
+   [9400,"tools-exit"],
+   [14100,"tools-more"],
+   [16600,"b_introscreen",30,325]
+  ],
+  "Contents#3": [
+   [2940,"h_howtouse",25,324]
+  ],
+  "howtouse": [
+   [1820,"guide"],
+   [5410,"guide-index"],
+   [8310,"guide-back"],
+   [10970,"guide-repeat"],
+   [13100,"guide-next"],
+   [18300,"guide-quit"],
+   [22800,"b_introscreen",30,325]
+  ],
+  "Contents#4": [
+   [3550,"b_exit",449,324]
+  ]
+ },
+ "dressclass": {
+  "Contents": [
+   [1200,"h_master",307,44],
+   [4120,"h_minifigure2",130,95]
+  ],
+  "minifig_intro": [
+   [2800,"title"]
+  ],
+  "minifig_load": [
+   [8500],
+   [1300,"start"],
+   [5720,"prompt"],
+   [7780,"toy-box"],
+   [8360,"h_pda-warehouse",124,102],
+   [11460,"box-open"],
+   [12400,"h_scrolldown",63,265],
+   [14630,"people"],
+   [15530,"h_minifigbutton",61,216],
+   [18100,"figures"],
+   [19590,"h_minifigtoselect",127,72],
+   [21480,"pick"],
+   [23230,"h_groundclick",339,184],
+   [25530,"place"],
+   [29900,"h_nextscreen",294,318]
+  ],
+  "minifig_properties": [
+   [2350,"action"],
+   [5488,"editor"],
+   [7350,"h_minifig_editor",187,260],
+   [10610,"edit"],
+   [13590,"h_nextscreen",294,318]
+  ],
+  "minifig_propchange": [
+   [1350,"dress"],
+   [4550,"shirt-prompt"],
+   [6710,"h_shirt",151,101],
+   [9530,"shirt"],
+   [11200,"h_legs",150,152],
+   [12870,"legs"],
+   [15700,"h_legsblue",150,152],
+   [18520,"blue"],
+   [19400,"h_hat",148,37],
+   [21890,"hat"],
+   [24370,"h_tool",106,102],
+   [27230,"tool"],
+   [30900,"h_nextscreen",294,318]
+  ],
+  "minifig_exciting": [
+   [3730,"action-mode"],
+   [6070,"h_walk",188,209],
+   [8560,"walk"],
+   [12470,"h_nextscreen",294,318]
+  ],
+  "minifig_exciting_two": [
+   [4600,"sound"],
+   [6200,"h_sound",59,39],
+   [8360,"choices"],
+   [10300,"h_sound_one",113,142],
+   [12380,"first"],
+   [15420,"h_sound_two",113,142],
+   [17810,"second"],
+   [19400,"h_sound_three",113,142],
+   [21820,"third"],
+   [24110,"h_sound_four",113,142],
+   [26450,"fourth"],
+   [28600,"h_nextscreen",294,318]
+  ],
+  "minifig_walk": [
+   [4100,"ready"],
+   [12230,"return"],
+   [15800,"h_minifigback",60,257],
+   [19580,"ok"],
+   [20800,"h_ok",61,257],
+   [23500,"play"],
+   [25120,"h_buildtoplay",362,72],
+   [25120,"walk-3",null,null,233],
+   [25120,"walk-33",null,null,2233],
+   [25120,"walk-65",null,null,4367],
+   [25120,"walk-95",null,null,6367],
+   [25120,"walk-125",null,null,8367],
+   [25120,"walk-155",null,null,10367],
+   [25120,"walk-185",null,null,12367],
+   [25120,"walk-215",null,null,14367],
+   [25120,"walk-245",null,null,16367],
+   [27460,"playing"],
+   [32340,"h_nextscreen",294,318]
+  ],
+  "minifig_viewpoints": [
+   [1820,"views"],
+   [6480,"camera"],
+   [8190,"h_viewpoint_window",138,70],
+   [11900,"camera-list"],
+   [14300,"h_nextscreen",294,318]
+  ],
+  "minifig_viewpoints_two": [
+   [1150,"choose"],
+   [4420,"tracker"],
+   [6530,"h_tracker",321,80],
+   [6530,"follow-0",null,null,33],
+   [6530,"follow-32",null,null,2167],
+   [6530,"follow-59",null,null,3967],
+   [6530,"follow-89",null,null,5967],
+   [6530,"follow-117",null,null,7833],
+   [6530,"follow-149",null,null,9967],
+   [6530,"follow-179",null,null,11967],
+   [6530,"follow-209",null,null,13967],
+   [8250,"tracking"],
+   [12900,"h_nextscreen",294,318]
+  ],
+  "minifig_minifig_eyes": [
+   [2380,"eyes"],
+   [6240,"eye-button"],
+   [9020,"h_minifig_view",186,218],
+   [9020,"head-5",null,null,367],
+   [9020,"head-35",null,null,2367],
+   [9020,"head-66",null,null,4433],
+   [9020,"head-96",null,null,6433],
+   [9020,"head-126",null,null,8433],
+   [11430,"view"],
+   [15900,"h_nextscreen",294,318]
+  ],
+  "minifig_control_view": [
+   [1410,"drive"],
+   [6490,"manual"],
+   [8250,"h_control",68,255],
+   [14650,"user"],
+   [16910,"h_watch",68,182],
+   [21160,"auto"],
+   [26400,"h_nextscreen",294,318]
+  ],
+  "minifig_view_normal": [
+   [2310,"change"],
+   [5680,"normal"],
+   [7880,"h_viewpoint_window",187,40],
+   [11750,"standard"],
+   [13920,"h_freeview",256,80],
+   [15680,"free"],
+   [18730,"h_nextscreen",294,318]
+  ],
+  "minifigs_congrats": [
+   [2290,"done"],
+   [5130,"finish"],
+   [8920,"exit"],
+   [13820,"more"],
+   [17580,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [3620,"b_exit",449,324]
+  ]
+ },
+ "roadclass": {
+  "Contents": [
+   [1460,"h_master",307,44],
+   [4280,"h_vehicles",134,181]
+  ],
+  "vehicles_intro": [
+   [2740,"title"]
+  ],
+  "vehicles_load": [
+   [7000],
+   [1450,"start"],
+   [5850,"box"],
+   [6830,"h_pda-warehouse",125,98],
+   [9160,"open"],
+   [9870,"h_scrolldown",63,264],
+   [11100,"vehicles"],
+   [11600,"h_vehiclesbutton",63,71],
+   [14510,"garage"],
+   [15230,"h_vehicle_select",130,170],
+   [17630,"pick"],
+   [18720,"h_groundclick",349,190],
+   [21600,"place"],
+   [24800,"h_nextscreen",294,318]
+  ],
+  "vehicles_driver_fade": [
+   [2760,"driver"]
+  ],
+  "vehicles_minifig_load": [
+   [10000],
+   [980,"people"],
+   [4140,"person"],
+   [5820,"h_minifigbutton",63,216],
+   [7620,"choose"],
+   [8590,"h_minifigtoselect",131,122],
+   [11310,"selected"],
+   [12930,"h_groundclick",350,205],
+   [15750,"seat"],
+   [17510,"h_nextscreen",294,318]
+  ],
+  "vehicle_minifig_props": [
+   [1230,"figure"],
+   [2770,"figure-flash"],
+   [6820,"edit"],
+   [7760,"h_minifig_editor",188,260],
+   [11620,"props"],
+   [12450,"h_sitting",147,209],
+   [15630,"sit"],
+   [16840,"h_paths",60,77],
+   [20330,"paths"],
+   [21620,"h_driver",62,216],
+   [27150,"wheel"],
+   [27910,"h_drive",60,39],
+   [33240,"go"],
+   [34430,"h_nextscreen",294,318]
+  ],
+  "vehicle_play": [
+   [2360,"return"],
+   [5430,"return-arrow"],
+   [6480,"h_minifigback",59,259],
+   [11140,"accept"],
+   [12340,"h_greentick",62,256],
+   [14800,"play"],
+   [15980,"h_buildtoplay",139,76],
+   [15980,"drive-9",null,null,633],
+   [15980,"drive-39",null,null,2633],
+   [15980,"drive-68",null,null,4567],
+   [15980,"drive-99",null,null,6633],
+   [15980,"drive-128",null,null,8567],
+   [19980,"driving"],
+   [21240,"h_nextscreen",294,318]
+  ],
+  "vehicles_viewpoints": [
+   [1620,"views"],
+   [6230,"panel"],
+   [7770,"h_viewpoint_window",139,70],
+   [10560,"cameras"],
+   [15330,"follow"],
+   [15730,"h_vehicleview",322,95],
+   [15730,"chase-17",null,null,1167],
+   [15730,"chase-46",null,null,3100],
+   [15730,"chase-76",null,null,5100],
+   [15730,"chase-106",null,null,7100],
+   [15730,"chase-137",null,null,9167],
+   [15730,"chase-167",null,null,11167],
+   [18430,"camera-view"],
+   [20630,"h_nextscreen",294,318]
+  ],
+  "vehicles_minifig_view": [
+   [1850,"head"],
+   [5840,"face"],
+   [8410,"eyes"],
+   [9570,"h_minifig_view",186,217],
+   [9570,"driver-11",null,null,767],
+   [9570,"driver-39",null,null,2633],
+   [9570,"driver-71",null,null,4767],
+   [9570,"driver-101",null,null,6767],
+   [9570,"driver-131",null,null,8767],
+   [9570,"driver-161",null,null,10767],
+   [9570,"driver-191",null,null,12767],
+   [9570,"driver-221",null,null,14767],
+   [12870,"inside"],
+   [14920,"h_nextscreen",294,318]
+  ],
+  "vehicles_control": [
+   [1700,"drive"],
+   [6530,"manual"],
+   [7230,"h_control",69,255],
+   [12510,"user"],
+   [13240,"h_watch",68,182],
+   [15130,"auto"],
+   [17230,"h_nextscreen",294,318]
+  ],
+  "vehicles_control_two": [
+   [1720,"watch"],
+   [7270,"look"],
+   [8380,"h_watch",68,182],
+   [12510,"watching"],
+   [16200,"h_nextscreen",294,318]
+  ],
+  "vehicles_normal_view": [
+   [1280,"normal"],
+   [7190,"normal-arrow"],
+   [8170,"h_viewpoint_window",188,40],
+   [10290,"list"],
+   [13670,"free-arrow"],
+   [15650,"h_freeview",260,94],
+   [18570,"free"],
+   [19150,"h_nextscreen",294,318]
+  ],
+  "vehicles_road": [
+   [1370,"roads"],
+   [6500,"route"],
+   [9130,"route-arrow"],
+   [10240,"h_paths",60,77],
+   [12790,"road-list"],
+   [13340,"h_road",60,120],
+   [16520,"road"],
+   [18370,"h_greenback",64,261],
+   [21740,"finish-road"],
+   [22650,"h_ok",62,259],
+   [25530,"ready"],
+   [27230,"h_buildtoplay",395,71],
+   [27230,"road-11",null,null,767],
+   [27230,"road-41",null,null,2767],
+   [27230,"road-71",null,null,4767],
+   [27230,"road-101",null,null,6767],
+   [31660,"on-road"],
+   [37100,"h_nextscreen",294,318]
+  ],
+  "vehicles_congrats": [
+   [2880,"success"],
+   [5310,"done"],
+   [8230,"exit"],
+   [13810,"more"],
+   [15610,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [1810,"master"],
+   [3460,"h_nightday",140,269]
+  ],
+  "night_intro": [
+   [1870,"night"]
+  ],
+  "night_button": [
+   [4000],
+   [2540,"switch"],
+   [5270,"dusk"],
+   [6520,"dawn"],
+   [9140,"real"],
+   [12640,"start-night"],
+   [18730,"choose-time"],
+   [21730,"h_nextscreen",294,318]
+  ],
+  "night_daynight": [
+   [1010,"night-mode"],
+   [3680,"day-night"],
+   [6210,"sunset-0"],
+   [7210,"sunset-2"],
+   [8210,"sunset-4"],
+   [9210,"sunset-6"],
+   [13410,"dark"],
+   [19110,"moon"],
+   [21170,"h_nextscreen",294,318]
+  ],
+  "night_nightday": [
+   [1030,"sunrise"],
+   [3350,"night-day"],
+   [6710,"sunrise-1"],
+   [7710,"sunrise-3"],
+   [8710,"sunrise-5"],
+   [9210,"sunrise-6"],
+   [12440,"light"],
+   [17130,"sun"],
+   [19540,"h_nextscreen",294,318]
+  ],
+  "night_realtime": [
+   [1180,"cycle"],
+   [3760,"time"],
+   [9710,"timer"],
+   [13890,"real-time"],
+   [16640,"h_nextscreen",294,318]
+  ],
+  "night_congrats": [
+   [2410,"end"],
+   [5230,"complete"],
+   [8460,"quit"],
+   [13240,"continue"],
+   [17330,"b_introscreen",30,325]
+  ],
+  "Contents#3": [
+   [3810,"b_exit",449,324]
+  ]
+ },
+ "linkclass": {
+  "Contents": [
+   [1690,"h_master",307,44],
+   [3710,"h_select2",143,135]
+  ],
+  "adlink_intro": [
+   [3040,"title"]
+  ],
+  "adlink_rightmouse": [
+   [6500],
+   [6340,"switch"],
+   [7560,"h_adselect",239,125,"right"],
+   [10320,"mode"],
+   [13740,"active"],
+   [15430,"h_nextscreen",294,318]
+  ],
+  "adlink_rectangle_down": [
+   [1420,"rectangle"],
+   [4470,"down-arrow"],
+   [6700,"h_rectdown",351,79],
+   [9110,"down"],
+   [11040,"h_yellowbrick",351,206],
+   [13500,"lower"],
+   [16930,"lower-next"],
+   [18430,"h_nextscreen",294,318]
+  ],
+  "adlink_rectangle_up": [
+   [1040,"reverse"],
+   [3460,"up-arrow"],
+   [6310,"h_rectup",348,59],
+   [9460,"up"],
+   [11150,"h_yellowbrick2",351,209],
+   [13260,"upper"],
+   [15800,"upper-next"],
+   [16400,"h_nextscreen",294,318]
+  ],
+  "adlink_pyramid_down": [
+   [1360,"pyramid"],
+   [4240,"slope-arrow"],
+   [6680,"h_pyrdown",351,41],
+   [8850,"slope"],
+   [10430,"h_yellowbrick",354,203],
+   [12130,"base"],
+   [16480,"base-next"],
+   [18610,"h_nextscreen",294,318]
+  ],
+  "adlink_pyramid_up": [
+   [1210,"top"],
+   [4120,"peak-arrow"],
+   [6840,"h_pyrup",365,27],
+   [8420,"peak"],
+   [10170,"h_yellowbrick",353,206],
+   [14140,"small"],
+   [16770,"small-next"],
+   [18310,"h_nextscreen",294,318]
+  ],
+  "adlink_bycolor": [
+   [1280,"colour"],
+   [4720,"colour-arrow"],
+   [6360,"h_color",356,96],
+   [9730,"yellow"],
+   [11570,"h_yellowbrick5",329,204],
+   [13960,"all-yellow"],
+   [18160,"coloured"],
+   [19740,"h_nextscreen",294,318]
+  ],
+  "adlink_join_fade": [
+   [3100,"join"]
+  ],
+  "adlink_join": [
+   [6500],
+   [2830,"stud"],
+   [9000,"stud-0",null,null,50],
+   [9000,"stud-16",null,null,1650],
+   [12720,"shift"],
+   [17620,"second"],
+   [21670,"link"],
+   [26750,"linked"],
+   [28380,"h_nextscreen",294,318]
+  ],
+  "adlink_antistud": [
+   [1720,"socket"],
+   [5870,"below"],
+   [6600,"socket-20",null,null,1367],
+   [6600,"socket-50",null,null,3367],
+   [7250,"underside"],
+   [9830,"space"],
+   [12380,"fit"],
+   [16750,"fitted"],
+   [18810,"h_nextscreen",294,318]
+  ],
+  "adlink_congrats": [
+   [2250,"done"],
+   [5340,"complete"],
+   [9270,"exit"],
+   [14430,"continue"],
+   [16530,"b_introscreen",30,325]
+  ],
+  "Contents#2": [
+   [2360,"master"],
+   [3790,"h_destruct",142,227]
+  ],
+  "destructa_intro": [
+   [3180,"destructa"]
+  ],
+  "destructa_load": [
+   [9500],
+   [1430,"start"],
+   [5850,"box"],
+   [6700,"h_pda-warehouse",125,101],
+   [8200,"open"],
+   [9700,"h_scrolldown",66,265],
+   [11430,"list"],
+   [12670,"h_actionbutton",65,171],
+   [15160,"actions"],
+   [16170,"h_bricktoselect",130,218],
+   [18660,"bomb"],
+   [19150,"h_groundclick",350,188],
+   [22060,"place"],
+   [24900,"h_nextscreen",294,318]
+  ],
+  "destruct_explode": [
+   [1750,"button"],
+   [5710,"flashing"],
+   [6880,"h_flash_destruct",186,260],
+   [11670,"primed"],
+   [13430,"h_nextscreen",294,318]
+  ],
+  "destruct_addmodel": [
+   [2630,"model"],
+   [8510,"kits"],
+   [9360,"h_modelbutton",64,119],
+   [10940,"kit"],
+   [13460,"house"],
+   [14120,"h_modeltoselect",130,75],
+   [17270,"selected"],
+   [18750,"h_groundclick",361,215],
+   [22610,"built"],
+   [23940,"h_nextscreen",294,318]
+  ],
+  "destructa_pda": [
+   [1060,"controls"],
+   [4650,"play"],
+   [5830,"h_buildtoplay",141,77],
+   [9470,"plunger"],
+   [10770,"h_explode",121,206],
+   [13430,"ready"],
+   [15810,"h_nextscreen",294,318]
+  ],
+  "destructa_play": [
+   [2310,"push"],
+   [7810,"push-arrow"],
+   [9030,"h_plunger",89,52],
+   [9030,"blast-20",null,null,1367],
+   [9030,"blast-48",null,null,3233],
+   [9030,"blast-78",null,null,5233],
+   [9030,"blast-108",null,null,7233],
+   [12830,"exploded"],
+   [16650,"h_nextscreen",294,318]
+  ],
+  "destructa_timed": [
+   [2210,"time"],
+   [5430,"clock"],
+   [8160,"random"],
+   [11850,"random-time"],
+   [16540,"timer-next"],
+   [20610,"h_nextscreen",294,318]
+  ],
+  "destructa_congrats": [
+   [2410,"end"],
+   [4620,"success"],
+   [7820,"quit"],
+   [13780,"more"],
+   [16740,"b_introscreen",30,325]
+  ],
+  "Contents#3": [
+   [3300,"b_exit",449,324]
+  ]
+ }
+}

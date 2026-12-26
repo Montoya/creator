@@ -1,0 +1,41 @@
+// models/msc06 object 2118
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 0
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0.0
+   9  v9 = 0.0
+  10  v10 = 0
+  11  v11 = -1
+  12  v12 = 0
+  13  v13 = 32
+
+00118  if (((marker(1) <> 1) && (v0 == 1)) || (dflags(me) & 0x4000))
+00128      setloop(v11, 0)
+00136      modvol(v11, 0)
+00142      v11 = -1
+00151      if (dflags(me) & 0x4000)
+00168          dflags(me) = (dflags(me) & ~0x4000)
+00170          kill(me)
+00171      end block
+00172  end block
+00182  if ((marker(1) == 1) && !dead?(me))
+00188      call(#1144)
+00194      if (v0 <> 1)
+00212          v11 = sound(63, 64, v13, 0)
+00220          setloop(v11, 1)
+00221      end block
+00229      v12 = vdist(me)
+00243      if ((2000 / v12) > v13)
+00256          modvol(v11, v13)
+00257      else
+00274          modvol(v11, (2000 / v12))
+00275      end block
+00276  end block
+00283  v0 = marker(1)
+00284  end

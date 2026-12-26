@@ -1,0 +1,141 @@
+// SCL Find Wheel/Sound Bricks
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  LOCATION = 0
+   2  NUMWHEEL = 0
+   3  MAXWHEEL = 100
+   4  HEIGHT = 32
+   5  nY = 0
+   6  nRot = 0
+   7  PREFDIR = 0
+   8  VALID = 0
+   9  DIR = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  10  fRot = 0.0
+  11  oStart = 0
+  12  oCurrent = 0
+  13  oObj = 0
+  14  SOUND = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  15  NUMSOUND = 0
+  16  MAXSOUND = 10
+
+       // /*
+       // *  ROUTINE TO FIND OBJECT NUMBERS OF WHEELS & SOUND BRICKS IN
+       // *  THE SAME GROUP AS A SELECTED OBJECT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 06.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Object number to test for wheels
+       // *                          LOCATION .. Location of wheel array in variable list of calling object
+       // *
+       // *  VARIABLES CALCULATED  : NUMWHEEL .. Number of wheels inside object
+       // *                          VALID ..... Set to zero if any wheels are perpendicular to each other
+       // *                          SOUND ..... Array of sound brick object numbers
+       // *                          NUMSOUND .. Number of sound bricks
+       // *
+       // *
+       // */
+00242  if first()
+00246      kill(me)
+00247  else
+           // /*------------------------*
+           // *  Find Top Level Group  *
+           // *------------------------*/
+00254      NUMWHEEL = 0
+00260      NUMSOUND = 0
+00268      oStart = OBJECT
+00269      do
+00280      while (parent(oStart) <> #0_RootObject)
+00293          oStart = parent(oStart)
+00294      end while
+00305      oCurrent = oStart
+00306      do
+00317      while (child(oCurrent) <> #0_RootObject)
+00330          oCurrent = child(oCurrent)
+00331      end while
+00339      VALID = 1
+00345      PREFDIR = -1
+00346      do
+00356      while (oCurrent <> oStart)
+00367          if (NUMWHEEL < MAXWHEEL)
+00380              if (dflags(oCurrent) & 0x10)
+                       // /*-------------------------*
+                       // *  Check Height of Wheel  *
+                       // *-------------------------*/
+00391                  oObj = oCurrent
+00397                  nY = 0
+00398                  do
+00409                  while (parent(oObj) <> #0_RootObject)
+00423                      nY += ypos(oObj)
+00434                      oObj = parent(oObj)
+00435                  end while
+00455                  if ((nY < HEIGHT) || attr?(oCurrent, 31))
+00469                      fRot = yrot(oCurrent)
+00476                      if (fRot < 0)
+00486                          fRot += 360
+00487                      end block
+00493                      if (NUMWHEEL == 0)
+                               // /*---------------------------------*
+                               // *  Set Preferred Wheel Direction  *
+                               // *---------------------------------*/
+00513                          PREFDIR = ((fRot + 0.5) / 90)
+00522                          nRot = PREFDIR
+00523                      else
+00543                          nRot = ((fRot + 0.5) / 90)
+00557                          if ((nRot % 2) <> (PREFDIR % 2))
+                                   // /*-------------------------------------------------*
+                                   // *  Wheel is Perpendicular to Preferred Direction  *
+                                   // *-------------------------------------------------*/
+00565                              VALID = 0
+00566                              exit
+00569                          end block
+00570                      end block
+00587                      OBJECT.var[LOCATION][NUMWHEEL] = oCurrent
+                           // /*--------------------------*
+                           // *  Update Direction Array  *
+                           // *--------------------------*/
+00597                      if (nRot == PREFDIR)
+00609                          DIR[NUMWHEEL] = 1
+00610                      else
+00622                          DIR[NUMWHEEL] = -1
+00623                      end block
+00627                      NUMWHEEL++
+00628                  end block
+00629              end block
+00630          end block
+00640          if (NUMSOUND < MAXSOUND)
+                   // /*-------------------------*
+                   // *  Check for Sound Brick  *
+                   // *-------------------------*/
+00650              if attr?(oCurrent, 31)
+00687                  if !strcmp(oCurrent["VB DIALOGUE"], "engine")
+00703                      SOUND[NUMSOUND] = oCurrent
+00708                      NUMSOUND++
+                       // /*------------------------------------------------------------------------*
+                       // *  End Search if Maximum Number of Wheels & Sound Brick Have Been Found  *
+                       // *------------------------------------------------------------------------*/
+00709                  end block
+00710              end block
+00711          end block
+00730          if ((NUMWHEEL == MAXWHEEL) && (NUMSOUND == MAXSOUND))
+00733              exit
+00736          end block
+00747          if (sibling(oCurrent) <> #0_RootObject)
+                   // /*----------------------------*
+                   // *  Find Next Sibling/Parent  *
+                   // *----------------------------*/
+00760              oCurrent = sibling(oCurrent)
+00761              do
+00772              while (child(oCurrent) <> #0_RootObject)
+00785                  oCurrent = child(oCurrent)
+00786              end while
+00789          else
+00802              oCurrent = parent(oCurrent)
+00803          end block
+00804      end while
+00807  end block
+00808  end

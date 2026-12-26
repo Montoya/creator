@@ -1,0 +1,93 @@
+{
+  "frmstartFOEXE": [
+    {
+      "key": "Movie",
+      "name": "Movie",
+      "slot": "0x310",
+      "type": "MCIWndX.MCIWnd",
+      "pc": "0x402ecd",
+      "parent": null,
+      "rect": [
+        3270,
+        1470,
+        3120,
+        2535
+      ]
+    },
+    {
+      "key": "Logo",
+      "name": "Logo",
+      "slot": "0x2fc",
+      "type": "PictureBox",
+      "pc": "0x402f31",
+      "parent": null,
+      "picture": "0x402f48",
+      "rect": [
+        3000,
+        3480,
+        12000,
+        9000
+      ]
+    },
+    {
+      "key": "ImgJuggler",
+      "name": "ImgJuggler",
+      "slot": "0x300",
+      "type": "PictureBox",
+      "pc": "0x4786a6",
+      "parent": "Logo",
+      "rect": [
+        10425,
+        15,
+        1575,
+        2565
+      ]
+    },
+    {
+      "key": "tmrJuggler",
+      "name": "tmrJuggler",
+      "slot": "0x304",
+      "type": "Timer",
+      "pc": "0x4786db",
+      "parent": null,
+      "enabled": true,
+      "ms": 40
+    },
+    {
+      "key": "QuitButton",
+      "name": "QuitButton",
+      "slot": "0x308",
+      "type": "CommandButton",
+      "pc": "0x4786ff",
+      "parent": null,
+      "rect": [
+        600,
+        8475,
+        1425,
+        1380
+      ]
+    },
+    {
+      "key": "File1",
+      "name": "File1",
+      "slot": "0x30c",
+      "type": "FileListBox",
+      "pc": "0x47ac07",
+      "parent": null,
+      "rect": [
+        2175,
+        8430,
+        3675,
+        480
+      ]
+    },
+    {
+      "key": "lstJuggler",
+      "name": "lstJuggler",
+      "slot": "0x314",
+      "type": "ComctlLib.ImageList",
+      "pc": "0x47ac25",
+      "parent": null
+    }
+  ]
+}

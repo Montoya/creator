@@ -1,0 +1,99 @@
+// Launcher
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  nX = [0, 0]
+   2  nY = [0, 0]
+   3  nZ = [0, 0]
+   4  nYInit = [0, 0, 0, 0]
+   5  EXTENTS = [336, 0]
+   6  nStep = 0
+   7  nStTime = 0
+   8  fSpeed = 0.0
+   9  fForce = 0.0
+  10  fTime = 0.0
+  11  fXRot = 0.0
+  12  fYRot = 0.0
+  13  fZRot = 0.0
+  14  PLATFORM = [0, 0]
+  15  oObj = 0
+  16  SPRING = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL SPRINGY PLATFORM
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00187  if (marker(1) == 1)
+00195      if (nOldM1 <> 1)
+               // /*---------------------------------*
+               // * Define Platform Object Numbers  *
+               // *---------------------------------*/
+00207          PLATFORM[0] = #7
+00217          PLATFORM[1] = #6
+00225          SPRING = #9
+00226      end block
+00246      if (actchild(PLATFORM[0], 0) || actchild(PLATFORM[1], 0))
+               // /*--------------------------*
+               // *  Get Mouse Co-ordinates  *
+               // *--------------------------*/
+00259          oObj = PLATFORM[1]
+00280          Mouse3D(3, oObj, nX[0], nY[0], nZ[0])
+00296          nYInit[0] = ypos(PLATFORM[0])
+00312          nYInit[1] = ypos(PLATFORM[1])
+00326          nYInit[2] = ypos(SPRING)
+00327          do
+00330          while mouseb()
+00350              if Mouse3D(1, null(), nX[0], nY[1], nZ[0])
+                       // /*-------------------------*
+                       // *  Drag Platform Up/Down  *
+                       // *-------------------------*/
+00381                  ypos(PLATFORM[0]) = (nYInit[0] + (nY[1] - nY[0]))
+00398                  if (ypos(PLATFORM[0]) > EXTENTS[0])
+00417                      ypos(PLATFORM[0]) = EXTENTS[0]
+00418                  end block
+00435                  if (ypos(PLATFORM[0]) < EXTENTS[1])
+00454                      ypos(PLATFORM[0]) = EXTENTS[1]
+00455                  end block
+00489                  ypos(PLATFORM[1]) = (nYInit[1] + (ypos(PLATFORM[0]) - nYInit[0]))
+                       // /*------------------------------*
+                       // *  Set Spring Position & Size  *
+                       // *------------------------------*/
+00521                  ypos(SPRING) = (nYInit[2] + (ypos(PLATFORM[0]) - nYInit[0]))
+00553                  ysize(SPRING) = (iysize(SPRING) + (iypos(SPRING) - ypos(SPRING)))
+00554              end block
+00555              waitf()
+00556          end while
+00575          if (ypos(PLATFORM[0]) <> nYInit[0])
+00583              fSpeed = 0
+00590              nStTime = vrtime()
+00591              do
+00608              while (ypos(PLATFORM[0]) <> nYInit[0])
+                       // /*---------------------------------------------*
+                       // *  Calculate Force on Platform Due to Spring  *
+                       // *---------------------------------------------*/
+00628                  fTime = ((vrtime() - nStTime) / 1000.0)
+00656                  fForce = (500 * ((nYInit[0] - ypos(PLATFORM[0])) + 100))
+00670                  fSpeed += (fForce * fTime)
+00685                  nStep = int((fSpeed * fTime))
+00707                  if (nStep > (nYInit[0] - ypos(PLATFORM[0])))
+00730                      nStep = (nYInit[0] - ypos(PLATFORM[0]))
+                       // /*-------------------------*
+                       // *  Move Platform Upwards  *
+                       // *-------------------------*/
+00731                  end block
+00746                  ypos(PLATFORM[0]) += nStep
+00761                  ypos(PLATFORM[1]) += nStep
+00774                  ypos(SPRING) += nStep
+00787                  ysize(SPRING) -= nStep
+00788                  waitf()
+00789              end while
+00792          end block
+00793      end block
+00794  end block
+00801  nOldM1 = marker(1)
+00802  end

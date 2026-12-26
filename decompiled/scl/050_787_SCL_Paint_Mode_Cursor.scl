@@ -1,0 +1,73 @@
+// SCL Paint Mode Cursor
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OK = 0
+   1  TEMP = 0
+   2  BRUSH = 277
+   3  nX = 0
+   4  nY = 0
+   5  nZ = 0
+   6  nCols = 0
+   7  oObj = 0
+   8  oBrick = 0
+
+       // /*
+       // *  ROUTINE TO SWITCH PAINT CURSOR ON/OFF
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.07.98
+       // *
+       // *  UPDATED : 17.08.98 (JG) To allow for the painting of structures
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00069  if (marker(1) == 2)
+00089      if (#885_SCL_Mouse_in_Window["Mouse"] == 1)
+               // /*--------------------------*
+               // *  Get Object Below Mouse  *
+               // *--------------------------*/
+00099          oObj = #0_RootObject
+00116          Mouse3D(3, oObj, nX, nY, nZ)
+               // /*--------------------------------*
+               // *  Find Brick or Clipart Object  *
+               // *--------------------------------*/
+00125          oBrick = oObj
+00126          do
+00146          while (!(dflags(oBrick) & 2) && (oBrick <> #0_RootObject))
+00159              oBrick = parent(oBrick)
+00160          end while
+00167          OK = 0
+00176          if (oBrick <> #0_RootObject)
+                   // /*-----------------------------------------------------------------*
+                   // *  Check Whether Brick Can Take on the Currently-Selected Colour  *
+                   // *-----------------------------------------------------------------*/
+00190              TEMP = #889_SCL_Select.var[1]
+00196              if (KbdShift() & 0x4)
+00206                  if !Selected(oBrick)
+00215                      TEMP |= 0x800
+00216                  end block
+00217              end block
+00231              nCols = NewCol(oBrick, TEMP)
+00250              OK = ((nCols >> #918_SCL_Colour.var[0]) & 1)
+00251          end block
+00263          if ((OK == 1) && (getmsimg() == -1))
+00269              setmsimg(277)
+00271          end block
+00285          if ((OK == 0) && (getmsimg() == 277))
+00289              setmsimg(-1)
+00291          end block
+00292      else
+00302          if (getmsimg() == 277)
+00306              setmsimg(-1)
+00308          end block
+00309      end block
+00310  else
+           // /*---------------------*
+           // *  Set Normal Cursor  *
+           // *---------------------*/
+00320      if (getmsimg() == 277)
+00324          setmsimg(-1)
+00326      end block
+00327  end block
+00328  end

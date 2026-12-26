@@ -1,0 +1,77 @@
+// SCL Change Graphics Mode
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nGrName = 'Enhanced'
+   1  nGrCfg = 'Direct3D HAL'
+   2  nNumMode = 6
+   3  ILOOP = 4
+   4  nHMode = 4
+   5  nMode = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL THE GRAPHICS CARD SETTINGS
+       // *
+       // *  AUTHOR  : Ian Meredith
+       // *  VERSION : 0.1
+       // *  CREATED : 06.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00147  if first()
+           // /*----------------------------------------*
+           // *  Find Hardware Renderer Mode (if Any)  *
+           // *----------------------------------------*/
+00155      nNumMode = numgrcfg()
+00161      if (nNumMode > 1)
+               // /*------------------------------------------------------------*
+               // *  Cycle Through Rendering Modes Checking for Hardware Mode  *
+               // *------------------------------------------------------------*/
+00169          ILOOP = 1
+00170          do
+00179          while (ILOOP < nNumMode)
+00192              grinfo(ILOOP, null(), null(), nGrName, nGrCfg)
+00213              if !strncmp(nGrCfg, "Direct3D", 8)
+                       // /*-------------------------------*
+                       // *  Set Hardware Rendering Mode  *
+                       // *-------------------------------*/
+00224                  nHMode = ILOOP
+00225                  exit
+00228              end block
+00233              ILOOP++
+00234          end while
+00245          if (ILOOP == nNumMode)
+00253              nHMode = -1
+00254          end block
+00255      else
+00263          nHMode = -1
+00264      end block
+           // /*--------------------------------------------------------------*
+           // *  Set Mode Property to 2 if Hardware Renderer is Unavailable  *
+           // *--------------------------------------------------------------*/
+00271      if (nHMode == -1)
+00294          me["graphicmode"] = 2
+           // /*---------------------*
+           // *  Set Graphics Mode  *
+           // *---------------------*/
+00295      end block
+00317      if (me["graphicmode"] == 1)
+00324          setgrcfg(nHMode)
+00326      else
+00330          setgrcfg(0)
+00332      end block
+00333  end block
+00359  if (prpchng?(me) && (me["graphicmode"] < 2))
+           // /*---------------------------------*
+           // *  Set Graphics Mode & Inform UI  *
+           // *---------------------------------*/
+00386      setgrcfg((me["graphicmode"] * nHMode))
+00394      nMode = getgrcfg()
+00401      fireevnt(8, nMode)
+           // /*---------------------------------------------------------------------------------*
+           // *  Set Mode Property to 2 if Hardware Mode Cannot be Enabled (even if Available)  *
+           // *---------------------------------------------------------------------------------*/
+00431      if ((me["graphicmode"] == 1) && (nMode == 0))
+00454          me["graphicmode"] = 2
+00455      end block
+00456  end block
+00457  end

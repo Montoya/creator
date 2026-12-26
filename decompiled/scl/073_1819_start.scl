@@ -1,0 +1,41 @@
+// start object 1819
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 0.0
+   6  v6 = 30.0
+   7  v7 = 0.0
+   8  v8 = 5.0
+   9  v9 = 0.0
+
+00086  if (marker(1) == 1)
+00094      if (v1 <> 1)
+00103          v4 = vrtime()
+00108          v0 = 1
+00109      end block
+00127      v7 = ((vrtime() - v4) / 1000.0)
+00134      v4 = vrtime()
+00148      v5 = (v7 * v6)
+00164      v2 = (1 + int((v5 / v8)))
+00170      v3 = 0
+00171      do
+00186      while ((v3 < v2) && (marker(1) == 1))
+00197          v9 = yrot(me)
+00208          if (v3 < (v2 - 1))
+00223              yrot(me) += (v0 * v8)
+00224          else
+00244              yrot(me) += (v0 * (v5 % v8))
+00245          end block
+00249          if Intersct(me)
+00260              yrot(me) = v9
+00268              v0 = -v0
+00269              exit
+00272          end block
+00277          v3++
+00278      end while
+00281  end block
+00288  v1 = marker(1)
+00289  end

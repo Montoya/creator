@@ -1,0 +1,142 @@
+// world/world_005 object 2787
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 0
+   6  v6 = 0
+   7  v7 = [0, 0]
+   8  v8 = 130
+   9  v9 = 500
+  10  v10 = 80
+  11  v11 = 0
+  12  v12 = 0
+  13  v13 = 0
+  14  v14 = -1
+  15  v15 = 0.0
+  16  v16 = 0
+
+00157  if (marker(1) == 1)
+00165      if (v1 <> 1)
+00175          v16 = #2791
+00196          v15 = ((yrot(child(child(me))) + 360) % 360)
+00214          v2 = (int((v15 + 0.5)) / 90)
+00219          if actchild(me, 0)
+00222          end block
+00223      else
+00230          if actchild(me, 0)
+00239              v11 = vrtime()
+00240              do
+00243              while mouseb()
+00246                  waitf()
+00247              end while
+00261              if ((vrtime() - v11) < 500)
+00269                  if (v0 == 0)
+00276                      v0 = 1
+00277                  end block
+00283                  if (v0 == 2)
+00291                      v0 = 3
+00292                  end block
+00299                  v11 = vrtime()
+00300              end block
+00301          end block
+00307          if (v0 == 1)
+00318              v12 = v13
+00333              v14 = sound(55, 64, -2000, 0)
+00334              do
+00350              while ((v12 < v8) && (marker(1) == 1))
+00374                  v5 = (((vrtime() - v11) * v8) / v9)
+00381                  v11 = vrtime()
+00390                  v12 += v5
+00400                  if (v12 > v8)
+00416                      v5 -= (v12 - v8)
+00425                      v12 = v8
+00426                  end block
+00442                  v3 = (1 + (v5 / v10))
+00448                  v4 = 0
+00449                  do
+00465                  while ((v4 < v3) && (marker(1) == 1))
+00481                      v7[0] = xpos(v16)
+00495                      v7[1] = zpos(v16)
+00507                      if (v4 == (v3 - 1))
+00523                          v6 = (v5 % v10)
+00524                      else
+00535                          v6 = v10
+00536                      end block
+00545                      v13 += v6
+00572                      xpos(v16) += ((((v2 + 1) % 2) * (v2 - 1)) * v6)
+00597                      zpos(v16) += (((v2 % 2) * (2 - v2)) * v6)
+00601                      if Intersct(me)
+00614                          sound(41, 64, -1000, 0)
+00629                          xpos(v16) = v7[0]
+00644                          zpos(v16) = v7[1]
+00653                          v13 -= v6
+00654                          exit
+00657                      end block
+00662                      v4++
+00663                  end while
+00675                  if (v4 < v3)
+00678                      exit
+00681                  end block
+00682                  waitf()
+00683              end while
+00693              modvol(v14, 0)
+00698              v0 = 2
+00699          end block
+00706          if (v0 == 3)
+00723              v14 = sound(55, 64, -2000, 0)
+00724              do
+00737              while ((v13 > 0) && (marker(1) == 1))
+00761                  v5 = (((vrtime() - v11) * v8) / v9)
+00768                  v11 = vrtime()
+00780                  if ((v13 - v5) < 0)
+00791                      v5 = v13
+00792                  end block
+00808                  v3 = (1 + (v5 / v10))
+00814                  v4 = 0
+00815                  do
+00831                  while ((v4 < v3) && (marker(1) == 1))
+00847                      v7[0] = xpos(v16)
+00861                      v7[1] = zpos(v16)
+00873                      if (v4 == (v3 - 1))
+00889                          v6 = (v5 % v10)
+00890                      else
+00901                          v6 = v10
+00902                      end block
+00911                      v13 -= v6
+00938                      xpos(v16) -= ((((v2 + 1) % 2) * (v2 - 1)) * v6)
+00963                      zpos(v16) -= (((v2 % 2) * (2 - v2)) * v6)
+00967                      if Intersct(me)
+00980                          sound(41, 64, -1000, 0)
+00995                          xpos(v16) = v7[0]
+01010                          zpos(v16) = v7[1]
+01019                          v13 += v6
+01020                          exit
+01023                      end block
+01028                      v4++
+01029                  end while
+01041                  if (v4 < v3)
+01044                      exit
+01047                  end block
+01048                  waitf()
+01049              end while
+01056              v0 = 0
+01064              modvol(v14, 0)
+01065          end block
+01070          if actchild(me, 0)
+01073          end block
+01074      end block
+01075  end block
+01081  if (marker(1) <> 1)
+01089      if (v1 == 1)
+01099          modvol(v14, 0)
+01105          v14 = -1
+01110          v0 = 0
+01116          v12 = 0
+01122          v13 = 0
+01123      end block
+01124  end block
+01131  v1 = marker(1)
+01132  end

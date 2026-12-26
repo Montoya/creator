@@ -1,0 +1,114 @@
+// SCL Export Brick File
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  BUFSIZE = 5000
+   1  HEADSIZE = 8
+   2  ILOOP = 0
+   3  nValid = 0
+   4  nHandle = [0, 0]
+   5  nSize = 0
+   6  nLength = 16
+   7  nTotal = 0
+   8  VERSION = 1000
+   9  DIRLEN = 512
+  10  nBuffer = ''
+  11  nHeader = ''
+  12  nTempVCA = ''
+  13  HEADER = 'LEGO'
+  14  nChar = 0
+  15  BACKSLSH = 92
+  16  SAVE = 786
+
+       // /*
+       // *  ROUTINE TO EXPORT A BRICK OR STRUCTURE IN LEGO BRICK (LCA) FORMAT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.07.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+05670  if first()
+05680      SAVE = #786_SCL_Export_Brick_File
+05694      strcpy(HEADER, "LEGO")
+           // /*-----------------------------------*
+           // *  Get Windows Temporary Directory  *
+           // *-----------------------------------*/
+05731      nLength = TempPath(me["Temporary Directory"], DIRLEN)
+05736      kill(SAVE)
+05737  else
+           // /*---------------------------------------------------*
+           // *  Save Brick or Structure as (Temporary) VCA File  *
+           // *---------------------------------------------------*/
+05774      strcpy(nTempVCA, SAVE["Temporary Directory"])
+05792      strcat(nTempVCA, "TEMP.VCA")
+05815      export(object(SAVE["Brick"]), nTempVCA)
+05833      SAVE["Brick"] = 0
+           // /*-----------------*
+           // *  Open VCA File  *
+           // *-----------------*/
+05851      nHandle[0] = fopen(nTempVCA, "rb")
+05860      if (nHandle[0] >= 0)
+               // /*------------------------------*
+               // *  Calculate Size of VCA File  *
+               // *------------------------------*/
+05873          fseek(nHandle[0], 0, 2)
+05886          nSize = ftell(nHandle[0])
+               // /*---------------------------------------------*
+               // *  Open LEGO Brick File & Write Fixed Header  *
+               // *---------------------------------------------*/
+05897          fseek(nHandle[0], 0, 0)
+05930          nHandle[1] = fopen(SAVE["SaveFile"], "wb")
+05946          fwrite(HEADER, HEADSIZE, 1, nHandle[1])
+               // /*-------------------------------------*
+               // *  Write LEGO Creator Version Number  *
+               // *-------------------------------------*/
+05956          strcpy(nHeader, "")
+05966          ltoa(nHeader, VERSION)
+05982          fwrite(nHeader, HEADSIZE, 1, nHandle[1])
+               // /*----------------------------------------------*
+               // *  Copy Chunks of VCA File to LEGO Brick File  *
+               // *----------------------------------------------*/
+05987          ILOOP = 0
+05988          do
+06003          while (ILOOP < (1 + (nSize / BUFSIZE)))
+                   // /*-----------------------------*
+                   // *  Read Next VCA-based Chunk  *
+                   // *-----------------------------*/
+06018              if (ILOOP == (nSize / BUFSIZE))
+06033                  nLength = (nSize % BUFSIZE)
+06034              else
+06044                  nLength = BUFSIZE
+06045              end block
+06062              fread(nBuffer, nLength, 1, nHandle[0])
+                   // /*---------------------------------------------------*
+                   // *  Calculate Sum of Byte-Values in VCA-based Chunk  *
+                   // *---------------------------------------------------*/
+06068              nTotal = 0
+06073              repeat nLength
+06089                  nTotal += nBuffer[(nLength - inloop())]
+06090              next
+06102              strcpy(nHeader, "")
+06112              ltoa(nHeader, nTotal)
+                   // /*-----------------------------------------------*
+                   // *  Write Sum of Byte-Values to LEGO Brick File  *
+                   // *-----------------------------------------------*/
+06128              fwrite(nHeader, HEADSIZE, 1, nHandle[1])
+                   // /*--------------------------------------------*
+                   // *  Write VCA-based Chunk to LEGO Brick File  *
+                   // *--------------------------------------------*/
+06145              fwrite(nBuffer, nLength, 1, nHandle[1])
+06149              ILOOP++
+06150          end while
+               // /*--------------------------------*
+               // *  Close VCA & LEGO Brick Files  *
+               // *--------------------------------*/
+06161          fclose(nHandle[0])
+06170          fclose(nHandle[1])
+           // /*-------------------*
+           // *  Delete VCA File  *
+           // *-------------------*/
+06171      end block
+06177      remove(nTempVCA)
+06178  end block
+06179  end

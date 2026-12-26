@@ -1,0 +1,218 @@
+// SCL Path Position
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  LENGTH = 0
+   1  WIDTH = 0
+   2  RADIUS = 0
+   3  PATHTYPE = 0
+   4  VEHTYPE = 0
+   5  DISTANCE = 0
+   6  TURN = 0
+   7  OBJECT = 0
+   8  XPOS = 0
+   9  ZPOS = 0
+  10  THETA = 0.0
+  11  PI = 3.1415929794311523
+  12  fYRot = 0.0
+  13  nLength = 0
+  14  DIR = 0
+
+       // /*
+       // *  ROUTINE TO CALCULATE AUTOMATIC PATH POSITION
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 03.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : LENGTH .... Path length
+       // *                          WIDTH  .... Path width
+       // *                          RADIUS .... Corner radius
+       // *                          PATHTYPE .. Path type (0=standard, 1=figure-of-eight)
+       // *                          VEHTYPE ... Vehicle(0) or aircraft(1)
+       // *                          DISTANCE .. Distance travelled along path
+       // *                          DIR ....... Set to 1 to reflect standard path or 0 otherwise
+       // *
+       // *  VARIABLES CALCULATED  : XPOS ...... Absolute X position of moving object
+       // *                          ZPOS ...... Absolute Z position of moving object
+       // *                          THETA ..... Y rotation of moving object
+       // *                          TURN ...... Vehicle or aircraft moving in a straight line (0) or turning (1)
+       // *
+       // *
+       // */
+00113  if first()
+00117      kill(me)
+00118  else
+           // /*----------------------------*
+           // *  Record Object Y-Rotation  *
+           // *----------------------------*/
+00140      fYRot = ((yrot(OBJECT) + 360) % 360)
+00147      if (PATHTYPE == 0)
+               // /*-----------------*
+               // *  Standard Path  *
+               // *-----------------*/
+00172          nLength = (2 * (((PI * RADIUS) + LENGTH) + WIDTH))
+00183          if (DISTANCE < (WIDTH / 2))
+00199              XPOS = ((LENGTH / 2) + RADIUS)
+00208              ZPOS = DISTANCE
+00218              THETA = 0.0
+00219          end block
+00252          if ((DISTANCE >= (WIDTH / 2)) && (DISTANCE < ((WIDTH / 2) + (RADIUS * (PI / 2)))))
+00294              ZPOS = ((WIDTH / 2) + (RADIUS * fsin(((180 * (DISTANCE - (WIDTH / 2))) / (PI * RADIUS)))))
+00301              if (DIR == 0)
+00343                  XPOS = ((LENGTH / 2) + (RADIUS * fcos(((180 * (DISTANCE - (WIDTH / 2))) / (PI * RADIUS)))))
+00371                  THETA = -fatan2((ZPOS - (WIDTH / 2)), (XPOS - (LENGTH / 2)))
+00372              else
+00420                  XPOS = ((LENGTH / 2) + ((2 * RADIUS) - (RADIUS * fcos(((180 * (DISTANCE - (WIDTH / 2))) / (PI * RADIUS))))))
+00457                  THETA = (180 - fatan2((ZPOS - (WIDTH / 2)), ((XPOS - (LENGTH / 2)) - (2 * RADIUS))))
+00458              end block
+00459          end block
+00507          if ((DISTANCE >= ((WIDTH / 2) + (RADIUS * (PI / 2)))) && (DISTANCE < (((WIDTH / 2) + (RADIUS * (PI / 2))) + LENGTH)))
+00523              ZPOS = ((WIDTH / 2) + RADIUS)
+00530              if (DIR == 0)
+00564                  XPOS = ((LENGTH / 2) - ((DISTANCE - (WIDTH / 2)) - (RADIUS * (PI / 2))))
+00574                  THETA = -90.0
+00575              else
+00615                  XPOS = (((LENGTH / 2) + (2 * RADIUS)) + ((DISTANCE - (WIDTH / 2)) - (RADIUS * (PI / 2))))
+00625                  THETA = 90.0
+00626              end block
+00627          end block
+00681          if ((DISTANCE >= (((WIDTH / 2) + (RADIUS * (PI / 2))) + LENGTH)) && (DISTANCE < (((WIDTH / 2) + ((2 * RADIUS) * (PI / 2))) + LENGTH)))
+00738              ZPOS = ((WIDTH / 2) + (RADIUS * fcos(((180 * (((DISTANCE - (WIDTH / 2)) - (RADIUS * (PI / 2))) - LENGTH)) / (PI * RADIUS)))))
+00745              if (DIR == 0)
+00803                  XPOS = ((-LENGTH / 2) - (RADIUS * fsin(((180 * (((DISTANCE - (WIDTH / 2)) - (RADIUS * (PI / 2))) - LENGTH)) / (PI * RADIUS)))))
+00836                  THETA = (-90.0 + fatan2((XPOS + (LENGTH / 2)), (ZPOS - (WIDTH / 2))))
+00837              else
+00903                  XPOS = (((3 * (LENGTH / 2)) + (2 * RADIUS)) + (RADIUS * fsin(((180 * (((DISTANCE - (WIDTH / 2)) - (RADIUS * (PI / 2))) - LENGTH)) / (PI * RADIUS)))))
+00942                  THETA = (90 + fatan2(((XPOS - (3 * (LENGTH / 2))) - (2 * RADIUS)), (ZPOS - (WIDTH / 2))))
+00943              end block
+00944          end block
+00995          if ((DISTANCE >= (((WIDTH / 2) + (RADIUS * PI)) + LENGTH)) && (DISTANCE < (((3 * (WIDTH / 2)) + (RADIUS * PI)) + LENGTH)))
+01031              ZPOS = ((WIDTH / 2) - (((DISTANCE - (WIDTH / 2)) - (RADIUS * PI)) - LENGTH))
+01038              if (DIR == 0)
+01055                  XPOS = ((-LENGTH / 2) - RADIUS)
+01065                  THETA = 180.0
+01066              else
+01088                  XPOS = ((3 * (LENGTH / 2)) + (3 * RADIUS))
+01098                  THETA = -180.0
+01099              end block
+01100          end block
+01159          if ((DISTANCE >= (((3 * (WIDTH / 2)) + (RADIUS * PI)) + LENGTH)) && (DISTANCE < (((3 * (WIDTH / 2)) + ((3 * RADIUS) * (PI / 2))) + LENGTH)))
+01218              ZPOS = ((-WIDTH / 2) - (RADIUS * fsin(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * PI)) - LENGTH)) / (PI * RADIUS)))))
+01225              if (DIR == 0)
+01284                  XPOS = ((-LENGTH / 2) - (RADIUS * fcos(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * PI)) - LENGTH)) / (PI * RADIUS)))))
+01312                  THETA = -fatan2((ZPOS + (WIDTH / 2)), (XPOS + (LENGTH / 2)))
+01313              else
+01380                  XPOS = (((3 * (LENGTH / 2)) + (2 * RADIUS)) + (RADIUS * fcos(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * PI)) - LENGTH)) / (PI * RADIUS)))))
+01420                  THETA = (180 - fatan2((ZPOS + (WIDTH / 2)), ((XPOS - (3 * (LENGTH / 2))) - (2 * RADIUS))))
+01421              end block
+01422          end block
+01488          if ((DISTANCE >= (((3 * (WIDTH / 2)) + ((3 * RADIUS) * (PI / 2))) + LENGTH)) && (DISTANCE < (((3 * (WIDTH / 2)) + ((3 * RADIUS) * (PI / 2))) + (2 * LENGTH))))
+01505              ZPOS = ((-WIDTH / 2) - RADIUS)
+01512              if (DIR == 0)
+01557                  XPOS = ((-LENGTH / 2) + (((DISTANCE - (3 * (WIDTH / 2))) - ((3 * RADIUS) * (PI / 2))) - LENGTH))
+01567                  THETA = 90.0
+01568              else
+01621                  XPOS = ((3 * (LENGTH / 2)) + ((2 * RADIUS) - (((DISTANCE - (3 * (WIDTH / 2))) - ((3 * RADIUS) * (PI / 2))) - LENGTH)))
+01631                  THETA = -90.0
+01632              end block
+01633          end block
+01683          if ((DISTANCE >= (((3 * (WIDTH / 2)) + ((3 * RADIUS) * (PI / 2))) + (2 * LENGTH))) && (DISTANCE < (nLength - (WIDTH / 2))))
+01749              ZPOS = ((-WIDTH / 2) - (RADIUS * fcos(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - ((3 * RADIUS) * (PI / 2))) - (2 * LENGTH))) / (PI * RADIUS)))))
+01756              if (DIR == 0)
+01821                  XPOS = ((LENGTH / 2) + (RADIUS * fsin(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - ((3 * RADIUS) * (PI / 2))) - (2 * LENGTH))) / (PI * RADIUS)))))
+01854                  THETA = (-90.0 + fatan2((XPOS - (LENGTH / 2)), (ZPOS + (WIDTH / 2))))
+01855              else
+01926                  XPOS = ((LENGTH / 2) + ((2 * RADIUS) - (RADIUS * fsin(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - ((3 * RADIUS) * (PI / 2))) - (2 * LENGTH))) / (PI * RADIUS))))))
+01965                  THETA = (90.0 + fatan2(((XPOS - (LENGTH / 2)) - (2 * RADIUS)), (ZPOS + (WIDTH / 2))))
+01966              end block
+01967          end block
+01993          if ((DISTANCE >= (nLength - (WIDTH / 2))) && (DISTANCE < nLength))
+02022              ZPOS = (((-WIDTH / 2) + (DISTANCE - nLength)) + (WIDTH / 2))
+02036              XPOS = ((LENGTH / 2) + RADIUS)
+02046              THETA = 0.0
+02047          end block
+02048      else
+               // /*------------------------*
+               // *  Figure-of-Eight Path  *
+               // *------------------------*/
+02079          nLength = ((RADIUS * ((3 * PI) + 4)) + (2 * (LENGTH + WIDTH)))
+02094          if (DISTANCE < ((WIDTH / 2) + RADIUS))
+02102              XPOS = 0
+02111              ZPOS = DISTANCE
+02121              THETA = 0.0
+02122          end block
+02161          if ((DISTANCE >= ((WIDTH / 2) + RADIUS)) && (DISTANCE < ((WIDTH / 2) + (RADIUS * (1 + (PI / 2))))))
+02203              XPOS = (RADIUS * (fcos(((180 * ((DISTANCE - (WIDTH / 2)) - RADIUS)) / (PI * RADIUS))) - 1))
+02249              ZPOS = ((WIDTH / 2) + (RADIUS * (1 + fsin(((180 * ((DISTANCE - (WIDTH / 2)) - RADIUS)) / (PI * RADIUS))))))
+02279              THETA = -fatan2(((ZPOS - (WIDTH / 2)) - RADIUS), (XPOS + RADIUS))
+02280          end block
+02334          if ((DISTANCE >= ((WIDTH / 2) + (RADIUS * (1 + (PI / 2))))) && (DISTANCE < (((WIDTH / 2) + (RADIUS * (1 + (PI / 2)))) + (LENGTH / 2))))
+02369              XPOS = (-RADIUS - ((DISTANCE - (WIDTH / 2)) - (RADIUS * (1 + (PI / 2)))))
+02385              ZPOS = ((WIDTH / 2) + (2 * RADIUS))
+02395              THETA = -90.0
+02396          end block
+02454          if ((DISTANCE >= (((WIDTH / 2) + (RADIUS * (1 + (PI / 2)))) + (LENGTH / 2))) && (DISTANCE < (((WIDTH / 2) + (RADIUS * (1 + PI))) + (LENGTH / 2))))
+02520              XPOS = ((-RADIUS - (LENGTH / 2)) - (RADIUS * fsin(((180 * (((DISTANCE - (WIDTH / 2)) - (RADIUS * (1 + (PI / 2)))) - (LENGTH / 2))) / (PI * RADIUS)))))
+02583              ZPOS = (((WIDTH / 2) + RADIUS) + (RADIUS * fcos(((180 * (((DISTANCE - (WIDTH / 2)) - (RADIUS * (1 + (PI / 2)))) - (LENGTH / 2))) / (PI * RADIUS)))))
+02624              THETA = (-90.0 + fatan2(((XPOS + RADIUS) + (LENGTH / 2)), ((ZPOS - (WIDTH / 2)) - RADIUS)))
+02625          end block
+02679          if ((DISTANCE >= (((WIDTH / 2) + (RADIUS * (1 + PI))) + (LENGTH / 2))) && (DISTANCE < ((WIDTH + (RADIUS * (1 + PI))) + (LENGTH / 2))))
+02698              XPOS = ((-LENGTH / 2) - (2 * RADIUS))
+02740              ZPOS = ((WIDTH / 2) + (RADIUS - (((DISTANCE - (WIDTH / 2)) - (RADIUS * (1 + PI))) - (LENGTH / 2))))
+02750              THETA = 180.0
+02751          end block
+02808          if ((DISTANCE >= ((WIDTH + (RADIUS * (1 + PI))) + (LENGTH / 2))) && (DISTANCE < ((WIDTH + (RADIUS * (1 + (3 * (PI / 2))))) + (LENGTH / 2))))
+02870              XPOS = (((-LENGTH / 2) - RADIUS) - (RADIUS * fcos(((180 * (((DISTANCE - WIDTH) - (RADIUS * (1 + PI))) - (LENGTH / 2))) / (PI * RADIUS)))))
+02923              ZPOS = (RADIUS - (RADIUS * fsin(((180 * (((DISTANCE - WIDTH) - (RADIUS * (1 + PI))) - (LENGTH / 2))) / (PI * RADIUS)))))
+02953              THETA = -fatan2((ZPOS - RADIUS), ((XPOS + (LENGTH / 2)) + RADIUS))
+02954          end block
+03019          if ((DISTANCE >= ((WIDTH + (RADIUS * (1 + (3 * (PI / 2))))) + (LENGTH / 2))) && (DISTANCE < ((WIDTH + ((3 * RADIUS) * (1 + (PI / 2)))) + (3 * (LENGTH / 2)))))
+03067              XPOS = (((-LENGTH / 2) - RADIUS) + (((DISTANCE - WIDTH) - (RADIUS * (1 + (3 * (PI / 2))))) - (LENGTH / 2)))
+03073              ZPOS = 0
+03083              THETA = 90.0
+03084          end block
+03150          if ((DISTANCE >= ((WIDTH + ((3 * RADIUS) * (1 + (PI / 2)))) + (3 * (LENGTH / 2)))) && (DISTANCE < ((WIDTH + (RADIUS * (3 + (2 * PI)))) + (3 * (LENGTH / 2)))))
+03219              XPOS = (((LENGTH / 2) + RADIUS) + (RADIUS * fsin(((180 * (((DISTANCE - WIDTH) - ((3 * RADIUS) * (1 + (PI / 2)))) - (3 * (LENGTH / 2)))) / (PI * RADIUS)))))
+03281              ZPOS = (-RADIUS + (RADIUS * fcos(((180 * (((DISTANCE - WIDTH) - ((3 * RADIUS) * (1 + (PI / 2)))) - (3 * (LENGTH / 2)))) / (PI * RADIUS)))))
+03316              THETA = (90.0 + fatan2(((XPOS - (LENGTH / 2)) - RADIUS), (ZPOS + RADIUS)))
+03317          end block
+03386          if ((DISTANCE >= ((WIDTH + (RADIUS * (3 + (2 * PI)))) + (3 * (LENGTH / 2)))) && (DISTANCE < (((3 * (WIDTH / 2)) + (RADIUS * (3 + (2 * PI)))) + (3 * (LENGTH / 2)))))
+03404              XPOS = ((LENGTH / 2) + (2 * RADIUS))
+03445              ZPOS = (-RADIUS - (((DISTANCE - WIDTH) - (RADIUS * (3 + (2 * PI)))) - (3 * (LENGTH / 2))))
+03455              THETA = 180.0
+03456          end block
+03533          if ((DISTANCE >= (((3 * (WIDTH / 2)) + (RADIUS * (3 + (2 * PI)))) + (3 * (LENGTH / 2)))) && (DISTANCE < (((3 * (WIDTH / 2)) + (RADIUS * (3 + (5 * (PI / 2))))) + (3 * (LENGTH / 2)))))
+03605              XPOS = (((LENGTH / 2) + RADIUS) + (RADIUS * fcos(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * (3 + (2 * PI)))) - (3 * (LENGTH / 2)))) / (PI * RADIUS)))))
+03676              ZPOS = (((-WIDTH / 2) - RADIUS) - (RADIUS * fsin(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * (3 + (2 * PI)))) - (3 * (LENGTH / 2)))) / (PI * RADIUS)))))
+03717              THETA = (180.0 - fatan2(((ZPOS + (WIDTH / 2)) + RADIUS), ((XPOS - (LENGTH / 2)) - RADIUS)))
+03718          end block
+03795          if ((DISTANCE >= (((3 * (WIDTH / 2)) + (RADIUS * (3 + (5 * (PI / 2))))) + (3 * (LENGTH / 2)))) && (DISTANCE < (((3 * (WIDTH / 2)) + (RADIUS * (3 + (5 * (PI / 2))))) + (2 * LENGTH))))
+03851              XPOS = ((LENGTH / 2) + (RADIUS - (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * (3 + (5 * (PI / 2))))) - (3 * (LENGTH / 2)))))
+03867              ZPOS = ((-2 * RADIUS) - (WIDTH / 2))
+03877              THETA = -90.0
+03878          end block
+03949          if ((DISTANCE >= (((3 * (WIDTH / 2)) + (RADIUS * (3 + (5 * (PI / 2))))) + (2 * LENGTH))) && (DISTANCE < (((3 * (WIDTH / 2)) + ((3 * RADIUS) * (1 + PI))) + (2 * LENGTH))))
+04015              XPOS = (RADIUS - (RADIUS * fsin(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * (3 + (5 * (PI / 2))))) - (2 * LENGTH))) / (PI * RADIUS)))))
+04086              ZPOS = (((-WIDTH / 2) - RADIUS) - (RADIUS * fcos(((180 * (((DISTANCE - (3 * (WIDTH / 2))) - (RADIUS * (3 + (5 * (PI / 2))))) - (2 * LENGTH))) / (PI * RADIUS)))))
+04121              THETA = (90.0 + fatan2((XPOS - RADIUS), ((ZPOS + RADIUS) + (WIDTH / 2))))
+04122          end block
+04152          if ((DISTANCE >= ((nLength - RADIUS) - (WIDTH / 2))) && (DISTANCE < nLength))
+04160              XPOS = 0
+04195              ZPOS = ((-RADIUS - (WIDTH / 2)) + (DISTANCE - ((nLength - RADIUS) - (WIDTH / 2))))
+04205              THETA = 0.0
+04206          end block
+04207      end block
+           // /*---------------------------------------*
+           // *  Calculate Whether Object is Turning  *
+           // *---------------------------------------*/
+04224      THETA = ((THETA + 360) % 360)
+04234      if (fYRot == THETA)
+04242          TURN = 0
+04243      else
+04271          TURN = ((fYRot - THETA) / fabs((THETA - fYRot)))
+04272      end block
+04278      DIR = 0
+04279  end block
+04280  end

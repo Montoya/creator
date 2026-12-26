@@ -1,0 +1,317 @@
+' Creator.exe  /  frmWiz
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Click()  ' @005a76a0
+  Call Module.sub_5B0A20()  ' @005a76e0
+End Sub
+
+Sub Form_Load()  ' @005a7710
+  LoadResPicture("BACKGROUND_WIZ_{width}")  ' @005a786c
+  frmWiz.Picture = LoadResPicture("BACKGROUND_WIZ_{width}")  ' @005a7897
+  LoadResPicture("BUT_{width}_ROCKER_BUILD")  ' @005a798c
+  frmWiz.Modepicturelist.ListImages()  ' @005a79ad
+  frmWiz.Modepicturelist.ListImages.Add(1, "Build", LoadResPicture("BUT_{width}_ROCKER_BUILD"))  ' @005a7a4d
+  LoadResPicture("BUT_{width}_ROCKER_PLAY")  ' @005a7b84
+  frmWiz.Modepicturelist.ListImages()  ' @005a7ba5
+  frmWiz.Modepicturelist.ListImages.Add(2, "Play", LoadResPicture("BUT_{width}_ROCKER_PLAY"))  ' @005a7c42
+  LoadResPicture("DEADROCKER_BUILD_{width}")  ' @005a7d62
+  frmWiz.Modepicturelist.ListImages()  ' @005a7d83
+  frmWiz.Modepicturelist.ListImages.Add(3, "DeadBuild", LoadResPicture("DEADROCKER_BUILD_{width}"))  ' @005a7e23
+  LoadResPicture("DEADROCKER_PLAY_{width}")  ' @005a7f39
+  frmWiz.Modepicturelist.ListImages()  ' @005a7f5a
+  frmWiz.Modepicturelist.ListImages.Add(4, "DeadPlay", LoadResPicture("DEADROCKER_PLAY_{width}"))  ' @005a8004
+  For t44 = 1 To 28 Step 1  ' @005a80d4
+L_005a80da:
+  If InRange(t44) <> 0 Then  ' @005a80dc
+    LoadResPicture("Wiz_1024-{n}")  ' @005a8190
+    frmWiz.Wizard_list1.ListImages()  ' @005a81b3
+    frmWiz.Wizard_list1.ListImages.Add(t44, Missing, LoadResPicture("Wiz_1024-{n}"))  ' @005a822a
+    Next t44  ' @005a82b4
+    GoTo L_005a80da
+  End If
+  frmWiz.Wizard.Stretch = True  ' @005a82e0
+  If DisplayWidth >= 1024 Then  ' @005a8314
+    Call frmWiz.ScaleX((0 + DesktopLeft), 3, 1)  ' @005a83be
+    Call frmWiz.ScaleY(DesktopTop, 3, 1)  ' @005a847f
+    Call frmWiz.ScaleX(350, 3, 1)  ' @005a852a
+    Call frmWiz.ScaleY(180, 3, 1)  ' @005a85cb
+    frmWiz.Wizard.Stretch = False  ' @005a8612
+    v_005a892a_t1C = CInt(frmWiz.ScaleY(DesktopTop, 3, 1))  ' @005a863d
+    v_005a892a_t20 = CInt(frmWiz.ScaleY(180, 3, 1))  ' @005a863d
+    v_005a892a_t24 = CInt(frmWiz.ScaleX((0 + DesktopLeft), 3, 1))  ' @005a863d
+    v_005a892a_t48 = CInt(frmWiz.ScaleX(350, 3, 1))  ' @005a863d
+  Else
+    v_005a892a_t1C = 0  ' @005a8646
+    v_005a892a_t20 = 0  ' @005a8646
+    v_005a892a_t24 = 0  ' @005a8646
+    v_005a892a_t48 = 0  ' @005a8646
+    If DisplayWidth = 800 Then  ' @005a8646
+      Call frmWiz.ScaleX((0 + DesktopLeft), 3, 1)  ' @005a86f0
+      Call frmWiz.ScaleY(DesktopTop, 3, 1)  ' @005a87b1
+      Call frmWiz.ScaleX(273, 3, 1)  ' @005a885c
+      Call frmWiz.ScaleY(140, 3, 1)  ' @005a88fd
+      v_005a892a_t1C = CInt(frmWiz.ScaleY(DesktopTop, 3, 1))  ' @005a8927
+      v_005a892a_t20 = CInt(frmWiz.ScaleY(140, 3, 1))  ' @005a8927
+      v_005a892a_t24 = CInt(frmWiz.ScaleX((0 + DesktopLeft), 3, 1))  ' @005a8927
+      v_005a892a_t48 = CInt(frmWiz.ScaleX(273, 3, 1))  ' @005a8927
+    End If
+  End If
+  Call frmWiz.Move(v_005a892a_t24, v_005a892a_t1C, v_005a892a_t48, v_005a892a_t20)  ' @005a89f4
+  Call Module.sub_5ACAB0(t8C, Me)  ' @005a8a2e
+  If DisplayWidth <> 800 Then  ' @005a8a54
+    If DisplayWidth = 1024 Then  ' @005a8a5b
+      frmWiz.Wizard.Width = 127.0  ' @005a8a7f
+      frmWiz.Wizard.Height = 127.0  ' @005a8ac2
+    End If
+  Else
+    frmWiz.Wizard.Width = 100.0  ' @005a8ae9
+    frmWiz.Wizard.Height = 100.0  ' @005a8b2c
+  End If
+  frmWiz.Modepicturelist.ListImages()  ' @005a8b72
+  Read frmWiz.Modepicturelist.ListImages(1).Picture  ' @005a8be4
+  frmWiz.modeswitch.Picture = frmWiz.Modepicturelist.ListImages(1).Picture  ' BUT_800_ROCKER_BUILD / BUT_1024_ROCKER_BUILD  ' @005a8c1d
+End Sub
+
+Sub modeswitch_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005a8d40
+  Read Screen.TwipsPerPixelX  ' @005a8dd6
+  If ((((DisplayWidth / 1024) * 1000) * Screen.TwipsPerPixelX) / 15) > X Then  ' @005a8e75
+    Me.field_34 = 1  ' @005a8e77
+  Else
+    Me.field_34 = 2  ' @005a8e7f
+  End If
+End Sub
+
+Sub modeswitch_Click()  ' @005a8ed0
+  If HelpMode = 1 Then  ' @005a8f44
+    If (Me.field_34 = 1) And (HelpMode = 1) Then  ' @005a8fa4
+      Call Module.sub_5B0550("10045")  ' @005a8fb8
+    End If
+    If (Me.field_34 = 2) And (HelpMode = 1) Then  ' @005a901f
+      Call Module.sub_5B0550("10046")  ' @005a9037
+    End If
+  Else
+    Read frmWiz.modeswitch.Tag  ' @005a9067
+    If (frmWiz.modeswitch.Tag = "Play") And (Me.field_34 = 1) Then  ' @005a90c0
+      Call Module.sub_5B6940("Build")  ' @005a90d4
+    End If
+    Read frmWiz.modeswitch.Tag  ' @005a90fb
+    If (frmWiz.modeswitch.Tag = "Build") And (Me.field_34 = 2) Then  ' @005a914e
+      Call Module.sub_5B6940("Play")  ' @005a9162
+    End If
+    Call frmButsounds.Play(Sound_I0002)  ' @005a91a0
+    Me.field_34 = 0  ' @005a91c5
+  End If
+End Sub
+
+Sub Wizard_Click()  ' @005a9220
+  If HelpMode = 1 Then  ' @005a92a0
+    Call Module.sub_5B0550("10047")  ' @005a92b4
+  Else
+    Call Module.sub_5ABB80()  ' @005a92c7
+    frmViz.Viz.SetMarker(15, 1)  ' @005a9337
+    WizardPrompt = -1  ' @005a935d
+    If Me.field_3E = 0 Then  ' @005a936b
+      frmSound.Audio.CreateSound((InstallPath & "\wav\Iface\I1001.wav"))  ' @005a93cd
+      WizardSound = frmSound.Audio.CreateSound((InstallPath & "\wav\Iface\I1001.wav"))  ' @005a9407
+      Me.field_3E = 1  ' @005a9425
+    Else
+      Me.field_40 = (Me.field_40 + 1)  ' @005a9442
+      If Me.field_40 = 6 Then  ' @005a9446
+        Me.field_40 = 0  ' @005a9448
+      End If
+      frmSound.Audio.CreateSound((((InstallPath & "\wav\Iface\I") & (Me.field_40 + 1001)) & ".wav"))  ' @005a94ef
+      WizardSound = frmSound.Audio.CreateSound((((InstallPath & "\wav\Iface\I") & (Me.field_40 + 1001)) & ".wav"))  ' @005a9529
+    End If
+    frmSound.Audio.PlayMs(WizardSound, -1, -1)  ' @005a95f7
+    HelpMode = 1  ' @005a962d
+    frmWiz.Wizard.Tag = "2"  ' @005a9658
+    frmWiz.wizardtimer.Enabled = True  ' @005a96a5
+    Call Module.sub_5B50F0("Wand")  ' @005a96d2
+    Call Module.sub_5AFCD0(-1)  ' @005a96e7
+  End If
+End Sub
+
+Sub wizardtimer_Timer()  ' @005a9760
+  ' Low32OfDouble checks the low 32 bits before comparing the high half of the same value.
+  ' field_5C holds the frame index at offset 0 and three gesture counters at 20h, 30h and 40h.
+  Dim t30(0 To 17) As Variant  ' @005a9829
+  Dim t48(0 To 7) As Variant  ' @005a9834
+  Dim t60(0 To 2) As Variant  ' @005a983f
+  Dim t78(0 To 7) As Variant  ' @005a984d
+  Dim t90(0 To 7) As Variant  ' @005a985b
+  t30(0) = 1  ' @005a9881
+  t30(1) = 2  ' @005a989b
+  t30(2) = 3  ' @005a98b9
+  t30(3) = 4  ' @005a98d7
+  t30(4) = 5  ' @005a98f5
+  t30(5) = 6  ' @005a9913
+  t30(6) = 7  ' @005a9931
+  t30(7) = 8  ' @005a994f
+  t30(8) = 9  ' @005a9970
+  t30(9) = 10  ' @005a9991
+  t30(10) = 11  ' @005a99b2
+  t30(11) = 12  ' @005a99d3
+  t30(12) = 13  ' @005a99f4
+  t30(13) = 14  ' @005a9a15
+  t60(0) = 15  ' @005a9a30
+  t60(1) = 16  ' @005a9a4e
+  t48(0) = 17  ' @005a9a69
+  t48(1) = 18  ' @005a9a87
+  t48(2) = 19  ' @005a9aa5
+  t48(3) = 20  ' @005a9ac3
+  t48(4) = 19  ' @005a9ae1
+  t48(5) = 18  ' @005a9aff
+  t48(6) = 17  ' @005a9b1d
+  t90(0) = 21  ' @005a9b3b
+  t90(1) = 22  ' @005a9b5c
+  t90(2) = 23  ' @005a9b7d
+  t90(3) = 24  ' @005a9b9e
+  t90(4) = 23  ' @005a9bbf
+  t90(5) = 22  ' @005a9be0
+  t90(6) = 21  ' @005a9c01
+  t78(0) = 25  ' @005a9c1c
+  t78(1) = 26  ' @005a9c3a
+  t78(2) = 27  ' @005a9c58
+  t78(3) = 28  ' @005a9c76
+  t78(4) = 27  ' @005a9c94
+  t78(5) = 26  ' @005a9cb2
+  t78(6) = 25  ' @005a9cd0
+  Read frmWiz.Wizard.Tag  ' @005a9cf9
+  If Low32OfDouble(Val(frmWiz.Wizard.Tag)) = 0 Then  ' @005a9d4e
+    If Val(frmWiz.Wizard.Tag) = 1 Then  ' @005a9d5e
+      frmWiz.wizardtimer.Interval = 10  ' @005a9d86
+      frmWiz.Wizard_list1.ListImages()  ' @005a9dd7
+      Read frmWiz.Wizard_list1.ListImages(t30(Me.field_5C.field_0)).Picture  ' @005a9e75
+      frmWiz.Wizard.Picture = frmWiz.Wizard_list1.ListImages(t30(Me.field_5C.field_0)).Picture  ' @005a9ec5
+      frmWiz.Wizard.Visible = True  ' @005a9f3a
+      Me.field_5C.field_0 = (Me.field_5C.field_0 + 1)  ' @005a9f95
+      If Me.field_5C.field_0 = 14 Then  ' @005a9fcb
+        Me.field_5C.field_0 = 0  ' @005a9fea
+        frmViz.Viz.SetMarker(15, 1)  ' @005aa080
+        frmSound.Audio.CreateSound((((InstallPath & "\wav\iface\") & "I0013") & ".wav"))  ' @005aa147
+        WizardSound = frmSound.Audio.CreateSound((((InstallPath & "\wav\iface\") & "I0013") & ".wav"))  ' @005aa190
+        frmSound.Audio.PlayMs(WizardSound, -1, -1)  ' @005aa297
+L_005aa2fe:
+        frmSound.Audio.IsPlaying(WizardSound)  ' @005aa32d
+        If frmSound.Audio.IsPlaying(WizardSound) <> 0 Then  ' @005aa377
+          GoTo L_005aa2fe
+        End If
+        GetSetting("LEGOCreator", "Configuration", "Wizgreeting", "1")  ' @005aa3be
+        frmSound.Audio.CreateSound((((InstallPath & "\wav\Iface\I200") & Val(GetSetting("LEGOCreator", "Configuration", "Wizgreeting", "1"))) & ".wav"))  ' @005aa4ad
+        WizardSound = frmSound.Audio.CreateSound((((InstallPath & "\wav\Iface\I200") & Val(GetSetting("LEGOCreator", "Configuration", "Wizgreeting", "1"))) & ".wav"))  ' @005aa4f4
+        v_005aa5ae_t24 = (Val(GetSetting("LEGOCreator", "Configuration", "Wizgreeting", "1")) + 1)  ' @005aa591
+        If (Val(GetSetting("LEGOCreator", "Configuration", "Wizgreeting", "1")) + 1) = 10 Then  ' @005aa591
+          t24 = 1  ' @005aa5ac
+          v_005aa5ae_t24 = 1  ' @005aa5ac
+        End If
+        SaveSetting("LEGOCreator", "Configuration", "Wizgreeting", v_005aa5ae_t24)  ' @005aa5cf
+        frmSound.Audio.PlayMs(WizardSound, -1, -1)  ' @005aa6a9
+        frmWiz.Wizard.Tag = "2"  ' @005aa70e
+      End If
+      Load frmButsounds  ' @005aa792
+    Else
+      If Low32OfDouble(Val(frmWiz.Wizard.Tag)) = 0 Then  ' @005aa7bb
+        If Val(frmWiz.Wizard.Tag) = 2 Then  ' @005aa7cb
+          frmSound.Audio.IsPlaying(WizardSound)  ' @005aa839
+          If (frmSound.Audio.IsPlaying(WizardSound) + 1) = 0 Then  ' @005aa896
+            If WizardPrompt = -1 Then  ' @005aa8a4
+              v_005aa8e8_tE8 = 1  ' @005aa8dc
+              If Me.field_5C.field_0 <> 0 Then  ' @005aa8dc
+                v_005aa8e8_tE8 = 0  ' @005aa8de
+              End If
+              Me.field_5C.field_0 = v_005aa8e8_tE8  ' @005aa8f7
+              frmWiz.Wizard_list1.ListImages()  ' @005aa922
+              Read frmWiz.Wizard_list1.ListImages((15 + Me.field_5C.field_0)).Picture  ' @005aa9cf
+              frmWiz.Wizard.Picture = frmWiz.Wizard_list1.ListImages((15 + Me.field_5C.field_0)).Picture  ' @005aaa1f
+              frmWiz.wizardtimer.Interval = 150  ' @005aaaa3
+            End If
+            If (HelpMode = 1) And (WizardPrompt = 0) Then  ' @005aab4e
+              Call Module.sub_5B50F0("Arrow")  ' @005aab68
+            End If
+            Select Case Me.field_36  ' @005aab80
+              Case 0
+                v_005aabcb_tE8 = 1  ' @005aabbf
+                If Me.field_5C.field_0 <> 0 Then  ' @005aabbf
+                  v_005aabcb_tE8 = 0  ' @005aabc1
+                End If
+                Me.field_5C.field_0 = v_005aabcb_tE8  ' @005aabda
+                frmWiz.Wizard_list1.ListImages()  ' @005aac05
+                Read frmWiz.Wizard_list1.ListImages(t60(Me.field_5C.field_0)).Picture  ' @005aaca3
+                frmWiz.Wizard.Picture = frmWiz.Wizard_list1.ListImages(t60(Me.field_5C.field_0)).Picture  ' @005aacf3
+                frmWiz.wizardtimer.Interval = 150  ' @005aad6b
+                Randomize  ' @005aadae
+                Me.field_36 = Int(((Rnd() * 20) - -1))  ' @005aae0f
+                If Me.field_36 = 1 Then  ' @005aae1e
+                  frmWiz.wizardtimer.Interval = 50  ' @005aae42
+                  Me.field_5C.field_20 = -1  ' @005aae86
+                End If
+                If Me.field_36 = 2 Then  ' @005aae8c
+                  frmWiz.wizardtimer.Interval = 50  ' @005aaeb0
+                  Me.field_5C.field_30 = -1  ' @005aaef4
+                End If
+                If Me.field_36 = 3 Then  ' @005aaeff
+                  frmWiz.wizardtimer.Interval = 50  ' @005aaf1f
+                  Me.field_5C.field_40 = -1  ' @005aaf44
+                End If
+                If Me.field_36 > 3 Then  ' @005aaf4e
+                  Me.field_36 = 0  ' @005aaf54
+                End If
+              Case 1
+                If Me.field_5C.field_20 <> 6 Then  ' @005aaf8a
+                  Me.field_5C.field_20 = (Me.field_5C.field_20 + 1)  ' @005aafc3
+                  frmWiz.Wizard_list1.ListImages()  ' @005aaffc
+                  Read frmWiz.Wizard_list1.ListImages(t48(Me.field_5C.field_20)).Picture  ' @005ab08f
+                  frmWiz.Wizard.Picture = frmWiz.Wizard_list1.ListImages(t48(Me.field_5C.field_20)).Picture  ' @005ab0c9
+                Else
+L_005ab147:
+                  Me.field_5C.field_0 = 0  ' @005ab160
+                  Me.field_36 = 0  ' @005ab162
+                End If
+              Case 2
+                If Me.field_5C.field_30 = 6 Then  ' @005ab145
+                  GoTo L_005ab147
+                Else
+                  Me.field_5C.field_30 = (Me.field_5C.field_30 + 1)  ' @005ab1a0
+                  frmWiz.Wizard_list1.ListImages()  ' @005ab1d9
+                  v_005ab30a_tB4 = frmWiz.Wizard_list1.ListImages(t90(Me.field_5C.field_30))  ' @005ab240
+L_005ab327:
+                  Read v_005ab30a_tB4.Picture  ' @005ab339
+                  frmWiz.Wizard.Picture = v_005ab30a_tB4.Picture  ' @005ab373
+                End If
+              Case 3
+                If Me.field_5C.field_40 = 6 Then  ' @005ab250
+                  Me.field_5C.field_0 = 0  ' @005ab268
+                  Me.field_36 = 0  ' @005ab26a
+                Else
+                  Me.field_5C.field_40 = (Me.field_5C.field_40 + 1)  ' @005ab27f
+                  frmWiz.Wizard_list1.ListImages()  ' @005ab2ae
+                  v_005ab30a_tB4 = frmWiz.Wizard_list1.ListImages(t78(Me.field_5C.field_40))  ' @005ab307
+                  GoTo L_005ab327
+                End If
+              Case Else
+            End Select
+          Else
+            frmWiz.Wizard_list1.ListImages()  ' @005ab3ed
+            Read frmWiz.Wizard_list1.ListImages(t60(0)).Picture  ' @005ab45d
+            frmWiz.Wizard.Picture = frmWiz.Wizard_list1.ListImages(t60(0)).Picture  ' @005ab4ad
+            frmWiz.Wizard.Tag = "0"  ' @005ab549
+            frmSound.Audio.DeleteSound(WizardSound)  ' @005ab5e5
+            If WizardPrompt = 0 Then  ' @005ab619
+              Call Module.sub_5B50F0("Arrow")  ' @005ab637
+              HelpMode = 0  ' @005ab663
+              frmViz.Viz.SetMarker(15, 0)  ' @005ab6f9
+            End If
+            frmWiz.wizardtimer.Enabled = False  ' @005ab73c
+            frmWiz.wizardtimer.Interval = 1  ' @005ab77a
+          End If
+        End If
+      End If
+    End If
+  End If
+End Sub

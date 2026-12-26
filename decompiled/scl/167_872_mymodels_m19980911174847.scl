@@ -1,0 +1,9 @@
+// mymodels/m19980911174847 object 872
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00005  if (marker(1) == 1)
+00030      if (#1024["ATTACHED"] == settype(me, 0))
+00036          call(#1024)
+00037      end block
+00038  end block
+00039  end

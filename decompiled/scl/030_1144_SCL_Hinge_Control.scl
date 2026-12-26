@@ -1,0 +1,147 @@
+// SCL Hinge Control
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  oldM1 = 0
+   1  Mode = 0
+   2  Axis = 0
+   3  Rot = 0
+   4  RMin = 0
+   5  RRange = 0
+   6  ARMin = 0
+   7  ARRange = 0
+   8  Period = 0.0
+   9  Phase = 0.0
+  10  Time = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL A HINGE OBJECT
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 15.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : None
+       // *
+       // *  VARIABLES CALCULATED  : All
+       // *  The entire set of variables is copied from the calling
+       // *  object, used, and then copied back to the caller.
+       // *  Every hinge must have a set of variables corresponding
+       // *  to those defined below.
+       // *
+       // *  This function should only be called in play mode.
+       // */
+00064  if first()
+00068      kill(me)
+00069  else
+           // /*-----------------------*
+           // *  Get Hinge Variables  *
+           // *-----------------------*/
+00079      oldM1 = me.var[0]
+00087      Mode = me.var[1]
+00095      Axis = me.var[2]
+00105      Rot = me.var[3]
+00115      RMin = me.var[4]
+00125      RRange = me.var[5]
+00135      ARMin = me.var[6]
+00145      ARRange = me.var[7]
+00155      Period = me.var[8]
+00165      Phase = me.var[9]
+00175      Time = me.var[10]
+00181      if (marker(1) == 1)
+               // /*----------------------*
+               // *  Find Mode & Period  *
+               // *----------------------*/
+00199          Mode = me["Mode"]
+00218          Period = me["Period"]
+00224          if (oldM1 <> 1)
+00242              Axis = me["Axis"]
+                   // /*-----------------------------------------------*
+                   // *  Set up Initial Hinge Rotation (Mode 0 or 1)  *
+                   // *-----------------------------------------------*/
+00248              if (Mode == 0)
+                       // /*----------------------------------------------------------------------*
+                       // *  Start Rotating from Zero                                            *
+                       // *  The Hinge is Already Unrotated so Just Record the Current Rotation  *
+                       // *----------------------------------------------------------------------*/
+00267                  me["LastRot"] = 0
+00268              end block
+00274              if (Mode == 1)
+                       // /*---------------------------------------------*
+                       // *  Start Rotating From Last Position Dragged  *
+                       // *  in Previous Play Mode Episode              *
+                       // *---------------------------------------------*/
+00297                  RMin = me["PhysRMin"]
+00320                  RRange = me["PhysRRange"]
+00347                  Rot = HingeRot(me, Axis, me["LastRot"], 1)
+00356                  if (RRange == 360)
+00375                      Rot = ((Rot + 3600) % 360)
+00376                  else
+00388                      if (Rot < RMin)
+00398                          Rot += 360
+00399                      end block
+00414                      if (Rot > (RMin + RRange))
+00424                          Rot -= 360
+00425                      end block
+00426                  end block
+00446                  me["LastRot"] = Rot
+00447              end block
+00465              Phase = me["Phase"]
+00486              ARMin = me["AutoRMin"]
+00509              ARRange = me["AutoRRange"]
+00516              Time = vrtime()
+00517          end block
+00523          if (Mode == 2)
+                   // /*------------------------------------------*
+                   // *  FLAP MODE                               *
+                   // *  Automatically Flap Hinge Open and Shut  *
+                   // *------------------------------------------*/
+00573              Rot = (ARMin + ((ARRange / 2) * (1.0 + fsin((360.0 * (Phase + ((vrtime() - Time) / Period)))))))
+00582              if (RRange == 360)
+00601                  Rot = ((Rot + 3600) % 360)
+00602              else
+00614                  if (Rot < RMin)
+00624                      Rot += 360
+00625                  end block
+00640                  if (Rot > (RMin + RRange))
+00650                      Rot -= 360
+00651                  end block
+00652              end block
+00664              HingeRot(me, Axis, Rot, 1)
+00665          end block
+00672          if (Mode == 3)
+                   // /*--------------------------------------------*
+                   // *  SPIN MODE                                 *
+                   // *  Automatically Spin Hinge Round and Round  *
+                   // *--------------------------------------------*/
+00700              Rot = (360 * (Phase + ((vrtime() - Time) / Period)))
+00709              if (RRange == 360)
+00728                  Rot = ((Rot + 3600) % 360)
+00729              else
+00741                  if (Rot < RMin)
+00751                      Rot += 360
+00752                  end block
+00767                  if (Rot > (RMin + RRange))
+00777                      Rot -= 360
+00778                  end block
+00779              end block
+00791              HingeRot(me, Axis, Rot, 1)
+               // /*-------------------------*
+               // *  Store Hinge Variables  *
+               // *-------------------------*/
+00792          end block
+00793      end block
+00801      me.var[0] = oldM1
+00809      me.var[1] = Mode
+00817      me.var[2] = Axis
+00827      me.var[3] = Rot
+00837      me.var[4] = RMin
+00847      me.var[5] = RRange
+00857      me.var[6] = ARMin
+00867      me.var[7] = ARRange
+00877      me.var[8] = Period
+00887      me.var[9] = Phase
+00897      me.var[10] = Time
+00898  end block
+00899  end

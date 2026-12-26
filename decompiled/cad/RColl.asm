@@ -1,0 +1,36 @@
+100115d0  push esi
+100115d1  push edi
+100115d2  push 1
+100115d4  mov dword ptr [0x1001bbf0], 1
+100115de  call 0x10001240
+100115e3  add esp, 4
+100115e6  mov esi, eax
+100115e8  push 1
+100115ea  call 0x10001240
+100115ef  add esp, 4
+100115f2  mov edi, eax
+100115f4  push 0
+100115f6  push esi
+100115f7  call 0x10001370
+100115fc  add esp, 8
+100115ff  mov esi, eax
+10011601  push 0
+10011603  push edi
+10011604  call 0x10001370
+10011609  add esp, 8
+1001160c  push esi
+1001160d  push eax
+1001160e  call 0x10011640
+10011613  add esp, 8
+10011616  test eax, eax
+10011618  je 0x1001161e
+1001161a  push 1
+1001161c  jmp 0x10011620
+1001161e  push 0
+10011620  push 0
+10011622  call 0x10001220
+10011627  add esp, 8
+1001162a  mov dword ptr [0x1001bbf0], 0
+10011634  pop edi
+10011635  pop esi
+10011636  ret 

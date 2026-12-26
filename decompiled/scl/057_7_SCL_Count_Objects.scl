@@ -1,0 +1,47 @@
+// SCL Count Objects
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  oStart = 0
+   2  oCurrent = 0
+   3  nNum = 0
+
+       // /*
+       // *  ROUTINE TO COUNT NUMBER OF CHILDREN IN AN OBJECT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 09.09.98
+       // *
+       // *  VARIABLES TO SET    :   OBJECT ...... Object number
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00028  if first()
+00032      kill(me)
+00033  else
+00041      nNum = 1
+00048      oStart = OBJECT
+00055      oCurrent = oStart
+00056      do
+00066      while (child(oCurrent) <> #0_RootObject)
+00077          oCurrent = child(oCurrent)
+00078      end while
+00081      do
+00089      while (oCurrent <> oStart)
+00096          nNum++
+00106          if (sibling(oCurrent) <> #0_RootObject)
+                   // /*----------------------------*
+                   // *  Find Next Sibling/Parent  *
+                   // *----------------------------*/
+00117              oCurrent = sibling(oCurrent)
+00118              do
+00128              while (child(oCurrent) <> #0_RootObject)
+00139                  oCurrent = child(oCurrent)
+00140              end while
+00143          else
+00154              oCurrent = parent(oCurrent)
+00155          end block
+00156      end while
+00159  end block
+00160  end

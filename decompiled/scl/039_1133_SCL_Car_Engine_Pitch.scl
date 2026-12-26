@@ -1,0 +1,92 @@
+// SCL Car Engine Pitch
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  HANDLE = 0
+   2  GEAR = 0
+   3  nGear = 0
+   4  nPitch = 0
+   5  TOPSPEED = 0.0
+   6  DISTANCE = 0
+   7  nRevs = 0
+   8  nCents = 0
+   9  nDist = 0
+  10  VRUNITS = 80
+  11  RATIO = [0.0, 0.0, 0.0, 0.0]
+  12  VEHROT = 0.0
+  13  fPitch = 0.0
+  14  fSpeed = 0.0
+  15  fDoppler = 0.0
+  16  PITCHOBJ = 1133
+  17  VIEWPNT = 1024
+
+       // /*
+       // *  ROUTINE TO SET CAR ENGINE PITCH
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.06.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT ...... Controlling object
+       // *                          HANDLE ...... Sound handle
+       // *                          GEAR ........ Current vehicle gear (1-4)
+       // *                          TOPSPEED .... Vehicle maximum speed
+       // *                          VEHROT ...... Vehicle rotation in build mode
+       // *                          DISTANCE .... Distance of engine from viewpoint
+       // *
+       // *  VARIABLES CALCULATED  : nGear ....... New vehicle gear (1-4)
+       // *                          DISTANCE .... Distance of engine from viewpoint
+       // */
+00146  if first()
+00154      PITCHOBJ = me
+00162      VIEWPNT = #1024_SCL_Viewpoint
+00164      kill(me)
+00165  else
+           // /*-------------------------*
+           // *  Calculate Gear Ratios  *
+           // *-------------------------*/
+00170      repeat 3
+00229          RATIO[(3 - inloop())] = (((TOPSPEED * 1.0) / PITCHOBJ["HIGH REVS"]) * (1.0 - pow(0.5, (4 - inloop()))))
+00230      next
+00271      RATIO[3] = (TOPSPEED * (1.0 / PITCHOBJ["HIGH REVS"]))
+           // /*---------------------------------------------------------------------*
+           // *  Calculate Current Gear so that Revs Lie Between High & Low Limits  *
+           // *---------------------------------------------------------------------*/
+00279      nGear = GEAR
+00280      do
+00337      while (((RATIO[nGear] * PITCHOBJ["HIGH REVS"]) < fabs(OBJECT["SPEED"])) && (nGear < 3))
+00344          nGear++
+00345      end while
+00348      do
+00403      while (((RATIO[nGear] * PITCHOBJ["LOW REVS"]) > fabs(OBJECT["SPEED"])) && (nGear > 0))
+00410          nGear--
+00411      end while
+           // /*--------------------------*
+           // *  Calculate Engine Pitch  *
+           // *--------------------------*/
+00445      nRevs = (fabs(OBJECT["SPEED"]) / RATIO[nGear])
+00525      fPitch = (OBJECT["IDLING PITCH"] + (((1.0 * nRevs) * OBJECT["PITCH RANGE"]) / PITCHOBJ["MAX REVS"]))
+           // /*---------------------------*
+           // *  Calculate Doppler Shift  *
+           // *---------------------------*/
+00535      nDist = vdist(OBJECT)
+00542      if (DISTANCE <> 0)
+00565          fSpeed = ((DISTANCE - nDist) * (frmrate() / VRUNITS))
+00599          if (abs(fSpeed) > (#913_SCL_Master_Controller["Speed of Sound"] / 10))
+00644              fSpeed = ((#913_SCL_Master_Controller["Speed of Sound"] / 10) * (fSpeed / abs(fSpeed)))
+00645          end block
+00704          fDoppler = (#913_SCL_Master_Controller["Speed of Sound"] / (#913_SCL_Master_Controller["Speed of Sound"] - fSpeed))
+00718          fPitch += (log(fDoppler) * 5)
+00719      end block
+00728      DISTANCE = nDist
+00746      nCents = (100 * (fPitch - int(fPitch)))
+           // /*--------------------------------*
+           // *  Adjust Engine Pitch & Volume  *
+           // *--------------------------------*/
+00766      modpitch(HANDLE, (int(fPitch) + (nCents * 256)))
+00802      modvol(HANDLE, (-150 - ((350 * fabs(OBJECT["SPEED"])) / TOPSPEED)))
+00803  end block
+00804  end

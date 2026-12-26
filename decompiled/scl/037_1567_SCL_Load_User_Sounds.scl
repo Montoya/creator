@@ -1,0 +1,44 @@
+// SCL Load User Sounds
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  ILOOP = 0
+   1  NUMFILES = 5
+   2  nLoad = 0
+   3  nFName = ''
+   4  nNum = ''
+   5  p = 6
+   6  DONE = 0
+
+       // /*
+       // *  ROUTINE TO LOAD USER SOUNDS
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 28.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00318  if (DONE == 0)
+           // /*---------------------------------*
+           // *  Get Path for User Sound Files  *
+           // *---------------------------------*/
+00342      p = me["LOAD SOUND"]
+00352      if (p[0] <> 0)
+00359          ILOOP = 0
+00360          do
+00368          while (ILOOP < NUMFILES)
+00393              strcpy(nFName, me["LOAD SOUND"])
+00404              ltoa(nNum, (ILOOP + 1))
+00413              strcat(nFName, nNum)
+00427              strcat(nFName, ".WAV")
+                   // /*------------------------*
+                   // *  Load User Sound File  *
+                   // *------------------------*/
+00441              nLoad = LoadWav(nFName, (ILOOP + 1))
+00445              ILOOP++
+00446          end while
+00454          DONE = 1
+00455      end block
+00456  end block
+00457  end

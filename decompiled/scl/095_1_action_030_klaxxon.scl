@@ -1,0 +1,109 @@
+// L 396300
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  nHandle = -1
+   2  nCents = 0
+   3  nOldDist = 0
+   4  nDist = 0
+   5  VRUNITS = 80
+   6  fPitch = 0.0
+   7  fDoppler = 0.0
+   8  fSpeed = 0.0
+
+       // /*
+       // *  ROUTINE TO CONTROL SOUND BRICK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 09.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00111  if (((marker(1) <> 1) && (nOldM1 == 1)) || (dflags(me) & 0x4000))
+           // /*-----------------------------------------------*
+           // *  Stop Looping Sound & Reset Brick Parameters  *
+           // *-----------------------------------------------*/
+00120      setloop(nHandle, 0)
+00127      modvol(nHandle, 0)
+00132      nHandle = -1
+00141      if (dflags(me) & 0x4000)
+               // /*------------------------*
+               // *  Kill Exploding Brick  *
+               // *------------------------*/
+00158          dflags(me) = (dflags(me) & ~0x4000)
+00160          kill(me)
+00161      end block
+00162  end block
+00168  if (marker(1) == 1)
+00176      if (nOldM1 <> 1)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00183          if actchild(me, 0)
+00186          end block
+00187      end block
+00192      if actchild(me, 0)
+00195          do
+00198          while mouseb()
+00201              waitf()
+00202          end while
+               // /*----------------------------------*
+               // *  Check Whether Sound is Playing  *
+               // *----------------------------------*/
+00211          if !sound?(nHandle)
+00229              if (me["SOUND"] == 0)
+00256                  nHandle = sound(59, me["PITCH"], -1000, 0)
+00257              else
+00295                  nHandle = sound(me["SOUND"], me["PITCH"], -2000, 0)
+00296              end block
+00311              if (me["LOOP"] == 1)
+00320                  setloop(nHandle, 1)
+00321              end block
+00322          else
+                   // /*-------------------*
+                   // *  Turn  Sound Off  *
+                   // *-------------------*/
+00331              modvol(nHandle, 0)
+00338              setloop(nHandle, 0)
+00343              nHandle = -1
+00344          end block
+00345      end block
+00351      if sound?(nHandle)
+00371          fPitch = me["PITCH"]
+               // /*---------------------------*
+               // *  Calculate Doppler Shift  *
+               // *---------------------------*/
+00379          nDist = vdist(me)
+00386          if (nOldDist <> 0)
+00409              fSpeed = ((nOldDist - nDist) * (frmrate() / VRUNITS))
+00443              if (abs(fSpeed) > (#913["Speed of Sound"] / 10))
+00488                  fSpeed = ((#913["Speed of Sound"] / 10) * (fSpeed / abs(fSpeed)))
+00489              end block
+00548              fDoppler = (#913["Speed of Sound"] / (#913["Speed of Sound"] - fSpeed))
+00562              fPitch += (log(fDoppler) * 10)
+               // /*----------------------------------*
+               // *  Update Pitch & Volume of Sound  *
+               // *----------------------------------*/
+00563          end block
+00580          nCents = (100 * (fPitch - int(fPitch)))
+00599          modpitch(nHandle, (int(fPitch) + (nCents * 256)))
+00608          modvol(nHandle, -1000)
+               // /*------------------------------------*
+               // *  Store Current Viewpoint Distance  *
+               // *------------------------------------*/
+00617          nOldDist = nDist
+00618      else
+00626          nOldDist = 0
+00627      end block
+           // /*----------------------*
+           // *  Reset Sound Handle  *
+           // *----------------------*/
+00640      if ((nHandle <> -1) && !sound?(nHandle))
+00647          nHandle = -1
+00648      end block
+00653      if actchild(me, 0)
+00656      end block
+00657  end block
+00664  nOldM1 = marker(1)
+00665  end

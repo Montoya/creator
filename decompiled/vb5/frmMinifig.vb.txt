@@ -1,0 +1,1156 @@
+' Creator.exe  /  frmMinifig
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub But_Minifig_pane_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0057ca00
+  If HelpMode <> 1 Then  ' @0057ca80
+    If (Index = 3) Or (Index = 2) Then  ' @0057caa0
+      If Me.field_D2 = 0 Then  ' @0057caad
+        frmMinifig.soundimagelist.ListImages()  ' @0057cb00
+        Read frmMinifig.soundimagelist.ListImages(6).Picture  ' @0057cb66
+        frmMinifig.But_Minifig_pane(Index).Picture = frmMinifig.soundimagelist.ListImages(6).Picture  ' BUT_800_RETURN-ON / BUT_1024_RETURN-ON  ' @0057cb91
+      Else
+        frmMinifig.soundimagelist.ListImages()  ' @0057cc1d
+        Read frmMinifig.soundimagelist.ListImages(4).Picture  ' @0057cc83
+        frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(4).Picture  ' BUT_800_OK_ON / BUT_1024_OK_ON  ' @0057ccae
+      End If
+    End If
+  End If
+End Sub
+
+Sub But_Minifig_pane_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0057cd70
+  If HelpMode <> 1 Then  ' @0057cdf0
+    If (Index = 3) Or (Index = 2) Then  ' @0057ce10
+      If Me.field_D2 = 0 Then  ' @0057ce1d
+        frmMinifig.soundimagelist.ListImages()  ' @0057ce70
+        Read frmMinifig.soundimagelist.ListImages(5).Picture  ' @0057ced6
+        frmMinifig.But_Minifig_pane(Index).Picture = frmMinifig.soundimagelist.ListImages(5).Picture  ' BUT_800_RETURN-OFF / BUT_1024_RETURN-OFF  ' @0057cf01
+      Else
+        frmMinifig.soundimagelist.ListImages()  ' @0057cf8d
+        Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @0057cff3
+        frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @0057d01e
+      End If
+    End If
+  End If
+End Sub
+
+Sub but_minifig_sound_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0057d0e0
+  If HelpMode <> 1 Then  ' @0057d160
+    If Index > 2 Then  ' @0057d16d
+      frmMinifig.soundimagelist.ListImages()  ' @0057d1c8
+      Read frmMinifig.soundimagelist.ListImages(2).Picture  ' @0057d22b
+      frmMinifig.but_minifig_sound((Index - 3)).Picture = frmMinifig.soundimagelist.ListImages(2).Picture  ' MINIFIG_800_SOUNDPLAY_ON / MINIFIG_1024_SOUNDPLAY_ON  ' @0057d256
+    End If
+  End If
+End Sub
+
+Sub but_minifig_sound_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @0057d310
+  If Index > 2 Then  ' @0057d374
+    frmMinifig.soundimagelist.ListImages()  ' @0057d3cf
+    Read frmMinifig.soundimagelist.ListImages(1).Picture  ' @0057d435
+    frmMinifig.but_minifig_sound((Index - 3)).Picture = frmMinifig.soundimagelist.ListImages(1).Picture  ' MINIFIG_800_SOUNDPLAY_OFF / MINIFIG_1024_SOUNDPLAY_OFF  ' @0057d460
+  End If
+End Sub
+
+Sub Form_Click()  ' @0057d520
+  Call Module.sub_5B0A20()  ' @0057d560
+End Sub
+
+Sub Form_Load()  ' @0057d590
+  If DisplayWidth >= 1024 Then  ' @0057d675
+    Call frmMinifig.ScaleY((DesktopTop + 180), 3, 1)  ' @0057d716
+    Call frmMinifig.ScaleX((0 + DesktopLeft), 3, 1)  ' @0057d7e5
+    Call frmMinifig.ScaleX(350, 3, 1)  ' @0057d891
+    Call frmMinifig.ScaleY(459, 3, 1)  ' @0057d931
+    v_0057d95c_t2C = CInt(frmMinifig.ScaleY((DesktopTop + 180), 3, 1))  ' @0057d959
+    v_0057d95c_t30 = CInt(frmMinifig.ScaleY(459, 3, 1))  ' @0057d959
+    v_0057d95c_t34 = CInt(frmMinifig.ScaleX((0 + DesktopLeft), 3, 1))  ' @0057d959
+    v_0057d95c_t58 = CInt(frmMinifig.ScaleX(350, 3, 1))  ' @0057d959
+L_0057d95c:
+    v_0057d962_t2C = v_0057d95c_t2C  ' @0057d95c
+    v_0057d962_t30 = v_0057d95c_t30  ' @0057d95c
+    v_0057d962_t34 = v_0057d95c_t34  ' @0057d95c
+    v_0057d962_t58 = v_0057d95c_t58  ' @0057d95c
+  Else
+    v_0057d95c_t2C = 0  ' @0058299e
+    v_0057d95c_t30 = 0  ' @0058299e
+    v_0057d95c_t34 = 0  ' @0058299e
+    v_0057d95c_t58 = 0  ' @0058299e
+    If DisplayWidth = 800 Then  ' @0058299e
+      Call frmMinifig.ScaleY((DesktopTop + 140), 3, 1)  ' @00582a3f
+      Call frmMinifig.ScaleX((0 + DesktopLeft), 3, 1)  ' @00582b0e
+      Call frmMinifig.ScaleX(273, 3, 1)  ' @00582bc1
+      Call frmMinifig.ScaleY(359, 3, 1)  ' @00582c62
+      For t54 = 0 To 2 Step 1  ' @00582cdd
+L_00582ce9:
+      v_0057d962_t2C = CInt(frmMinifig.ScaleY((DesktopTop + 140), 3, 1))  ' @00582ceb
+      v_0057d962_t30 = CInt(frmMinifig.ScaleY(359, 3, 1))  ' @00582ceb
+      v_0057d962_t34 = CInt(frmMinifig.ScaleX((0 + DesktopLeft), 3, 1))  ' @00582ceb
+      v_0057d962_t58 = CInt(frmMinifig.ScaleX(273, 3, 1))  ' @00582ceb
+      If InRange(t54) <> 0 Then  ' @00582ceb
+        Read frmMinifig.minifig_soundlabel(t54).Font  ' @00582d61
+        frmMinifig.minifig_soundlabel(t54).Font.Size = 7  ' @00582dab
+        Next t54  ' @00582dda
+        GoTo L_00582ce9
+      End If
+    Else
+      GoTo L_0057d95c
+    End If
+  End If
+  Call frmMinifig.Move(v_0057d962_t34, v_0057d962_t2C, v_0057d962_t58, v_0057d962_t30)  ' @0057da2c
+  Call Module.sub_5ACAB0(t9C, Me)  ' @0057da66
+  LoadResPicture("BACKGROUND_PDA3_{width}")  ' @0057db27
+  frmMinifig.Picture = LoadResPicture("BACKGROUND_PDA3_{width}")  ' @0057db52
+  LoadResPicture("BACKGROUND_PDA4_{width}")  ' @0057dc4a
+  frmMinifig.minifig_pathpane.Picture = LoadResPicture("BACKGROUND_PDA4_{width}")  ' @0057dc8d
+  LoadResPicture("BACKGROUND_PDA2_{width}")  ' @0057dd89
+  frmMinifig.minifig_soundpane.Picture = LoadResPicture("BACKGROUND_PDA2_{width}")  ' @0057ddcc
+  LoadResPicture("LED_{width}_small-OFF")  ' @0057dec8
+  frmMinifig.list_images.ListImages()  ' @0057deea
+  frmMinifig.list_images.ListImages.Add(1, Missing, LoadResPicture("LED_{width}_small-OFF"))  ' @0057df76
+  LoadResPicture("LED_{width}_small-ON")  ' @0057e0b3
+  frmMinifig.list_images.ListImages()  ' @0057e0d5
+  frmMinifig.list_images.ListImages.Add(2, Missing, LoadResPicture("LED_{width}_small-ON"))  ' @0057e15e
+  LoadResPicture("MINIFIG_{width}_FACE_OFF")  ' @0057e29b
+  frmMinifig.list_images.ListImages()  ' @0057e2bd
+  frmMinifig.list_images.ListImages.Add(3, Missing, LoadResPicture("MINIFIG_{width}_FACE_OFF"))  ' @0057e349
+  LoadResPicture("MINIFIG_{width}_JACKET_OFF")  ' @0057e486
+  frmMinifig.list_images.ListImages()  ' @0057e4a8
+  frmMinifig.list_images.ListImages.Add(4, Missing, LoadResPicture("MINIFIG_{width}_JACKET_OFF"))  ' @0057e534
+  LoadResPicture("MINIFIG_{width}_TROUSERS_OFF")  ' @0057e671
+  frmMinifig.list_images.ListImages()  ' @0057e693
+  frmMinifig.list_images.ListImages.Add(5, Missing, LoadResPicture("MINIFIG_{width}_TROUSERS_OFF"))  ' @0057e71f
+  LoadResPicture("MINIFIG_{width}_LTOOLS_OFF")  ' @0057e85c
+  frmMinifig.list_images.ListImages()  ' @0057e87e
+  frmMinifig.list_images.ListImages.Add(6, Missing, LoadResPicture("MINIFIG_{width}_LTOOLS_OFF"))  ' @0057e90a
+  LoadResPicture("MINIFIG_{width}_RTOOLS_OFF")  ' @0057ea47
+  frmMinifig.list_images.ListImages()  ' @0057ea69
+  frmMinifig.list_images.ListImages.Add(7, Missing, LoadResPicture("MINIFIG_{width}_RTOOLS_OFF"))  ' @0057eaf5
+  LoadResPicture("MINIFIG_{width}_BACK_OFF")  ' @0057ec32
+  frmMinifig.list_images.ListImages()  ' @0057ec54
+  frmMinifig.list_images.ListImages.Add(8, Missing, LoadResPicture("MINIFIG_{width}_BACK_OFF"))  ' @0057ece0
+  LoadResPicture("MINIFIG_{width}_CAP_OFF")  ' @0057ee1d
+  frmMinifig.list_images.ListImages()  ' @0057ee3f
+  frmMinifig.list_images.ListImages.Add(9, Missing, LoadResPicture("MINIFIG_{width}_CAP_OFF"))  ' @0057eec8
+  LoadResPicture("MINIFIG_{width}_FACE_ON")  ' @0057f005
+  frmMinifig.list_images.ListImages()  ' @0057f027
+  frmMinifig.list_images.ListImages.Add(10, Missing, LoadResPicture("MINIFIG_{width}_FACE_ON"))  ' @0057f0b0
+  LoadResPicture("MINIFIG_{width}_JACKET_ON")  ' @0057f1ed
+  frmMinifig.list_images.ListImages()  ' @0057f20f
+  frmMinifig.list_images.ListImages.Add(11, Missing, LoadResPicture("MINIFIG_{width}_JACKET_ON"))  ' @0057f29b
+  LoadResPicture("MINIFIG_{width}_TROUSERS_ON")  ' @0057f3d8
+  frmMinifig.list_images.ListImages()  ' @0057f3fa
+  frmMinifig.list_images.ListImages.Add(12, Missing, LoadResPicture("MINIFIG_{width}_TROUSERS_ON"))  ' @0057f486
+  LoadResPicture("MINIFIG_{width}_LTOOLS_ON")  ' @0057f5c3
+  frmMinifig.list_images.ListImages()  ' @0057f5e5
+  frmMinifig.list_images.ListImages.Add(13, Missing, LoadResPicture("MINIFIG_{width}_LTOOLS_ON"))  ' @0057f671
+  LoadResPicture("MINIFIG_{width}_RTOOLS_ON")  ' @0057f7ae
+  frmMinifig.list_images.ListImages()  ' @0057f7d0
+  frmMinifig.list_images.ListImages.Add(14, Missing, LoadResPicture("MINIFIG_{width}_RTOOLS_ON"))  ' @0057f85c
+  LoadResPicture("MINIFIG_{width}_BACK_ON")  ' @0057f999
+  frmMinifig.list_images.ListImages()  ' @0057f9bb
+  frmMinifig.list_images.ListImages.Add(15, Missing, LoadResPicture("MINIFIG_{width}_BACK_ON"))  ' @0057fa47
+  LoadResPicture("MINIFIG_{width}_CAP_ON")  ' @0057fb84
+  frmMinifig.list_images.ListImages()  ' @0057fba6
+  frmMinifig.list_images.ListImages.Add(16, Missing, LoadResPicture("MINIFIG_{width}_CAP_ON"))  ' @0057fc32
+  LoadResPicture("MINIFIG_{width}_GOTO_SOUNDPANE_OFF")  ' @0057fdaa
+  frmMinifig.But_Minifig_pane(0).Picture = LoadResPicture("MINIFIG_{width}_GOTO_SOUNDPANE_OFF")  ' @0057fded
+  LoadResPicture("MINIFIG_{width}_GOTO_PATHPANE_OFF")  ' @0057ff32
+  frmMinifig.But_Minifig_pane(1).Picture = LoadResPicture("MINIFIG_{width}_GOTO_PATHPANE_OFF")  ' @0057ff75
+  LoadResPicture("MINIFIG_{width}_STANDING")  ' @005800ba
+  frmMinifig.But_Minifig_seated(0).Picture = LoadResPicture("MINIFIG_{width}_STANDING")  ' @005800fd
+  LoadResPicture("MINIFIG_{width}_SEATED")  ' @00580242
+  frmMinifig.But_Minifig_seated(1).Picture = LoadResPicture("MINIFIG_{width}_SEATED")  ' @00580285
+  LoadResPicture("MINIFIG_{width}_WALKING")  ' @005803ca
+  frmMinifig.But_Minifig_type(1).Picture = LoadResPicture("MINIFIG_{width}_WALKING")  ' @0058040d
+  LoadResPicture("MINIFIG_{width}_DRIVER")  ' @00580552
+  frmMinifig.But_Minifig_type(2).Picture = LoadResPicture("MINIFIG_{width}_DRIVER")  ' @00580595
+  LoadResPicture("MINIFIG_{width}_PILOT")  ' @005806da
+  frmMinifig.But_Minifig_type(3).Picture = LoadResPicture("MINIFIG_{width}_PILOT")  ' @0058071d
+  LoadResPicture("MINIFIG_{width}_PATH_0")  ' @00580862
+  frmMinifig.But_Minifig_pathtype(0).Picture = LoadResPicture("MINIFIG_{width}_PATH_0")  ' @005808a5
+  LoadResPicture("MINIFIG_{width}_PATH_8")  ' @005809ea
+  frmMinifig.But_Minifig_pathtype(1).Picture = LoadResPicture("MINIFIG_{width}_PATH_8")  ' @00580a2d
+  LoadResPicture("MINIFIG_{width}_ROADFOLLOW")  ' @00580b72
+  frmMinifig.But_Minifig_pathtype(2).Picture = LoadResPicture("MINIFIG_{width}_ROADFOLLOW")  ' @00580bb5
+  LoadResPicture("MINIFIG_{width}_SOUNDPLAY_OFF")  ' @00580cbf
+  frmMinifig.soundimagelist.ListImages()  ' @00580ce1
+  frmMinifig.soundimagelist.ListImages.Add(1, Missing, LoadResPicture("MINIFIG_{width}_SOUNDPLAY_OFF"))  ' @00580d6d
+  LoadResPicture("MINIFIG_{width}_SOUNDPLAY_ON")  ' @00580eaa
+  frmMinifig.soundimagelist.ListImages()  ' @00580ecc
+  frmMinifig.soundimagelist.ListImages.Add(2, Missing, LoadResPicture("MINIFIG_{width}_SOUNDPLAY_ON"))  ' @00580f55
+  frmMinifig.soundimagelist.ListImages()  ' @00581023
+  Read frmMinifig.soundimagelist.ListImages(1).Picture  ' @00581095
+  frmMinifig.but_minifig_sound(0).Picture = frmMinifig.soundimagelist.ListImages(1).Picture  ' MINIFIG_800_SOUNDPLAY_OFF / MINIFIG_1024_SOUNDPLAY_OFF  ' @005810db
+  frmMinifig.soundimagelist.ListImages()  ' @00581185
+  Read frmMinifig.soundimagelist.ListImages(1).Picture  ' @005811f7
+  frmMinifig.but_minifig_sound(1).Picture = frmMinifig.soundimagelist.ListImages(1).Picture  ' MINIFIG_800_SOUNDPLAY_OFF / MINIFIG_1024_SOUNDPLAY_OFF  ' @0058123d
+  frmMinifig.soundimagelist.ListImages()  ' @005812e7
+  Read frmMinifig.soundimagelist.ListImages(1).Picture  ' @00581359
+  frmMinifig.but_minifig_sound(2).Picture = frmMinifig.soundimagelist.ListImages(1).Picture  ' MINIFIG_800_SOUNDPLAY_OFF / MINIFIG_1024_SOUNDPLAY_OFF  ' @0058139f
+  LoadResPicture("MINIFIG_{width}_GREETING")  ' @005814f3
+  frmMinifig.but_minifig_sound(3).Picture = LoadResPicture("MINIFIG_{width}_GREETING")  ' @00581536
+  LoadResPicture("MINIFIG_{width}_IMPACT")  ' @0058167b
+  frmMinifig.but_minifig_sound(4).Picture = LoadResPicture("MINIFIG_{width}_IMPACT")  ' @005816be
+  LoadResPicture("MINIFIG_{width}_RANDOM")  ' @00581803
+  frmMinifig.but_minifig_sound(5).Picture = LoadResPicture("MINIFIG_{width}_RANDOM")  ' @00581846
+  LoadResPicture("BUT_{width}_OK_OFF")  ' @00581950
+  frmMinifig.soundimagelist.ListImages()  ' @00581972
+  frmMinifig.soundimagelist.ListImages.Add(3, Missing, LoadResPicture("BUT_{width}_OK_OFF"))  ' @005819fe
+  LoadResPicture("BUT_{width}_Ok_On")  ' @00581b3b
+  frmMinifig.soundimagelist.ListImages()  ' @00581b5d
+  frmMinifig.soundimagelist.ListImages.Add(4, Missing, LoadResPicture("BUT_{width}_Ok_On"))  ' @00581be9
+  LoadResPicture("BUT_{width}_Return-off")  ' @00581d26
+  frmMinifig.soundimagelist.ListImages()  ' @00581d48
+  frmMinifig.soundimagelist.ListImages.Add(5, Missing, LoadResPicture("BUT_{width}_Return-off"))  ' @00581dd4
+  LoadResPicture("BUT_{width}_Return-On")  ' @00581f11
+  frmMinifig.soundimagelist.ListImages()  ' @00581f33
+  frmMinifig.soundimagelist.ListImages.Add(6, Missing, LoadResPicture("BUT_{width}_Return-On"))  ' @00581fbf
+  frmMinifig.soundimagelist.ListImages()  ' @0058208d
+  Read frmMinifig.soundimagelist.ListImages(5).Picture  ' @005820ff
+  frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(5).Picture  ' BUT_800_RETURN-OFF / BUT_1024_RETURN-OFF  ' @00582145
+  frmMinifig.soundimagelist.ListImages()  ' @005821ef
+  Read frmMinifig.soundimagelist.ListImages(5).Picture  ' @00582261
+  frmMinifig.But_Minifig_pane(3).Picture = frmMinifig.soundimagelist.ListImages(5).Picture  ' BUT_800_RETURN-OFF / BUT_1024_RETURN-OFF  ' @005822a7
+  frmMinifig.soundimagelist.ListImages()  ' @00582327
+  Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @00582399
+  frmMinifig.But_Exit.Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @005823df
+  frmMinifig.minifig_pathpane.Left = 0.0  ' @0058244a
+  frmMinifig.minifig_pathpane.Top = 0.0  ' @00582486
+  frmMinifig.minifig_soundpane.Top = 0.0  ' @005824c2
+  frmMinifig.minifig_soundpane.Left = 0.0  ' @005824fa
+  Open (InstallPath & "\content\minifig\minifig.dat") For Input As #1  ' @00582539
+  Line Input #1, t24  ' @00582556
+  Line Input #1, t24  ' @0058255e
+  Line Input #1, t24  ' @00582566
+  Me.field_7C = Val(t24)  ' @00582596
+  Line Input #1, t24  ' @005825a7
+  Me.field_8C = Val(t24)  ' @005825da
+  Line Input #1, t24  ' @005825eb
+  Me.field_9C = Val(t24)  ' @0058261e
+  Line Input #1, t24  ' @0058262f
+  Me.field_CC = CInt(Val(t24))  ' @0058264f
+  Line Input #1, t24  ' @0058265e
+  Me.field_AC = Val(t24)  ' @00582691
+  For t54 = 0 To (Me.field_AC - 1) Step 1  ' @0058270a
+L_00582710:
+  If InRange(t54) <> 0 Then  ' @00582714
+    Line Input #1, t24  ' @0058271a
+    Me.field_40(t54) = t24  ' @0058275a
+    Next t54  ' @00582777
+    GoTo L_00582710
+  End If
+  Line Input #1, t24  ' @00582783
+  Me.field_BC = Val(t24)  ' @005827b6
+  For t54 = 0 To (Me.field_BC - 1) Step 1  ' @0058282f
+L_00582835:
+  If InRange(t54) <> 0 Then  ' @00582839
+    Line Input #1, t24  ' @0058283f
+    Me.field_58(t54) = t24  ' @0058287f
+    Next t54  ' @0058289c
+    GoTo L_00582835
+  End If
+  Close #1  ' @005828a4
+End Sub
+
+Sub But_Exit_Click()  ' @00582df0
+  If HelpMode = 1 Then  ' @00582e5b
+    Call Module.sub_5B0550("10061")  ' @00582e6f
+  Else
+    Call frmMinifig.unknown_31()  ' @00582e82
+  End If
+End Sub
+
+Sub But_exit_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00582ed0
+  If HelpMode <> 1 Then  ' @00582f4d
+    frmMinifig.soundimagelist.ListImages()  ' @00582f77
+    Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @00582fdd
+    frmMinifig.But_Exit.Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @00583008
+  End If
+End Sub
+
+Sub But_exit_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005830c0
+  If HelpMode <> 1 Then  ' @0058313d
+    frmMinifig.soundimagelist.ListImages()  ' @00583167
+    Read frmMinifig.soundimagelist.ListImages(4).Picture  ' @005831cd
+    frmMinifig.But_Exit.Picture = frmMinifig.soundimagelist.ListImages(4).Picture  ' BUT_800_OK_ON / BUT_1024_OK_ON  ' @005831f8
+  End If
+End Sub
+
+Sub But_minifig_form_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005832b0
+  Dim t20(0 To 7) As Integer  ' @0058331c
+  t20(0) = 10  ' @00583325
+  t20(1) = 11  ' @0058332d
+  t20(2) = 12  ' @00583336
+  t20(3) = 13  ' @0058333f
+  t20(4) = 14  ' @00583348
+  t20(5) = 15  ' @00583351
+  t20(6) = 16  ' @0058335a
+  frmMinifig.list_images.ListImages()  ' @005833b0
+  Read frmMinifig.list_images.ListImages(t20(Index)).Picture  ' @0058342f
+  frmMinifig.But_minifig_form(Index).Picture = frmMinifig.list_images.ListImages(t20(Index)).Picture  ' @00583460
+End Sub
+
+Sub But_minifig_form_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00583510
+  Dim t20(0 To 7) As Integer  ' @0058357c
+  t20(0) = 3  ' @00583585
+  t20(1) = 4  ' @0058358d
+  t20(2) = 5  ' @00583596
+  t20(3) = 6  ' @0058359f
+  t20(4) = 7  ' @005835a8
+  t20(5) = 8  ' @005835b1
+  t20(6) = 9  ' @005835ba
+  frmMinifig.list_images.ListImages()  ' @00583610
+  Read frmMinifig.list_images.ListImages(t20(Index)).Picture  ' @0058368f
+  frmMinifig.But_minifig_form(Index).Picture = frmMinifig.list_images.ListImages(t20(Index)).Picture  ' @005836c0
+End Sub
+
+Sub But_Minifig_type_Click(ByRef Index As Integer)  ' @00583770
+  Read frmViz.field_A8  ' @00583805
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE")  ' @0058389d
+  Me.field_CE = frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE")  ' @005838d0
+  If Index <> 1 Then  ' @005838fb
+    If (Index - 1) <> 1 Then  ' @00583902
+      If ((Index - 1) - 1) = 1 Then  ' @00583909
+        If HelpMode = 1 Then  ' @0058392f
+          Call Module.sub_5B0550("10063")  ' @00583943
+        Else
+          frmMinifig.But_Minifig_pathtype(2).Visible = False  ' @00583991
+          frmMinifig.Minifig_led(7).Visible = False  ' @005839fb
+          Call frmButsounds.Play(Sound_I0030)  ' @00583a5e
+          If Me.field_CE = 1 Then  ' @00583a8b
+            frmMinifig.list_images.ListImages()  ' @00583ad7
+            Read frmMinifig.list_images.ListImages(2).Picture  ' @00583b3a
+            frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00583b7d
+          End If
+          If Me.field_CE = 3 Then  ' @00583bd1
+            v_005844fe_t30 = frmMinifig.Minifig_led(4)  ' @00583bf7
+            If HRESULT_00583bf2 < 0 Then  ' @00583bf7
+              CheckHRESULT frmMinifig.Minifig_led  ' @00583c06
+              frmMinifig.list_images.ListImages()  ' @00583c1b
+              v_00584567_ebx = frmMinifig.Minifig_led(4)  ' @00583c64
+              If HRESULT_00583c5f < 0 Then  ' @00583c64
+                CheckHRESULT frmMinifig.list_images.ListImages()  ' @00583c73
+                Read frmMinifig.list_images.ListImages(1).Picture  ' @00583c85
+                v_00584589_ebx = frmMinifig.Minifig_led(4)  ' @00583c8a
+                If HRESULT_00583c85 < 0 Then  ' @00583c8a
+                  CheckHRESULT frmMinifig.list_images.ListImages(1)  ' @00583c99
+                  frmMinifig.Minifig_led(4).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00583cb4
+                  If HRESULT_00583cb4 < 0 Then  ' @00583cb9
+                    CheckHRESULT frmMinifig.Minifig_led(4)  ' @00583cc8
+                    If frmViz Is Nothing Then  ' @00583d0b
+                      Initialize 4231416  ' @00583d1b
+                      Read frmViz.field_A8  ' @00583d2e
+                      If HRESULT_00583d2e < 0 Then  ' @00583d36
+                        CheckHRESULT frmViz  ' @00583d48
+                        If frmViz Is Nothing Then  ' @00583d7b
+                          Initialize 4231416  ' @00583d8b
+                          frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 0)  ' @00583dea
+                        Else
+L_00584670:
+                          frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 0)  ' @005846c5
+                        End If
+                      Else
+                        GoTo L_00584670
+                      End If
+                    Else
+L_00584603:
+                      Read frmViz.field_A8  ' @00584610
+                      GoTo L_00584670
+                    End If
+                  Else
+                    GoTo L_00584603
+                  End If
+                Else
+L_00584589:
+                  v_00584589_ebx.Picture = frmMinifig.list_images.ListImages(1).Picture  ' @0058459e
+                  GoTo L_00584603
+                End If
+              Else
+L_00584567:
+                Read frmMinifig.list_images.ListImages(1).Picture  ' @00584573
+                v_00584589_ebx = v_00584567_ebx  ' @00584578
+                GoTo L_00584589
+              End If
+            Else
+L_005844fe:
+              frmMinifig.list_images.ListImages()  ' @0058450d
+              v_00584567_ebx = v_005844fe_t30  ' @00584556
+              GoTo L_00584567
+            End If
+          Else
+            Read frmViz.field_A8  ' @00583e3d
+            frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 3)  ' @00583efc
+            frmMinifig.list_images.ListImages()  ' @00583f75
+            Read frmMinifig.list_images.ListImages(1).Picture  ' @00583fdb
+            frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058401e
+            frmMinifig.list_images.ListImages()  ' @005840b0
+            Read frmMinifig.list_images.ListImages(1).Picture  ' @00584116
+            frmMinifig.Minifig_led(3).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00584159
+            frmMinifig.list_images.ListImages()  ' @005841e5
+            v_00584aef_t4C = 2  ' @0058421b
+L_00584b10:
+            Read frmMinifig.list_images.ListImages(v_00584aef_t4C).Picture  ' @00584b1c
+            frmMinifig.Minifig_led(4).Picture = frmMinifig.list_images.ListImages(v_00584aef_t4C).Picture  ' @00584b47
+          End If
+        End If
+      End If
+    Else
+      If HelpMode = 1 Then  ' @00584240
+        v_00584b7e_edx = "10062"  ' @00584247
+L_00584b7e:
+        Call Module.sub_5B0550(v_00584b7e_edx)  ' @00584b8b
+      Else
+        frmMinifig.But_Minifig_pathtype(2).Visible = True  ' @00584287
+        frmMinifig.Minifig_led(7).Visible = True  ' @005842f1
+        Call frmButsounds.Play(Sound_I0030)  ' @00584354
+        If Me.field_CE = 1 Then  ' @00584381
+          frmMinifig.list_images.ListImages()  ' @005843cd
+          Read frmMinifig.list_images.ListImages(2).Picture  ' @00584430
+          frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00584473
+        End If
+        If Me.field_CE = 2 Then  ' @005844c7
+          v_005844fe_t30 = frmMinifig.Minifig_led(3)  ' @005844ed
+          GoTo L_005844fe
+        Else
+          Read frmViz.field_A8  ' @00584718
+          frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 2)  ' @005847d0
+          frmMinifig.list_images.ListImages()  ' @00584849
+          Read frmMinifig.list_images.ListImages(1).Picture  ' @005848af
+          frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @005848f2
+          frmMinifig.list_images.ListImages()  ' @00584984
+          Read frmMinifig.list_images.ListImages(2).Picture  ' @005849e7
+          frmMinifig.Minifig_led(3).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00584a2a
+          frmMinifig.list_images.ListImages()  ' @00584ab6
+          v_00584aef_t4C = 1  ' @00584ae8
+          GoTo L_00584b10
+        End If
+      End If
+    End If
+  Else
+    If HelpMode = 1 Then  ' @00584b77
+      v_00584b7e_edx = "10052"  ' @00584b79
+      GoTo L_00584b7e
+    Else
+      Call frmButsounds.Play(Sound_I0030)  ' @00584bd1
+      Read frmViz.field_A8  ' @00584c1c
+      frmViz.Viz.SetBoolProperty(frmViz.field_A8, "SEATED", False)  ' @00584cd1
+      frmMinifig.list_images.ListImages()  ' @00584d4a
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @00584db0
+      frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00584df3
+      frmMinifig.list_images.ListImages()  ' @00584e85
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @00584eeb
+      frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00584f2e
+      Read frmViz.field_A8  ' @00584fa0
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 1)  ' @00585058
+      frmMinifig.list_images.ListImages()  ' @005850d1
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @00585134
+      frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00585177
+      frmMinifig.list_images.ListImages()  ' @00585209
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @0058526f
+      frmMinifig.Minifig_led(3).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @005852b2
+      frmMinifig.list_images.ListImages()  ' @0058533e
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @005853a4
+      frmMinifig.Minifig_led(4).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @005853cf
+    End If
+  End If
+End Sub
+
+Sub But_minifig_form_Click(ByRef Index As Integer)  ' @00585490
+  If HelpMode = 1 Then  ' @00585513
+    Select Case Index  ' @00585522
+      Case 0
+        v_0058559a_edx = "10055"  ' @00585534
+L_0058559a:
+        Call Module.sub_5B0550(v_0058559a_edx)  ' @005855a7
+      Case 1
+        v_00585550_edx = "10056"  ' @0058553b
+L_00585550:
+        Call Module.sub_5B0550(v_00585550_edx)  ' @0058555d
+      Case 2
+        v_00585575_edx = "10058"  ' @00585542
+L_00585575:
+        Call Module.sub_5B0550(v_00585575_edx)  ' @00585582
+      Case 3
+        v_0058559a_edx = "10057"  ' @00585549
+        GoTo L_0058559a
+      Case 4
+        v_00585550_edx = "10057"  ' @0058554b
+        GoTo L_00585550
+      Case 5
+        v_00585575_edx = "10054"  ' @00585570
+        GoTo L_00585575
+      Case 6
+        v_0058559a_edx = "10053"  ' @00585595
+        GoTo L_0058559a
+      Case Else
+    End Select
+  Else
+    Call frmButsounds.Play(Sound_I0012)  ' @005855f7
+    Select Case Index  ' @00585625
+      Case 0
+        Read frmViz.field_A8  ' @00585654
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "FACE")  ' @005856e8
+        Me.field_11C.field_0 = frmViz.Viz.GetLongProperty(frmViz.field_A8, "FACE")  ' @00585721
+        Me.field_11C.field_0 = (Me.field_11C.field_0 + 1)  ' @00585754
+        If Me.field_11C.field_0 > Me.field_8C Then  ' @0058577f
+          Me.field_11C.field_0 = 0  ' @00585787
+        End If
+        Read frmViz.field_A8  ' @005857b2
+        v_00586300_esi_long = Me.field_11C.field_0  ' @005857fb
+        v_00586300_t5C = "FACE"  ' @005857fb
+L_0058631e:
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, v_00586300_t5C, v_00586300_esi_long)  ' @00586373
+      Case 1
+        Read frmViz.field_A8  ' @00585822
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "BODY TEXTURE")  ' @005858b6
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "BODY TEXTURE") = Me.field_BC Then  ' @00585920
+          v_0058593a_t1C = 0  ' @00585929
+        Else
+          v_0058593a_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "BODY TEXTURE") + 1)  ' @00585937
+        End If
+        Read frmViz.field_A8  ' @0058595c
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "BODY TEXTURE", CLng(Val(Left(Me.field_58(v_0058593a_t1C), 2))))  ' @00585a56
+        Read frmViz.field_A8  ' @00585ac0
+        v_00585f31_ecx = "ARM COLOUR"  ' @00585b96
+        v_00585f31_esi = CLng(Val(Right(Me.field_58(v_0058593a_t1C), 2)))  ' @00585b96
+L_00585f31:
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, v_00585f31_ecx, v_00585f31_esi)  ' @00585f54
+      Case 2
+        Read frmViz.field_A8  ' @00585bbd
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEG COLOUR")  ' @00585c51
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEG COLOUR") = Me.field_AC Then  ' @00585cbb
+          v_00585cd5_t1C = 0  ' @00585cc4
+        Else
+          v_00585cd5_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEG COLOUR") + 1)  ' @00585cd2
+        End If
+        Read frmViz.field_A8  ' @00585cf7
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "LEG COLOUR", CLng(Val(Left(Me.field_40(v_00585cd5_t1C), 2))))  ' @00585df1
+        Read frmViz.field_A8  ' @00585e5b
+        v_00585f31_ecx = "HIP COLOUR"  ' @00585f2c
+        v_00585f31_esi = CLng(Val(Right(Me.field_40(v_00585cd5_t1C), 2)))  ' @00585f2c
+        GoTo L_00585f31
+      Case 3
+        Read frmViz.field_A8  ' @0058617d
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEFT HAND TOOL")  ' @00586211
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEFT HAND TOOL") = Me.field_9C Then  ' @0058627d
+          v_00586297_t1C = 0  ' @00586286
+        Else
+          v_00586297_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "LEFT HAND TOOL") + 1)  ' @00586294
+        End If
+        Read frmViz.field_A8  ' @005862bd
+        v_00586300_esi_long = v_00586297_t1C  ' @005862fb
+        v_00586300_t5C = "LEFT HAND TOOL"  ' @005862fb
+        GoTo L_0058631e
+      Case 4
+        Read frmViz.field_A8  ' @00585fc6
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "RIGHT HAND TOOL")  ' @0058605a
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "RIGHT HAND TOOL") = Me.field_9C Then  ' @005860c6
+          v_005860e0_t1C = 0  ' @005860cf
+        Else
+          v_005860e0_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "RIGHT HAND TOOL") + 1)  ' @005860dd
+        End If
+        Read frmViz.field_A8  ' @00586106
+        v_0058679f_t1C = v_005860e0_t1C  ' @00586150
+        v_0058679f_t5C = "RIGHT HAND TOOL"  ' @00586150
+L_0058679f:
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, v_0058679f_t5C, v_0058679f_t1C)  ' @005867f4
+      Case 5
+        Read frmViz.field_A8  ' @005863c2
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "BACKPACK")  ' @00586456
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "BACKPACK") = Me.field_CC Then  ' @005864ad
+          v_005864c4_t1C = 0  ' @005864b6
+        Else
+          v_005864c4_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "BACKPACK") + 1)  ' @005864c1
+        End If
+        Read frmViz.field_A8  ' @005864ea
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "BACKPACK", v_005864c4_t1C)  ' @005865a0
+      Case 6
+        Read frmViz.field_A8  ' @00586601
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "HEADGEAR")  ' @00586695
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "HEADGEAR") = Me.field_7C Then  ' @005866fe
+          v_00586718_t1C = 0  ' @00586707
+        Else
+          v_00586718_t1C = (frmViz.Viz.GetLongProperty(frmViz.field_A8, "HEADGEAR") + 1)  ' @00586715
+        End If
+        Read frmViz.field_A8  ' @0058673e
+        v_0058679f_t1C = v_00586718_t1C  ' @00586788
+        v_0058679f_t5C = "HEADGEAR"  ' @00586788
+        GoTo L_0058679f
+      Case Else
+    End Select
+  End If
+End Sub
+
+Sub but_minifig_pathtype_Click(ByRef Index As Integer)  ' @005868c0
+  If Index <> 0 Then  ' @00586935
+    If Index <> 1 Then  ' @0058693c
+      If (Index - 1) = 1 Then  ' @00586943
+        If HelpMode = 1 Then  ' @00586965
+          Call Module.sub_5B0550("10084")  ' @00586979
+        Else
+          Call frmButsounds.Play(Sound_I0030)  ' @005869bf
+          Read frmViz.field_A8  ' @00586a09
+          frmViz.Viz.SetBoolProperty(frmViz.field_A8, "FOLLOW ROADS", True)  ' @00586abf
+          frmMinifig.list_images.ListImages()  ' @00586b3e
+          Read frmMinifig.list_images.ListImages(1).Picture  ' @00586ba4
+          frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00586be7
+          frmMinifig.list_images.ListImages()  ' @00586c79
+          Read frmMinifig.list_images.ListImages(1).Picture  ' @00586cdf
+          frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00586d22
+          frmMinifig.list_images.ListImages()  ' @00586dae
+          v_0058737c_t4C = 2  ' @00586de4
+L_0058739d:
+          Read frmMinifig.list_images.ListImages(v_0058737c_t4C).Picture  ' @005873a9
+          frmMinifig.Minifig_led(7).Picture = frmMinifig.list_images.ListImages(v_0058737c_t4C).Picture  ' @005873d4
+        End If
+      End If
+    Else
+      If HelpMode = 1 Then  ' @00586e05
+        v_00587407_edx = "10064"  ' @00586e0c
+L_00587407:
+        Call Module.sub_5B0550(v_00587407_edx)  ' @00587414
+      Else
+        Call frmButsounds.Play(Sound_I0030)  ' @00586e44
+        Read frmViz.field_A8  ' @00586e8e
+        frmViz.Viz.SetBoolProperty(frmViz.field_A8, "FIGURE-OF-EIGHT", True)  ' @00586f44
+        Read frmViz.field_A8  ' @00586fa3
+        frmViz.Viz.SetBoolProperty(frmViz.field_A8, "FOLLOW ROADS", False)  ' @0058705d
+        frmMinifig.list_images.ListImages()  ' @005870d6
+        Read frmMinifig.list_images.ListImages(1).Picture  ' @0058713c
+        frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058717f
+        frmMinifig.list_images.ListImages()  ' @00587211
+        Read frmMinifig.list_images.ListImages(2).Picture  ' @00587274
+        frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @005872b7
+        frmMinifig.list_images.ListImages()  ' @00587343
+        v_0058737c_t4C = 1  ' @00587375
+        GoTo L_0058739d
+      End If
+    End If
+  Else
+    If HelpMode = 1 Then  ' @00587400
+      v_00587407_edx = "10065"  ' @00587402
+      GoTo L_00587407
+    Else
+      Call frmButsounds.Play(Sound_I0030)  ' @0058745a
+      Read frmViz.field_A8  ' @005874a4
+      frmViz.Viz.SetBoolProperty(frmViz.field_A8, "FIGURE-OF-EIGHT", False)  ' @00587559
+      Read frmViz.field_A8  ' @005875b8
+      frmViz.Viz.SetBoolProperty(frmViz.field_A8, "FOLLOW ROADS", False)  ' @00587672
+      frmMinifig.list_images.ListImages()  ' @005876eb
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @0058774e
+      frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00587791
+      frmMinifig.list_images.ListImages()  ' @00587823
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @00587889
+      frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @005878cc
+      frmMinifig.list_images.ListImages()  ' @00587958
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @005879be
+      frmMinifig.Minifig_led(7).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @005879e9
+    End If
+  End If
+End Sub
+
+Sub But_Minifig_pane_Click(ByRef Index As Integer)  ' @00587ab0
+  Select Case Index  ' @00587b0b
+    Case 0
+      If HelpMode = 1 Then  ' @00587b34
+        Call Module.sub_5B0550("10059")  ' @00587b48
+      Else
+        Call frmButsounds.Play(Sound_I0030)  ' @00587b8e
+        frmMinifig.minifig_soundpane.Visible = True  ' @00587bce
+      End If
+    Case 1
+      If HelpMode = 1 Then  ' @00587bfd
+        v_00587d8e_edx = "10060"  ' @00587c04
+L_00587d8e:
+        Call Module.sub_5B0550(v_00587d8e_edx)  ' @00587d9b
+      Else
+        Call frmButsounds.Play(Sound_I0030)  ' @00587c3c
+        frmMinifig.minifig_pathpane.Visible = True  ' @00587c7c
+      End If
+    Case 2
+      If HelpMode = 1 Then  ' @00587cab
+        Call Module.sub_5B0550("10066")  ' @00587cbf
+      Else
+        Call frmButsounds.Play(Sound_I0009)  ' @00587d05
+        If Me.field_D2 = 0 Then  ' @00587d34
+          frmMinifig.minifig_pathpane.Visible = False  ' @00587d4d
+        Else
+          Call frmMinifig.unknown_31()  ' @00587d60
+        End If
+      End If
+    Case 3
+      If HelpMode = 1 Then  ' @00587d87
+        v_00587d8e_edx = "10066"  ' @00587d89
+        GoTo L_00587d8e
+      Else
+        Call frmButsounds.Play(Sound_I0009)  ' @00587de1
+        frmMinifig.minifig_soundpane.Visible = False  ' @00587e20
+      End If
+    Case Else
+  End Select
+End Sub
+
+Sub But_Minifig_seated_Click(ByRef Index As Integer)  ' @00587ea0
+  If Index <> 0 Then  ' @00587f1b
+    If Index = 1 Then  ' @00587f22
+      If HelpMode = 1 Then  ' @00587f44
+        Call Module.sub_5B0550("10050")  ' @00587f58
+      Else
+        Call frmButsounds.Play(Sound_I0030)  ' @00587f9e
+        Read frmViz.field_A8  ' @00587fe8
+        frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE")  ' @00588080
+        If frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE") = 1 Then  ' @005880d5
+          Read frmViz.field_A8  ' @00588101
+          frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 0)  ' @005881b6
+          frmMinifig.list_images.ListImages()  ' @0058822f
+          Read frmMinifig.list_images.ListImages(2).Picture  ' @00588292
+          frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @005882d5
+        End If
+        Read frmViz.field_A8  ' @00588347
+        frmViz.Viz.SetBoolProperty(frmViz.field_A8, "SEATED", True)  ' @005883fd
+        frmMinifig.list_images.ListImages()  ' @00588476
+        Read frmMinifig.list_images.ListImages(1).Picture  ' @005884dc
+        frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058851f
+        frmMinifig.list_images.ListImages()  ' @005885b1
+        Read frmMinifig.list_images.ListImages(2).Picture  ' @00588614
+        frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00588657
+        frmMinifig.list_images.ListImages()  ' @005886e3
+        Read frmMinifig.list_images.ListImages(1).Picture  ' @00588749
+        frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00588774
+      End If
+    End If
+  Else
+    If HelpMode = 1 Then  ' @005887a0
+      Call Module.sub_5B0550("10051")  ' @005887b4
+    Else
+      Call frmButsounds.Play(Sound_I0030)  ' @005887fa
+      Read frmViz.field_A8  ' @00588844
+      frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE")  ' @005888dc
+      If frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE") = 1 Then  ' @00588931
+        Read frmViz.field_A8  ' @0058895d
+        frmViz.Viz.SetLongProperty(frmViz.field_A8, "TYPE", 0)  ' @00588a12
+        frmMinifig.list_images.ListImages()  ' @00588a8b
+        Read frmMinifig.list_images.ListImages(1).Picture  ' @00588af1
+        frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00588b34
+      End If
+      Read frmViz.field_A8  ' @00588ba6
+      frmViz.Viz.SetBoolProperty(frmViz.field_A8, "SEATED", False)  ' @00588c5b
+      frmMinifig.list_images.ListImages()  ' @00588cd4
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @00588d37
+      frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @00588d7a
+      frmMinifig.list_images.ListImages()  ' @00588e0c
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @00588e72
+      frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00588eb5
+      frmMinifig.list_images.ListImages()  ' @00588f41
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @00588fa7
+      frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @00588fd2
+    End If
+  End If
+End Sub
+
+Sub Showstate(Arg1)  ' @005890a0
+  Me.field_D0 = -1  ' @005890e0
+  If Arg1 = 0 Then  ' @00589156
+    Call Module.sub_5B50F0("Hourglass")  ' @0058916e
+    Call Module.sub_5B20F0(-1)  ' @00589189
+    Call frmMinifig.getminifigpaths()  ' @00589191
+    Read frmViz.field_B8  ' @005891e1
+    If frmViz.field_B8 = "minifig_town" Then  ' @00589230
+      frmMinifig.But_Minifig_pane(0).Visible = True  ' @0058927e
+      frmMinifig.soundimagelist.ListImages()  ' @005892f5
+      Read frmMinifig.soundimagelist.ListImages(5).Picture  ' @0058935d
+      frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(5).Picture  ' BUT_800_RETURN-OFF / BUT_1024_RETURN-OFF  ' @005893a0
+      Me.field_D2 = 0  ' @005893eb
+      frmMinifig.minifig_soundpane.Visible = False  ' @00589412
+      frmMinifig.minifig_pathpane.Visible = False  ' @00589454
+      frmMinifig.minifig_pathpane.Visible = False  ' @00589496
+      frmMinifig.minifig_soundpane.Visible = False  ' @005894d8
+      frmMinifig.But_Minifig_type(1).Visible = True  ' @00589544
+      frmMinifig.But_Minifig_type(2).Visible = True  ' @005895ba
+      frmMinifig.But_Minifig_type(3).Visible = True  ' @00589630
+      frmMinifig.But_Minifig_seated(0).Visible = True  ' @005896a6
+      frmMinifig.But_Minifig_seated(1).Visible = True  ' @0058971c
+      frmMinifig.But_minifig_form(3).Visible = True  ' @00589792
+      frmMinifig.But_minifig_form(4).Visible = True  ' @00589808
+      For t24 = 0 To 4 Step 1  ' @00589889
+L_0058988f:
+      If InRange(t24) <> 0 Then  ' @00589891
+        frmMinifig.But_minifig_form(4).Visible = True  ' @005898ed
+        Next t24  ' @0058992a
+        GoTo L_0058988f
+      End If
+    Else
+      If frmViz.field_B8 = "minifig_driver" Then  ' @0058995f
+        frmMinifig.But_Minifig_pane(0).Visible = False  ' @005899a0
+        frmMinifig.soundimagelist.ListImages()  ' @00589a11
+        Read frmMinifig.soundimagelist.ListImages(5).Picture  ' @00589a79
+        frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(5).Picture  ' BUT_800_RETURN-OFF / BUT_1024_RETURN-OFF  ' @00589abc
+        Me.field_D2 = 0  ' @00589b07
+        frmMinifig.minifig_soundpane.Visible = False  ' @00589b2e
+        frmMinifig.minifig_pathpane.Visible = False  ' @00589b70
+        frmMinifig.But_Minifig_type(1).Visible = False  ' @00589bdc
+        frmMinifig.But_Minifig_type(2).Visible = False  ' @00589c52
+        frmMinifig.But_Minifig_type(3).Visible = False  ' @00589cc8
+        frmMinifig.But_Minifig_seated(0).Visible = False  ' @00589d3e
+        frmMinifig.But_Minifig_seated(1).Visible = False  ' @00589db4
+        frmMinifig.But_minifig_form(3).Visible = False  ' @00589e2a
+        frmMinifig.But_minifig_form(4).Visible = False  ' @00589ea0
+        For t24 = 0 To 4 Step 1  ' @00589f21
+L_00589f27:
+        If InRange(t24) <> 0 Then  ' @00589f29
+          frmMinifig.But_minifig_form(4).Visible = False  ' @00589f85
+          Next t24  ' @00589fc2
+          GoTo L_00589f27
+        End If
+      Else
+        If frmViz.field_B8 = "minifig_bikerbob" Then  ' @00589ff1
+          frmMinifig.But_Minifig_pane(0).Visible = False  ' @0058a032
+          frmMinifig.soundimagelist.ListImages()  ' @0058a0a3
+          Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @0058a10b
+          frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @0058a14e
+          Me.field_D2 = -1  ' @0058a199
+          frmMinifig.minifig_soundpane.Visible = False  ' @0058a1ba
+          frmMinifig.minifig_pathpane.Visible = True  ' @0058a1f6
+          frmMinifig.But_Minifig_type(1).Visible = False  ' @0058a252
+          frmMinifig.But_Minifig_type(2).Visible = False  ' @0058a2b8
+          frmMinifig.But_Minifig_type(3).Visible = False  ' @0058a31e
+          For t24 = 0 To 4 Step 1  ' @0058a398
+L_0058a39e:
+          If InRange(t24) <> 0 Then  ' @0058a3a0
+            frmMinifig.But_Minifig_type(3).Visible = False  ' @0058a400
+            Next t24  ' @0058a43d
+            GoTo L_0058a39e
+          End If
+        Else
+          If frmViz.field_B8 = "aerial" Then  ' @0058a466
+            frmMinifig.But_Minifig_pane(0).Visible = False  ' @0058a4a7
+            frmMinifig.soundimagelist.ListImages()  ' @0058a518
+            Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @0058a580
+            frmMinifig.But_Minifig_pane(2).Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @0058a5c3
+            Me.field_D2 = -1  ' @0058a60e
+            frmMinifig.minifig_soundpane.Visible = False  ' @0058a62f
+            frmMinifig.minifig_pathpane.Visible = True  ' @0058a66b
+            frmMinifig.But_Minifig_type(1).Visible = False  ' @0058a6c7
+            frmMinifig.But_Minifig_type(2).Visible = True  ' @0058a72d
+            frmMinifig.But_Minifig_type(3).Visible = True  ' @0058a793
+            For t24 = 0 To 2 Step 1  ' @0058a809
+L_0058a80f:
+            If InRange(t24) <> 0 Then  ' @0058a811
+              frmMinifig.But_Minifig_type(3).Visible = False  ' @0058a871
+              Next t24  ' @0058a8ae
+              GoTo L_0058a80f
+            End If
+          End If
+        End If
+      End If
+    End If
+    Call frmMinifig.Show()  ' @0058a907
+  End If
+  Call frmMinifig.updateminifigleds()  ' @0058a930
+  Call frmMinifig.updateminifigpaths()  ' @0058a94b
+  Call frmMinifig.updateminifigsounds()  ' @0058a966
+  Call frmMinifig.Show()  ' @0058a9ed
+  frmPDAEditmain.Visible = False  ' @0058aa29
+  Call Module.sub_5B50F0("Arrow")  ' @0058aa53
+  Me.field_D0 = 0  ' @0058aa61
+End Sub
+
+Sub but_minifig_sound_Click(ByRef Index As Integer)  ' @0058ab30
+  If HelpMode = 1 Then  ' @0058abc8
+    If (Index = 5) Or ((Index = 3) Or (Index = 4)) Then  ' @0058abf6
+      Read frmMinifig.but_minifig_sound(Index).WhatsThisHelpID  ' @0058ac47
+      Call Module.sub_5B0550(frmMinifig.but_minifig_sound(Index).WhatsThisHelpID)  ' @0058ac7f
+    End If
+  Else
+    If Index < 3 Then  ' @0058aca9
+      Read frmMinifig.minifig_soundlabel(Index).Caption  ' @0058ad01
+      If frmMinifig.minifig_soundlabel(Index).Caption <> "LEGO" Then  ' @0058ad4b
+        Read frmMinifig.minifig_soundlabel(Index).Caption  ' @0058ad95
+        frmSound.Audio.CreateSound((((InstallPath & "\Content\Av\") & frmMinifig.minifig_soundlabel(Index).Caption) & ".wav"))  ' @0058ae28
+        frmSound.Audio.PlayMs(frmSound.Audio.CreateSound((((InstallPath & "\Content\Av\") & frmMinifig.minifig_soundlabel(Index).Caption) & ".wav")), -1, -1)  ' @0058af30
+      End If
+    Else
+      Call frmButsounds.Play(Sound_I0030)  ' @0058af8c
+      frmMinifig.tmr_soundselect.Tag = "{n}"  ' @0058afe5
+      frmMinifig.tmr_soundselect.Enabled = True  ' @0058b032
+      Read frmMinifig.minifig_soundlabel((Index - 3)).Caption  ' @0058b099
+      If frmMinifig.minifig_soundlabel((Index - 3)).Caption = "LEGO" Then  ' @0058b0e2
+        frmMinifig.minifig_soundlabel((Index - 3)).Caption = "1"  ' @0058b131
+      Else
+        Read frmMinifig.minifig_soundlabel((Index - 3)).Caption  ' @0058b1d6
+        frmMinifig.minifig_soundlabel((Index - 3)).Caption = CStr((Val(frmMinifig.minifig_soundlabel((Index - 3)).Caption) - -1))  ' @0058b235
+        Read frmMinifig.minifig_soundlabel((Index - 3)).Caption  ' @0058b2c1
+        If frmMinifig.minifig_soundlabel((Index - 3)).Caption = "6" Then  ' @0058b30a
+          frmMinifig.minifig_soundlabel((Index - 3)).Caption = "LEGO "  ' @0058b359
+        End If
+      End If
+      Read frmViz.field_A8  ' @0058b3a4
+      Read frmMinifig.minifig_soundlabel(0).Caption  ' @0058b418
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "GREETING SOUND", CLng(Val(frmMinifig.minifig_soundlabel(0).Caption)))  ' @0058b4b4
+      Read frmViz.field_A8  ' @0058b528
+      Read frmMinifig.minifig_soundlabel(1).Caption  ' @0058b5aa
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "COLLISION SOUND", CLng(Val(frmMinifig.minifig_soundlabel(1).Caption)))  ' @0058b646
+      Read frmViz.field_A8  ' @0058b6ba
+      Read frmMinifig.minifig_soundlabel(2).Caption  ' @0058b73e
+      frmViz.Viz.SetLongProperty(frmViz.field_A8, "RANDOM SOUND", CLng(Val(frmMinifig.minifig_soundlabel(2).Caption)))  ' @0058b7da
+    End If
+  End If
+End Sub
+
+Sub Pathlength_Click()  ' @0058b8b0
+  If HelpMode = 1 Then  ' @0058b91b
+    Call Module.sub_5B0550("10070")  ' @0058b92f
+  End If
+End Sub
+
+Sub Pathlength_LostFocus()  ' @0058b980
+  Me.field_D0 = 0  ' @0058b9c2
+End Sub
+
+Sub Pathradius_Click()  ' @0058b9f0
+  If HelpMode = 1 Then  ' @0058ba5b
+    Call Module.sub_5B0550("10067")  ' @0058ba6f
+  End If
+End Sub
+
+Sub Pathradius_Cursormoved()  ' @0058bac0
+  If HelpMode <> 1 Then  ' @0058bb37
+    If Me.field_D0 = 0 Then  ' @0058bb44
+      Call frmButsounds.Play(Sound_I0034)  ' @0058bb79
+    End If
+    Me.field_D0 = -1  ' @0058bb9e
+    Read frmViz.field_A8  ' @0058bbcc
+    frmMinifig.Pathradius.Value()  ' @0058bc10
+    frmViz.Viz.SetLongProperty(frmViz.field_A8, "CORNER RADIUS", frmMinifig.Pathradius.Value())  ' @0058bcb3
+  End If
+End Sub
+
+Sub Pathradius_LostFocus()  ' @0058bd50
+  Me.field_D0 = 0  ' @0058bd92
+End Sub
+
+Sub Pathswivel_Click()  ' @0058bdc0
+  If HelpMode = 1 Then  ' @0058be2b
+    Call Module.sub_5B0550("10068")  ' @0058be3f
+  End If
+End Sub
+
+Sub Pathswivel_Cursormoved()  ' @0058be90
+  If HelpMode <> 1 Then  ' @0058bf07
+    If Me.field_D0 = 0 Then  ' @0058bf14
+      Call frmButsounds.Play(Sound_I0034)  ' @0058bf49
+    End If
+    Me.field_D0 = -1  ' @0058bf6e
+    Read frmViz.field_A8  ' @0058bf9c
+    frmMinifig.Pathswivel.Value()  ' @0058bfe0
+    frmViz.Viz.SetFloatProperty(frmViz.field_A8, "ORIENTATION", frmMinifig.Pathswivel.Value())  ' @0058c08f
+  End If
+End Sub
+
+Sub Pathswivel_LostFocus()  ' @0058c130
+  Me.field_D0 = 0  ' @0058c172
+End Sub
+
+Sub Pathwidth_Click()  ' @0058c1a0
+  If HelpMode = 1 Then  ' @0058c20b
+    Call Module.sub_5B0550("10069")  ' @0058c21f
+  End If
+End Sub
+
+Sub Pathwidth_Cursormoved()  ' @0058c270
+  If HelpMode <> 1 Then  ' @0058c2e7
+    If Me.field_D0 = 0 Then  ' @0058c2f4
+      Call frmButsounds.Play(Sound_I0034)  ' @0058c329
+    End If
+    Me.field_D0 = -1  ' @0058c34e
+    Read frmViz.field_A8  ' @0058c37c
+    frmMinifig.Pathwidth.Value()  ' @0058c3c0
+    frmViz.Viz.SetLongProperty(frmViz.field_A8, "PATH WIDTH", frmMinifig.Pathwidth.Value())  ' @0058c463
+  End If
+End Sub
+
+Sub Pathlength_Cursormoved()  ' @0058c500
+  If HelpMode <> 1 Then  ' @0058c577
+    If Me.field_D0 = 0 Then  ' @0058c584
+      Call frmButsounds.Play(Sound_I0034)  ' @0058c5b9
+    End If
+    Me.field_D0 = -1  ' @0058c5de
+    Read frmViz.field_A8  ' @0058c60c
+    frmMinifig.Pathlength.Value()  ' @0058c650
+    frmViz.Viz.SetLongProperty(frmViz.field_A8, "PATH LENGTH", frmMinifig.Pathlength.Value())  ' @0058c6f3
+  End If
+End Sub
+
+Sub Pathwidth_LostFocus()  ' @0058c790
+  Me.field_D0 = 0  ' @0058c7d2
+End Sub
+
+Sub tmr_soundselect_Timer()  ' @0058c800
+  Read frmMinifig.tmr_soundselect.Tag  ' @0058c86b
+  frmMinifig.but_minifig_sound(CInt(Val(frmMinifig.tmr_soundselect.Tag))).Visible = True  ' @0058c8d5
+  frmMinifig.tmr_soundselect.Tag = ""  ' @0058c931
+  frmMinifig.tmr_soundselect.Enabled = False  ' @0058c969
+End Sub
+
+Sub unknown_31()  ' @0058c9e0
+  ' Inferred purpose — Leave the minifigure panel
+  frmWiz.modeswitch.Enabled = True  ' @0058ca69
+  Call frmButsounds.Play(Sound_I0025)  ' @0058cabd
+  Call frmPDAEditmain.Show()  ' @0058cb3d
+  frmMinifig.soundimagelist.ListImages()  ' @0058cb80
+  Read frmMinifig.soundimagelist.ListImages(3).Picture  ' @0058cbe6
+  frmMinifig.But_Exit.Picture = frmMinifig.soundimagelist.ListImages(3).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @0058cc11
+  frmMinifig.Visible = False  ' @0058cc7e
+  Call Module.sub_5B20F0(0)  ' @0058cca1
+  frmMinifig.Enabled = False  ' @0058ccc8
+  frmViz.Viz.SetMarker(12, 0)  ' @0058cd44
+End Sub
+
+Sub updateminifigsounds()  ' @0058cdc0
+  Read frmViz.field_A8  ' @0058ce3a
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "GREETING SOUND")  ' @0058ced2
+  If (frmViz.Viz.GetLongProperty(frmViz.field_A8, "GREETING SOUND") = 6) Or (frmViz.Viz.GetLongProperty(frmViz.field_A8, "GREETING SOUND") = 0) Then  ' @0058cf80
+    frmMinifig.minifig_soundlabel(0).Caption = "LEGO"  ' @0058cfc0
+  Else
+    frmMinifig.minifig_soundlabel(0).Caption = "{n}"  ' @0058d048
+  End If
+  Read frmViz.field_A8  ' @0058d0a0
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "COLLISION SOUND")  ' @0058d138
+  If (frmViz.Viz.GetLongProperty(frmViz.field_A8, "COLLISION SOUND") = 6) Or (frmViz.Viz.GetLongProperty(frmViz.field_A8, "COLLISION SOUND") = 0) Then  ' @0058d1de
+    frmMinifig.minifig_soundlabel(1).Caption = "LEGO"  ' @0058d21e
+  Else
+    frmMinifig.minifig_soundlabel(1).Caption = "{n}"  ' @0058d2a6
+  End If
+  Read frmViz.field_A8  ' @0058d2fe
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "RANDOM SOUND")  ' @0058d3a0
+  If (frmViz.Viz.GetLongProperty(frmViz.field_A8, "RANDOM SOUND") = 6) Or (frmViz.Viz.GetLongProperty(frmViz.field_A8, "RANDOM SOUND") = 0) Then  ' @0058d446
+    frmMinifig.minifig_soundlabel(2).Caption = "LEGO"  ' @0058d482
+  Else
+    frmMinifig.minifig_soundlabel(2).Caption = "{n}"  ' @0058d4e7
+  End If
+End Sub
+
+Sub updateminifigleds()  ' @0058d580
+  frmMinifig.list_images.ListImages()  ' @0058d62e
+  Read frmMinifig.list_images.ListImages(1).Picture  ' @0058d694
+  frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058d6d7
+  frmMinifig.list_images.ListImages()  ' @0058d769
+  Read frmMinifig.list_images.ListImages(1).Picture  ' @0058d7cf
+  frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058d812
+  frmMinifig.list_images.ListImages()  ' @0058d8a4
+  Read frmMinifig.list_images.ListImages(1).Picture  ' @0058d90a
+  frmMinifig.Minifig_led(3).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058d94d
+  frmMinifig.list_images.ListImages()  ' @0058d9df
+  Read frmMinifig.list_images.ListImages(1).Picture  ' @0058da45
+  frmMinifig.Minifig_led(4).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058da88
+  Read frmViz.field_A8  ' @0058dafa
+  frmViz.Viz.GetBoolProperty(frmViz.field_A8, "SEATED")  ' @0058db8d
+  If frmViz.Viz.GetBoolProperty(frmViz.field_A8, "SEATED") <> -1 Then  ' @0058dbe1
+    If frmViz.Viz.GetBoolProperty(frmViz.field_A8, "SEATED") = 0 Then  ' @0058dbe9
+      frmMinifig.list_images.ListImages()  ' @0058dc3f
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @0058dc9e
+      frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058dce1
+      frmMinifig.list_images.ListImages()  ' @0058dd73
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @0058ddd9
+      frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058de1c
+    End If
+  Else
+    frmMinifig.list_images.ListImages()  ' @0058de7c
+    Read frmMinifig.list_images.ListImages(1).Picture  ' @0058dede
+    frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058df21
+    frmMinifig.list_images.ListImages()  ' @0058dfb3
+    Read frmMinifig.list_images.ListImages(2).Picture  ' @0058e016
+    frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058e059
+  End If
+  Read frmViz.field_A8  ' @0058e0d3
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE")  ' @0058e169
+  If frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE") <> 1 Then  ' @0058e1b4
+    If (frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE") - 1) <> 1 Then  ' @0058e1bb
+      If ((frmViz.Viz.GetLongProperty(frmViz.field_A8, "TYPE") - 1) - 1) = 1 Then  ' @0058e1c2
+        frmMinifig.list_images.ListImages()  ' @0058e218
+        Read frmMinifig.list_images.ListImages(2).Picture  ' @0058e281
+        frmMinifig.Minifig_led(4).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058e2ba
+        If HRESULT_0058e2ba < 0 Then  ' @0058e2bf
+          CheckHRESULT frmMinifig.Minifig_led(4)  ' @0058e2ce
+        End If
+      End If
+    Else
+      frmMinifig.list_images.ListImages()  ' @0058e350
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @0058e3b9
+      frmMinifig.Minifig_led(3).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058e3f2
+    End If
+  Else
+    frmMinifig.list_images.ListImages()  ' @0058e484
+    Read frmMinifig.list_images.ListImages(1).Picture  ' @0058e4e6
+    frmMinifig.Minifig_led(0).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058e529
+    frmMinifig.list_images.ListImages()  ' @0058e5bb
+    Read frmMinifig.list_images.ListImages(1).Picture  ' @0058e621
+    frmMinifig.Minifig_led(1).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058e664
+    frmMinifig.list_images.ListImages()  ' @0058e6f0
+    Read frmMinifig.list_images.ListImages(2).Picture  ' @0058e753
+    frmMinifig.Minifig_led(2).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058e77e
+  End If
+End Sub
+
+Sub updateminifigpaths()  ' @0058e830
+  Read frmViz.field_A8  ' @0058e8ad
+  frmViz.Viz.GetBoolProperty(frmViz.field_A8, "FOLLOW ROADS")  ' @0058e93a
+  If (frmViz.Viz.GetBoolProperty(frmViz.field_A8, "FOLLOW ROADS") + 1) = 0 Then  ' @0058e994
+    frmMinifig.list_images.ListImages()  ' @0058e9e0
+    Read frmMinifig.list_images.ListImages(1).Picture  ' @0058ea46
+    frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058ea89
+    frmMinifig.list_images.ListImages()  ' @0058eb1b
+    Read frmMinifig.list_images.ListImages(1).Picture  ' @0058eb81
+    frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058ebc4
+    frmMinifig.list_images.ListImages()  ' @0058ec50
+    v_0058f08a_t48 = 2  ' @0058ec86
+L_0058f0ab:
+    Read frmMinifig.list_images.ListImages(v_0058f08a_t48).Picture  ' @0058f0b7
+    frmMinifig.Minifig_led(7).Picture = frmMinifig.list_images.ListImages(v_0058f08a_t48).Picture  ' @0058f0e2
+  Else
+    Read frmViz.field_A8  ' @0058ecb1
+    frmViz.Viz.GetBoolProperty(frmViz.field_A8, "FIGURE-OF-EIGHT")  ' @0058ed44
+    If (frmViz.Viz.GetBoolProperty(frmViz.field_A8, "FIGURE-OF-EIGHT") + 1) = 0 Then  ' @0058ed9b
+      frmMinifig.list_images.ListImages()  ' @0058ede4
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @0058ee4a
+      frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058ee8d
+      frmMinifig.list_images.ListImages()  ' @0058ef1f
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @0058ef82
+      frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058efc5
+      frmMinifig.list_images.ListImages()  ' @0058f051
+      v_0058f08a_t48 = 1  ' @0058f083
+      GoTo L_0058f0ab
+    Else
+      frmMinifig.list_images.ListImages()  ' @0058f135
+      Read frmMinifig.list_images.ListImages(2).Picture  ' @0058f198
+      frmMinifig.Minifig_led(5).Picture = frmMinifig.list_images.ListImages(2).Picture  ' LED_800_SMALL-ON / LED_1024_SMALL-ON  ' @0058f1db
+      frmMinifig.list_images.ListImages()  ' @0058f26d
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @0058f2d3
+      frmMinifig.Minifig_led(6).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058f316
+      frmMinifig.list_images.ListImages()  ' @0058f3a2
+      Read frmMinifig.list_images.ListImages(1).Picture  ' @0058f408
+      frmMinifig.Minifig_led(7).Picture = frmMinifig.list_images.ListImages(1).Picture  ' LED_800_SMALL-OFF / LED_1024_SMALL-OFF  ' @0058f433
+    End If
+  End If
+End Sub
+
+Sub getminifigpaths()  ' @0058f4f0
+  Read frmViz.field_A8  ' @0058f55b
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "PATH LENGTH")  ' @0058f5e8
+  frmMinifig.Pathlength.Value = frmViz.Viz.GetLongProperty(frmViz.field_A8, "PATH LENGTH")  ' @0058f642
+  Read frmViz.field_A8  ' @0058f6a8
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "PATH WIDTH")  ' @0058f739
+  frmMinifig.Pathwidth.Value = frmViz.Viz.GetLongProperty(frmViz.field_A8, "PATH WIDTH")  ' @0058f78d
+  Read frmViz.field_A8  ' @0058f7f3
+  frmViz.Viz.GetFloatProperty(frmViz.field_A8, "ORIENTATION")  ' @0058f884
+  frmMinifig.Pathswivel.Value = CInt(frmViz.Viz.GetFloatProperty(frmViz.field_A8, "ORIENTATION"))  ' @0058f8d6
+  Read frmViz.field_A8  ' @0058f93c
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "CORNER RADIUS")  ' @0058f9cf
+  frmMinifig.Pathradius.Value = frmViz.Viz.GetLongProperty(frmViz.field_A8, "CORNER RADIUS")  ' @0058fa23
+End Sub

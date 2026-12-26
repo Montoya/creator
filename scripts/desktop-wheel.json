@@ -1,0 +1,19 @@
+[
+  ["run",176,240,55,"main"],
+  ["views",190,151,233,"views"],
+  ["driver",204,531,145,"follow",1],
+  ["first",216,232,398,"follow",2],
+  ["track",229,232,447,"follow",3],
+  ["manual",242,76,438,"follow",3,true],
+  ["follow",258,232,348,"follow",1,true],
+  ["brake",274,"Space",200,"follow",1,true],
+  ["inside",287,232,398,"follow",2,true],
+  ["auto",301,73,367,"follow",2],
+  ["night",316,291,524,"follow",2],
+  ["dark-follow",349,232,348,"follow",1],
+  ["dark-track",364,232,447,"follow",3],
+  ["views2",380,236,170,"views"],
+  ["free",397,404,145,"main"],
+  ["sun",410,321,524,"main"],
+  ["build",440,187,57,"main"]
+]

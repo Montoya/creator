@@ -1,0 +1,272 @@
+// Trike
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+   1  nHead = 0
+   2  nBckPack = 0
+   3  ROTATION = 0
+   4  NUMPARTS = 10
+   5  MAXIMUM = [30, 8, 2, 39, 18, 14]
+   6  COLOUR = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2, 2, 2, 4, 3, 3, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 1, 1, 1, 4, 4, 4, 4, 4, 4]
+   7  GREETSND = [22, 23, 24, 25, 26]
+   8  RANDSND = [27, 28, 29, 30, 31]
+   9  PITCH = [71, 69, 68, 70, 66, 65, 64, 67, 72]
+  10  nMouseX = 0
+  11  nOldM1 = 0
+  12  ILOOP = 0
+  13  nToolSnd = [0, 0]
+  14  TOOLSND = [0, 73, 78, 39, 76, 71, 65, 37, 77, 51, 12, 77, 70, 67, 66, 75, 68, 69, 74]
+  15  HEAD = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 4, 5, 6, 7, 8]
+  16  ROTATE = 0
+  17  nYSize = 0
+  18  nX = [0, 0]
+  19  nY = [0, 0]
+  20  nZ = [0, 0]
+  21  nHandle = -1
+  22  fTemp = 0.0
+  23  fStep = 0.0
+  24  fTheta = 0.0
+  25  FACESPD = [0.8500000238418579, 0.75, 1.0, 0.925000011920929, 0.800000011920929, 0.875, 0.8999999761581421, 0.699999988079071, 0.9750000238418579]
+  26  fTime = 0.0
+  27  RATIO = 0.0
+  28  PART = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  29  oObj = 0
+  30  TOOLS = 0
+  31  HEADS = 0
+  32  BCKPACKS = 0
+  33  SHIRTS = 0
+  34  LEGS = 0
+  35  CONTROL = [0, 0, 0]
+
+       // /*
+       // *  ROUTINE TO EDIT MINIFIGURE PROPERTIES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00819  if (nActive == 0)
+00834      RATIO = -log(0.1999969482421875)
+           // /*---------------------------------------------------------*
+           // *  Get SCL Control & Minifigure Component Object Numbers  *
+           // *---------------------------------------------------------*/
+00837      repeat 3
+00856          CONTROL[(3 - inloop())] = gsibling(child(me), (3 - inloop()))
+00857      next
+00864      repeat NUMPARTS
+00892          PART[(NUMPARTS - inloop())] = gsibling(child(child(me)), ((NUMPARTS - inloop()) + 3))
+00893      next
+           // /*-----------------------------------------------------*
+           // *  Get Object Numbers of Minifigure Apparatus Groups  *
+           // *-----------------------------------------------------*/
+00910      TOOLS = gsibling(child(object(counter(20))), 0)
+00925      HEADS = gsibling(child(object(counter(20))), 1)
+00940      BCKPACKS = gsibling(child(object(counter(20))), 2)
+00956      LEGS = gsibling(child(object(counter(20))), 3)
+00972      SHIRTS = gsibling(child(object(counter(20))), 4)
+           // /*----------------------------------------------------*
+           // *  Minifigure Just Imported - Store Property Values  *
+           // *----------------------------------------------------*/
+00992      nHead = me["HEADGEAR"]
+01012      nBckPack = me["BACKPACK"]
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+01030      #998["CHANGE"] = 1
+01048      #1007["CHANGE"] = 1
+           // /*---------------------------------------*
+           // *  Calculate Speed/Acceleration Factor  *
+           // *---------------------------------------*/
+01092      me["SPEED/ACCEL FACTOR"] = FACESPD[me["FACE"]]
+01158      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+01234      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+           // /*--------------------------------*
+           // *  Calculate Dynamic Properties  *
+           // *--------------------------------*/
+01277      fTime = (me["TOP SPEED"] / me["ACCELERATION"])
+01303      me["FRICTION"] = (RATIO / fTime)
+01364      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+01379      me["SPEED"] = 0
+           // /*-----------------------------*
+           // *  Set HeadGear Visibilities  *
+           // *-----------------------------*/
+01382      repeat 8
+01394          invis(gsibling(child(PART[0]), inloop()))
+01395      next
+01429      vis(gsibling(child(PART[0]), HEAD[me["HEADGEAR"]]))
+01434      nActive = 1
+01435  end block
+01439  if prpchng?(me)
+           // /*----------------------------*
+           // *  Find Minifigure Rotation  *
+           // *----------------------------*/
+01466      fTemp = ((yrot(child(gsibling(child(me), 3))) + 360) % 360)
+01485      ROTATION = int(((fTemp + 0.5) / 90))
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+01503      #998["CHANGE"] = 1
+01521      #1007["CHANGE"] = 1
+           // /*-----------------------------------------*
+           // *  Check Maximum Values are Not Exceeded  *
+           // *-----------------------------------------*/
+01545      if (me["HEADGEAR"] > MAXIMUM[0])
+01565          me["HEADGEAR"] = 0
+01566      end block
+01586      if (me["FACE"] > MAXIMUM[1])
+01602          me["FACE"] = 0
+01603      end block
+01627      if (me["BACKPACK"] > MAXIMUM[2])
+01647          me["BACKPACK"] = 0
+01648      end block
+01677      if (me["BODY TEXTURE"] > MAXIMUM[3])
+01701          me["BODY TEXTURE"] = 0
+01702      end block
+01733      if (me["LEFT HAND TOOL"] > MAXIMUM[4])
+01759          me["LEFT HAND TOOL"] = 0
+01760      end block
+01792      if (me["RIGHT HAND TOOL"] > MAXIMUM[4])
+01819          me["RIGHT HAND TOOL"] = 0
+01820      end block
+01847      if (me["ARM COLOUR"] > MAXIMUM[5])
+01869          me["ARM COLOUR"] = 0
+01870      end block
+01897      if (me["HIP COLOUR"] > MAXIMUM[5])
+01919          me["HIP COLOUR"] = 0
+01920      end block
+01947      if (me["LEG COLOUR"] > MAXIMUM[5])
+01969          me["LEG COLOUR"] = 0
+01970      end block
+01991      if (me["HEADGEAR"] <> nHead)
+               // /*----------------------------------------*
+               // *  Update Head Shapes & Collision Cubes  *
+               // *----------------------------------------*/
+01994          do
+01996          while 1
+02027              oObj = gsibling(child(HEADS), me["HEADGEAR"])
+02036              if (oObj <> #0)
+02063                  type(gsibling(child(PART[0]), 1)) = type(child(oObj))
+02078                  #970.var[0] = PART[0]
+02091                  #970.var[1] = oObj
+02104                  #970.var[2] = ROTATION
+02108                  call(#970)
+02109              end block
+02130              if (me["HEADGEAR"] == nHead)
+02133                  exit
+02136              else
+02142                  if Intersct(me)
+                           // /*--------------------------------------------*
+                           // *  Can't Place Backpack - Try Next HeadGear  *
+                           // *--------------------------------------------*/
+02162                      me["HEADGEAR"] += 1
+02186                      if (me["HEADGEAR"] > MAXIMUM[0])
+02206                          me["HEADGEAR"] = 0
+02207                      end block
+02208                  else
+02230                      nHead = me["HEADGEAR"]
+02231                      exit
+02234                  end block
+02235              end block
+02236          end while
+               // /*-----------------------------*
+               // *  Set HeadGear Visibilities  *
+               // *-----------------------------*/
+02241          repeat 8
+02253              invis(gsibling(child(PART[0]), inloop()))
+02254          next
+02288          vis(gsibling(child(PART[0]), HEAD[me["HEADGEAR"]]))
+           // /*--------------------*
+           // *  Update Face Type  *
+           // *--------------------*/
+02289      end block
+02320      TxSel(child(PART[0]), (me["FACE"] + 4), 239, 4, 4)
+02342      if (me["BACKPACK"] <> nBckPack)
+02345          do
+02347          while 1
+                   // /*---------------------------------------------*
+                   // *  Update Backpack Shape & Collision Cuboids  *
+                   // *---------------------------------------------*/
+02378              oObj = gsibling(child(BCKPACKS), me["BACKPACK"])
+02387              if (oObj <> #0)
+02409                  type(child(PART[2])) = type(oObj)
+02424                  #970.var[0] = PART[2]
+02437                  #970.var[1] = oObj
+02450                  #970.var[2] = ROTATION
+02454                  call(#970)
+02455              end block
+02476              if (me["BACKPACK"] == nBckPack)
+02479                  exit
+02482              else
+02488                  if Intersct(me)
+                           // /*--------------------------------------------*
+                           // *  Can't Place Backpack - Try Next Backpack  *
+                           // *--------------------------------------------*/
+02508                      me["BACKPACK"] += 1
+02532                      if (me["BACKPACK"] > MAXIMUM[2])
+02552                          me["BACKPACK"] = 0
+02553                      end block
+02554                  else
+02576                      nBckPack = me["BACKPACK"]
+02577                      exit
+02580                  end block
+02581              end block
+02582          end while
+           // /*-----------------------------*
+           // *  Set Body Texture & Colour  *
+           // *-----------------------------*/
+02585      end block
+02621      TxSel(child(PART[1]), me["BODY TEXTURE"], 238, 8, 8)
+02667      me["BODY COLOUR"] = COLOUR[me["BODY TEXTURE"]]
+           // /*--------------------------------*
+           // *  Switch on 'Colourable' Flags  *
+           // *--------------------------------*/
+02693      dflags(PART[1]) = (dflags(PART[1]) & ~0x10000)
+02696      repeat 5
+02726          dflags(PART[(inloop() + 2)]) = (dflags(PART[(inloop() + 2)]) & ~0x10000)
+02727      next
+           // /*----------------------------------*
+           // *  Colour Body, Legs, Hips & Arms  *
+           // *----------------------------------*/
+02757      ColBrick(PART[1], me["BODY COLOUR"])
+02785      ColBrick(PART[3], me["HIP COLOUR"])
+02813      ColBrick(PART[4], me["ARM COLOUR"])
+02841      ColBrick(PART[5], me["ARM COLOUR"])
+02869      ColBrick(PART[6], me["LEG COLOUR"])
+02897      ColBrick(PART[7], me["LEG COLOUR"])
+           // /*---------------------------------*
+           // *  Switch off 'Colourable' Flags  *
+           // *---------------------------------*/
+02922      dflags(PART[1]) = (dflags(PART[1]) | 0x10000)
+02925      repeat 5
+02954          dflags(PART[(inloop() + 2)]) = (dflags(PART[(inloop() + 2)]) | 0x10000)
+02955      next
+02969      Select(#889.var[0], 0)
+           // /*---------------------------------------*
+           // *  Calculate Speed/Acceleration Factor  *
+           // *---------------------------------------*/
+03013      me["SPEED/ACCEL FACTOR"] = FACESPD[me["FACE"]]
+03079      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+03155      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+           // /*--------------------------------*
+           // *  Calculate Dynamic Properties  *
+           // *--------------------------------*/
+03198      fTime = (me["TOP SPEED"] / me["ACCELERATION"])
+03224      me["FRICTION"] = (RATIO / fTime)
+03285      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+03286  end block
+03292  if (marker(1) == 1)
+03302      if (random((20 * frmrate())) == 1)
+               // /*---------------------*
+               // *  Play Random Sound  *
+               // *---------------------*/
+03327          if (me["RANDOM SOUND"] == 0)
+03361              sound(RANDSND[random(4)], PITCH[me["FACE"]], -2000, 0)
+03362          else
+03393              sound(me["RANDOM SOUND"], 64, -2000, 0)
+03394          end block
+03395      end block
+03396  end block
+03404  nOldM1 = marker(1)
+03405  end

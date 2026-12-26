@@ -1,0 +1,337 @@
+' Creator.exe  /  frmDetonators
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @005d92a0
+  LoadResPicture("BACKGROUND_PDA1_{width}")  ' @005d9411
+  frmDetonators.Picture = LoadResPicture("BACKGROUND_PDA1_{width}")  ' @005d9440
+  If DisplayWidth >= 1024 Then  ' @005d9484
+    Call frmDetonators.ScaleY((DesktopTop + 180), 3, 1)  ' @005d9525
+    Call frmDetonators.ScaleX((0 + DesktopLeft), 3, 1)  ' @005d95f8
+    Call frmDetonators.ScaleX(350, 3, 1)  ' @005d96ab
+    Call frmDetonators.ScaleY(459, 3, 1)  ' @005d974c
+    frmDetonators.led_explpane.Left = 59.0  ' @005d9791
+    v_005d9ac8_t1C = CInt(frmDetonators.ScaleY((DesktopTop + 180), 3, 1))  ' @005d9796
+    v_005d9ac8_t20 = CInt(frmDetonators.ScaleY(459, 3, 1))  ' @005d9796
+    v_005d9ac8_t48 = CInt(frmDetonators.ScaleX(350, 3, 1))  ' @005d9796
+L_005d9ac8:
+    v_005d9ad1_t1C = v_005d9ac8_t1C  ' @005d9acb
+    v_005d9ad1_t20 = v_005d9ac8_t20  ' @005d9acb
+    v_005d9ad1_t24 = CInt(frmDetonators.ScaleX((0 + DesktopLeft), 3, 1))  ' @005d9acb
+    v_005d9ad1_t48 = v_005d9ac8_t48  ' @005d9acb
+  Else
+    v_005d9ad1_t1C = 0  ' @005d97a5
+    v_005d9ad1_t20 = 0  ' @005d97a5
+    v_005d9ad1_t24 = 0  ' @005d97a5
+    v_005d9ad1_t48 = 0  ' @005d97a5
+    If DisplayWidth = 800 Then  ' @005d97a5
+      Call frmDetonators.ScaleY((DesktopTop + 140), 3, 1)  ' @005d9846
+      Call frmDetonators.ScaleX((0 + DesktopLeft), 3, 1)  ' @005d9919
+      Call frmDetonators.ScaleX(273, 3, 1)  ' @005d99cc
+      Call frmDetonators.ScaleY(359, 3, 1)  ' @005d9a6d
+      frmDetonators.led_explpane.Left = 59.0  ' @005d9ab2
+      v_005d9ac8_t1C = CInt(frmDetonators.ScaleY((DesktopTop + 140), 3, 1))  ' @005d9ab7
+      v_005d9ac8_t20 = CInt(frmDetonators.ScaleY(359, 3, 1))  ' @005d9ab7
+      v_005d9ac8_t48 = CInt(frmDetonators.ScaleX(273, 3, 1))  ' @005d9ab7
+      GoTo L_005d9ac8
+    End If
+  End If
+  Call frmDetonators.Move(v_005d9ad1_t24, v_005d9ad1_t1C, v_005d9ad1_t48, v_005d9ad1_t20)  ' @005d9b97
+  Call Module.sub_5ACAB0(t90, Me)  ' @005d9bd7
+  LoadResPicture("EXPL_{width}_TITLE")  ' @005d9cbe
+  frmDetonators.led_explpane.Picture = LoadResPicture("EXPL_{width}_TITLE")  ' @005d9d05
+  For t44 = 0 To 7 Step 1  ' @005d9da7
+L_005d9dad:
+  If InRange(t44) <> 0 Then  ' @005d9daf
+    LoadResPicture("EXPL_{width}_spot-{n}")  ' @005d9f11
+    frmDetonators.led_explpane.Picture = LoadResPicture("EXPL_{width}_spot-{n}")  ' @005d9f58
+    Next t44  ' @005d9fd2
+    GoTo L_005d9dad
+  End If
+  LoadResPicture("EXPL_{width}_DETONATE-OFF")  ' @005da094
+  frmDetonators.list_detonators.ListImages()  ' @005da0b6
+  frmDetonators.list_detonators.ListImages.Add(1, Missing, LoadResPicture("EXPL_{width}_DETONATE-OFF"))  ' @005da148
+  LoadResPicture("EXPL_{width}_DETONATE-ON")  ' @005da27e
+  frmDetonators.list_detonators.ListImages()  ' @005da2a0
+  frmDetonators.list_detonators.ListImages.Add(2, Missing, LoadResPicture("EXPL_{width}_DETONATE-ON"))  ' @005da32f
+  LoadResPicture("EXPL_{width}_RANDOM-OFF")  ' @005da465
+  frmDetonators.list_detonators.ListImages()  ' @005da487
+  frmDetonators.list_detonators.ListImages.Add(3, Missing, LoadResPicture("EXPL_{width}_RANDOM-OFF"))  ' @005da519
+  LoadResPicture("EXPL_{width}_RANDOM-ON")  ' @005da64f
+  frmDetonators.list_detonators.ListImages()  ' @005da671
+  frmDetonators.list_detonators.ListImages.Add(4, Missing, LoadResPicture("EXPL_{width}_RANDOM-ON"))  ' @005da703
+  LoadResPicture("EXPL_{width}_CLOCK-OFF")  ' @005da839
+  frmDetonators.list_detonators.ListImages()  ' @005da85b
+  frmDetonators.list_detonators.ListImages.Add(5, Missing, LoadResPicture("EXPL_{width}_CLOCK-OFF"))  ' @005da8ed
+  For t44 = 0 To 8 Step 1  ' @005da9c6
+L_005da9cc:
+  If InRange(t44) <> 0 Then  ' @005da9d3
+    LoadResPicture("EXPL_{width}_CLOCK-{n}")  ' @005daa93
+    frmDetonators.list_detonators.ListImages()  ' @005daab5
+    frmDetonators.list_detonators.ListImages.Add((6 + t44), Missing, LoadResPicture("EXPL_{width}_CLOCK-{n}"))  ' @005dab59
+    Next t44  ' @005dabf2
+    GoTo L_005da9cc
+  End If
+  LoadResPicture("BUT_{width}_OK_OFF")  ' @005dacb5
+  frmDetonators.list_detonators.ListImages()  ' @005dacd7
+  frmDetonators.list_detonators.ListImages.Add(15, Missing, LoadResPicture("BUT_{width}_OK_OFF"))  ' @005dad6d
+  LoadResPicture("BUT_{width}_OK_ON")  ' @005daea2
+  frmDetonators.list_detonators.ListImages()  ' @005daeca
+  frmDetonators.list_detonators.ListImages.Add(16, Missing, LoadResPicture("BUT_{width}_OK_ON"))  ' @005daf56
+  frmDetonators.list_detonators.ListImages()  ' @005daff3
+  Read frmDetonators.list_detonators.ListImages(15).Picture  ' @005db065
+  frmDetonators.But_exit.Picture = frmDetonators.list_detonators.ListImages(15).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @005db090
+End Sub
+
+Sub Set_detonators()  ' @005db1c0
+  Read frmDetonators.Tag  ' @005db243
+  For t28 = 1 To 8 Step 1  ' @005db2d1
+L_005db2dd:
+  If InRange(t28) <> 0 Then  ' @005db2df
+    frmDetonators.list_detonators.ListImages()  ' @005db34a
+    Read frmDetonators.list_detonators.ListImages(5).Picture  ' @005db3b0
+    frmDetonators.expl_clock(t28).Picture = frmDetonators.list_detonators.ListImages(5).Picture  ' @005db3f3
+    frmDetonators.expl_clock(t28).Tag = "off"  ' @005db49c
+    frmDetonators.list_detonators.ListImages()  ' @005db530
+    Read frmDetonators.list_detonators.ListImages(3).Picture  ' @005db596
+    frmDetonators.expl_bang(t28).Picture = frmDetonators.list_detonators.ListImages(3).Picture  ' @005db5d9
+    frmDetonators.expl_bang(t28).Tag = "off"  ' @005db682
+    If (CInt(Val(frmDetonators.Tag)) And (2 ^ (t28 - 1))) <> 0 Then  ' @005db722
+      frmDetonators.list_detonators.ListImages()  ' @005db78d
+      Read frmDetonators.list_detonators.ListImages(2).Picture  ' @005db7f0
+      frmDetonators.det(t28).Picture = frmDetonators.list_detonators.ListImages(2).Picture  ' @005db833
+      frmDetonators.explosivepanel(t28).Enabled = True  ' @005db8d9
+    Else
+      frmDetonators.list_detonators.ListImages()  ' @005db951
+      Read frmDetonators.list_detonators.ListImages(1).Picture  ' @005db9b7
+      frmDetonators.det(t28).Picture = frmDetonators.list_detonators.ListImages(1).Picture  ' @005db9fa
+      frmDetonators.explosivepanel(t28).Enabled = False  ' @005dbaa0
+    End If
+    Next t28  ' @005dbae1
+    GoTo L_005db2dd
+  End If
+End Sub
+
+Sub But_exit_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005dbb80
+  If HelpMode <> 1 Then  ' @005dbbfd
+    frmDetonators.list_detonators.ListImages()  ' @005dbc27
+    Read frmDetonators.list_detonators.ListImages(16).Picture  ' @005dbc8d
+    frmDetonators.But_exit.Picture = frmDetonators.list_detonators.ListImages(16).Picture  ' BUT_800_OK_ON / BUT_1024_OK_ON  ' @005dbcb8
+  End If
+End Sub
+
+Sub But_exit_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005dbd70
+  If HelpMode <> 1 Then  ' @005dbded
+    frmDetonators.list_detonators.ListImages()  ' @005dbe17
+    Read frmDetonators.list_detonators.ListImages(15).Picture  ' @005dbe7d
+    frmDetonators.But_exit.Picture = frmDetonators.list_detonators.ListImages(15).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @005dbea8
+  End If
+End Sub
+
+Sub explodecolor_Click(ByRef Index As Integer)  ' @005dbf60
+  If HelpMode = 1 Then  ' @005dbfcb
+    Call Module.sub_5B0550("10041")  ' @005dbfdf
+  End If
+End Sub
+
+Sub Form_Click()  ' @005dc030
+  Call Module.sub_5B0A20()  ' @005dc070
+End Sub
+
+Sub unknown_6()  ' @005dc0a0
+  ' Inferred purpose — Play the detonator help sound
+  If HelpMode = 1 Then  ' @005dc109
+    Call Module.sub_5B0550("10012")  ' @005dc11d
+  Else
+    frmSound.Audio.PlayMs(DetonatorSound, -1, -1)  ' @005dc1c3
+    Read t30.Visible  ' @005dc20d
+    If t30.Visible = -1 Then  ' @005dc22f
+      t30.Visible = 0  ' @005dc266
+      v_005dc2a7_eax = -1  ' @005dc26b
+    Else
+      t30.Visible = -1  ' @005dc2a3
+      v_005dc2a7_eax = 0  ' @005dc2a5
+    End If
+    t20.Visible = v_005dc2a7_eax  ' @005dc2d4
+  End If
+End Sub
+
+Sub det_Click(ByRef Index As Integer)  ' @005dc330
+  If HelpMode = 1 Then  ' @005dc3a4
+    Call Module.sub_5B0550("10042")  ' @005dc3b8
+  Else
+    Call frmButsounds.Play(Sound_I0517)  ' @005dc3fe
+    frmDetonators.explosivepanel(Index).Visible = False  ' @005dc46b
+    frmViz.Viz.SetMarker(4, Index)  ' @005dc504
+    frmViz.Viz.SetMarker(5, 1)  ' @005dc594
+  End If
+End Sub
+
+Sub expl_bang_Click(ByRef Index As Integer)  ' @005dc610
+  If HelpMode = 1 Then  ' @005dc699
+    Call Module.sub_5B0550("10044")  ' @005dc6ad
+  Else
+    Call frmButsounds.Play(Sound_I0506)  ' @005dc6f3
+    frmDetonators.list_detonators.ListImages()  ' @005dc76b
+    Read frmDetonators.list_detonators.ListImages(5).Picture  ' @005dc7d1
+    frmDetonators.expl_clock(Index).Picture = frmDetonators.list_detonators.ListImages(5).Picture  ' EXPL_800_CLOCK-OFF / EXPL_1024_CLOCK-OFF  ' @005dc814
+    frmDetonators.list_detonators.ListImages()  ' @005dc8ad
+    Read frmDetonators.list_detonators.ListImages(4).Picture  ' @005dc913
+    frmDetonators.expl_bang(Index).Picture = frmDetonators.list_detonators.ListImages(4).Picture  ' EXPL_800_RANDOM-ON / EXPL_1024_RANDOM-ON  ' @005dc956
+    frmDetonators.list_detonators.ListImages()  ' @005dc9ef
+    Read frmDetonators.list_detonators.ListImages(1).Picture  ' @005dca55
+    frmDetonators.det(Index).Picture = frmDetonators.list_detonators.ListImages(1).Picture  ' EXPL_800_DETONATE-OFF / EXPL_1024_DETONATE-OFF  ' @005dca98
+    frmDetonators.expl_bang(Index).Tag = "Running"  ' @005dcb29
+    frmViz.Viz.SetMarker(4, Index)  ' @005dcbc5
+    frmViz.Viz.SetMarker(5, 2)  ' @005dcc4c
+    frmDetonators.tmr_random.Enabled = True  ' @005dcc85
+  End If
+End Sub
+
+Sub expl_clock_Click(ByRef Index As Integer)  ' @005dcd10
+  If HelpMode = 1 Then  ' @005dcd96
+    Call Module.sub_5B0550("10043")  ' @005dcdaa
+  Else
+    Call frmButsounds.Play(Sound_I0506)  ' @005dcdf0
+    frmDetonators.list_detonators.ListImages()  ' @005dce65
+    Read frmDetonators.list_detonators.ListImages(6).Picture  ' @005dcecb
+    frmDetonators.expl_clock(Index).Picture = frmDetonators.list_detonators.ListImages(6).Picture  ' EXPL_800_CLOCK-0 / EXPL_1024_CLOCK-0  ' @005dcf08
+    frmDetonators.list_detonators.ListImages()  ' @005dcf9e
+    Read frmDetonators.list_detonators.ListImages(3).Picture  ' @005dd004
+    frmDetonators.expl_bang(Index).Picture = frmDetonators.list_detonators.ListImages(3).Picture  ' EXPL_800_RANDOM-OFF / EXPL_1024_RANDOM-OFF  ' @005dd041
+    frmDetonators.list_detonators.ListImages()  ' @005dd0d7
+    Read frmDetonators.list_detonators.ListImages(1).Picture  ' @005dd13d
+    frmDetonators.det(Index).Picture = frmDetonators.list_detonators.ListImages(1).Picture  ' EXPL_800_DETONATE-OFF / EXPL_1024_DETONATE-OFF  ' @005dd17a
+    frmDetonators.expl_clock(Index).Tag = "100"  ' @005dd22a
+    frmDetonators.tmr_expl_clock.Enabled = True  ' @005dd279
+  End If
+End Sub
+
+Sub tmr_expl_clock_Timer()  ' @005dd310
+  For t24 = 1 To 8 Step 1  ' @005dd3ec
+L_005dd3f8:
+  If InRange(t24) <> 0 Then  ' @005dd3fa
+    Read frmWiz.modeswitch.Tag  ' @005dd437
+    If frmWiz.modeswitch.Tag <> "Play" Then  ' @005dd481
+      frmDetonators.tmr_expl_clock.Enabled = False  ' @005dd49a
+    End If
+    Read frmDetonators.expl_clock(t24).Tag  ' @005dd515
+    If frmDetonators.expl_clock(t24).Tag <> "off" Then  ' @005dd569
+      Read frmDetonators.expl_clock(t24).Tag  ' @005dd624
+      frmDetonators.expl_clock(t24).Tag = CStr((Val(frmDetonators.expl_clock(t24).Tag) - 1))  ' @005dd68d
+      Read frmDetonators.expl_clock(t24).Tag  ' @005dd733
+      If frmDetonators.expl_clock(t24).Tag = 0 Then  ' @005dd7b5
+        frmSound.Audio.PlayMs(DetonatorSound, -1, -1)  ' @005dd870
+        Call frmDetonators.det_Click(t24)  ' @005dd8ac
+        frmDetonators.explosivepanel(t24).Visible = False  ' @005dd91e
+        frmViz.Viz.SetMarker(4, t24)  ' @005dd9d2
+        frmViz.Viz.SetMarker(5, 1)  ' @005dda73
+      Else
+        If frmDetonators.expl_clock(t24).Tag = 90 Then  ' @005ddacf
+          frmDetonators.list_detonators.ListImages()  ' @005ddb3a
+          Read frmDetonators.list_detonators.ListImages(6).Picture  ' @005ddba0
+          frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(6).Picture  ' @005ddbe3
+        Else
+          If frmDetonators.expl_clock(t24).Tag = 80 Then  ' @005ddc2e
+            frmDetonators.list_detonators.ListImages()  ' @005ddc99
+            Read frmDetonators.list_detonators.ListImages(7).Picture  ' @005ddcff
+            frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(7).Picture  ' @005ddd42
+          Else
+            If frmDetonators.expl_clock(t24).Tag = 70 Then  ' @005ddd8d
+              frmDetonators.list_detonators.ListImages()  ' @005dddf8
+              Read frmDetonators.list_detonators.ListImages(8).Picture  ' @005dde5e
+              frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(8).Picture  ' @005ddea1
+            Else
+              If frmDetonators.expl_clock(t24).Tag = 60 Then  ' @005ddeec
+                frmDetonators.list_detonators.ListImages()  ' @005ddf57
+                Read frmDetonators.list_detonators.ListImages(9).Picture  ' @005ddfbd
+                frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(9).Picture  ' @005de000
+              Else
+                If frmDetonators.expl_clock(t24).Tag = 50 Then  ' @005de04b
+                  frmDetonators.list_detonators.ListImages()  ' @005de0b6
+                  Read frmDetonators.list_detonators.ListImages(10).Picture  ' @005de11c
+                  frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(10).Picture  ' @005de15f
+                Else
+                  If frmDetonators.expl_clock(t24).Tag = 40 Then  ' @005de1aa
+                    frmDetonators.list_detonators.ListImages()  ' @005de215
+                    Read frmDetonators.list_detonators.ListImages(11).Picture  ' @005de27b
+                    frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(11).Picture  ' @005de2be
+                    If HRESULT_005de2be < 0 Then  ' @005de2c3
+                      CheckHRESULT frmDetonators.expl_clock(t24)  ' @005de2d2
+                    End If
+                  Else
+                    If frmDetonators.expl_clock(t24).Tag = 30 Then  ' @005de343
+                      frmDetonators.list_detonators.ListImages()  ' @005de3ae
+                      Read frmDetonators.list_detonators.ListImages(12).Picture  ' @005de414
+                      frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(12).Picture  ' @005de457
+                    Else
+                      If frmDetonators.expl_clock(t24).Tag = 20 Then  ' @005de4a2
+                        frmDetonators.list_detonators.ListImages()  ' @005de50d
+                        Read frmDetonators.list_detonators.ListImages(13).Picture  ' @005de573
+                        frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(13).Picture  ' @005de5b6
+                      Else
+                        If frmDetonators.expl_clock(t24).Tag = 10 Then  ' @005de637
+                          frmDetonators.list_detonators.ListImages()  ' @005de6a2
+                          Read frmDetonators.list_detonators.ListImages(14).Picture  ' @005de708
+                          frmDetonators.expl_clock(t24).Picture = frmDetonators.list_detonators.ListImages(14).Picture  ' @005de74b
+                        End If
+                      End If
+                    End If
+                  End If
+                End If
+              End If
+            End If
+          End If
+        End If
+      End If
+    End If
+    Next t24  ' @005de7a9
+    GoTo L_005dd3f8
+  End If
+End Sub
+
+Sub But_Exit_Click()  ' @005de870
+  If HelpMode = 1 Then  ' @005de8e1
+    Call Module.sub_5B0550("10092")  ' @005de8f5
+  Else
+    frmWiz.modeswitch.Enabled = True  ' @005de941
+    Call frmButsounds.Play(Sound_I0025)  ' @005de9a4
+    Call Module.sub_5B20F0(0)  ' @005de9d0
+    frmDetonators.Visible = False  ' @005de9da
+  End If
+End Sub
+
+Sub tmr_random_Timer()  ' @005dea40
+  Read frmWiz.modeswitch.Tag  ' @005deb0e
+  If frmWiz.modeswitch.Tag <> "Play" Then  ' @005deb5e
+    frmDetonators.tmr_random.Enabled = False  ' @005deb77
+  End If
+  For t34 = 1 To 8 Step 1  ' @005debec
+L_005debf2:
+  If InRange(t34) <> 0 Then  ' @005debf4
+    Read frmDetonators.expl_bang(t34).Tag  ' @005dec56
+    If frmDetonators.expl_bang(t34).Tag = "Running" Then  ' @005deca9
+      Read frmDetonators.expl_bang(t34).Tag  ' @005ded0b
+      If frmDetonators.expl_bang(t34).Tag = "flash off" Then  ' @005ded66
+        frmDetonators.list_detonators.ListImages()  ' @005dedd1
+        Read frmDetonators.list_detonators.ListImages(3).Picture  ' @005dee37
+        frmDetonators.expl_bang(0).Picture = frmDetonators.list_detonators.ListImages(3).Picture  ' @005dee7a
+        frmDetonators.expl_bang(t34).Tag = "flash Lit"  ' @005def23
+      Else
+        If frmDetonators.expl_bang(t34).Tag = "flash Lit" Then  ' @005def67
+          frmDetonators.list_detonators.ListImages()  ' @005defd2
+          Read frmDetonators.list_detonators.ListImages(4).Picture  ' @005df038
+          frmDetonators.expl_bang(0).Picture = frmDetonators.list_detonators.ListImages(4).Picture  ' @005df07b
+          frmDetonators.expl_bang(t34).Tag = "flash Off"  ' @005df10e
+        End If
+      End If
+    End If
+    Next t34  ' @005df155
+    GoTo L_005debf2
+  End If
+End Sub

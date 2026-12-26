@@ -1,0 +1,246 @@
+// SCL Standard Path
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  ROTATION = 0.0
+   2  PI = 3.1415929794311523
+   3  PATH = 998
+   4  LINE = 1122
+   5  CORNER = [1000, 1002, 1006, 1004]
+   6  HORIZ = [1001, 1005]
+   7  VERT = [999, 1003]
+   8  oCurrent = 0
+   9  oOld = 0
+  10  LENGTH = 0
+  11  nLength = 0
+  12  nL = 0
+  13  nWidth = 0
+  14  nRadius = 0
+  15  nX = [0, 0]
+  16  nY = [0, 0]
+  17  nZ = [0, 0]
+  18  VRUNITS = 80
+  19  nHeight = 0
+
+       // /*
+       // *  ROUTINE TO PLACE & RE-SIZE STANDARD VEHICLE PATH
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 30.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Minifigure object number
+       // *                          ROTATION .. Minifigure rotation
+       // *
+       // */
+00179  if first()
+           // /*--------------------------------------*
+           // *  Define Path Section Object Numbers  *
+           // *--------------------------------------*/
+00191      CORNER[0] = #1000_STANDARD_CORNER_4
+00201      CORNER[1] = #1002_STANDARD_CORNER_3
+00211      CORNER[2] = #1006_STANDARD_CORNER_1
+00222      CORNER[3] = #1004_STANDARD_CORNER_2
+00232      HORIZ[0] = #1001_STANDARD_STRAIGHT_3_4
+00242      HORIZ[1] = #1005_STANDARD_STRAIGHT_1_2
+00252      VERT[0] = #999_STANDARD_STRAIGHT_4_1
+00262      VERT[1] = #1003_STANDARD_STRAIGHT_2_3
+00268      PATH = me
+00276      LINE = #1122_LINE_1122_
+00277  else
+           // /*---------------------------------------*
+           // *  Check Whether Selection Has Changed  *
+           // *---------------------------------------*/
+00296      if (me["CHANGE"] == 1)
+00314          me["CHANGE"] = 0
+00321          OBJECT = #0_RootObject
+00334          if (#889_SCL_Select.var[0] <> #0_RootObject)
+                   // /*---------------------------------------------------*
+                   // *  Tree Walk Selection Until a Minifigure is Found  *
+                   // *---------------------------------------------------*/
+00344              oOld = #0_RootObject
+00357              oCurrent = #889_SCL_Select.var[0]
+00358              do
+00369              while (child(oCurrent) <> #0_RootObject)
+00382                  oCurrent = child(oCurrent)
+00383              end while
+00386              do
+00400              while (oOld <> #889_SCL_Select.var[0])
+00410                  if attr?(oCurrent, 31)
+                           // /*-----------------------------------------------------*
+                           // *  Check Whether Object is a Driver/Pilot Minifigure  *
+                           // *-----------------------------------------------------*/
+00450                      if !strncmp(oCurrent["VB DIALOGUE"], "minifig", 7)
+                               // /*-------------------------------------------------------------------------------*
+                               // *  Ensure Driver/Pilot is Not Police and is Linked to at Least One Other Brick  *
+                               // *-------------------------------------------------------------------------------*/
+00603                          if ((((oCurrent["TYPE"] > 1) && (oCurrent["FIGURE-OF-EIGHT"] == 0)) && (oCurrent["FOLLOW ROADS"] == 0)) && ((strcmp(oCurrent["VB DIALOGUE"], "minifig_town") || (LinkedTo(gsibling(child(oCurrent), 7), 0, 1) <> #0_RootObject)) || (LinkedTo(gsibling(child(oCurrent), 8), 0, 1) <> #0_RootObject)))
+00613                              OBJECT = oCurrent
+00614                              exit
+                               // /*-------------------------------------*
+                               // *  Check Whether Object is an Aerial  *
+                               // *-------------------------------------*/
+00617                          end block
+00618                      end block
+00653                      if !strcmp(oCurrent["VB DIALOGUE"], "aerial")
+                               // /*-------------------------------------------------------*
+                               // *  Ensure Aerial is Linked to at Least One Other Brick  *
+                               // *-------------------------------------------------------*/
+00747                          if ((((oCurrent["TYPE"] > 1) && (oCurrent["FIGURE-OF-EIGHT"] == 0)) && (oCurrent["FOLLOW ROADS"] == 0)) && (LinkedTo(gsibling(child(oCurrent), 4), 0, 1) <> #0_RootObject))
+00757                              OBJECT = oCurrent
+00758                              exit
+00761                          end block
+00762                      end block
+00763                  end block
+00772                  oOld = oCurrent
+00783                  if (sibling(oCurrent) <> #0_RootObject)
+                           // /*----------------------------*
+                           // *  Find Next Sibling/Parent  *
+                           // *----------------------------*/
+00796                      oCurrent = sibling(oCurrent)
+00797                      do
+00808                      while (child(oCurrent) <> #0_RootObject)
+00821                          oCurrent = child(oCurrent)
+00822                      end while
+00825                  else
+00838                      oCurrent = parent(oCurrent)
+00839                  end block
+00840              end while
+00843          end block
+00844      end block
+00849      invis(PATH)
+00854      invis(LINE)
+00868      if ((marker(1) <> 1) && (OBJECT <> #0_RootObject))
+               // /*----------------------*
+               // *  Find Path Rotation  *
+               // *----------------------*/
+00888          ROTATION = yrot(child(gsibling(child(OBJECT), 3)))
+00893          vis(PATH)
+00902          yrot(PATH) = 0
+               // /*-----------------------*
+               // *  Get Path Parameters  *
+               // *-----------------------*/
+00933          nLength = (OBJECT["PATH LENGTH"] * VRUNITS)
+00963          nWidth = (OBJECT["PATH WIDTH"] * VRUNITS)
+00996          nRadius = (OBJECT["CORNER RADIUS"] * VRUNITS)
+01021          LENGTH = (2 * ((nLength + nWidth) + (PI * nRadius)))
+01055          nL = (OBJECT["START POSITION"] * LENGTH)
+               // /*----------------------------*
+               // *  Set Overall Size of Path  *
+               // *----------------------------*/
+01075          xsize(PATH) = (nLength + (2 * nRadius))
+01095          zsize(PATH) = (nWidth + (2 * nRadius))
+               // /*------------------------------------*
+               // *  Set Sizes & Positions of Corners  *
+               // *------------------------------------*/
+01098          repeat 4
+01116              xsize(CORNER[(4 - inloop())]) = nRadius
+01134              zsize(CORNER[(4 - inloop())]) = nRadius
+01164              xpos(CORNER[(4 - inloop())]) = (((4 - inloop()) % 2) * (nLength + nRadius))
+01194              zpos(CORNER[(4 - inloop())]) = (((4 - inloop()) / 2) * (nWidth + nRadius))
+01195          next
+               // /*----------------------------------------------*
+               // *  Set Sizes & Positions of Straight Sections  *
+               // *----------------------------------------------*/
+01199          repeat 2
+01216              xsize(HORIZ[(2 - inloop())]) = nLength
+01233              zsize(HORIZ[(2 - inloop())]) = nRadius
+01250              xpos(HORIZ[(2 - inloop())]) = nRadius
+01276              zpos(HORIZ[(2 - inloop())]) = ((2 - inloop()) * (nWidth + nRadius))
+01293              xsize(VERT[(2 - inloop())]) = nRadius
+01310              zsize(VERT[(2 - inloop())]) = nWidth
+01336              xpos(VERT[(2 - inloop())]) = ((2 - inloop()) * (nLength + nRadius))
+01353              zpos(VERT[(2 - inloop())]) = nRadius
+01354          next
+               // /*-----------------------------------------------------------------------*
+               // *  Set Position of Path Depending Upon Which Section Vehicle Starts On  *
+               // *-----------------------------------------------------------------------*
+               // *-------------*
+               // *  Section 1  *
+               // *-------------*/
+01368          if (nL < (nWidth / 2))
+01418              apos(xsize(VERT[1]), 0, ((zsize(VERT[1]) / 2) + nL), VERT[1], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 2  *
+               // *-------------*/
+01420          end block
+01455          if ((nL >= (nWidth / 2)) && (nL < ((nWidth / 2) + (nRadius * (PI / 2)))))
+01543              apos((nRadius * fcos(((180 * (nL - (nWidth / 2))) / (PI * nRadius)))), 0, (nRadius * fsin(((180 * (nL - (nWidth / 2))) / (PI * nRadius)))), CORNER[3], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 3  *
+               // *-------------*/
+01545          end block
+01596          if ((nL >= ((nWidth / 2) + (nRadius * (PI / 2)))) && (nL < (((nWidth / 2) + (nRadius * (PI / 2))) + nLength)))
+01662              apos((xsize(HORIZ[1]) - ((nL - (nWidth / 2)) - (nRadius * (PI / 2)))), 0, zsize(HORIZ[1]), HORIZ[1], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 4  *
+               // *-------------*/
+01664          end block
+01718          if ((nL >= (((nWidth / 2) + (nRadius * (PI / 2))) + nLength)) && (nL < (((nWidth / 2) + (nRadius * PI)) + nLength)))
+01847              apos((xsize(CORNER[2]) - (nRadius * fsin(((180 * (((nL - (nWidth / 2)) - (nRadius * (PI / 2))) - nLength)) / (PI * nRadius))))), 0, (nRadius * fcos(((180 * (((nL - (nWidth / 2)) - (nRadius * (PI / 2))) - nLength)) / (PI * nRadius)))), CORNER[2], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 5  *
+               // *-------------*/
+01849          end block
+01904          if ((nL >= (((nWidth / 2) + (nRadius * PI)) + nLength)) && (nL < (((3 * (nWidth / 2)) + (nRadius * PI)) + nLength)))
+01965              apos(0, 0, (zsize(VERT[0]) - (((nL - (nWidth / 2)) - (nRadius * PI)) - nLength)), VERT[0], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 6  *
+               // *-------------*/
+01967          end block
+02030          if ((nL >= (((3 * (nWidth / 2)) + (nRadius * PI)) + nLength)) && (nL < (((3 * (nWidth / 2)) + ((3 * nRadius) * (PI / 2))) + nLength)))
+02171              apos((xsize(CORNER[0]) - (nRadius * fcos(((180 * (((nL - (3 * (nWidth / 2))) - (nRadius * PI)) - nLength)) / (PI * nRadius))))), 0, (zsize(CORNER[0]) - (nRadius * fsin(((180 * (((nL - (3 * (nWidth / 2))) - (nRadius * PI)) - nLength)) / (PI * nRadius))))), CORNER[0], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 7  *
+               // *-------------*/
+02173          end block
+02243          if ((nL >= (((3 * (nWidth / 2)) + ((3 * nRadius) * (PI / 2))) + nLength)) && (nL < (((3 * (nWidth / 2)) + ((3 * nRadius) * (PI / 2))) + (2 * nLength))))
+02302              apos((((nL - (3 * (nWidth / 2))) - ((3 * nRadius) * (PI / 2))) - nLength), 0, 0, HORIZ[0], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 8  *
+               // *-------------*/
+02304          end block
+02357          if ((nL >= (((3 * (nWidth / 2)) + ((3 * nRadius) * (PI / 2))) + (2 * nLength))) && (nL < (LENGTH - (nWidth / 2))))
+02502              apos((nRadius * fsin(((180 * (((nL - (3 * (nWidth / 2))) - ((3 * nRadius) * (PI / 2))) - (2 * nLength))) / (PI * nRadius)))), 0, (zsize(CORNER[1]) - (nRadius * fcos(((180 * (((nL - (3 * (nWidth / 2))) - ((3 * nRadius) * (PI / 2))) - (2 * nLength))) / (PI * nRadius))))), CORNER[1], nX[0], nY[0], nZ[0])
+               // /*-------------*
+               // *  Section 9  *
+               // *-------------*/
+02504          end block
+02531          if ((nL >= (LENGTH - (nWidth / 2))) && (nL < LENGTH))
+02586              apos(xsize(VERT[1]), 0, (((zsize(VERT[1]) / 2) - LENGTH) + nL), VERT[1], nX[0], nY[0], nZ[0])
+02588          end block
+02618          apos(xcent(OBJECT), 0, zcent(OBJECT), OBJECT, nX[1], nHeight, nZ[1])
+02627          nY[1] = 0
+02645          if (OBJECT["TYPE"] == 3)
+02681              nY[1] = OBJECT["CRUISING ALTITUDE"]
+02713              if !((nY[1] > nHeight) && (nY[1] < (nHeight + ysize(OBJECT))))
+                       // /*---------------------------------------*
+                       // *  Aircraft Path - Place Vertical Line  *
+                       // *---------------------------------------*/
+02727                  if (nY[1] < nHeight)
+02744                      ypos(LINE) = nY[1]
+02764                      ysize(LINE) = (nHeight - nY[1])
+02765                  else
+02787                      ypos(LINE) = (nHeight + ysize(OBJECT))
+02814                      ysize(LINE) = ((nY[1] - nHeight) - ysize(OBJECT))
+02815                  end block
+02840                  xpos(LINE) = (nX[1] - (xsize(LINE) / 2))
+02865                  zpos(LINE) = (nZ[1] - (zsize(LINE) / 2))
+02870                  vis(LINE)
+                   // /*---------------------*
+                   // *  Place Path Object  *
+                   // *---------------------*/
+02871              end block
+02872          end block
+02894          xpos(PATH) += (nX[1] - nX[0])
+02916          ypos(PATH) += (nY[1] - nY[0])
+02938          zpos(PATH) += (nZ[1] - nZ[0])
+02961          apos(0, 0, 0, PATH, nX[0], nY[0], nZ[0])
+02984          xcent(PATH) = (nX[1] - nX[0])
+03006          zcent(PATH) = (nZ[1] - nZ[0])
+03040          yrot(PATH) = (-OBJECT["ORIENTATION"] + ROTATION)
+03041      end block
+03042  end block
+03043  end

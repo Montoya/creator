@@ -1,0 +1,429 @@
+// world/world_001 object 2408
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0
+   3  v3 = 0
+   4  v4 = [0, 0]
+   5  v5 = 0
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 10
+   9  v9 = [30, 8, 2, 39, 18, 14]
+  10  v10 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2, 2, 2, 4, 3, 3, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 1, 1, 1, 4, 4, 4, 4, 4, 4]
+  11  v11 = [22, 23, 24, 25, 26]
+  12  v12 = [27, 28, 29, 30, 31]
+  13  v13 = [71, 69, 68, 70, 66, 65, 64, 67, 72]
+  14  v14 = 0
+  15  v15 = 0
+  16  v16 = 0
+  17  v17 = [0, 0]
+  18  v18 = [0, 73, 78, 39, 76, 71, 65, 37, 77, 51, 12, 77, 70, 67, 66, 75, 68, 69, 74]
+  19  v19 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 4, 5, 6, 7, 8]
+  20  v20 = 0
+  21  v21 = 0
+  22  v22 = [0, 0]
+  23  v23 = [0, 0]
+  24  v24 = [0, 0]
+  25  v25 = -1
+  26  v26 = 0.0
+  27  v27 = 0.0
+  28  v28 = 0.0
+  29  v29 = [0.8500000238418579, 0.75, 1.0, 0.925000011920929, 0.800000011920929, 0.875, 0.8999999761581421, 0.699999988079071, 0.9750000238418579]
+  30  v30 = 0.0
+  31  v31 = 0.0
+  32  v32 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  33  v33 = 0
+  34  v34 = 0
+  35  v35 = 0
+  36  v36 = 0
+  37  v37 = 0
+  38  v38 = 0
+  39  v39 = [0, 0, 0]
+
+00838  if (v2 == 0)
+00853      v31 = -log(0.1999969482421875)
+00856      repeat 3
+00875          v39[(3 - inloop())] = gsibling(child(me), (3 - inloop()))
+00876      next
+00883      repeat v8
+00909          v32[(v8 - inloop())] = gsibling(child(me), ((v8 - inloop()) + 3))
+00910      next
+00927      v34 = gsibling(child(object(counter(20))), 0)
+00942      v35 = gsibling(child(object(counter(20))), 1)
+00957      v36 = gsibling(child(object(counter(20))), 2)
+00973      v38 = gsibling(child(object(counter(20))), 3)
+00989      v37 = gsibling(child(object(counter(20))), 4)
+01005      v1 = me["TYPE"]
+01026      v3 = me["HEADGEAR"]
+01044      v0 = me["SEATED"]
+01065      v5 = me["BACKPACK"]
+01094      v4[0] = me["LEFT HAND TOOL"]
+01124      v4[1] = me["RIGHT HAND TOOL"]
+01168      me["SPEED/ACCEL FACTOR"] = v29[me["FACE"]]
+01234      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+01310      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+01353      v30 = (me["TOP SPEED"] / me["ACCELERATION"])
+01379      me["FRICTION"] = (v31 / v30)
+01440      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+01455      me["SPEED"] = 0
+01501      me["CRUISING ALTITUDE"] = (500 + (me["FACE"] * 250))
+01519      #998["CHANGE"] = 1
+01537      #1007["CHANGE"] = 1
+01540      repeat 3
+01550          kill(v39[(3 - inloop())])
+01551      next
+01568      if (me["TYPE"] > 0)
+01590          unkill(v39[(me["TYPE"] - 1)])
+01591      end block
+01607      v1 = me["TYPE"]
+01613      if (v1 == 0)
+01625          dflags(me) &= ~0x1020
+01626      end block
+01632      if (v1 == 1)
+01643          dflags(me) |= 0x1020
+01644      end block
+01650      if (v1 > 1)
+01660          dflags(me) |= 0x20
+01670          dflags(me) &= ~0x1000
+01671      end block
+01676      v2 = 1
+01677  end block
+01681  if prpchng?(me)
+01708      v26 = ((yrot(child(gsibling(child(me), 3))) + 360) % 360)
+01727      v6 = int(((v26 + 0.5) / 90))
+01751      if (me["HEADGEAR"] > v9[0])
+01771          me["HEADGEAR"] = 0
+01772      end block
+01792      if (me["FACE"] > v9[1])
+01808          me["FACE"] = 0
+01809      end block
+01833      if (me["BACKPACK"] > v9[2])
+01853          me["BACKPACK"] = 0
+01854      end block
+01883      if (me["BODY TEXTURE"] > v9[3])
+01907          me["BODY TEXTURE"] = 0
+01908      end block
+01939      if (me["LEFT HAND TOOL"] > v9[4])
+01965          me["LEFT HAND TOOL"] = 0
+01966      end block
+01998      if (me["RIGHT HAND TOOL"] > v9[4])
+02025          me["RIGHT HAND TOOL"] = 0
+02026      end block
+02053      if (me["ARM COLOUR"] > v9[5])
+02075          me["ARM COLOUR"] = 0
+02076      end block
+02103      if (me["HIP COLOUR"] > v9[5])
+02125          me["HIP COLOUR"] = 0
+02126      end block
+02153      if (me["LEG COLOUR"] > v9[5])
+02175          me["LEG COLOUR"] = 0
+02176      end block
+02208      if ((me["TYPE"] == 1) && (me["SEATED"] == 1))
+02226          me["TYPE"] = v1
+02244          me["SEATED"] = v0
+02245      end block
+02262      if (v1 <> me["TYPE"])
+02267          repeat 3
+02277              kill(v39[(3 - inloop())])
+02278          next
+02295          if (me["TYPE"] > 0)
+02317              unkill(v39[(me["TYPE"] - 1)])
+02318          end block
+02334          v1 = me["TYPE"]
+02340          if (v1 == 0)
+02352              dflags(me) &= ~0x1020
+02353          end block
+02359          if (v1 == 1)
+02370              dflags(me) |= 0x1020
+02371          end block
+02377          if (v1 > 1)
+02387              dflags(me) |= 0x20
+02397              dflags(me) &= ~0x1000
+02398          end block
+02399      end block
+02421      if (me["HEADGEAR"] <> v3)
+02424          do
+02426          while 1
+02457              v33 = gsibling(child(v35), me["HEADGEAR"])
+02466              if (v33 <> #0)
+02493                  type(gsibling(child(v32[0]), 1)) = type(child(v33))
+02508                  #970.var[0] = v32[0]
+02521                  #970.var[1] = v33
+02534                  #970.var[2] = v6
+02538                  call(#970)
+02539              end block
+02561              if (me["HEADGEAR"] == v3)
+02564                  exit
+02567              else
+02573                  if Intersct(me)
+02593                      me["HEADGEAR"] += 1
+02617                      if (me["HEADGEAR"] > v9[0])
+02637                          me["HEADGEAR"] = 0
+02638                      end block
+02639                  else
+02662                      v3 = me["HEADGEAR"]
+02663                      exit
+02666                  end block
+02667              end block
+02668          end while
+02673          repeat 8
+02685              invis(gsibling(child(v32[0]), inloop()))
+02686          next
+02720          vis(gsibling(child(v32[0]), v19[me["HEADGEAR"]]))
+02721      end block
+02752      TxSel(child(v32[0]), (me["FACE"] + 4), 239, 4, 4)
+02775      if (me["BACKPACK"] <> v5)
+02778          do
+02780          while 1
+02811              v33 = gsibling(child(v36), me["BACKPACK"])
+02820              if (v33 <> #0)
+02842                  type(child(v32[2])) = type(v33)
+02857                  #970.var[0] = v32[2]
+02870                  #970.var[1] = v33
+02883                  #970.var[2] = v6
+02887                  call(#970)
+02888              end block
+02910              if (me["BACKPACK"] == v5)
+02913                  exit
+02916              else
+02922                  if Intersct(me)
+02942                      me["BACKPACK"] += 1
+02966                      if (me["BACKPACK"] > v9[2])
+02986                          me["BACKPACK"] = 0
+02987                      end block
+02988                  else
+03011                      v5 = me["BACKPACK"]
+03012                      exit
+03015                  end block
+03016              end block
+03017          end while
+03020      end block
+03051      if (me["RIGHT HAND TOOL"] <> v4[0])
+03054          do
+03056          while 1
+03094              v33 = gsibling(child(v34), me["RIGHT HAND TOOL"])
+03103              if (v33 <> #0)
+03126                  type(child(v32[8])) = type(v33)
+03142                  #970.var[0] = v32[8]
+03155                  #970.var[1] = v33
+03168                  #970.var[2] = v6
+03172                  call(#970)
+03173              end block
+03204              if (me["RIGHT HAND TOOL"] == v4[0])
+03207                  exit
+03210              else
+03216                  if Intersct(me)
+03243                      me["RIGHT HAND TOOL"] += 1
+03275                      if (me["RIGHT HAND TOOL"] > v9[4])
+03302                          me["RIGHT HAND TOOL"] = 0
+03303                      end block
+03304                  else
+03336                      v4[0] = me["RIGHT HAND TOOL"]
+03337                      exit
+03340                  end block
+03341              end block
+03342          end while
+03345      end block
+03375      if (me["LEFT HAND TOOL"] <> v4[1])
+03378          do
+03380          while 1
+03417              v33 = gsibling(child(v34), me["LEFT HAND TOOL"])
+03426              if (v33 <> #0)
+03449                  type(child(v32[9])) = type(v33)
+03465                  #970.var[0] = v32[9]
+03478                  #970.var[1] = v33
+03491                  #970.var[2] = v6
+03495                  call(#970)
+03496              end block
+03526              if (me["LEFT HAND TOOL"] == v4[1])
+03529                  exit
+03532              else
+03538                  if Intersct(me)
+03564                      me["LEFT HAND TOOL"] += 1
+03595                      if (me["LEFT HAND TOOL"] > v9[4])
+03621                          me["LEFT HAND TOOL"] = 0
+03622                      end block
+03623                  else
+03654                      v4[1] = me["LEFT HAND TOOL"]
+03655                      exit
+03658                  end block
+03659              end block
+03660          end while
+03663      end block
+03682      if (me["SEATED"] <> v0)
+03685          do
+03687          while 1
+03704              v21 = ysize(v32[4])
+03733              v33 = gsibling(child(v38), (me["SEATED"] * 2))
+03742              if (v33 <> #0)
+03765                  type(child(v32[4])) = type(v33)
+03784                  ysize(v32[4]) = ysize(v33)
+03805                  ysize(child(v32[4])) = ysize(v33)
+03829                  ypos(v32[4]) += (v21 - ysize(v33))
+03845                  #970.var[0] = v32[4]
+03858                  #970.var[1] = v33
+03871                  #970.var[2] = v6
+03875                  call(#970)
+03876              end block
+03891              v21 = ysize(v32[5])
+03922              v33 = gsibling(child(v38), ((me["SEATED"] * 2) + 1))
+03931              if (v33 <> #0)
+03954                  type(child(v32[5])) = type(v33)
+03975                  type(child(v32[5])) = type(v33)
+03994                  ysize(v32[5]) = ysize(v33)
+04015                  ysize(child(v32[5])) = ysize(v33)
+04039                  ypos(v32[5]) += (v21 - ysize(v33))
+04055                  #970.var[0] = v32[5]
+04068                  #970.var[1] = v33
+04081                  #970.var[2] = v6
+04085                  call(#970)
+04086              end block
+04089              repeat 4
+04134                  xrot(v32[(inloop() - 1)]) = (((((v6 + 1) % 2) * (1 - v6)) * 10) * me["SEATED"])
+04177                  zrot(v32[(inloop() - 1)]) = ((((v6 % 2) * (v6 - 2)) * 10) * me["SEATED"])
+04201                  ixrot(v32[(inloop() - 1)]) = xrot(v32[(inloop() - 1)])
+04225                  izrot(v32[(inloop() - 1)]) = zrot(v32[(inloop() - 1)])
+04226              next
+04242              if ((v6 == 0) || (v6 == 1))
+04288                  apos(((v6 % 2) * 44), 103, (((v6 + 1) % 2) * 44), v32[1], v22[1], v23[1], v24[1])
+04290              else
+04356                  apos((xsize(v32[1]) - ((v6 % 2) * 44)), 103, (zsize(v32[1]) - (((v6 + 1) % 2) * 44)), v32[1], v22[1], v23[1], v24[1])
+04358              end block
+04361              repeat 4
+04422                  apos(xcent(v32[(inloop() + 5)]), ycent(v32[(inloop() + 5)]), zcent(v32[(inloop() + 5)]), v32[(inloop() + 5)], v22[0], v23[0], v24[0])
+04457                  xpos(v32[(inloop() + 5)]) += ((v6 % 2) * (v22[1] - v22[0]))
+04484                  ypos(v32[(inloop() + 5)]) += (v23[1] - v23[0])
+04520                  zpos(v32[(inloop() + 5)]) += (((v6 + 1) % 2) * (v24[1] - v24[0]))
+04566                  xrot(v32[(inloop() + 5)]) = (((((v6 + 1) % 2) * (1 - v6)) * 10) * me["SEATED"])
+04610                  zrot(v32[(inloop() + 5)]) = ((((v6 % 2) * (v6 - 2)) * 10) * me["SEATED"])
+04636                  ixrot(v32[(inloop() + 5)]) = xrot(v32[(inloop() + 5)])
+04662                  izrot(v32[(inloop() + 5)]) = zrot(v32[(inloop() + 5)])
+04663              next
+04675              #1130.var[0] = me
+04695              #1130.var[2] = -ypos(v32[5])
+04699              call(#1130)
+04704              AddBrick(me, 0)
+04727              if ((me["SEATED"] <> v0) && Intersct(me))
+04747                  me["SEATED"] = v0
+04748              else
+04768                  v0 = me["SEATED"]
+04769                  exit
+04772              end block
+04773          end while
+04776      end block
+04782      v7 = 0
+04796      if (v18[v4[0]] > 0)
+04819          v17[v7] = v18[v4[0]]
+04824          v7++
+04825      end block
+04839      if (v18[v4[1]] > 0)
+04862          v17[v7] = v18[v4[1]]
+04867          v7++
+04868      end block
+04904      TxSel(child(v32[1]), me["BODY TEXTURE"], 238, 8, 8)
+04950      me["BODY COLOUR"] = v10[me["BODY TEXTURE"]]
+04976      dflags(v32[1]) = (dflags(v32[1]) & ~0x10000)
+04979      repeat 5
+05009          dflags(v32[(inloop() + 2)]) = (dflags(v32[(inloop() + 2)]) & ~0x10000)
+05010      next
+05040      ColBrick(v32[1], me["BODY COLOUR"])
+05068      ColBrick(v32[3], me["HIP COLOUR"])
+05096      ColBrick(v32[4], me["LEG COLOUR"])
+05124      ColBrick(v32[5], me["LEG COLOUR"])
+05152      ColBrick(v32[6], me["ARM COLOUR"])
+05180      ColBrick(v32[7], me["ARM COLOUR"])
+05205      dflags(v32[1]) = (dflags(v32[1]) | 0x10000)
+05208      repeat 5
+05237          dflags(v32[(inloop() + 2)]) = (dflags(v32[(inloop() + 2)]) | 0x10000)
+05238      next
+05252      Select(#889.var[0], 0)
+05296      me["SPEED/ACCEL FACTOR"] = v29[me["FACE"]]
+05362      me["TOP SPEED"] = (me["MAXIMUM SPEED"] * me["SPEED/ACCEL FACTOR"])
+05438      me["ACCELERATION"] = (me["MAXIMUM ACCELERATION"] * me["SPEED/ACCEL FACTOR"])
+05481      v30 = (me["TOP SPEED"] / me["ACCELERATION"])
+05507      me["FRICTION"] = (v31 / v30)
+05568      me["ENGINE FORCE"] = (me["TOP SPEED"] * (me["FRICTION"] / 0.800000011920929))
+05614      me["CRUISING ALTITUDE"] = (500 + (me["FACE"] * 250))
+05632      #998["CHANGE"] = 1
+05650      #1007["CHANGE"] = 1
+05651  end block
+05657  if (marker(1) == 1)
+05667      if (random((20 * frmrate())) == 1)
+05676          if (v7 == 0)
+05701              if (me["RANDOM SOUND"] == 0)
+05735                  sound(v12[random(4)], v13[me["FACE"]], -2000, 0)
+05736              else
+05767                  sound(me["RANDOM SOUND"], 64, -2000, 0)
+05768              end block
+05769          else
+05790              sound(v17[random(v7)], 64, -2000, 0)
+05791          end block
+05792      end block
+05823      if (settype(child(gsibling(child(me), 3)), 0) <> #1024["ATTACHED"])
+05833          if (random((5 * frmrate())) == 1)
+05843              if (vdist(me) < 2000)
+05862                  if (me["SEATED"] == 0)
+05915                      apos((xsize(v32[0]) / 2), (ysize(v32[0]) / 2), (zsize(v32[0]) / 2), v32[0], v22[0], null(), v24[0])
+05932                      v26 = yrot(child(v32[0]))
+05962                      v28 = (fatan2((v22[0] - xview()), (v24[0] - zview())) - v26)
+05971                      if (v28 < -180)
+05981                          v28 += 360
+05982                      end block
+05991                      if (v28 > 180)
+06001                          v28 -= 360
+06002                      end block
+06012                      if (fabs(v28) > 120)
+06033                          v28 = (120 * (fabs(v28) / v28))
+06034                      end block
+06046                      v27 = (90.0 / frmrate())
+06058                      if (fabs(v28) > v27)
+06066                          v16 = 0
+06067                          do
+06093                          while (((v16 < abs((v28 / v27))) && (marker(1) == 1)) && !dead?(me))
+06121                              yrot(v32[0]) += (v27 * (fabs(v28) / v28))
+06126                              v16++
+06127                              waitf()
+06128                          end while
+06131                      end block
+06145                      yrot(v32[0]) = v28
+06146                  end block
+06171                  if (me["GREETING SOUND"] == 0)
+06209                      v25 = sound(v11[random(4)], v13[me["FACE"]], -2000, 0)
+06210                  else
+06247                      v25 = sound(me["GREETING SOUND"], 64, -2000, 0)
+06248                  end block
+06249                  do
+06256                  while sound?(v25)
+06259                      waitf()
+06260                  end while
+06268                  v25 = -1
+06285                  if (me["SEATED"] == 0)
+06299                      if (fabs(v28) > v27)
+06307                          v16 = 0
+06308                          do
+06334                          while (((v16 < abs((v28 / v27))) && (marker(1) == 1)) && !dead?(me))
+06362                              yrot(v32[0]) -= (v27 * (fabs(v28) / v28))
+06367                              v16++
+06368                              waitf()
+06369                          end while
+06372                      end block
+06383                      yrot(v32[0]) = 0
+06384                  end block
+06385              end block
+06386          end block
+06387      end block
+06402      if (me["TYPE"] == 1)
+06409          if actchild(me, 0)
+06418              v14 = mousex()
+06427              v26 = yrot(me)
+06428              do
+06441              while ((mouseb() && (marker(1) == 1)) && !dead?(me))
+06470                  yrot(me) = (v26 + ((v14 - mousex()) * (vdist(me) / 1000.0)))
+06471                  waitf()
+06472              end while
+06475          end block
+06476      end block
+06477  end block
+06485  v15 = marker(1)
+06486  end

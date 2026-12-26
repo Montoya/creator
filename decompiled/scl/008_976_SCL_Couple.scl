@@ -1,0 +1,162 @@
+// SCL Couple
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT1 = 0
+   1  OBJECT2 = 0
+   2  TERRAIN = 0
+   3  HOFFSET = 0
+   4  LENGTH = 0
+   5  VEHROT = 0
+   6  FRONT = 0
+   7  nX = [0, 0, 0, 0, 0, 0, 0]
+   8  nY = [0, 0, 0, 0, 0, 0, 0]
+   9  nZ = [0, 0, 0, 0, 0, 0, 0]
+  10  nDist = 0
+  11  fTemp = 0.0
+  12  fTheta = 0.0
+  13  fPhi = 0.0
+
+       // /*
+       // *  ROUTINE TO COUPLE TWO VEHICLES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 13.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // */
+00176  if first()
+00180      kill(me)
+00181  else
+00190      if (FRONT <> 0)
+00206          VEHROT = ((VEHROT + 2) % 4)
+           // /*---------------------------------------------------------*
+           // *  Find Absolute Position of Rear Centre of Rear Vehicle  *
+           // *---------------------------------------------------------*/
+00207      end block
+00212      switch VEHROT
+00215          case 0
+00253          apos(xcent(OBJECT2), ycent(OBJECT2), 0, OBJECT2, nX[1], nY[1], nZ[1])
+00255          case 1
+00293          apos(0, ycent(OBJECT2), zcent(OBJECT2), OBJECT2, nX[1], nY[1], nZ[1])
+00295          case 2
+00338          apos(xcent(OBJECT2), ycent(OBJECT2), zsize(OBJECT2), OBJECT2, nX[1], nY[1], nZ[1])
+00340          case 3
+00383          apos(xsize(OBJECT2), ycent(OBJECT2), zcent(OBJECT2), OBJECT2, nX[1], nY[1], nZ[1])
+           // /*-------------------------------------------------------------*
+           // *  Find Absolute Position of Coupling Joint on Front Vehicle  *
+           // *-------------------------------------------------------------*/
+00385      end block
+00390      switch VEHROT
+00393          case 0
+00434          apos(xcent(OBJECT1), ycent(OBJECT1), HOFFSET, OBJECT1, nX[2], nY[2], nZ[2])
+00436          case 1
+00477          apos(HOFFSET, ycent(OBJECT1), zcent(OBJECT1), OBJECT1, nX[2], nY[2], nZ[2])
+00479          case 2
+00527          apos(xcent(OBJECT1), ycent(OBJECT1), (zsize(OBJECT1) - HOFFSET), OBJECT1, nX[2], nY[2], nZ[2])
+00529          case 3
+00577          apos((xsize(OBJECT1) - HOFFSET), ycent(OBJECT1), zcent(OBJECT1), OBJECT1, nX[2], nY[2], nZ[2])
+           // /*---------------------------------------------------------------------*
+           // *  Calculate Position of Intermediate Point whose Distance from the   *
+           // *  Coupling Joint on the Front Vehicle is Equal to the Distance from  *
+           // *  the Centre of Rotation on the Rear Vehicle to the Coupling Joint   *
+           // *  on the Rear Vehicle                                                *
+           // *---------------------------------------------------------------------*/
+00579      end block
+00635      nDist = sqrt(((pow((nX[2] - nX[1]), 2) + pow((nY[2] - nY[1]), 2)) + pow((nZ[2] - nZ[1]), 2)))
+00642      if (nDist == 0)
+00650          fTemp = 0
+00651      else
+00673          fTemp = ((LENGTH * 1.0) / nDist)
+00674      end block
+00707      nX[3] = (nX[2] + (fTemp * (nX[1] - nX[2])))
+00740      nY[3] = (nY[2] + (fTemp * (nY[1] - nY[2])))
+00773      nZ[3] = (nZ[2] + (fTemp * (nZ[1] - nZ[2])))
+           // /*--------------------------------------------------------*
+           // *  Calculate Height of Rear Vehicle Centre of Rotation   *
+           // *  such that when placed at this Intermediate Point the  *
+           // *  Rear Vehicle will sit on the Ground                   *
+           // *--------------------------------------------------------*/
+00788      nX[4] = nX[3]
+00803      nZ[4] = nZ[3]
+00815      #983_SCL_Spot_Height.var[0] = TERRAIN
+00831      #983_SCL_Spot_Height.var[1] = nX[4]
+00847      #983_SCL_Spot_Height.var[2] = nZ[4]
+00851      call(#983_SCL_Spot_Height)
+00874      nY[4] = (#983_SCL_Spot_Height.var[3] + ycent(OBJECT2))
+00881      if attr?(OBJECT2, 31)
+               // /*----------------------------------*
+               // *  Include Vehicle Sloping Effect  *
+               // *----------------------------------*/
+00926          if !strcmp(OBJECT2["VB DIALOGUE"], "Sloping Section")
+00964              nY[4] -= (OBJECT2["SLOPE ADJUSTMENT"] / 2)
+00965          end block
+           // /*-----------------------------------*
+           // *  Calculate New Vehicle Rotations  *
+           // *-----------------------------------*/
+00966      end block
+00971      switch VEHROT
+00974          case 0
+01013          fPhi = fatan2((nX[1] - nX[2]), (nZ[1] - nZ[2]))
+01070          fTheta = fatan2((nY[4] - nY[2]), sqrt((pow((nX[4] - nX[2]), 2) + pow((nZ[4] - nZ[2]), 2))))
+01071          case 1
+01110          fPhi = fatan2((nZ[1] - nZ[2]), (nX[1] - nX[2]))
+01167          fTheta = fatan2((nY[4] - nY[2]), sqrt((pow((nX[4] - nX[2]), 2) + pow((nZ[4] - nZ[2]), 2))))
+01168          case 2
+01207          fPhi = fatan2((nX[1] - nX[2]), (nZ[1] - nZ[2]))
+01264          fTheta = fatan2((nY[4] - nY[2]), sqrt((pow((nX[4] - nX[2]), 2) + pow((nZ[4] - nZ[2]), 2))))
+01265          case 3
+01304          fPhi = fatan2((nZ[1] - nZ[2]), (nX[1] - nX[2]))
+01361          fTheta = fatan2((nY[4] - nY[2]), sqrt((pow((nX[4] - nX[2]), 2) + pow((nZ[4] - nZ[2]), 2))))
+           // /*--------------------------------------------------------------*
+           // *  Calculate New Co-ordinates of Rear Vehicle Rotation Centre  *
+           // *--------------------------------------------------------------*/
+01362      end block
+01367      switch VEHROT
+01370          case 0
+01392          LENGTH = (LENGTH - zcent(OBJECT2))
+01425          nX[5] = (nX[2] + ((LENGTH * fcos(fTheta)) * fsin(fPhi)))
+01451          nY[5] = (nY[2] + (LENGTH * fsin(fTheta)))
+01484          nZ[5] = (nZ[2] + ((LENGTH * fcos(fTheta)) * fcos(fPhi)))
+01485          case 1
+01507          LENGTH = (LENGTH - xcent(OBJECT2))
+01540          nX[5] = (nX[2] + ((LENGTH * fcos(fTheta)) * fcos(fPhi)))
+01566          nY[5] = (nY[2] + (LENGTH * fsin(fTheta)))
+01599          nZ[5] = (nZ[2] + ((LENGTH * fcos(fTheta)) * fsin(fPhi)))
+01600          case 2
+01629          LENGTH = (LENGTH - (zsize(OBJECT2) - zcent(OBJECT2)))
+01662          nX[5] = (nX[2] + ((LENGTH * fcos(fTheta)) * fsin(fPhi)))
+01688          nY[5] = (nY[2] + (LENGTH * fsin(fTheta)))
+01721          nZ[5] = (nZ[2] + ((LENGTH * fcos(fTheta)) * fcos(fPhi)))
+01722          case 3
+01751          LENGTH = (LENGTH - (xsize(OBJECT2) - xcent(OBJECT2)))
+01784          nX[5] = (nX[2] + ((LENGTH * fcos(fTheta)) * fcos(fPhi)))
+01810          nY[5] = (nY[2] + (LENGTH * fsin(fTheta)))
+01843          nZ[5] = (nZ[2] + ((LENGTH * fcos(fTheta)) * fsin(fPhi)))
+           // /*----------------------*
+           // *  Place Rear Vehicle  *
+           // *----------------------*/
+01844      end block
+01882      xpos(OBJECT2) += (nX[5] - ((xpos(OBJECT2) + xpos(parent(OBJECT2))) + xcent(OBJECT2)))
+01920      ypos(OBJECT2) += (nY[5] - ((ypos(OBJECT2) + ypos(parent(OBJECT2))) + ycent(OBJECT2)))
+01958      zpos(OBJECT2) += (nZ[5] - ((zpos(OBJECT2) + zpos(parent(OBJECT2))) + zcent(OBJECT2)))
+           // /*--------------------------------------*
+           // *  Set Rear Vehicle X/Z & Y Rotations  *
+           // *--------------------------------------*/
+01963      switch VEHROT
+01966          case 0
+01984          xrot(OBJECT2) = -fTheta
+01999          yrot(OBJECT2) = (180 + fPhi)
+02000          case 1
+02017          zrot(OBJECT2) = fTheta
+02033          yrot(OBJECT2) = (-fPhi - 180)
+02034          case 2
+02051          xrot(OBJECT2) = fTheta
+02062          yrot(OBJECT2) = fPhi
+02063          case 3
+02081          zrot(OBJECT2) = -fTheta
+02093          yrot(OBJECT2) = -fPhi
+02094      end block
+02095  end block
+02096  end

@@ -1,0 +1,145 @@
+// SCL Create Filename
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  MODE = 0
+   1  nPath = ''
+   2  nDate = ''
+   3  nTime = ''
+   4  nTemp = ''
+   5  nFName = ''
+   6  DD = 0
+   7  MM = 0
+   8  YYYY = 0
+   9  HH = 0
+  10  SS = 0
+  11  nHandle = 0
+  12  MMOld = 0
+
+       // /*
+       // *  ROUTINE TO BUILD FILENAME FROM DATE & TIME
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLE TO SET   :   MODE ........ Saving screen only (0), structure (1) or world(2)
+       // *
+       // */
+00652  if first()
+00656      kill(me)
+00657  else
+           // /*-----------------*
+           // *  Get Path Name  *
+           // *-----------------*/
+00678      strcpy(nPath, me["SavePic"])
+           // /*-----------------------------------*
+           // *  Reset Calling Object Properties  *
+           // *-----------------------------------*/
+00699      strcpy(me["SavePic"], "")
+00723      strcpy(me["SaveStruct"], "")
+00746      strcpy(me["SaveWorld"], "")
+00755      strcpy(nDate, "")
+           // /*---------------------*
+           // *  Build Date String  *
+           // *---------------------*/
+00765      date(DD, MM, YYYY)
+00773      YYYY += 1900
+00780      DD += 100
+00787      MM += 100
+00797      strcpy(nTemp, "")
+00807      ltoa(nTemp, YYYY)
+00815      strcpy(nDate, nTemp)
+00825      strcpy(nTemp, "")
+00835      ltoa(nTemp, MM)
+00845      strcat(nDate, nTemp[1])
+00855      strcpy(nTemp, "")
+00865      ltoa(nTemp, DD)
+00875      strcat(nDate, nTemp[1])
+           // /*---------------------*
+           // *  Build Time String  *
+           // *---------------------*/
+00885      time(HH, MM, SS)
+00892      HH += 100
+00899      MM += 100
+00906      SS += 100
+00915      MMOld = MM
+00925      strcpy(nTemp, "")
+00935      ltoa(nTemp, HH)
+00945      strcat(nDate, nTemp[1])
+00946      do
+00948      while 1
+00960          strcpy(nTime, "")
+00970          strcpy(nTemp, "")
+00980          ltoa(nTemp, MM)
+00991          strcat(nTime, nTemp[1])
+01001          strcpy(nTemp, "")
+01011          ltoa(nTemp, SS)
+01022          strcat(nTime, nTemp[1])
+               // /*-------------------------------*
+               // *  Check for Existence of File  *
+               // *-------------------------------*/
+01032          strcpy(nFName, "")
+01040          strcpy(nFName, nPath)
+01046          if (MODE > 0)
+01054              if (MODE == 1)
+01067                  strcat(nFName, "m")
+01068              else
+01081                  strcat(nFName, "w")
+01082              end block
+01083          end block
+01091          strcat(nFName, nDate)
+01100          strcat(nFName, nTime)
+01114          strcat(nFName, ".BMP")
+01129          nHandle = fopen(nFName, "r")
+01136          if (nHandle < 0)
+                   // /*-------------------------------------------------------*
+                   // *  Copy Filename to Properties Chunk on Calling Object  *
+                   // *-------------------------------------------------------*/
+01145              fclose(nHandle)
+01165              strcpy(me["SavePic"], nFName)
+01171              if (MODE > 0)
+01183                  strcpy(nFName, "")
+01191                  strcpy(nFName, nPath)
+01197                  if (MODE == 1)
+01210                      strcat(nFName, "m")
+01211                  else
+01224                      strcat(nFName, "w")
+01225                  end block
+01233                  strcat(nFName, nDate)
+01242                  strcat(nFName, nTime)
+01256                  strcat(nFName, ".LCA")
+01262                  if (MODE == 1)
+01287                      strcpy(me["SaveStruct"], nFName)
+01288                  else
+01312                      strcpy(me["SaveWorld"], nFName)
+01313                  end block
+01318                  MODE = 0
+01319              end block
+01320              exit
+01323          else
+01332              fclose(nHandle)
+                   // /*------------------------------------*
+                   // *  Increment Seconds And/Or Minutes  *
+                   // *------------------------------------*/
+01337              SS++
+01346              if (SS > 159)
+01355                  SS = 100
+01360                  MM++
+01369                  if (MM > 159)
+01378                      MM = 100
+01379                  end block
+01389                  if (MM == MMOld)
+                           // /*-----------------------------------*
+                           // *  Cannot Choose a Unique Filename  *
+                           // *-----------------------------------*/
+01412                      strcpy(me["SavePic"], "")
+01413                      exit
+01416                  end block
+01417              end block
+01418          end block
+01419      end while
+01422  end block
+01423  end

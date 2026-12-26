@@ -1,0 +1,243 @@
+// PALMTREE
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActType = 0
+   1  INIT = 0
+   2  nSound = 0
+   3  nMouseX = 0
+   4  nMouseY = 0
+   5  NUMSECT = 6
+   6  ILOOP = 0
+   7  JLOOP = 0
+   8  nOldM1 = 0
+   9  nX = [0, 0]
+  10  nY = [0, 0]
+  11  nZ = [0, 0]
+  12  nXCent = 0
+  13  nZCent = 0
+  14  nXPos = [738, 738, 738, 738, 738, 398]
+  15  nYPos = [192, 352, 512, 672, 832, 992]
+  16  nZPos = [739, 739, 739, 739, 739, 399]
+  17  nXOld = [738, 738, 738, 738, 738, 398]
+  18  nYOld = [192, 352, 512, 672, 832, 992]
+  19  nZOld = [739, 739, 739, 739, 739, 399]
+  20  MAXROT = 10.0
+  21  SCALE = 1.0
+  22  fXOldRot = 0.0
+  23  fZOldRot = 0.0
+  24  fX = 0.0
+  25  fZ = 0.0
+  26  fTheta = 0.0
+  27  fXRot = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  28  fZRot = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  29  fXRotOld = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  30  fZRotOld = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  31  fIndRot = [0.0, 0.0]
+  32  SECTION = [0, 0, 0, 0, 0, 0]
+
+       // /*
+       // *  ROUTINE TO CONTROL PALM TREE ACTION BRICK
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.04.98
+       // *
+       // *  UPDATED : 27.07.98 (PAG) To ensure section positions are reset if tree is blown up
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00656  if (INIT == 0)
+           // /*---------------------------------------------*
+           // *  Define Section Object Numbers (Bottom Up)  *
+           // *---------------------------------------------*/
+00668      SECTION[0] = #6
+00678      SECTION[1] = #8
+00688      SECTION[2] = #10
+00699      SECTION[3] = #14
+00710      SECTION[4] = #12
+00721      SECTION[5] = #16
+00726      INIT = 1
+00727  end block
+00733  if (marker(1) == 1)
+00740      INIT = 1
+00747      if (nOldM1 <> 0)
+               // /*-----------------------------------*
+               // *  Set Previous Play Mode Rotation  *
+               // *-----------------------------------*/
+00755          ILOOP = 0
+00756          do
+00766          while (ILOOP < NUMSECT)
+00791              xpos(SECTION[ILOOP]) = nXOld[ILOOP]
+00814              ypos(SECTION[ILOOP]) = nYOld[ILOOP]
+00837              zpos(SECTION[ILOOP]) = nZOld[ILOOP]
+00859              xrot(SECTION[ILOOP]) = fXRotOld[ILOOP]
+00881              zrot(SECTION[ILOOP]) = fZRotOld[ILOOP]
+00886              ILOOP++
+00887          end while
+00893          if Intersct(me)
+                   // /*-------------------------------------------*
+                   // *  Collision Has Occured - Reset Rotations  *
+                   // *-------------------------------------------*/
+00918              xpos(SECTION[ILOOP]) = nXPos[ILOOP]
+00941              ypos(SECTION[ILOOP]) = nYPos[ILOOP]
+00964              zpos(SECTION[ILOOP]) = nZPos[ILOOP]
+00989              xrot(SECTION[ILOOP]) = ixrot(SECTION[ILOOP])
+01014              zrot(SECTION[ILOOP]) = izrot(SECTION[ILOOP])
+01015          end block
+01016      end block
+01022      ILOOP = 0
+01023      do
+01033      while (ILOOP < NUMSECT)
+               // /*-------------------------------------*
+               // *  Check for Activation of a Section  *
+               // *-------------------------------------*/
+01054          if (actchild(SECTION[ILOOP], 0) && !marker(60))
+01061              nActType = 1
+01062          end block
+01082          if (actchild(SECTION[ILOOP], 13) && !marker(60))
+01089              nActType = 2
+01090          end block
+01094          if nActType
+                   // /*----------------------------------------------------*
+                   // *  Record Mouse Position & Rotation of Tree Section  *
+                   // *----------------------------------------------------*/
+01103              nMouseX = mousex()
+01110              nMouseY = mousey()
+01124              fXOldRot = fXRot[ILOOP]
+01138              fZOldRot = fZRot[ILOOP]
+                   // /*-----------------------------*
+                   // *  Calculate Viewpoint Angle  *
+                   // *-----------------------------*/
+01184              apos((xsize(SECTION[ILOOP]) / 2), 0, (zsize(SECTION[ILOOP]) / 2), SECTION[ILOOP], nXCent, null(), nZCent)
+01206              fTheta = fatan2((nXCent - xvoff()), (nZCent - zvoff()))
+01212              marker(60) = 1
+01217              nSound = 0
+01218              do
+01225              while (mouseb() || nActType)
+                       // /*------------------------------------------------*
+                       // *  Record Current Section Positions & Rotations  *
+                       // *------------------------------------------------*/
+01233                  JLOOP = 0
+01234                  do
+01244                  while (JLOOP < NUMSECT)
+01268                      nXOld[JLOOP] = xpos(SECTION[JLOOP])
+01290                      nYOld[JLOOP] = ypos(SECTION[JLOOP])
+01312                      nZOld[JLOOP] = zpos(SECTION[JLOOP])
+01334                      fXRotOld[JLOOP] = xrot(SECTION[JLOOP])
+01356                      fZRotOld[JLOOP] = zrot(SECTION[JLOOP])
+01361                      JLOOP++
+01362                  end while
+01380                  fIndRot[0] = fXRot[ILOOP]
+01396                  fIndRot[1] = fZRot[ILOOP]
+01401                  if (mouseb() == 1)
+                           // /*---------------------------*
+                           // *  Calculate Mouse Offsets  *
+                           // *---------------------------*/
+01420                      fX = ((mousey() - nMouseY) * SCALE)
+01437                      fZ = ((mousex() - nMouseX) * SCALE)
+                           // /*----------------------------------------------------*
+                           // * Calculate New Individual Rotation of Tree Section  *
+                           // *----------------------------------------------------*/
+01475                      fXRot[ILOOP] = ((fXOldRot + (fX * fcos(fTheta))) + (fZ * fsin(fTheta)))
+01513                      fZRot[ILOOP] = ((fZOldRot - (fX * fsin(fTheta))) + (fZ * fcos(fTheta)))
+                           // /*-------------------------------------------*
+                           // *  Ensure Rotation Limits are not Exceeded  *
+                           // *-------------------------------------------*/
+01529                      if (abs(fXRot[ILOOP]) > MAXROT)
+01566                          fXRot[ILOOP] = (MAXROT * (fXRot[ILOOP] / abs(fXRot[ILOOP])))
+01567                      end block
+01583                      if (abs(fZRot[ILOOP]) > MAXROT)
+01620                          fZRot[ILOOP] = (MAXROT * (fZRot[ILOOP] / abs(fZRot[ILOOP])))
+01621                      end block
+01622                  end block
+01628                  if (nActType == 2)
+01650                      fXRot[ILOOP] = fZRot[ILOOP] = 0
+                       // /*----------------------------*
+                       // *  Rotate Activated Section  *
+                       // *----------------------------*/
+01651                  end block
+01658                  if (ILOOP > 0)
+01687                      xrot(SECTION[ILOOP]) = xrot(SECTION[(ILOOP - 1)])
+01714                      zrot(SECTION[ILOOP]) = zrot(SECTION[(ILOOP - 1)])
+01715                  else
+01743                      xrot(SECTION[ILOOP]) = zrot(SECTION[ILOOP]) = 0
+01744                  end block
+01766                  xrot(SECTION[ILOOP]) += fXRot[ILOOP]
+01788                  zrot(SECTION[ILOOP]) += fZRot[ILOOP]
+                       // /*---------------------------------------------*
+                       // *  SET POSITION & ROTATION OF ABOVE SECTIONS  *
+                       // *---------------------------------------------*/
+01797                  JLOOP = ILOOP
+01798                  do
+01810                  while (JLOOP < (NUMSECT - 1))
+                           // /*--------------------------------*
+                           // *  Set Position of Next Section  *
+                           // *--------------------------------*/
+01873                      apos(xcent(SECTION[JLOOP]), ysize(SECTION[JLOOP]), zcent(SECTION[JLOOP]), SECTION[JLOOP], nX[1], nY[1], nZ[1])
+01943                      apos(xcent(SECTION[(JLOOP + 1)]), ycent(SECTION[(JLOOP + 1)]), zcent(SECTION[(JLOOP + 1)]), SECTION[(JLOOP + 1)], nX[0], nY[0], nZ[0])
+01973                      xpos(SECTION[(JLOOP + 1)]) += (nX[1] - nX[0])
+02002                      ypos(SECTION[(JLOOP + 1)]) += (nY[1] - nY[0])
+02031                      zpos(SECTION[(JLOOP + 1)]) += (nZ[1] - nZ[0])
+                           // /*--------------------------------*
+                           // *  Set Rotation of Next Section  *
+                           // *--------------------------------*/
+02070                      xrot(SECTION[(JLOOP + 1)]) = (xrot(SECTION[JLOOP]) + fXRot[(JLOOP + 1)])
+02109                      zrot(SECTION[(JLOOP + 1)]) = (zrot(SECTION[JLOOP]) + fZRot[(JLOOP + 1)])
+02114                      JLOOP++
+02115                  end while
+02121                  if Intersct(me)
+                           // /*-------------------------------------------------------------*
+                           // *  Overlap Has Occured - Reset Section Positions & Rotations  *
+                           // *-------------------------------------------------------------*/
+02129                      JLOOP = 0
+02130                      do
+02140                      while (JLOOP < NUMSECT)
+02165                          xpos(SECTION[JLOOP]) = nXOld[JLOOP]
+02188                          ypos(SECTION[JLOOP]) = nYOld[JLOOP]
+02211                          zpos(SECTION[JLOOP]) = nZOld[JLOOP]
+02233                          xrot(SECTION[JLOOP]) = fXRotOld[JLOOP]
+02255                          zrot(SECTION[JLOOP]) = fZRotOld[JLOOP]
+02260                          JLOOP++
+02261                      end while
+02279                      fXRot[ILOOP] = fIndRot[0]
+02295                      fZRot[ILOOP] = fIndRot[1]
+02296                  else
+                           // /*----------------------*
+                           // *  Play Bending Sound  *
+                           // *----------------------*/
+02329                      if (((mouseb() == 1) && ((abs((nMouseY - mousey())) + abs((nMouseX - mousex()))) > 2)) && (nSound == 0))
+02342                          sound(33, 64, -5000, 0)
+02347                          nSound = 1
+02348                      end block
+02437                      if ((nActType == 2) && !((((ILOOP == 0) && (fXRotOld[0] == 0)) && (fZRotOld[0] == 0)) || (((ILOOP > 0) && (fXRotOld[ILOOP] == xrot(SECTION[(ILOOP - 1)]))) && (fZRotOld[ILOOP] == zrot(SECTION[(ILOOP - 1)])))))
+02450                          sound(34, 64, -5000, 0)
+02451                      end block
+02452                  end block
+02457                  nActType = 0
+02458                  waitf()
+02459              end while
+02467              marker(60) = 0
+02468              exit
+02471          end block
+02476          ILOOP++
+02477      end while
+02480  end block
+02492  if ((marker(1) <> 1) && (INIT == 1))
+           // /*---------------------------------------*
+           // *  Reset Section Positions & Rotations  *
+           // *---------------------------------------*/
+02500      ILOOP = 0
+02501      do
+02511      while (ILOOP < NUMSECT)
+02536          xpos(SECTION[ILOOP]) = nXPos[ILOOP]
+02559          ypos(SECTION[ILOOP]) = nYPos[ILOOP]
+02582          zpos(SECTION[ILOOP]) = nZPos[ILOOP]
+02607          xrot(SECTION[ILOOP]) = ixrot(SECTION[ILOOP])
+02632          zrot(SECTION[ILOOP]) = izrot(SECTION[ILOOP])
+02652          fXRot[ILOOP] = fZRot[ILOOP] = 0
+02657          ILOOP++
+02658      end while
+02665      INIT = 2
+02666  end block
+02674  nOldM1 = marker(1)
+02675  end

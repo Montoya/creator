@@ -1,0 +1,404 @@
+// SCL Navigation Control
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nCursor = 274
+   1  OKIMG = 274
+   2  NOTOKIMG = 275
+   3  nX = 2006019
+   4  nY = 0
+   5  nZ = 2014019
+   6  nXSize = 0
+   7  nYSize = 0
+   8  nZSize = 0
+   9  nXView = 0
+  10  nYView = 0
+  11  nZView = 0
+  12  nDist = 10000
+  13  DIST = 1000
+  14  nFinish = [2006019, 4226, 2004955]
+  15  nStart = [2006019, 4226, 2004955]
+  16  ZOOMTIME = 1000
+  17  nStTime = 1000
+  18  nDelay = 0
+  19  HOMEPOS = [2006019, 0, 2014019]
+  20  HOMEDIST = 10000
+  21  ROTTIME = 500
+  22  nXOld = 2005969
+  23  nYOld = 4176
+  24  nZOld = 2004905
+  25  nOldXYZ = [2006019, 0, 2014019]
+  26  fPhi = 25.0
+  27  PHILIM = [25.0, 55.0]
+  28  fTheta = 0.0
+  29  fExp = 0.9999472498893738
+  30  fXRot = [24.9993896484375, -0.0006103515625]
+  31  fYRot = [0.0, 0.0]
+  32  ZOOMRATE = 0.0005000000237487257
+  33  ROTSTEP = 45.0
+  34  MOVERATE = 0.00019999999494757503
+  35  fRot = 0.0
+  36  fOldPhi = 0.0
+  37  PI = 3.1415929794311523
+  38  fRotStep = 0.0
+  39  fRotOld = 0.0
+  40  D_PHI = 1.0
+  41  fOldTh = 0.0
+  42  oObj = 0
+  43  oVPObj = 1023
+  44  nOldDist = 0
+  45  nOldX = 0
+  46  nOldY = 0
+  47  nOldZ = 0
+  48  nFirst = 1
+
+       // /*
+       // *  ROUTINE TO CONTROL VIEWPOINT
+       // *
+       // *  AUTHOR  : Jon Grove & Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.07.98
+       // *
+       // *  UPDATED : 07.08.98 (PAG)  To send fire event (10,0) after initial zoom completed
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00487  if first()
+00499      oVPObj = parent(object(vattach()))
+00500  end block
+00552  if ((#1024_SCL_Viewpoint["ATTACHED"] == 0) && (#1125_SCL_Minifigure_Camera_List["DISPLAY VIEWPOINTS"] == 0))
+00561      if (marker(6) == 0)
+               // /*------------------------------------------------*
+               // *  Check for Viewpoint Movement and/or Rotation  *
+               // *------------------------------------------------*/
+00590          fRot = (((yrot(child(oVPObj)) + 360) % 360) - fRotOld)
+00599          if (fRot > 180)
+00609              fRot -= 360
+00610          end block
+00619          if (fRot < -180)
+00629              fRot += 360
+00630          end block
+00650          fRot = (fRot * (PI / 180.0))
+00684          nX += ((xpos(oVPObj) - nXOld) + ((nDist * fcos(fRotOld)) * fRot))
+00701          nY += (ypos(oVPObj) - nYOld)
+00735          nZ += ((zpos(oVPObj) - nZOld) - ((nDist * fsin(fRotOld)) * fRot))
+00749          fTheta = yrot(child(oVPObj))
+00750      end block
+00757      if (marker(6) == 1)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00760          do
+00763          while mouseb()
+00766              waitf()
+00767          end while
+00776          marker(6) = 11
+00777      end block
+00793      if ((marker(6) == 10) || (marker(6) == 11))
+00816          if ((#885_SCL_Mouse_in_Window["Mouse"] == 0) && mouseb())
+00835              fireevnt(6, ((2 * int((fOldTh / ROTSTEP))) + 1))
+00837          end block
+00863          if ((#885_SCL_Mouse_in_Window["Mouse"] == 1) || (marker(6) == 10))
+                   // /*----------------------------*
+                   // *  Calculate Selected Point  *
+                   // *----------------------------*/
+00873              oObj = #0_RootObject
+00890              Mouse3D(3, oObj, nX, nY, nZ)
+00927              if (((oObj <> #0_RootObject) && (dflags(oObj) & 0x4000)) || ((oObj == #0_RootObject) && (nY <> 0)))
+                       // /*----------------------------------------------------------------*
+                       // *  Cannot Zoom to Selected Point - Reset Viewpoint Co-ordinates  *
+                       // *----------------------------------------------------------------*/
+00936                  nCursor = NOTOKIMG
+00947                  nX = nOldXYZ[0]
+00958                  nY = nOldXYZ[1]
+00969                  nZ = nOldXYZ[2]
+00970              else
+00979                  nCursor = OKIMG
+00980              end block
+00984              setmsimg(nCursor)
+00996              if (mouseb() || (marker(6) == 10))
+01014                  if ((nCursor == OKIMG) || (marker(6) == 10))
+                           // /*--------------------------------------------------*
+                           // *  Calculate Initial Distance From Selected Point  *
+                           // *--------------------------------------------------*/
+01033                      if ((marker(6) == 11) && (oObj == #0_RootObject))
+01044                          nDist = DIST
+01045                      else
+01055                          if (marker(6) == 11)
+                                   // /*---------------------------------------*
+                                   // *  Calculate Centre of Brick/Structure  *
+                                   // *---------------------------------------*/
+01080                              StrucDim(oObj, nX, nY, nZ, nXSize, nYSize, nZSize)
+01092                              nX += (nXSize / 2)
+01103                              nY += (nYSize / 2)
+01114                              nZ += (nZSize / 2)
+01143                              nDist = sqrt(((pow(nXSize, 2) + pow(nYSize, 2)) + pow(nZSize, 2)))
+01153                              if (nDist < DIST)
+01164                                  nDist = DIST
+01165                              end block
+01166                          else
+                                   // /*-----------------------------*
+                                   // *  Calculate 'Home' Position  *
+                                   // *-----------------------------*/
+01179                              nX = HOMEPOS[0]
+01190                              nY = HOMEPOS[1]
+01201                              nZ = HOMEPOS[2]
+01210                              nDist = HOMEDIST
+01211                          end block
+01212                      end block
+                           // /*---------------------------*
+                           // *  Get Zoom Start Position  *
+                           // *---------------------------*/
+01214                      setmsimg(-1)
+01262                      apos((xsize(oVPObj) / 2), (ysize(oVPObj) / 2), (zsize(oVPObj) / 2), oVPObj, nStart[0], nStart[1], nStart[2])
+01271                      if (marker(6) == 11)
+                               // /*--------------------------------------*
+                               // *  Calculate Nearest Azimuth Rotation  *
+                               // *--------------------------------------*/
+01310                          fTheta = ((fatan2((nX - nStart[0]), (nZ - nStart[2])) + 360) % 360)
+01337                          fTheta = (int(((fTheta + (ROTSTEP / 2)) / ROTSTEP)) * ROTSTEP)
+01338                      else
+01346                          fTheta = 0
+01347                      end block
+01356                      fOldTh = fTheta
+01392                      fPhi = (PHILIM[0] + (nY * ((PHILIM[1] - PHILIM[0]) / 5000.0)))
+01404                      if (fPhi > PHILIM[1])
+01417                          fPhi = PHILIM[1]
+                           // /*---------------------------------------*
+                           // *  Calculate Target Viewpoint Position  *
+                           // *---------------------------------------*/
+01418                      end block
+01448                      nFinish[0] = (nX - ((nDist * fcos(fPhi)) * fsin(fTheta)))
+01471                      nFinish[1] = (nY + (nDist * fsin(fPhi)))
+01501                      nFinish[2] = (nZ - ((nDist * fcos(fPhi)) * fcos(fTheta)))
+                           // /*---------------------------*
+                           // *  Calculate Zoom Distance  *
+                           // *---------------------------*/
+01557                      nDist = sqrt(((pow((nFinish[0] - nStart[0]), 2) + pow((nFinish[1] - nStart[1]), 2)) + pow((nFinish[2] - nStart[2]), 2)))
+                           // /*-----------------------------*
+                           // *  Calculate Angular Changes  *
+                           // *-----------------------------*/
+01566                      fXRot[0] = xvroff()
+01579                      fYRot[0] = yrot(object(vattach()))
+01593                      fXRot[1] = (xvroff() - fPhi)
+01606                      if (fabs(fXRot[1]) > 180)
+01634                          fXRot[1] -= (360 * (fXRot[1] / fabs(fXRot[1])))
+01635                      end block
+01653                      fYRot[1] = (fTheta - yrot(object(vattach())))
+01666                      if (fabs(fYRot[1]) > 180)
+01694                          fYRot[1] -= (360 * (fYRot[1] / fabs(fYRot[1])))
+01695                      end block
+01702                      nStTime = vrtime()
+01708                      fExp = -1
+01709                      do
+01729                      while ((fExp == -1) || ((vrtime() - nStTime) < ZOOMTIME))
+                               // /*---------------------------*
+                               // *  Zoom to Target Position  *
+                               // *---------------------------*/
+01744                          if ((vrtime() - nStTime) > ZOOMTIME)
+01758                              nStTime = (vrtime() - ZOOMTIME)
+01759                          end block
+01791                          fExp = (1.0 - exp((-(vrtime() - nStTime) * (10.0 / ZOOMTIME))))
+01835                          xpos(oVPObj) = (nStart[0] + ((fExp * (nFinish[0] - nStart[0])) - (xsize(oVPObj) / 2)))
+01879                          ypos(oVPObj) = (nStart[1] + ((fExp * (nFinish[1] - nStart[1])) - (ysize(oVPObj) / 2)))
+01923                          zpos(oVPObj) = (nStart[2] + ((fExp * (nFinish[2] - nStart[2])) - (zsize(oVPObj) / 2)))
+01944                          xvroff() = (fXRot[0] - (fExp * fXRot[1]))
+01969                          yrot(object(vattach())) = (fYRot[0] + (fExp * fYRot[1]))
+01970                          waitf()
+01971                      end while
+                           // /*-------------------------------------*
+                           // *  Calculate Current 'Zoom Distance'  *
+                           // *-------------------------------------*/
+02020                      apos((xsize(oVPObj) / 2), (ysize(oVPObj) / 2), (zsize(oVPObj) / 2), oVPObj, nStart[0], nStart[1], nStart[2])
+02071                      nDist = sqrt(((pow((nX - nStart[0]), 2) + pow((nY - nStart[1]), 2)) + pow((nZ - nStart[2]), 2)))
+02072                  end block
+02073                  do
+02076                  while mouseb()
+02079                      waitf()
+02080                  end while
+02089                  if (nFirst == 0)
+                           // /*--------------------------------------------*
+                           // *  Initial Zoom Complete - Enable Interface  *
+                           // *--------------------------------------------*/
+02095                      fireevnt(10, 0)
+02102                      nFirst = 1
+02103                  else
+                           // /*-------------------------------------*
+                           // *  Send Current Rotation Angle to UI  *
+                           // *-------------------------------------*/
+02113                      if (nCursor == OKIMG)
+02132                          fireevnt(6, ((2 * int((fTheta / ROTSTEP))) + 1))
+02134                      else
+02153                          fireevnt(6, ((2 * int((fOldTh / ROTSTEP))) + 1))
+02155                      end block
+02156                  end block
+02162                  marker(6) = 0
+02164                  setmsimg(-1)
+02166              end block
+02167          else
+02171              setmsimg(-1)
+02173          end block
+02174      end block
+02189      if ((marker(6) >= 2) && (marker(6) <= 7))
+02199          nDelay = 500
+02209          nStTime = (vrtime() - 50)
+02210          do
+02222          while ((nDelay == 500) || mouseb())
+02231              if (nDist <> 0)
+                       // /*----------------------------------------------*
+                       // *  Store Old Viewpoint Position & Orientation  *
+                       // *----------------------------------------------*/
+02242                  nOldDist = nDist
+02251                  nOldX = nX
+02260                  nOldY = nY
+02269                  nOldZ = nZ
+02278                  fOldPhi = fPhi
+                       // /*--------------------------------------------------*
+                       // *  Calculate New Viewpoint Position & Orientation  *
+                       // *--------------------------------------------------*/
+02293                  if ((marker(6) == 2) || (marker(6) == 3))
+02327                      nDist += (((ZOOMRATE * (5 - (2 * marker(6)))) * nDist) * (vrtime() - nStTime))
+02335                      if (nDist < 100)
+02344                          nDist = 100
+02345                      end block
+02346                  end block
+02362                  if ((marker(6) == 4) || (marker(6) == 5))
+02396                      nY += (((MOVERATE * (9 - (2 * marker(6)))) * (vrtime() - nStTime)) * nDist)
+02411                      if (nY < (ysize(oVPObj) / 2))
+02427                          nY = (ysize(oVPObj) / 2)
+02428                      end block
+02464                      fPhi = (PHILIM[0] + (nY * ((PHILIM[1] - PHILIM[0]) / 5000.0)))
+02476                      if (fPhi > PHILIM[1])
+02489                          fPhi = PHILIM[1]
+02490                      end block
+02491                  end block
+02507                  if ((marker(6) == 6) || (marker(6) == 7))
+02550                      nX -= (((((MOVERATE * 2) * (13 - (2 * marker(6)))) * (vrtime() - nStTime)) * fcos(fTheta)) * nDist)
+02591                      nZ += (((((MOVERATE * 2) * (13 - (2 * marker(6)))) * (vrtime() - nStTime)) * fsin(fTheta)) * nDist)
+                       // /*------------------------------*
+                       // *  Set New Viewpoint Position  *
+                       // *------------------------------*/
+02592                  end block
+02634                  xpos(oVPObj) = ((nX - ((nDist * fcos(fPhi)) * fsin(fTheta))) - (xsize(oVPObj) / 2))
+02669                  ypos(oVPObj) = (nY + ((nDist * fsin(fPhi)) - (ysize(oVPObj) / 2)))
+02711                  zpos(oVPObj) = ((nZ - ((nDist * fcos(fPhi)) * fcos(fTheta))) - (zsize(oVPObj) / 2))
+                       // /*-------------------------*
+                       // *  Adjust Viewpoint Tilt  *
+                       // *-------------------------*/
+02726                  if (fabs((xvroff() - fPhi)) > D_PHI)
+02753                      xvroff() -= (D_PHI * ((xvroff() - fPhi) / fabs((xvroff() - fPhi))))
+02754                  else
+02763                      xvroff() = fPhi
+02764                  end block
+                       // /*---------------------------------------------------*
+                       // *  Check Whether Viewpoint has Moved Outside Arena  *
+                       // *---------------------------------------------------*/
+02932                  if ((((xpos(oVPObj) < (#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"])) || (xpos(oVPObj) > (#953_SCL_Set_Arena["Maximum X"] + #953_SCL_Set_Arena["Gap"]))) || (zpos(oVPObj) < (#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]))) || (zpos(oVPObj) > (#953_SCL_Set_Arena["Maximum Z"] + #953_SCL_Set_Arena["Gap"])))
+                           // /*------------------------------------------*
+                           // *  Reset Viewpoint Position & Orientation  *
+                           // *------------------------------------------*/
+02943                      nX = nOldX
+02952                      nY = nOldY
+02961                      nZ = nOldZ
+02970                      nDist = nOldDist
+02979                      fPhi = fOldPhi
+03021                      xpos(oVPObj) = ((nX - ((nDist * fcos(fPhi)) * fsin(fTheta))) - (xsize(oVPObj) / 2))
+03056                      ypos(oVPObj) = (nY + ((nDist * fsin(fPhi)) - (ysize(oVPObj) / 2)))
+03098                      zpos(oVPObj) = ((nZ - ((nDist * fcos(fPhi)) * fcos(fTheta))) - (zsize(oVPObj) / 2))
+03105                      xvroff() = fPhi
+03106                  end block
+03107              end block
+03108              do
+03124              while (((vrtime() - nStTime) < nDelay) && mouseb())
+03127                  waitf()
+03128              end while
+03136              nDelay = 0
+03143              nStTime = vrtime()
+03146              if mouseb()
+03149                  waitf()
+03150              end block
+03151          end while
+03159          marker(6) = 0
+03160      end block
+03176      if ((marker(6) == 8) || (marker(6) == 9))
+03186          nDelay = 500
+03187          do
+03199          while ((nDelay == 500) || mouseb())
+03208              nStTime = vrtime()
+03218              fExp = -1.0
+                   // /*--------------------------------*
+                   // *  Calculate Rotation Increment  *
+                   // *--------------------------------*/
+03240              fRot = ((yrot(child(oVPObj)) + 360) % 360)
+03248              if (marker(6) == 9)
+03283                  fRotStep = (((int(((fRot + 0.5) / ROTSTEP)) + 1) * ROTSTEP) - fRot)
+03284              else
+03319                  fRotStep = (fRot - ((int(((fRot + 0.5) / ROTSTEP)) - 1) * ROTSTEP))
+03320              end block
+03321              do
+03341              while ((fExp == -1) || ((vrtime() - nStTime) < ROTTIME))
+                       // /*--------------------------*
+                       // *  Calculate New Rotation  *
+                       // *--------------------------*/
+03356                  if ((vrtime() - nStTime) > ROTTIME)
+03370                      nStTime = (vrtime() - ROTTIME)
+03371                  end block
+03403                  fExp = (1.0 - exp((-(vrtime() - nStTime) * (10.0 / ROTTIME))))
+03432                  fTheta = (fRot + ((fExp * fRotStep) * ((2 * marker(6)) - 17)))
+                       // /*------------------*
+                       // *  Move Viewpoint  *
+                       // *------------------*/
+03474                  xpos(oVPObj) = ((nX - ((nDist * fcos(fPhi)) * fsin(fTheta))) - (xsize(oVPObj) / 2))
+03509                  ypos(oVPObj) = (nY + ((nDist * fsin(fPhi)) - (ysize(oVPObj) / 2)))
+03551                  zpos(oVPObj) = ((nZ - ((nDist * fcos(fPhi)) * fcos(fTheta))) - (zsize(oVPObj) / 2))
+                       // /*--------------------*
+                       // *  Rotate Viewpoint  *
+                       // *--------------------*/
+03562                  yrot(object(vattach())) = fTheta
+03563                  waitf()
+03564              end while
+03598              fTheta = (((fRot + (fRotStep * ((2 * marker(6)) - 17))) + 360) % 360)
+03640              xpos(oVPObj) = ((nX - ((nDist * fcos(fPhi)) * fsin(fTheta))) - (xsize(oVPObj) / 2))
+03675              ypos(oVPObj) = (nY + ((nDist * fsin(fPhi)) - (ysize(oVPObj) / 2)))
+03717              zpos(oVPObj) = ((nZ - ((nDist * fcos(fPhi)) * fcos(fTheta))) - (zsize(oVPObj) / 2))
+03728              yrot(object(vattach())) = fTheta
+                   // /*---------------------------------*
+                   // *  Send New Rotation Angle to UI  *
+                   // *---------------------------------*/
+03745              fireevnt(6, ((2 * int((fTheta / ROTSTEP))) + 1))
+                   // /*-------------------------*
+                   // *  Set Auto-Repeat Delay  *
+                   // *-------------------------*/
+03753              nStTime = vrtime()
+03754              do
+03770              while (((vrtime() - nStTime) < nDelay) && mouseb())
+03773                  waitf()
+03774              end while
+03782              nDelay = 0
+03785              if mouseb()
+03788                  waitf()
+03789              end block
+03790          end while
+03798          marker(6) = 0
+           // /*----------------------------*
+           // *  Store Viewpoint Position  *
+           // *----------------------------*/
+03799      end block
+03811      nXOld = xpos(oVPObj)
+03823      nYOld = ypos(oVPObj)
+03835      nZOld = zpos(oVPObj)
+03857      fRotOld = ((yrot(child(oVPObj)) + 360) % 360)
+03864      if (marker(6) == 0)
+03877          nOldXYZ[0] = nX
+03888          nOldXYZ[1] = nY
+03899          nOldXYZ[2] = nZ
+03900      end block
+03901  else
+           // /*-------------------------------------------*
+           // *  Send Current Free Viewpoint Angle to UI  *
+           // *-------------------------------------------*/
+03910      if (marker(6) <> 0)
+03929          fireevnt(6, ((2 * int((fTheta / ROTSTEP))) + 1))
+03936          marker(6) = 0
+03937      end block
+03938  end block
+03939  end

@@ -1,0 +1,13 @@
+{
+  "frmstartFOEXE.Form_Load": "0x4b7210",
+  "frmstartFOEXE.Form_Terminate": "0x4b7e10",
+  "frmstartFOEXE.Movie_ExtendedModeChange": "0x4b7f10",
+  "frmstartFOEXE.tmrJuggler_Timer": "0x4b80b0",
+  "JUGGLER.ShowForm": "0x4b8380",
+  "JUGGLER.EndDisplay": "0x4b8460",
+  "JUGGLER.Class_Terminate": "0x4b84c0",
+  "JUGGLER.Iscompleted_Get": "0x4b8530",
+  "JUGGLER.Iscompleted_Let": "0x4b85b0",
+  "Module.sub_4B82F0": "0x4b82f0",
+  "Module.sub_4B8370": "0x4b8370"
+}

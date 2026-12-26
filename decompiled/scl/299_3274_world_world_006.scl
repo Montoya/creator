@@ -1,0 +1,112 @@
+// world/world_006 object 3274
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0.0
+   2  v2 = 90.0
+   3  v3 = 5.0
+   4  v4 = 0.0
+   5  v5 = 0
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0
+   9  v9 = 2500
+  10  v10 = 0
+  11  v11 = 0
+  12  v12 = 0
+  13  v13 = 0
+
+00125  if (marker(1) == 1)
+00134      if (v5 <> 1)
+00154          v1 = ((yrot(child(me)) + 360) % 360)
+00172          v6 = (int((v1 + 0.5)) / 90)
+00180          v13 = #3297
+00181      end block
+00196      if (me["Open"] == 1)
+00202          v0++
+00203      end block
+00209      if (v0 == 1)
+00217          v4 = 0
+00224          v10 = vrtime()
+00225          do
+00270          while (!(((v6 % 2) && (fabs(zrot(me)) >= v2)) || (((v6 + 1) % 2) && (fabs(xrot(me)) >= v2))) && (marker(1) == 1))
+00284              v11 = (vrtime() - v10)
+00291              v10 = vrtime()
+00308              v1 = (v11 * (v2 / v9))
+00323              v7 = (1 + (v1 / v3))
+00329              v8 = 0
+00330              do
+00346              while ((v8 < v7) && (marker(1) == 1))
+00360                  if (v8 == (v7 - 1))
+00391                      xrot(me) += ((((v6 + 1) % 2) * (v6 - 1)) * (v1 % v3))
+00418                      zrot(me) += (((v6 % 2) * (2 - v6)) * (v1 % v3))
+00419                  else
+00446                      xrot(me) += ((((v6 + 1) % 2) * (v6 - 1)) * v3)
+00469                      zrot(me) += (((v6 % 2) * (2 - v6)) * v3)
+00470                  end block
+00492                  if ((fabs(xrot(me)) > v2) || (fabs(zrot(me)) > v2))
+00518                      xrot(me) = ((((v6 + 1) % 2) * (v6 - 1)) * v2)
+00540                      zrot(me) = (((v6 % 2) * (2 - v6)) * v2)
+00541                      exit
+00544                  end block
+00566                  if ((v12 = Intersct(me) > 0) && (v12 <> settype(v13, 0)))
+00586                      xrot(me) = (((v6 + 1) % 2) * v4)
+00602                      zrot(me) = ((v6 % 2) * v4)
+00603                      exit
+00606                  end block
+00636                  v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+00641                  v8++
+00642              end while
+00654              if (v8 < v7)
+00657                  exit
+00660              end block
+00661              waitf()
+00662          end while
+00669          v0 = 2
+00670      end block
+00677      if (v0 == 3)
+00709          v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+00716          v10 = vrtime()
+00717          do
+00729          while ((xrot(me) + zrot(me)) <> 0)
+00743              v11 = (vrtime() - v10)
+00750              v10 = vrtime()
+00767              v1 = (v11 * (v2 / v9))
+00782              v7 = (1 + (v1 / v3))
+00788              v8 = 0
+00789              do
+00805              while ((v8 < v7) && (marker(1) == 1))
+00819                  if (v8 == (v7 - 1))
+00850                      xrot(me) -= ((((v6 + 1) % 2) * (v6 - 1)) * (v1 % v3))
+00877                      zrot(me) -= (((v6 % 2) * (2 - v6)) * (v1 % v3))
+00878                  else
+00905                      xrot(me) -= ((((v6 + 1) % 2) * (v6 - 1)) * v3)
+00928                      zrot(me) -= (((v6 % 2) * (2 - v6)) * v3)
+00929                  end block
+00973                  if ((((((v6 + 1) % 2) * (v6 - 1)) * xrot(me)) < 0) || ((((v6 % 2) * (2 - v6)) * zrot(me)) < 0))
+00981                      xrot(me) = 0
+00987                      zrot(me) = 0
+00988                      exit
+00991                  end block
+01013                  if ((v12 = Intersct(me) > 0) && (v12 <> settype(v13, 0)))
+01033                      xrot(me) = (((v6 + 1) % 2) * v4)
+01049                      zrot(me) = ((v6 % 2) * v4)
+01050                      exit
+01053                  end block
+01083                  v4 = ((((v6 + 1) % 2) * xrot(me)) + ((v6 % 2) * zrot(me)))
+01088                  v8++
+01089              end while
+01101              if (v8 < v7)
+01104                  exit
+01107              end block
+01108              waitf()
+01109          end while
+01116          v0 = 0
+01117      end block
+01131      me["Open"] = 0
+01132  else
+01141      if (v5 == 1)
+01157          me["Open"] = 0
+01158      end block
+01159  end block
+01167  v5 = marker(1)
+01168  end

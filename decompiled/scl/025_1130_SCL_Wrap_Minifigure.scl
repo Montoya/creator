@@ -1,0 +1,35 @@
+// SCL Wrap Minifigure
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  oChild = 0
+   2  CHANGE = 0
+
+       // /*
+       // *  ROUTINE TO RAISE OR LOWER THE BOTTOM OF A MINIFIGURE GROUP
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT ...  Object number of minifigure group
+       // *                          CHANGE ...  Size Change of minifigure group
+       // */
+00023  if first()
+00027      kill(me)
+00028  else
+           // /*-------------------------------------------------------------*
+           // *  Change Y-Positions & Initial Y-Positions of Child Objects  *
+           // *-------------------------------------------------------------*/
+00036      repeat numchild(OBJECT)
+00050          oChild = gsibling(child(OBJECT), (inloop() - 1))
+00061          ypos(oChild) += CHANGE
+00062      next
+           // /*--------------------------*
+           // *  Change Y-Size of Group  *
+           // *--------------------------*/
+00075      ysize(OBJECT) += CHANGE
+00076  end block
+00077  end

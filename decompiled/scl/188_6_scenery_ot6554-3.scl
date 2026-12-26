@@ -1,0 +1,155 @@
+// L 73587 H TOP[836]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOpen = 0
+   1  nFully = 0
+   2  fRot = 0.0
+   3  MAXROT = 35.0
+   4  ROTSTEP = 5.0
+   5  fOldRot = 0.0
+   6  nOldM1 = 0
+   7  ROTATE = 0
+   8  nSteps = 0
+   9  ILOOP = 0
+  10  OPENTIME = 500
+  11  nStTime = 0
+  12  nTime = 0
+  13  nHit = 0
+  14  STATION = 0
+  15  HINGE = 0
+
+       // /*
+       // *  ROUTINE TO PULL LEVER
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 06.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00134  if (marker(1) == 1)
+00143      if (nOldM1 <> 1)
+               // /*-----------------------------*
+               // *  Calculate Object Rotation  *
+               // *-----------------------------*/
+00163          fRot = ((yrot(child(me)) + 360) % 360)
+00181          ROTATE = (int((fRot + 0.5)) / 90)
+00189          STATION = #1
+00197          HINGE = #3
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00202          if actchild(me, 0)
+00205          end block
+00210          nOpen = 0
+00211      end block
+00244      if (actchild(me, 0) && (STATION["Klaxxon On/Off"] == 0))
+00250          nOpen++
+00251      end block
+00257      if (nOpen == 1)
+               // /*------------------------------*
+               // *  Lever Pulling Back Routine  *
+               // *------------------------------*/
+00264          nFully = 0
+00270          fOldRot = 0
+00277          nStTime = vrtime()
+00278          do
+00325          while (!(((ROTATE % 2) && (fabs(zrot(me)) >= MAXROT)) || (((ROTATE + 1) % 2) && (fabs(xrot(me)) >= MAXROT))) && (marker(1) == 1))
+00339              nTime = (vrtime() - nStTime)
+00346              nStTime = vrtime()
+00364              fRot = (nTime * (MAXROT / OPENTIME))
+00379              nSteps = (1 + (fRot / ROTSTEP))
+00385              ILOOP = 0
+00386              do
+00402              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*---------------------------------------------*
+                       // *  Pull Lever Back (Checking for Collisions)  *
+                       // *---------------------------------------------*/
+00416                  if (ILOOP == (nSteps - 1))
+00447                      xrot(me) += ((((ROTATE + 1) % 2) * (ROTATE - 1)) * (fRot % ROTSTEP))
+00474                      zrot(me) += (((ROTATE % 2) * (2 - ROTATE)) * (fRot % ROTSTEP))
+00475                  else
+00502                      xrot(me) += ((((ROTATE + 1) % 2) * (ROTATE - 1)) * ROTSTEP)
+00525                      zrot(me) += (((ROTATE % 2) * (2 - ROTATE)) * ROTSTEP)
+00526                  end block
+00550                  if ((fabs(xrot(me)) >= MAXROT) || (fabs(zrot(me)) >= MAXROT))
+00577                      xrot(me) = ((((ROTATE + 1) % 2) * (ROTATE - 1)) * MAXROT)
+00600                      zrot(me) = (((ROTATE % 2) * (2 - ROTATE)) * MAXROT)
+00627                      STATION["Klaxxon On/Off"] = 1
+00632                      nFully = 1
+00633                      exit
+00636                  end block
+00658                  if ((nHit = Intersct(me) > 0) && (nHit <> settype(HINGE, 0)))
+                           // /*---------------------------------------------------*
+                           // *  Collision Has Occured - Reset Previous Rotation  *
+                           // *---------------------------------------------------*/
+00678                      xrot(me) = (((ROTATE + 1) % 2) * fOldRot)
+00694                      zrot(me) = ((ROTATE % 2) * fOldRot)
+00695                      exit
+00698                  end block
+00728                  fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+00733                  ILOOP++
+00734              end while
+00746              if (ILOOP < nSteps)
+00749                  exit
+00752              end block
+00753              waitf()
+00754          end while
+00761          nOpen = 2
+00762      end block
+00769      if (nOpen == 3)
+               // /*---------------------------------*
+               // *  Lever Pushing Forward Routine  *
+               // *---------------------------------*/
+00801          fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+00808          nStTime = vrtime()
+00809          do
+00821          while ((xrot(me) + zrot(me)) <> 0)
+00835              nTime = (vrtime() - nStTime)
+00842              nStTime = vrtime()
+00860              fRot = (nTime * (MAXROT / OPENTIME))
+00875              nSteps = (1 + (fRot / ROTSTEP))
+00881              ILOOP = 0
+00882              do
+00898              while ((ILOOP < nSteps) && (marker(1) == 1))
+                       // /*------------------------------------------------*
+                       // *  Push Lever Forward (Checking for Collisions)  *
+                       // *------------------------------------------------*/
+00912                  if (ILOOP == (nSteps - 1))
+00943                      xrot(me) -= ((((ROTATE + 1) % 2) * (ROTATE - 1)) * (fRot % ROTSTEP))
+00970                      zrot(me) -= (((ROTATE % 2) * (2 - ROTATE)) * (fRot % ROTSTEP))
+00971                  else
+00998                      xrot(me) -= ((((ROTATE + 1) % 2) * (ROTATE - 1)) * ROTSTEP)
+01021                      zrot(me) -= (((ROTATE % 2) * (2 - ROTATE)) * ROTSTEP)
+01022                  end block
+01066                  if ((((((ROTATE + 1) % 2) * (ROTATE - 1)) * xrot(me)) < 0) || ((((ROTATE % 2) * (2 - ROTATE)) * zrot(me)) < 0))
+01074                      xrot(me) = 0
+01080                      zrot(me) = 0
+01081                      exit
+01084                  end block
+01106                  if ((nHit = Intersct(me) > 0) && (nHit <> settype(HINGE, 0)))
+                           // /*---------------------------------------------------*
+                           // *  Collision Has Occured - Reset Previous Rotation  *
+                           // *---------------------------------------------------*/
+01126                      xrot(me) = (((ROTATE + 1) % 2) * fOldRot)
+01142                      zrot(me) = ((ROTATE % 2) * fOldRot)
+01143                      exit
+01146                  end block
+01176                  fOldRot = ((((ROTATE + 1) % 2) * xrot(me)) + ((ROTATE % 2) * zrot(me)))
+01181                  ILOOP++
+01182              end while
+01194              if (ILOOP < nSteps)
+01197                  exit
+01200              end block
+01201              waitf()
+01202          end while
+01224          if (((xrot(me) == 0) && (zrot(me) == 0)) && (nFully == 1))
+01253              STATION["Klaxxon On/Off"] = 1
+01254          end block
+01259          nOpen = 0
+01260      end block
+01265      if actchild(me, 0)
+01268      end block
+01269  end block
+01277  nOldM1 = marker(1)
+01278  end

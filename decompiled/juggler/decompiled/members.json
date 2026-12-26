@@ -1,0 +1,30 @@
+{
+ "frmstartFOEXE.field_3C": {
+  "accessors": {},
+  "operands": {
+   "004b7f67": [
+    "frmstartFOEXE.Movie_ExtendedModeChange"
+   ],
+   "004b7f93": [
+    "frmstartFOEXE.Movie_ExtendedModeChange"
+   ]
+  }
+ },
+ "frmstartFOEXE.field_3E": {
+  "accessors": {},
+  "operands": {
+   "004b8157": [
+    "frmstartFOEXE.tmrJuggler_Timer"
+   ],
+   "004b8221": [
+    "frmstartFOEXE.tmrJuggler_Timer"
+   ],
+   "004b8236": [
+    "frmstartFOEXE.tmrJuggler_Timer"
+   ],
+   "004b823f": [
+    "frmstartFOEXE.tmrJuggler_Timer"
+   ]
+  }
+ }
+}

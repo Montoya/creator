@@ -1,0 +1,76 @@
+' Creator.exe  /  frmError
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @005718c0
+  Read Screen.TwipsPerPixelX  ' @00571979
+  If Screen.TwipsPerPixelX <> 15 Then  ' @005719b4
+    Read Screen.TwipsPerPixelX  ' @005719fe
+    Read frmError.lblReason.Font  ' @00571a33
+    Read frmError.lblReason.Font  ' @00571ac5
+    frmError.lblReason.Font.Size = CInt(((frmError.lblReason.Font.Size * Screen.TwipsPerPixelX) / 15))  ' @00571b01
+  End If
+  LoadResPicture("ALERTBOX")  ' @00571b9f
+  frmError.Picture = LoadResPicture("ALERTBOX")  ' @00571bd6
+  Read frmError.Width  ' @00571c04
+  Read Screen.Width  ' @00571c60
+  frmError.Left = CInt(((Screen.Width - frmError.Width) / 2))  ' @00571cd5
+  Read frmError.Width  ' @00571cfd
+  Read Screen.Width  ' @00571d59
+  frmError.Top = CInt(((Screen.Width - frmError.Width) / 2))  ' @00571dce
+  frmError.ImgRetry(0).Left = 135.0  ' @00571e3c
+  frmError.ImgRetry(0).Top = 114.0  ' @00571e9f
+  frmError.ImgRetry(1).Left = 57.0  ' @00571f02
+  frmError.ImgRetry(1).Top = 114.0  ' @00571f65
+  If ErrorMode <> 1 Then  ' @00571f94
+    If (ErrorMode - 1) <> 1 Then  ' @00571f9b
+      If ((ErrorMode - 1) - 1) = 1 Then  ' @00571f9e
+        frmError.ImgRetry(1).Visible = False  ' @00571fdf
+      End If
+    Else
+      frmError.ImgRetry(1).Visible = False  ' @0057202d
+    End If
+  Else
+    frmError.ImgRetry(0).Visible = False  ' @0057208a
+  End If
+End Sub
+
+Sub Form_Click()  ' @00572130
+  Call Module.sub_5B0A20()  ' @00572170
+End Sub
+
+Sub ImgRetry_Click(ByRef Index As Integer)  ' @005721a0
+  If Index <> 0 Then  ' @005721f7
+    If Index = 1 Then  ' @005721fa
+      If ErrorMode <> 1 Then  ' @00572208
+        If (ErrorMode - 1) = 1 Then  ' @0057220b
+L_005722ee:
+          Call Module.sub_5AED50(0)  ' @005722ee
+        End If
+      Else
+        GoTo L_005722ee
+      End If
+    End If
+  Else
+    If ErrorMode <> 1 Then  ' @0057222b
+      If (ErrorMode - 1) <> 1 Then  ' @00572232
+        If ((ErrorMode - 1) - 1) = 1 Then  ' @00572235
+          Unload frmError  ' @0057226f
+          If HRESULT_0057226f < 0 Then  ' @00572274
+            CheckHRESULT VB.Global  ' @0057227f
+          End If
+        End If
+      Else
+        Call Module.sub_5ABC20()  ' @00572290
+        Unload frmError  ' @005722c9
+      End If
+    Else
+      GoTo L_005722ee
+    End If
+  End If
+End Sub

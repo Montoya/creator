@@ -1,0 +1,225 @@
+// Digger Clipart
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nMouseY = 0
+   1  DIGROT = 0
+   2  nOldM1 = 0
+   3  nX = [0, 0]
+   4  nY = [0, 0]
+   5  nZ = [0, 0]
+   6  nOldY = 0
+   7  MAX_HT = 928
+   8  MIN_HT = 512
+   9  nHeight = 0
+  10  nCollide = [0, 0]
+  11  fRot = 0.0
+  12  fInitRot = 0.0
+  13  fOldRot = [0.0, 0.0]
+  14  fScale = 0.0
+  15  fBuckRot = 0.0
+  16  MINROT = [0.0, -90.0]
+  17  MAXROT = [0.0, 90.0]
+  18  RADIUS = 369.5
+  19  THETA = 62.87869644165039
+  20  ARM = 0
+  21  BUCKET = 0
+  22  oBrick = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL DIGGER MOTION
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 13.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00254  if (marker(1) == 1)
+00262      if (nOldM1 <> 1)
+               // /*-------------------------*
+               // *  Define Object Numbers  *
+               // *-------------------------*/
+00272          ARM = #9
+00280          BUCKET = #5
+               // /*--------------------------*
+               // *  Get Object Orientation  *
+               // *--------------------------*/
+00294          fRot = yrot(child(ARM))
+00301          if (fRot < 0)
+00311              fRot += 360
+00312          end block
+00329          DIGROT = ((fRot + 0.5) / 90)
+               // /*----------------------------------------*
+               // *  Store Bucket Initial Position & Size  *
+               // *----------------------------------------*/
+00345          ixpos(BUCKET) = xpos(BUCKET)
+00361          iypos(BUCKET) = ypos(BUCKET)
+00377          izpos(BUCKET) = zpos(BUCKET)
+               // /*----------------------------------------*
+               // *  Store Digger Initial Position & Size  *
+               // *----------------------------------------*/
+00387          ixpos(me) = xpos(me)
+00397          iypos(me) = ypos(me)
+00407          izpos(me) = zpos(me)
+00417          ixsize(me) = xsize(me)
+00427          iysize(me) = ysize(me)
+00437          izsize(me) = zsize(me)
+               // /*-----------------------*
+               // *  Set Rotation Limits  *
+               // *-----------------------*/
+00450          if ((DIGROT == 0) || (DIGROT == 3))
+00462              fScale = 1.0
+00474              MINROT[0] = -60.0
+00482              MAXROT[0] = 0
+00483          else
+00495              fScale = -1.0
+00507              MINROT[0] = 0.0
+00519              MAXROT[0] = 60.0
+00520          end block
+00529          nHeight = ypos(me)
+00536          if (nHeight > 0)
+                   // /*-----------------------------------*
+                   // *  Expand Cage Downwards from Base  *
+                   // *-----------------------------------*/
+00553              if ((ysize(me) + nHeight) > MAX_HT)
+00569                  nHeight = (MAX_HT - ysize(me))
+00570              end block
+00580              ypos(me) -= nHeight
+00584              repeat numchild(me)
+00599                  oBrick = gsibling(child(me), (numchild(me) - inloop()))
+00612                  ypos(oBrick) += nHeight
+00613              next
+00625              ysize(me) += nHeight
+00626          end block
+00627      end block
+00635      if actchild(ARM, 0)
+               // /*------------------------------------------*
+               // *  Store Mouse Position & Rotation of Arm  *
+               // *------------------------------------------*/
+00643          nMouseY = mousey()
+00677          fInitRot = ((((DIGROT + 1) % 2) * xrot(ARM)) + ((DIGROT % 2) * zrot(ARM)))
+00711          fBuckRot = ((((DIGROT + 1) % 2) * xrot(BUCKET)) + ((DIGROT % 2) * zrot(BUCKET)))
+00722          fOldRot[0] = fInitRot
+00723          do
+00726          while mouseb()
+                   // /*--------------------------------*
+                   // *  Calculate Rotation Increment  *
+                   // *--------------------------------*/
+00744              fRot = (fScale * (nMouseY - mousey()))
+00769              xrot(ARM) = (((DIGROT + 1) % 2) * (fInitRot + fRot))
+00792              zrot(ARM) = ((DIGROT % 2) * (fInitRot + fRot))
+00829              if (((((DIGROT + 1) % 2) * xrot(ARM)) + ((DIGROT % 2) * zrot(ARM))) > MAXROT[0])
+00853                  xrot(ARM) = (((DIGROT + 1) % 2) * MAXROT[0])
+00873                  zrot(ARM) = ((DIGROT % 2) * MAXROT[0])
+00874              end block
+00911              if (((((DIGROT + 1) % 2) * xrot(ARM)) + ((DIGROT % 2) * zrot(ARM))) < MINROT[0])
+00935                  xrot(ARM) = (((DIGROT + 1) % 2) * MINROT[0])
+00955                  zrot(ARM) = ((DIGROT % 2) * MINROT[0])
+00956              end block
+00957              do
+00959              while 1
+                       // /*----------------------------------*
+                       // *  Set Bucket Position & Rotation  *
+                       // *----------------------------------*/
+00965                  switch DIGROT
+00968                      case 0
+00988                      nX[0] = nX[1] = 0
+01010                      nY[0] = (ypos(BUCKET) + ycent(BUCKET))
+01056                      nY[1] = (ypos(ARM) + (ycent(ARM) - (RADIUS * fcos(((180 - THETA) + xrot(ARM))))))
+01078                      nZ[0] = (zpos(BUCKET) + zcent(BUCKET))
+01107                      nZ[1] = (72 + (RADIUS * fsin((THETA - xrot(ARM)))))
+01108                      case 1
+01128                      nZ[0] = nZ[1] = 0
+01150                      nY[0] = (ypos(BUCKET) + ycent(BUCKET))
+01196                      nY[1] = (ypos(ARM) + (ycent(ARM) - (RADIUS * fcos(((180 - THETA) - zrot(ARM))))))
+01218                      nX[0] = (xpos(BUCKET) + xcent(BUCKET))
+01247                      nX[1] = (72 + (RADIUS * fsin((THETA + zrot(ARM)))))
+01248                      case 2
+01268                      nX[0] = nX[1] = 0
+01290                      nY[0] = (ypos(BUCKET) + ycent(BUCKET))
+01336                      nY[1] = (ypos(ARM) + (ycent(ARM) - (RADIUS * fcos(((180 - THETA) - xrot(ARM))))))
+01358                      nZ[0] = (zpos(BUCKET) + zcent(BUCKET))
+01392                      nZ[1] = (zsize(me) - (72 + (RADIUS * fsin((THETA + xrot(ARM))))))
+01393                      case 3
+01413                      nZ[0] = nZ[1] = 0
+01435                      nY[0] = (ypos(BUCKET) + ycent(BUCKET))
+01481                      nY[1] = (ypos(ARM) + (ycent(ARM) - (RADIUS * fcos(((180 - THETA) + zrot(ARM))))))
+01503                      nX[0] = (xpos(BUCKET) + xcent(BUCKET))
+01537                      nX[1] = (xsize(me) - (72 + (RADIUS * fsin((THETA - zrot(ARM))))))
+01538                  end block
+01560                  xpos(BUCKET) += (nX[1] - nX[0])
+01582                  ypos(BUCKET) += (nY[1] - nY[0])
+01604                  zpos(BUCKET) += (nZ[1] - nZ[0])
+01637                  xrot(BUCKET) = (((DIGROT + 1) % 2) * (fBuckRot + (xrot(ARM) - fInitRot)))
+01668                  zrot(BUCKET) = ((DIGROT % 2) * (fBuckRot + (zrot(ARM) - fInitRot)))
+                       // /*--------------------------------------*
+                       // *  Check For Arm or Bucket Collisions  *
+                       // *--------------------------------------*/
+01682                  nY[0] = ypos(ARM)
+01696                  nY[1] = ypos(BUCKET)
+01709                  ypos(BUCKET) = -100000
+01722                  nCollide[0] = Intersct(ARM)
+01737                  ypos(BUCKET) = nY[1]
+01750                  ypos(ARM) = -100000
+01763                  nCollide[1] = Intersct(BUCKET)
+01778                  ypos(ARM) = nY[0]
+01861                  if ((((nCollide[0] <> 0) && (nCollide[0] <> settype(BUCKET, 0))) || ((nCollide[1] <> 0) && (nCollide[1] <> settype(ARM, 0)))) && (((((DIGROT + 1) % 2) * xrot(ARM)) + ((DIGROT % 2) * zrot(ARM))) <> fOldRot[0]))
+                           // /*---------------------------------*
+                           // *  Restore Previous Arm Rotation  *
+                           // *---------------------------------*/
+01885                      xrot(ARM) = (((DIGROT + 1) % 2) * fOldRot[0])
+01905                      zrot(ARM) = ((DIGROT % 2) * fOldRot[0])
+01906                  else
+01944                      fOldRot[0] = ((((DIGROT + 1) % 2) * xrot(ARM)) + ((DIGROT % 2) * zrot(ARM)))
+01945                      exit
+01948                  end block
+01949              end while
+01952              waitf()
+01953          end while
+01956      end block
+01964      if actchild(BUCKET, 0)
+               // /*------------------------------------------*
+               // *  Store Mouse Position & Rotation of Arm  *
+               // *------------------------------------------*/
+01972          nMouseY = mousey()
+02006          fInitRot = ((((DIGROT + 1) % 2) * xrot(BUCKET)) + ((DIGROT % 2) * zrot(BUCKET)))
+02017          fOldRot[1] = fInitRot
+02018          do
+02021          while mouseb()
+                   // /*--------------------------------*
+                   // *  Calculate Rotation Increment  *
+                   // *--------------------------------*/
+02039              fRot = (fScale * (nMouseY - mousey()))
+02064              xrot(BUCKET) = (((DIGROT + 1) % 2) * (fInitRot + fRot))
+02087              zrot(BUCKET) = ((DIGROT % 2) * (fInitRot + fRot))
+02154              if (((((DIGROT + 1) % 2) * xrot(BUCKET)) + ((DIGROT % 2) * zrot(BUCKET))) > ((MAXROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02208                  xrot(BUCKET) = (((DIGROT + 1) % 2) * ((MAXROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02258                  zrot(BUCKET) = ((DIGROT % 2) * ((MAXROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02259              end block
+02326              if (((((DIGROT + 1) % 2) * xrot(BUCKET)) + ((DIGROT % 2) * zrot(BUCKET))) < ((MINROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02380                  xrot(BUCKET) = (((DIGROT + 1) % 2) * ((MINROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02430                  zrot(BUCKET) = ((DIGROT % 2) * ((MINROT[1] + (((DIGROT + 1) % 2) * xrot(ARM))) + ((DIGROT % 2) * zrot(ARM))))
+02431              end block
+02445              nY[0] = ypos(ARM)
+02458              ypos(ARM) = -100000
+02471              nCollide[0] = Intersct(BUCKET)
+02486              ypos(ARM) = nY[0]
+                   // /*------------------------------*
+                   // *  Check for Bucket Collision  *
+                   // *------------------------------*/
+02509              if ((nCollide[0] <> 0) && (nCollide[0] <> settype(ARM, 0)))
+                       // /*------------------------------------*
+                       // *  Restore Previous Bucket Rotation  *
+                       // *------------------------------------*/
+02533                  xrot(BUCKET) = (((DIGROT + 1) % 2) * fOldRot[1])
+02553                  zrot(BUCKET) = ((DIGROT % 2) * fOldRot[1])
+02554              else
+02592                  fOldRot[1] = ((((DIGROT + 1) % 2) * xrot(BUCKET)) + ((DIGROT % 2) * zrot(BUCKET)))
+02593              end block
+02594              waitf()
+02595          end while
+02598      end block
+02599  end block
+02606  nOldM1 = marker(1)
+02607  end

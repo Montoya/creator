@@ -1,0 +1,199 @@
+' Creator.exe  /  frmdestructa
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Blast_Radius_Slider_Click()  ' @00553c90
+  If HelpMode = 1 Then  ' @00553cfb
+    Call Module.sub_5B0550("10091")  ' @00553d0f
+  End If
+End Sub
+
+Sub Blast_radius_slider_LostFocus()  ' @00553d60
+  Me.field_34 = 0  ' @00553da2
+End Sub
+
+Sub Form_Click()  ' @00553dd0
+  Call Module.sub_5B0A20()  ' @00553e10
+End Sub
+
+Sub Form_Load()  ' @00553e40
+  Me.field_36 = 100  ' @00553e85
+  LoadResPicture("BACKGROUND_PDA1_{width}")  ' @00553f82
+  frmdestructa.Picture = LoadResPicture("BACKGROUND_PDA1_{width}")  ' @00553fb1
+  If DisplayWidth >= 1024 Then  ' @00553ff7
+    Call frmdestructa.ScaleX((0 + DesktopLeft), 3, 1)  ' @0055408d
+    Call frmdestructa.ScaleY((DesktopTop + 180), 3, 1)  ' @0055414f
+    Call frmdestructa.ScaleX(350, 3, 1)  ' @005541d9
+    Call frmdestructa.ScaleY(459, 3, 1)  ' @0055426e
+    v_0055453b_t1C = CInt(frmdestructa.ScaleY((DesktopTop + 180), 3, 1))  ' @00554276
+    v_0055453b_t38 = CInt(frmdestructa.ScaleX(350, 3, 1))  ' @00554276
+    v_0055453b_tF8 = frmdestructa.ScaleY(459, 3, 1)  ' @00554276
+    If HRESULT_0055426e < 0 Then  ' @00554276
+      CheckHRESULT Me  ' @00554288
+      v_00554554_t1C = CInt(frmdestructa.ScaleY((DesktopTop + 180), 3, 1))  ' @0055429f
+      v_00554554_t20 = CInt(frmdestructa.ScaleY(459, 3, 1))  ' @0055429f
+      v_00554554_t24 = CInt(frmdestructa.ScaleX((0 + DesktopLeft), 3, 1))  ' @0055429f
+      v_00554554_t38 = CInt(frmdestructa.ScaleX(350, 3, 1))  ' @0055429f
+    Else
+L_0055453b:
+      v_00554554_t1C = v_0055453b_t1C  ' @0055454c
+      v_00554554_t20 = CInt(v_0055453b_tF8)  ' @0055454c
+      v_00554554_t24 = CInt(frmdestructa.ScaleX((0 + DesktopLeft), 3, 1))  ' @0055454c
+      v_00554554_t38 = v_0055453b_t38  ' @0055454c
+    End If
+  Else
+    If DisplayWidth = 800 Then  ' @005542a8
+      Call frmdestructa.ScaleX((0 + DesktopLeft), 3, 1)  ' @0055433e
+      Call frmdestructa.ScaleY((DesktopTop + 140), 3, 1)  ' @00554400
+      Call frmdestructa.ScaleX(273, 3, 1)  ' @0055448a
+      Call frmdestructa.ScaleY(359, 3, 1)  ' @0055451f
+      v_0055453b_t1C = CInt(frmdestructa.ScaleY((DesktopTop + 140), 3, 1))  ' @00554527
+      v_0055453b_t38 = CInt(frmdestructa.ScaleX(273, 3, 1))  ' @00554527
+      v_0055453b_tF8 = frmdestructa.ScaleY(359, 3, 1)  ' @00554527
+      GoTo L_0055453b
+    Else
+      v_00554554_t1C = 0  ' @0055454e
+      v_00554554_t20 = 0  ' @0055454e
+      v_00554554_t24 = 0  ' @0055454e
+      v_00554554_t38 = 0  ' @0055454e
+    End If
+  End If
+  Call frmdestructa.Move(v_00554554_t24, v_00554554_t1C, v_00554554_t38, v_00554554_t20)  ' @0055460b
+  Call Module.sub_5ACAB0(t84, Me)  ' @00554649
+  v_00554665_ebx = 0  ' @00554663
+L_00554665:
+  If v_00554665_ebx <= 6 Then  ' @00554672
+    LoadResPicture("explode_{width}-{n}")  ' @00554741
+    frmdestructa.explodeimages.ListImages()  ' @00554763
+    frmdestructa.explodeimages.ListImages.Add((v_00554665_ebx + 1), Missing, LoadResPicture("explode_{width}-{n}"))  ' @005547ff
+    v_00554665_ebx = (1 + v_00554665_ebx)  ' @0055489c
+    GoTo L_00554665
+  End If
+  LoadResPicture("BUT_{width}_OK_OFF")  ' @00554946
+  frmdestructa.explodeimages.ListImages()  ' @00554968
+  frmdestructa.explodeimages.ListImages.Add(8, Missing, LoadResPicture("BUT_{width}_OK_OFF"))  ' @005549fe
+  LoadResPicture("BUT_{width}_OK_ON")  ' @00554b34
+  frmdestructa.explodeimages.ListImages()  ' @00554b56
+  frmdestructa.explodeimages.ListImages.Add(9, Missing, LoadResPicture("BUT_{width}_OK_ON"))  ' @00554bdf
+  frmdestructa.explodeimages.ListImages()  ' @00554c7c
+  Read frmdestructa.explodeimages.ListImages(8).Picture  ' @00554cee
+  frmdestructa.But_exit.Picture = frmdestructa.explodeimages.ListImages(8).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @00554d2f
+  frmdestructa.Enabled = True  ' @00554d9d
+End Sub
+
+Sub Blast_radius_slider_Cursormoved()  ' @00554e70
+  If HelpMode <> 1 Then  ' @00554eff
+    If Me.field_34 = 0 Then  ' @00554f09
+      Call frmButsounds.Play(Sound_I0034)  ' @00554f3e
+    End If
+    Me.field_34 = -1  ' @00554f6c
+    frmdestructa.Blast_radius_slider.Value()  ' @00554f72
+    If frmdestructa.Blast_radius_slider.Value() < 10 Then  ' @00554fba
+      t24 = 1  ' @00554fd0
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @00554fe0
+    frmdestructa.Blast_radius_slider.Value()  ' @00555017
+    If (frmdestructa.Blast_radius_slider.Value() < 20) And (frmdestructa.Blast_radius_slider.Value() >= 10) Then  ' @0055506f
+      t24 = 2  ' @00555082
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @00555092
+    frmdestructa.Blast_radius_slider.Value()  ' @005550c9
+    If (frmdestructa.Blast_radius_slider.Value() < 30) And (frmdestructa.Blast_radius_slider.Value() >= 20) Then  ' @00555121
+      t24 = 5  ' @00555137
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @00555147
+    frmdestructa.Blast_radius_slider.Value()  ' @0055517e
+    If (frmdestructa.Blast_radius_slider.Value() >= 30) And (frmdestructa.Blast_radius_slider.Value() < 40) Then  ' @005551d6
+      t24 = 10  ' @005551ec
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @005551fc
+    frmdestructa.Blast_radius_slider.Value()  ' @00555233
+    If (frmdestructa.Blast_radius_slider.Value() < 50) And (frmdestructa.Blast_radius_slider.Value() >= 40) Then  ' @0055528b
+      t24 = 20  ' @005552a1
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @005552b1
+    frmdestructa.Blast_radius_slider.Value()  ' @005552e8
+    If (frmdestructa.Blast_radius_slider.Value() < 60) And (frmdestructa.Blast_radius_slider.Value() >= 50) Then  ' @00555340
+      t24 = 35  ' @00555356
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @00555366
+    frmdestructa.Blast_radius_slider.Value()  ' @0055539d
+    If (frmdestructa.Blast_radius_slider.Value() < 70) And (frmdestructa.Blast_radius_slider.Value() >= 60) Then  ' @005553f5
+      t24 = 50  ' @0055540b
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @0055541b
+    frmdestructa.Blast_radius_slider.Value()  ' @00555452
+    If (frmdestructa.Blast_radius_slider.Value() < 80) And (frmdestructa.Blast_radius_slider.Value() >= 70) Then  ' @005554aa
+      t24 = 70  ' @005554c0
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @005554d0
+    frmdestructa.Blast_radius_slider.Value()  ' @00555507
+    If (frmdestructa.Blast_radius_slider.Value() < 90) And (frmdestructa.Blast_radius_slider.Value() >= 80) Then  ' @0055555f
+      t24 = 90  ' @00555575
+    End If
+    frmdestructa.Blast_radius_slider.Value()  ' @00555585
+    frmdestructa.Blast_radius_slider.Value()  ' @005555bc
+    If (frmdestructa.Blast_radius_slider.Value() >= 90) And (frmdestructa.Blast_radius_slider.Value() < 100) Then  ' @00555614
+      t24 = 200  ' @0055562a
+    End If
+    Read frmViz.field_A8  ' @00555656
+    frmdestructa.Blast_radius_slider.Value()  ' @0055569b
+    frmViz.Viz.SetLongProperty(frmViz.field_A8, "STRENGTH", frmdestructa.Blast_radius_slider.Value())  ' @0055574c
+    frmdestructa.Blast_radius_slider.Value()  ' @00555797
+    frmdestructa.explodeimages.ListImages()  ' @005557d0
+    Read frmdestructa.explodeimages.ListImages((CInt(((frmdestructa.Blast_radius_slider.Value() * 6) / 100)) + 1)).Picture  ' @0055589e
+    frmdestructa.explosion.Picture = frmdestructa.explodeimages.ListImages((CInt(((frmdestructa.Blast_radius_slider.Value() * 6) / 100)) + 1)).Picture  ' @005558d7
+  End If
+End Sub
+
+Sub But_Exit_Click()  ' @005559b0
+  If HelpMode = 1 Then  ' @00555a24
+    Call Module.sub_5B0550("10102")  ' @00555a38
+  Else
+    Call Module.sub_5B20F0(0)  ' @00555a52
+    Call frmButsounds.Play(Sound_I0025)  ' @00555a8a
+    frmdestructa.Visible = False  ' @00555ad1
+    frmViz.Viz.SetMarker(12, 0)  ' @00555b55
+  End If
+End Sub
+
+Sub But_exit_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00555bc0
+  If HelpMode <> 1 Then  ' @00555c3d
+    frmdestructa.explodeimages.ListImages()  ' @00555c67
+    Read frmdestructa.explodeimages.ListImages(9).Picture  ' @00555ccd
+    frmdestructa.But_exit.Picture = frmdestructa.explodeimages.ListImages(9).Picture  ' BUT_800_OK_ON / BUT_1024_OK_ON  ' @00555cf8
+  End If
+End Sub
+
+Sub But_exit_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00555db0
+  If HelpMode <> 1 Then  ' @00555e2d
+    frmdestructa.explodeimages.ListImages()  ' @00555e57
+    Read frmdestructa.explodeimages.ListImages(8).Picture  ' @00555ebd
+    frmdestructa.But_exit.Picture = frmdestructa.explodeimages.ListImages(8).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @00555ee8
+  End If
+End Sub
+
+Sub Show_the_destructa_form()  ' @00555fa0
+  Me.field_34 = -1  ' @00555fda
+  frmViz.Viz.SetMarker(12, 1)  ' @00556072
+  Read frmViz.field_A8  ' @005560bd
+  frmViz.Viz.GetLongProperty(frmViz.field_A8, "STRENGTH")  ' @00556155
+  frmdestructa.Blast_radius_slider.Value = frmViz.Viz.GetLongProperty(frmViz.field_A8, "STRENGTH")  ' @005561c7
+  frmdestructa.Blast_radius_slider.Value()  ' @00556236
+  v_005562ce_t18 = CInt((((frmdestructa.Blast_radius_slider.Value() / 100) * 6) - -1))  ' @005562c9
+  If CInt((((frmdestructa.Blast_radius_slider.Value() / 100) * 6) - -1)) > 7 Then  ' @005562c9
+    v_005562ce_t18 = 7  ' @005562cb
+  End If
+  frmdestructa.explodeimages.ListImages()  ' @00556323
+  Read frmdestructa.explodeimages.ListImages(v_005562ce_t18).Picture  ' @00556388
+  frmdestructa.explosion.Picture = frmdestructa.explodeimages.ListImages(v_005562ce_t18).Picture  ' @005563c1
+  Call frmdestructa.Show()  ' @00556461
+  Call frmPDAEditmain.Hide()  ' @0055649f
+  Call Module.sub_5B50F0("Arrow")  ' @005564cd
+  Me.field_34 = 0  ' @005564de
+End Sub

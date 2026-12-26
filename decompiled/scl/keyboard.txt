@@ -1,0 +1,228 @@
+0001  4063
+000f  4002
+001c  4001
+0024  8024
+0039  4901
+003c  460a
+003d  4015
+003e  4016
+003f  4009
+0040  4001
+0041  4002
+0042  4008
+0048  8002
+004b  8004
+004d  8005
+0050  8003
+0067  460a
+0068  8002
+0069  4b09
+006b  8004
+006d  8005
+0070  8003
+0071  4b0a
+0072  4008
+0073  4009
+0215  4016
+022c  4015
+0248  4b05
+024b  4b08
+024d  4b07
+0250  4b06
+0268  4b05
+026b  4b08
+026d  4b07
+0270  4b06
+// CFG program 0
+00002  repeat 4
+00004      _setcel(inloop())
+00011      _obeyshp(0x4d00903c)
+00018      _obeyshp(0x4d009059)
+00020  next
+00023  end
+
+// CFG program 1
+00009  #918.var[3] = -1
+00014  marker(0) = 2
+00015  end
+
+// CFG program 2
+00005  if (marker(1) == 1)
+00013      marker(14) = 1
+00019      marker(9) = 0
+00039      #978["Joystick"] = 0
+00040  else
+00048      marker(11) = 1
+00049  end block
+00050  end
+
+// CFG program 3
+00005  if (marker(1) == 1)
+00013      marker(14) = -1
+00019      marker(9) = 0
+00039      #978["Joystick"] = 0
+00040  else
+00048      marker(11) = 2
+00049  end block
+00050  end
+
+// CFG program 4
+00005  if (marker(1) == 1)
+00013      marker(15) = -1
+00033      #978["Joystick"] = 0
+00034  else
+00043      marker(11) = 4
+00044  end block
+00045  end
+
+// CFG program 5
+00005  if (marker(1) == 1)
+00013      marker(15) = 1
+00033      #978["Joystick"] = 0
+00034  else
+00043      marker(11) = 3
+00044  end block
+00045  end
+
+// CFG program 6
+00007  #987.var[0] = 1
+00008  end
+
+// CFG program 7
+00007  #987.var[0] = 2
+00008  end
+
+// CFG program 8
+00040  #1024["COLLIDING"] = (1 - #1024["COLLIDING"])
+00041  end
+
+// CFG program 9
+00002  xvroff()--
+00003  end
+
+// CFG program 10
+00002  xvroff()++
+00003  end
+
+// CFG program 11
+00017  if (#951["SPEED"] > 0)
+00035      #951["SPEED"]--
+00039      prpchng(#951)
+00041  end block
+00042  end
+
+// CFG program 12
+00018  if (#951["SPEED"] < 99)
+00036      #951["SPEED"]++
+00040      prpchng(#951)
+00042  end block
+00043  end
+
+// CFG program 13
+00029  #1125["DISPLAY VIEWPOINTS"] = 1
+00030  end
+
+// CFG program 14
+00029  #1125["STARTING VIEWPOINT"] -= 1
+00030  end
+
+// CFG program 15
+00029  #1125["STARTING VIEWPOINT"] += 1
+00030  end
+
+// CFG program 16
+00014  #1024["TYPE"]++
+00031  if (#1024["TYPE"] > 2)
+00049      #1024["TYPE"] = 0
+00050  end block
+00051  end
+
+// CFG program 17
+00046  #1024["USER-CONTROL"] = (1 - #1024["USER-CONTROL"])
+00047  end
+
+// CFG program 18
+00016  #953["Move"] = 100
+00017  end
+
+// CFG program 19
+00017  #953["Move"] = 500
+00018  end
+
+// CFG program 20
+00016  #953["Move"] = -100
+00017  end
+
+// CFG program 21
+00017  #953["Move"] = -500
+00018  end
+
+// CFG program 26
+00015  #913["Save"] = 1
+00016  end
+
+// CFG program 33
+00004  switch marker(7)
+00007      case 0
+00019      marker(6) = 2
+00020      case 1
+00033      marker(6) = 9
+00034      case 2
+00047      marker(6) = 5
+00048      case 3
+00061      marker(6) = 7
+00062  end block
+00063  end
+
+// CFG program 34
+00004  switch marker(7)
+00007      case 0
+00020      marker(6) = 3
+00021      case 1
+00034      marker(6) = 8
+00035      case 2
+00048      marker(6) = 4
+00049      case 3
+00062      marker(6) = 6
+00063  end block
+00064  end
+
+// CFG program 35
+00004  marker(7)++
+00012  if (marker(7) > 3)
+00020      marker(7) = 0
+00021  end block
+00022  end
+
+// CFG program 42
+00079  if ((#1154["AutoRMin"] + #1154["AutoRRange"]) < (#1154["PhysRMin"] + #1154["PhysRRange"]))
+00100      #1154["AutoRMin"]++
+00101  end block
+00102  end
+
+// CFG program 43
+00079  if ((#1154["AutoRMin"] + #1154["AutoRRange"]) < (#1154["PhysRMin"] + #1154["PhysRRange"]))
+00102      #1154["AutoRRange"]++
+00103  end block
+00104  end
+
+// CFG program 44
+00037  if (#1154["AutoRMin"] > #1154["PhysRMin"])
+00058      #1154["AutoRMin"]--
+00059  end block
+00060  end
+
+// CFG program 45
+00022  if (#1154["AutoRRange"] > 0)
+00045      #1154["AutoRRange"]--
+00046  end block
+00047  end
+
+// CFG program 36
+00019  #978["Joystick"] = 1
+00020  end
+
+// CFG program 22
+00023  #997.var[8]["HEADGEAR"]++
+00032  prpchng(#997.var[8])
+00034  end

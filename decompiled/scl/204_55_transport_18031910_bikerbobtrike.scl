@@ -1,0 +1,48 @@
+// Biker bob brick PART 4
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  BIKE = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL EXHAUST FLAME
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 01.09.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00019  if (marker(1) == 1)
+           // /*---------------------------------*
+           // *  Visibilise/Invisibilise Flame  *
+           // *---------------------------------*/
+00027      if (nOldM1 <> 1)
+00038          BIKE = parent(parent(me))
+00039      end block
+00060      if (fabs(BIKE["SPEED"]) > 5)
+00094          if (!vis?(me) && (random((abs((100 - (abs(BIKE["SPEED"]) * 2))) + 1)) == 1))
+00098              vis(me)
+00102              vis(sibling(me))
+00103          end block
+00128          if (vis?(me) && (random(abs((BIKE["SPEED"] / 2))) == 1))
+00132              invis(me)
+00136              invis(sibling(me))
+00137          end block
+00138      else
+00143          if vis?(me)
+00147              invis(me)
+00151              invis(sibling(me))
+00152          end block
+00153      end block
+00154  else
+           // /*--------------------------------------*
+           // *  Leaving Play Mode - Turn Off Flame  *
+           // *--------------------------------------*/
+00162      if (nOldM1 == 1)
+00166          invis(me)
+00170          invis(sibling(me))
+00171      end block
+00172  end block
+00179  nOldM1 = marker(1)
+00180  end

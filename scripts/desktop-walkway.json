@@ -1,0 +1,23 @@
+[
+  ["run",174,240,55,"main"],
+  ["views",189,151,233,"views"],
+  ["follow",202,531,145,"follow",1],
+  ["first",214,232,398,"follow",2],
+  ["manual",226,76,438,"follow",2,true],
+  ["forward",227,"hold","ArrowUp","follow",2,true],
+  ["coast",244,"release","ArrowUp","follow",2,true],
+  ["right",245,"hold","ArrowRight","follow",2,true],
+  ["unwind",254,"release","ArrowRight","follow",2,true],
+  ["halt",256,"hold","Space","follow",2,true],
+  ["rest",263,"release","Space","follow",2,true],
+  ["reverse",266,"hold","ArrowDown","follow",2,true],
+  ["release",284,"release","ArrowDown","follow",2,true],
+  ["left",285,"hold","ArrowLeft","follow",2,true],
+  ["ease",294,"release","ArrowLeft","follow",2,true],
+  ["brake",295,"hold","Space","follow",2,true],
+  ["stop",301,"release","Space","follow",2,true],
+  ["track",304,232,447,"follow",3,true],
+  ["chase",319,232,348,"follow",1,true],
+  ["auto",333,73,367,"follow",1],
+  ["build",348,186,55,"main"]
+]

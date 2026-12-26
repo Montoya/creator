@@ -1,0 +1,133 @@
+// SCL Change Palette
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nChange = 0
+   1  nStep = 0
+   2  MINLEVEL = 200
+   3  nHours = 0
+   4  nMinutes = 0
+   5  nOldM1 = 0
+   6  nCamera = 0
+   7  nPalette = 0
+   8  nLower = 1
+   9  nPerCent = 0
+  10  nFade = 0
+  11  nLevel = 0
+  12  FADETIME = 10000
+  13  nTime = 0
+  14  nStart = 0
+  15  nLight = 0
+  16  nOldAtt = 0
+  17  nOldType = 1
+  18  fTheta = 0.0
+  19  oObj = 0
+
+       // /*
+       // *  ROUTINE TO FADE THE PALETTE
+       // *
+       // *  AUTHOR  : Ian Meredith
+       // *  VERSION : 0.1
+       // *  CREATED : 06.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00147  if first()
+           // /*------------------------*
+           // *  Set Daylight Palette  *
+           // *------------------------*/
+00151      palette(1)
+00152      waitf()
+00153  end block
+00159  if (marker(1) == 1)
+00168      if (nOldM1 <> 1)
+00189          if (me["level"] <> nLevel)
+                   // /*------------------------------------------------------------------*
+                   // *  Just Entered Play Mode - Jump Lighting to Last Play Mode Level  *
+                   // *------------------------------------------------------------------*/
+00208              nLower = (1 + ((nLevel * 2) / MINLEVEL))
+00220              nPerCent = (nLevel % 100)
+00235              fadepal(nLower, (nLower + 1), nPerCent)
+00253              me["level"] = nLevel
+00254          end block
+00261          nTime = vrtime()
+00267          nFade = 0
+00268      end block
+00288      if (me["Real-Time"] == 1)
+               // /*-----------------------------*
+               // *  Calculate New Light Level  *
+               // *-----------------------------*/
+00298          time(nHours, nMinutes, null())
+00310          nMinutes += (60 * nHours)
+00325          fTheta = (nMinutes / 770.0)
+00352          me["light"] = (MINLEVEL * pow((fTheta - 1), 2))
+00353      end block
+00381      if (me["light"] <> me["level"])
+               // /*------------------------------------------*
+               // *  Calculate Palette Change in Last Frame  *
+               // *------------------------------------------*/
+00403          nChange = (((vrtime() - nTime) * MINLEVEL) / FADETIME)
+00409          if (nChange >= 1)
+00418              nTime = vrtime()
+00419          end block
+00447          if (me["level"] < me["light"])
+00466              me["level"] += nChange
+00494              if (me["level"] > me["light"])
+00523                  me["level"] = me["light"]
+00524              end block
+00525          end block
+00553          if (me["level"] > me["light"])
+00572              me["level"] -= nChange
+00600              if (me["level"] < me["light"])
+00629                  me["level"] = me["light"]
+00630              end block
+00631          end block
+00657          nLower = (1 + ((me["level"] * 2) / MINLEVEL))
+00663          nFade = 1
+00664      else
+00673          nTime = vrtime()
+00674      end block
+           // /*--------------------------------------------*
+           // *  Check Whether Viewpoint is Inside Camera  *
+           // *--------------------------------------------*/
+00718      if ((#1024_SCL_Viewpoint["ATTACHED"] <> nOldAtt) || (#1024_SCL_Viewpoint["TYPE"] <> nOldType))
+00726          nCamera = 0
+00756          oObj = parent(parent(parent(object(#1024_SCL_Viewpoint["ATTACHED"]))))
+00785          if ((dflags(oObj) & 0x2000) && (#1024_SCL_Viewpoint["TYPE"] == 0))
+00793              nCamera = 1
+00794          end block
+00795      end block
+00820      if ((nCamera == 1) && (me["level"] > 150))
+               // /*---------------------------*
+               // *  Set Night-Sight Palette  *
+               // *---------------------------*/
+00825          palette(4)
+00831          nCamera = 2
+00837          nFade = 1
+00838      end block
+00863      if ((nCamera == 2) && (me["level"] < 150))
+00871          nCamera = 1
+00872      end block
+00886      if ((nFade == 1) && (nCamera < 2))
+               // /*-----------------------------------------------*
+               // *  Adjust Palette to Current Day-Night Setting  *
+               // *-----------------------------------------------*/
+00915          fadepal(nLower, (nLower + 1), (me["level"] % 100))
+00921          nFade = 0
+00922      end block
+00923  else
+00932      if (nOldM1 == 1)
+               // /*----------------------------------------------------------------*
+               // *  Set Palette Back to Daytime and Store Current Lighting Level  *
+               // *----------------------------------------------------------------*/
+00936          palette(1)
+00940          fadepal(1, 2, 0)
+00958          nLevel = me["level"]
+00973          me["level"] = 0
+00979          nCamera = 0
+00980      end block
+00981  end block
+01004  nOldAtt = #1024_SCL_Viewpoint["ATTACHED"]
+01023  nOldType = #1024_SCL_Viewpoint["TYPE"]
+01031  nOldM1 = marker(1)
+01032  end

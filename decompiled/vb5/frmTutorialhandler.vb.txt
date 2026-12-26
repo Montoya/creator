@@ -1,0 +1,63 @@
+' Creator.exe  /  frmTutorialhandler
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub tmr_tutorials_Timer()  ' @0059d970
+  Dim t24(0 To 23) As String  ' @0059da06
+  Open (WindowsDirectory + "\creator.ini") For Input As #1  ' @0059da46
+  Line Input #1, t24(0)  ' @0059da6a
+  Line Input #1, t24(1)  ' @0059da75
+  Line Input #1, t24(2)  ' @0059da80
+  Line Input #1, t24(3)  ' @0059da8b
+  Line Input #1, t24(4)  ' @0059da96
+  Line Input #1, t24(5)  ' @0059daa1
+  Line Input #1, t24(6)  ' @0059daac
+  Line Input #1, t24(7)  ' @0059dab7
+  Me.field_44.field_0 = (Me.field_44.field_0 + 1)  ' @0059dac9
+  If Me.field_44.field_0 > 100 Then  ' @0059dad3
+    Me.field_44.field_0 = 0  ' @0059dad5
+  End If
+  Close #1  ' @0059dada
+  If t24(2) = "Data=9" Then  ' @0059daf4
+    Open (WindowsDirectory + "\creator.ini") For Input As #1  ' @0059db34
+    For t44 = 0 To 22 Step 1  ' @0059db98
+L_0059db9e:
+    If InRange(t44) <> 0 Then  ' @0059dba0
+      Line Input #1, t24(t44)  ' @0059dbc2
+      Next t44  ' @0059dbd6
+      GoTo L_0059db9e
+    End If
+    Close #1  ' @0059dbe5
+    Open (WindowsDirectory + "\creator.ini") For Output As #1  ' @0059dc24
+    Print #1, t24(0)  ' @0059dc4f
+    Print #1, t24(1)  ' @0059dc62
+    Print #1, "Data=0"  ' @0059dc73
+    For t44 = 3 To 22 Step 1  ' @0059dcc3
+L_0059dcc9:
+    If InRange(t44) <> 0 Then  ' @0059dccb
+      Print #1, t24(t44)  ' @0059dcf2
+      Next t44  ' @0059dd09
+      GoTo L_0059dcc9
+    End If
+    Close #1  ' @0059dd13
+    Call frmButsounds.CreateSounds()  ' @0059dd3a
+    Read frmPDAEditmain.field_34  ' @0059dd88
+    If frmPDAEditmain.field_34 = -1 Then  ' @0059dda8
+      Call Module.sub_5B6940("Play")  ' @0059ddbc
+    End If
+    Call Module.sub_5ABC20()  ' @0059ddca
+    Read frmWiz.modeswitch.Tag  ' @0059de0a
+    If frmWiz.modeswitch.Tag = "Play" Then  ' @0059de51
+      frmViz.Viz.SetMarker(1, 101)  ' @0059ded2
+    End If
+    Call Module.sub_5B6500(0)  ' @0059deff
+    LoadPicture("")  ' @0059df87
+    frmTutlauncher.imgBackdrop.Picture = LoadPicture("")  ' @0059dfb8
+    Unload frmTutlauncher  ' @0059e02d
+  End If
+End Sub

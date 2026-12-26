@@ -1,0 +1,97 @@
+// L 389900[897]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+   1  nOldM1 = 0
+   2  nEmpty = 0
+   3  SIZEINC = 78
+   4  TIME = 1000
+   5  nTime = 0
+   6  nHandle = -1
+
+       // /*
+       // *  ROUTINE TO CONTROL LIQUID IN MUG
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 04.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00080  if (nActive == 0)
+           // /*---------------------------*
+           // *  Set Liquid Level to Top  *
+           // *---------------------------*/
+00096      ysize(child(me)) = iysize(child(me))
+00100      vis(child(me))
+00105      nActive = 1
+00111      nHandle = -1
+00116      nEmpty = 0
+00117  end block
+00123  if (marker(1) == 1)
+00131      if (nOldM1 <> 1)
+               // /*----------------------*
+               // *  Clear Mouse Buffer  *
+               // *----------------------*/
+00138          if actchild(me, 0)
+00141          end block
+00142      end block
+00147      if actchild(me, 0)
+00150          do
+00153          while mouseb()
+00156              waitf()
+00157          end while
+00167          if (vdist(me) < 2000)
+                   // /*---------------------------*
+                   // *  Liquid Draining Routine  *
+                   // *---------------------------*/
+00173              nEmpty++
+00180              nTime = vrtime()
+00186              if (nEmpty == 1)
+00189                  do
+00214                  while ((ysize(child(me)) > (iysize(child(me)) - SIZEINC)) && (marker(1) == 1))
+00248                      ysize(child(me)) = (iysize(child(me)) - ((SIZEINC * (vrtime() - nTime)) / TIME))
+00267                      if (ysize(child(me)) < (iysize(child(me)) - SIZEINC))
+00287                          ysize(child(me)) = (iysize(child(me)) - SIZEINC)
+00288                      end block
+00312                      if (((TIME - (vrtime() - nTime)) < 700) && (nHandle == -1))
+                               // /*-----------------------*
+                               // *  Play Drinking Sound  *
+                               // *-----------------------*/
+00329                          nHandle = sound(77, 64, -2000, 0)
+00330                      end block
+00331                      waitf()
+00332                  end while
+00338                  invis(child(me))
+00344                  nHandle = -1
+00349                  nEmpty = 2
+00350              end block
+00357              if (nEmpty == 3)
+00363                  vis(child(me))
+00364                  do
+00384                  while ((ysize(child(me)) < iysize(child(me))) && (marker(1) == 1))
+00423                      ysize(child(me)) = ((iysize(child(me)) - SIZEINC) + ((SIZEINC * (vrtime() - nTime)) / TIME))
+00437                      if (ysize(child(me)) > iysize(child(me)))
+00452                          ysize(child(me)) = iysize(child(me))
+00453                      end block
+00477                      if (((TIME - (vrtime() - nTime)) < 800) && (nHandle == -1))
+                               // /*----------------------*
+                               // *  Play Filling Sound  *
+                               // *----------------------*/
+00494                          nHandle = sound(81, 64, -2000, 0)
+00495                      end block
+00496                      waitf()
+00497                  end while
+00504                  nEmpty = 0
+00510                  nHandle = -1
+00511              end block
+00512          end block
+00513      end block
+00518      if actchild(me, 0)
+00521      end block
+00522  end block
+00534  if ((marker(1) <> 1) && (nOldM1 == 1))
+00541      nActive = 0
+00542  end block
+00549  nOldM1 = marker(1)
+00550  end

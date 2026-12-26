@@ -1,0 +1,266 @@
+// SCL Update Speed
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  CONTROL = 0
+   1  VEHICLE = 0
+   2  TIME = 0.0
+   3  VEHTYPE = 0
+   4  RADIUS = 0
+   5  nJoy = [0, 0, 0]
+   6  GRAVITY = 5.0
+   7  PI = 3.1415929794311523
+   8  nTemp = 0
+   9  REVERSE = 0
+  10  VEHROT = 0
+  11  FLIP = 0
+  12  GRAVDIR = 1
+  13  fGravity = 0.0
+  14  FORCE = 0.0
+
+       // /*
+       // *  PROCEDURE TO UPDATE VEHICLE/AIRCRAFT/MINIFIGURE SPEED
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.04.98
+       // *
+       // *  UPDATED : 04.09.98 (PAG) To allow user to resume joystick control by pressing a joystick button
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : CONTROL ... Number of object with controlling properties
+       // *                          VEHICLE.... Number of object to place
+       // *                          TIME ...... Time interval (in seconds)
+       // *                          VEHTYPE ... Vehicle (0) or aircraft (1)
+       // *                          REVERSE ... Set to 1 if steering the rear section of a coupled vehicle
+       // *                          VEHROT .... Vehicle rotation in build mode
+       // *                          FLIP ...... Reverse controls (0 by default)
+       // *                          GRAVDIR ... Sets direction of gravity (1 by default)
+       // *
+       // *  VARIABLES CALCULATED  : RADIUS .... Turning radius
+       // *
+       // *
+       // */
+00120  if first()
+00124      kill(me)
+00125  else
+00158      if !strcmp(CONTROL["CONTROLLER"], "USER")
+               // /*----------------*
+               // *  USER-CONTROL  *
+               // *----------------*/
+00181          if (#978_SCL_Update_Speed["Joystick"] == 1)
+                   // /*----------------------*
+                   // *  Get Joystick Input  *
+                   // *----------------------*/
+00201              Joystick(nJoy[0], nJoy[1], null(), nJoy[2], 1)
+                   // /*------------------------------------------------------*
+                   // *  Calculate Acceleration & Pitch From Joystick Input  *
+                   // *------------------------------------------------------*/
+00213              if (nJoy[1] < 28000)
+00276                  counter(10) = (((((28000 - nJoy[1]) * 10) * CONTROL["FRICTION"]) * CONTROL["TOP SPEED"]) / 25000)
+00295                  counter(12) = ((nJoy[1] - 28000) / 2000)
+00296              end block
+00308              if (nJoy[1] > 35000)
+00372                  counter(10) = (((((35000 - nJoy[1]) * 10) * CONTROL["FRICTION"]) * CONTROL["TOP SPEED"]) / 25000)
+00392                  counter(12) = ((nJoy[1] - 35000) / 2000)
+                   // /*----------------------------*
+                   // *  Calculate Steering Input  *
+                   // *----------------------------*/
+00393              end block
+00404              if (nJoy[0] < 28000)
+00425                  counter(11) = ((nJoy[0] - 28000) / 2000)
+00426              end block
+00438              if (nJoy[0] > 35000)
+00460                  counter(11) = ((nJoy[0] - 35000) / 2000)
+00461              end block
+00491              if ((nJoy[1] < 28000) || ((nJoy[1] > 35000) && (marker(9) == 1)))
+00499                  marker(9) = 0
+00500              end block
+00501          else
+                   // /*-------------------------------------------*
+                   // *  Check for Joystick Button Being Pressed  *
+                   // *-------------------------------------------*/
+00521              Joystick(nJoy[0], nJoy[1], null(), nJoy[2], 1)
+00531              if (nJoy[2] <> 0)
+00553                  #978_SCL_Update_Speed["Joystick"] = 1
+00554              end block
+00555          end block
+00562          if (FLIP == 1)
+                   // /*------------------------*
+                   // *  Reverse Input Values  *
+                   // *------------------------*/
+00567              repeat 3
+00581                  counter((13 - inloop())) = -counter((13 - inloop()))
+00582              next
+00585          end block
+00591          nTemp = 0
+00628          if !strncmp(CONTROL["VB DIALOGUE"], "minifig", 7)
+00647              if (CONTROL["TYPE"] == 1)
+00655                  nTemp = 1
+00656              end block
+00657          end block
+00664          if (nTemp == 0)
+                   // /*---------------------------------------------*
+                   // *  Ensure Speed is Sufficient to Climb Slope  *
+                   // *---------------------------------------------*/
+00717              fGravity = (((20 * GRAVDIR) * GRAVITY) * ((((VEHROT + 1) % 2) * fsin(xrot(VEHICLE))) + ((VEHROT % 2) * fsin(zrot(VEHICLE)))))
+00742              if ((CONTROL["SPEED"] == 0) && (counter(10) > 0))
+00754                  if (counter(10) < fGravity)
+00765                      counter(10) = fGravity
+00766                  end block
+00767              end block
+00792              if ((CONTROL["SPEED"] == 0) && (counter(10) < 0))
+00804                  if (counter(10) > fGravity)
+00815                      counter(10) = fGravity
+00816                  end block
+00817              end block
+00818          end block
+00825          if (VEHTYPE == 0)
+                   // /*---------------------------------*
+                   // *  VEHICLE OR WALKING MINIFIGURE  *
+                   // *---------------------------------*
+                   // *-----------------------------*
+                   // *  Toggle Forwards-Backwards  *
+                   // *-----------------------------*/
+00852              if ((CONTROL["SPEED"] == 0) && (counter(10) < 0))
+00873                  CONTROL["REVERSE"] = 1
+00874              end block
+00899              if ((CONTROL["SPEED"] == 0) && (counter(10) > 0))
+00920                  CONTROL["REVERSE"] = 0
+                   // /*------------------------------------*
+                   // *  Ensure Top Speed is not Exceeded  *
+                   // *------------------------------------*/
+00921              end block
+00970              if ((counter(10) > (10 * CONTROL["ENGINE FORCE"])) && (CONTROL["SPEED"] > 0))
+01002                  counter(10) = (10 * CONTROL["ENGINE FORCE"])
+01003              end block
+01052              if ((counter(10) < (-10 * CONTROL["ENGINE FORCE"])) && (CONTROL["SPEED"] < 0))
+01084                  counter(10) = (-10 * CONTROL["ENGINE FORCE"])
+                   // /*----------------*
+                   // *  Adjust Speed  *
+                   // *----------------*/
+01085              end block
+01105              if (CONTROL["STOPPED"] == 1)
+                       // /*-----------------------------------------*
+                       // *  Vehicle About to be Stopped by Police  *
+                       // *-----------------------------------------*/
+01113                  counter(10) = 0
+01114              else
+01123                  if (marker(9) == 0)
+                           // /*----------------------------------------------------------------------*
+                           // *  Set Vehicle Speed (Taking Gravitational Acceleration into Account)  *
+                           // *----------------------------------------------------------------------*/
+01187                      fGravity = ((GRAVITY * GRAVDIR) * (((((VEHROT + 1) % 2) * (1 - VEHROT)) * fsin(xrot(VEHICLE))) + (((VEHROT % 2) * (VEHROT - 2)) * fsin(zrot(VEHICLE)))))
+01257                      CONTROL["SPEED"] += (TIME * (((0.10000000149011612 * counter(10)) - fGravity) - (CONTROL["SPEED"] * CONTROL["FRICTION"])))
+                           // /*--------------------------------------------*
+                           // *  Ensure Vehicle Does Not Exceed Top Speed  *
+                           // *--------------------------------------------*/
+01295                      if (fabs(CONTROL["SPEED"]) > CONTROL["TOP SPEED"])
+01366                          CONTROL["SPEED"] = (CONTROL["TOP SPEED"] * (fabs(CONTROL["SPEED"]) / CONTROL["SPEED"]))
+01367                      end block
+01368                  else
+                           // /*-------------------------------*
+                           // *  Stop Object Instantaneously  *
+                           // *-------------------------------*/
+01388                      if (CONTROL["SPEED"] <> 0)
+01412                          CONTROL["HIT BRAKES"] = 1
+01429                          CONTROL["SPEED"] = 0
+01430                      end block
+01436                      counter(10) = 0
+01437                  end block
+01438              end block
+01439          else
+                   // /*------------*
+                   // *  AIRCRAFT  *
+                   // *------------*/
+01528              if ((ypos(VEHICLE) > 32) || (fabs(CONTROL["SPEED"]) > ((0.5 * CONTROL["MAXIMUM SPEED"]) * CONTROL["SPEED/ACCEL FACTOR"])))
+                       // /*-----------------------------*
+                       // *  Calculate New Pitch Angle  *
+                       // *-----------------------------*/
+01539                  if abs((counter(12) > 25))
+01559                      counter(12) = ((25 * counter(12)) / abs(counter(12)))
+01560                  end block
+01561              else
+                       // /*------------------------------------------*
+                       // *  Model Aircraft as Accelerating Vehicle  *
+                       // *------------------------------------------*/
+01628                  CONTROL["SPEED"] += (TIME * ((0.10000000149011612 * counter(10)) - (CONTROL["SPEED"] * CONTROL["FRICTION"])))
+01646                  if (CONTROL["SPEED"] > 0)
+01665                      CONTROL["SPEED"] = 0
+01666                  end block
+01672                  counter(12) = 0
+01673              end block
+01674          end block
+               // /*----------------------------*
+               // *  Calculate Turning Radius  *
+               // *----------------------------*/
+01683          if (abs(counter(11)) > 25)
+01703              counter(11) = (25 * (counter(11) / abs(counter(11))))
+01704          end block
+01711          if (counter(11) <> 0)
+01750              RADIUS = ((CONTROL["MINIMUM RADIUS"] * 25) / counter(11))
+01751          else
+01759              RADIUS = 0
+01760          end block
+01761      else
+               // /*---------------------*
+               // *  AUTOMATIC CONTROL  *
+               // *---------------------*/
+01769          nTemp = 0
+01806          if !strncmp(CONTROL["VB DIALOGUE"], "minifig", 7)
+01825              if (CONTROL["TYPE"] == 1)
+                       // /*----------------------*
+                       // *  Walking Minifigure  *
+                       // *----------------------*/
+01845                  if (CONTROL["SPEED"] >= 0)
+01904                      CONTROL["SPEED"] += ((CONTROL["TOP SPEED"] - CONTROL["SPEED"]) / 100.0)
+01905                  else
+01967                      CONTROL["SPEED"] += (((CONTROL["TOP SPEED"] / 3) - CONTROL["SPEED"]) / 100.0)
+01968                  end block
+01974                  nTemp = 1
+01975              end block
+01976          end block
+01983          if (nTemp == 0)
+                   // /*------------------------------------*
+                   // *  Vehicle - Calculate Engine Force  *
+                   // *------------------------------------*/
+02005              if (CONTROL["STOPPED"] == 1)
+02013                  FORCE = 0
+02014              else
+02038                  if (CONTROL["TOP SPEED"] > 0)
+02067                      FORCE = CONTROL["ENGINE FORCE"]
+02068                  else
+02076                      FORCE = 0
+02077                  end block
+02078              end block
+                   // /*------------------------*
+                   // *  Update Vehicle Speed  *
+                   // *------------------------*/
+02098              if (CONTROL["REVERSE"] == 0)
+02159                  CONTROL["SPEED"] += (TIME * (FORCE - (CONTROL["FRICTION"] * CONTROL["SPEED"])))
+02160              else
+02222                  CONTROL["SPEED"] += (TIME * (abs((CONTROL["SPEED"] * CONTROL["FRICTION"])) - FORCE))
+02223              end block
+02245              if (CONTROL["TOP SPEED"] <> 0)
+                       // /*--------------------------------------------*
+                       // *  Ensure Vehicle Does Not Exceed Top Speed  *
+                       // *--------------------------------------------*/
+02285                  if (fabs(CONTROL["SPEED"]) > CONTROL["TOP SPEED"])
+02356                      CONTROL["SPEED"] = (CONTROL["TOP SPEED"] * (fabs(CONTROL["SPEED"]) / CONTROL["SPEED"]))
+02357                  end block
+02358              end block
+02359          end block
+02387          RADIUS = CONTROL["CORNER RADIUS"]
+02388      end block
+02395      if (FLIP == 1)
+               // /*------------------------*
+               // *  Reverse Input Values  *
+               // *------------------------*/
+02400          repeat 3
+02414              counter((13 - inloop())) = -counter((13 - inloop()))
+02415          next
+02423          FLIP = 0
+02424      end block
+02430      GRAVDIR = 1
+02431  end block
+02432  end

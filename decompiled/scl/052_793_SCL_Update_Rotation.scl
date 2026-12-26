@@ -1,0 +1,76 @@
+// SCL Update Rotation
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  AXIS = 0
+   2  ROTATION = 0.0
+   3  TIME = 0.0
+   4  fTheta = 0.0
+   5  MINDIFF = 3.5
+   6  ROTATE = 793
+
+       // /*
+       // *  ROUTINE TO SET THE ROTATION OF AN OBJECT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 30.07.98
+       // *
+       // *
+       // *  VARIABLES TO SET    : OBJECT ....... Object to rotate
+       // *                        AXIS ......... Rotation axis (0=x,1=y,2=z)
+       // *                        ROTATION ..... New rotation (0-360 deg.)
+       // *                        TIME ......... Frame time
+       // *
+       // *  (c) Copyright Superscape Ltd
+       // *
+       // */
+00059  if first()
+00067      ROTATE = me
+00069      kill(me)
+00070  else
+           // /*---------------------------------*
+           // *  Calculate New Object Rotation  *
+           // *---------------------------------*/
+00076      switch AXIS
+00079          case 0
+00104          fTheta = ((xrot(OBJECT) + 360) % 360)
+00105          case 1
+00130          fTheta = ((yrot(OBJECT) + 360) % 360)
+00131          case 2
+00156          fTheta = ((zrot(OBJECT) + 360) % 360)
+           // /*--------------------------------*
+           // *  Calculate Change in Rotation  *
+           // *--------------------------------*/
+00157      end block
+00172      ROTATION = ((ROTATION + 360) % 360)
+00185      fTheta = (ROTATION - fTheta)
+00203      if ((fabs(fTheta) > MINDIFF) || (ROTATION == 0))
+00214          if (fTheta > 180)
+00224              fTheta -= 360
+00225          end block
+00234          if (fTheta < -180)
+00244              fTheta += 360
+00245          end block
+00282          if (fabs(fTheta) > (ROTATE["Rotation Rate"] * TIME))
+00291              if (fTheta < 0)
+00328                  fTheta = (-ROTATE["Rotation Rate"] * TIME)
+00329              else
+00365                  fTheta = (ROTATE["Rotation Rate"] * TIME)
+00366              end block
+               // /*-------------------------------*
+               // *  Apply New Object to Vehicle  *
+               // *-------------------------------*/
+00367          end block
+00368      else
+00376          fTheta = 0
+00377      end block
+00381      switch AXIS
+00384          case 0
+00401          xrot(OBJECT) += fTheta
+00402          case 1
+00419          yrot(OBJECT) += fTheta
+00420          case 2
+00437          zrot(OBJECT) += fTheta
+00438      end block
+00439  end block
+00440  end

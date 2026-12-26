@@ -1,0 +1,204 @@
+// SCL Cursor Key Control
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  DELAY = 250
+   1  nTime = 0
+   2  MAXSTEER = 14
+   3  MAXDRIVE = 120
+   4  DRV_TIME = 4000
+   5  STR_TIME = 750
+   6  nInitC10 = 0
+   7  nInitC11 = 0
+   8  nInitC12 = 0
+   9  RET_TIME = 1000
+
+       // /*
+       // *  ROUTINE TO SET VEHICLE DRIVING PARAMETERS (KEYBOARD MODE)
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.08.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00125  if (marker(1) == 1)
+00134      if (marker(14) == 1)
+               // /*-----------------------------*
+               // *  Perform Initial Increment  *
+               // *-----------------------------*/
+00142          counter(10) += 1
+00148          counter(12) -= 1
+00158          if (counter(10) > MAXDRIVE)
+00169              counter(10) = MAXDRIVE
+00170          end block
+00180          if (counter(12) < -MAXSTEER)
+00191              counter(12) = -MAXSTEER
+00192          end block
+00202          nTime = (vrtime() + DELAY)
+00208          marker(14) = 0
+00209          do
+00216          while (vrtime() < nTime)
+00219              waitf()
+00220          end while
+00229          if (marker(14) == 1)
+                   // /*---------------------------------------*
+                   // *  Store Current Time & Counter Values  *
+                   // *---------------------------------------*/
+00237              nTime = vrtime()
+00246              nInitC10 = counter(10)
+00255              nInitC12 = counter(12)
+00256              do
+00269              while ((marker(14) == 1) && (marker(1) == 1))
+                       // /*-------------------------------------------------------------*
+                       // *  Perform Further Increment & Reduce Auto-Repeat Delay Time  *
+                       // *-------------------------------------------------------------*/
+00297                  counter(10) = (nInitC10 + (((vrtime() - nTime) * MAXDRIVE) / DRV_TIME))
+00322                  counter(12) = (nInitC12 - (((vrtime() - nTime) * MAXSTEER) / STR_TIME))
+00332                  if (counter(10) > MAXDRIVE)
+00343                      counter(10) = MAXDRIVE
+00344                  end block
+00354                  if (counter(12) < -MAXSTEER)
+00365                      counter(12) = -MAXSTEER
+00366                  end block
+00372                  marker(14) = 0
+00373                  waitf()
+00374              end while
+00377          end block
+00378      end block
+00385      if (marker(14) == -1)
+               // /*-----------------------------*
+               // *  Perform Initial Increment  *
+               // *-----------------------------*/
+00393          counter(10) -= 1
+00399          counter(12) += 1
+00410          if (counter(10) < -MAXDRIVE)
+00421              counter(10) = MAXDRIVE
+00422          end block
+00431          if (counter(12) > MAXSTEER)
+00441              counter(12) = MAXSTEER
+00442          end block
+00452          nTime = (vrtime() + DELAY)
+00458          marker(14) = 0
+00459          do
+00466          while (vrtime() < nTime)
+00469              waitf()
+00470          end while
+00479          if (marker(14) == -1)
+                   // /*---------------------------------------*
+                   // *  Store Current Time & Counter Values  *
+                   // *---------------------------------------*/
+00487              nTime = vrtime()
+00496              nInitC10 = counter(10)
+00505              nInitC12 = counter(12)
+00506              do
+00519              while ((marker(14) == -1) && (marker(1) == 1))
+                       // /*-------------------------------------------------------------*
+                       // *  Perform Further Increment & Reduce Auto-Repeat Delay Time  *
+                       // *-------------------------------------------------------------*/
+00547                  counter(10) = (nInitC10 - (((vrtime() - nTime) * MAXDRIVE) / DRV_TIME))
+00572                  counter(12) = (nInitC12 + (((vrtime() - nTime) * MAXSTEER) / STR_TIME))
+00583                  if (counter(10) < -MAXDRIVE)
+00595                      counter(10) = -MAXDRIVE
+00596                  end block
+00605                  if (counter(12) > MAXSTEER)
+00615                      counter(12) = MAXSTEER
+00616                  end block
+00622                  marker(14) = 0
+00623                  waitf()
+00624              end while
+00627          end block
+00628      end block
+00635      if (marker(15) == 1)
+               // /*-----------------------------*
+               // *  Perform Initial Increment  *
+               // *-----------------------------*/
+00643          counter(11) += 1
+00652          if (counter(11) > MAXSTEER)
+00662              counter(11) = MAXSTEER
+00663          end block
+00670          if (counter(11) < 0)
+00678              counter(11) = 0
+00679          end block
+00689          nTime = (vrtime() + DELAY)
+00695          marker(15) = 0
+00696          do
+00703          while (vrtime() < nTime)
+00706              waitf()
+00707          end while
+00716          if (marker(15) == 1)
+                   // /*---------------------------------------*
+                   // *  Store Current Time & Counter Values  *
+                   // *---------------------------------------*/
+00724              nTime = vrtime()
+00733              nInitC11 = counter(11)
+00734              do
+00747              while ((marker(15) == 1) && (marker(1) == 1))
+                       // /*-------------------------------------------------------------*
+                       // *  Perform Further Increment & Reduce Auto-Repeat Delay Time  *
+                       // *-------------------------------------------------------------*/
+00774                  counter(11) = (nInitC11 + (((vrtime() - nTime) * MAXSTEER) / STR_TIME))
+00783                  if (counter(11) > MAXSTEER)
+00793                      counter(11) = MAXSTEER
+00794                  end block
+00800                  marker(15) = 0
+00801                  waitf()
+00802              end while
+00805          end block
+00806      end block
+00813      if (marker(15) == -1)
+               // /*-----------------------------*
+               // *  Perform Initial Increment  *
+               // *-----------------------------*/
+00821          counter(11) -= 1
+00831          if (counter(11) < -MAXSTEER)
+00842              counter(11) = -MAXSTEER
+00843          end block
+00850          if (counter(11) > 0)
+00858              counter(11) = 0
+00859          end block
+00869          nTime = (vrtime() + DELAY)
+00875          marker(15) = 0
+00876          do
+00883          while (vrtime() < nTime)
+00886              waitf()
+00887          end while
+00896          if (marker(15) == -1)
+                   // /*---------------------------------------*
+                   // *  Store Current Time & Counter Values  *
+                   // *---------------------------------------*/
+00904              nTime = vrtime()
+00913              nInitC11 = counter(11)
+00914              do
+00927              while ((marker(15) == -1) && (marker(1) == 1))
+                       // /*-------------------------------------------------------------*
+                       // *  Perform Further Increment & Reduce Auto-Repeat Delay Time  *
+                       // *-------------------------------------------------------------*/
+00954                  counter(11) = (nInitC11 - (((vrtime() - nTime) * MAXSTEER) / STR_TIME))
+00964                  if (counter(11) < -MAXSTEER)
+00975                      counter(11) = -MAXSTEER
+00976                  end block
+00982                  marker(15) = 0
+00983                  waitf()
+00984              end while
+00987          end block
+00988      end block
+01002      if ((counter(11) <> 0) && (marker(15) == 0))
+               // /*----------------------------*
+               // *  Auto-Centre the Steering  *
+               // *----------------------------*/
+01010          nTime = vrtime()
+01019          nInitC11 = counter(11)
+01020          do
+01040          while (((counter(11) <> 0) && (marker(15) == 0)) && (marker(1) == 1))
+01079              counter(11) = (nInitC11 - ((((nInitC11 / fabs(nInitC11)) * MAXSTEER) * (vrtime() - nTime)) / RET_TIME))
+01093              if ((counter(11) < 0) && (nInitC11 > 0))
+01101                  counter(11) = 0
+01102              end block
+01116              if ((counter(11) > 0) && (nInitC11 < 0))
+01124                  counter(11) = 0
+01125              end block
+01126              waitf()
+01127          end while
+01130      end block
+01131  end block
+01132  end

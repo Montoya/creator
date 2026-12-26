@@ -1,0 +1,33 @@
+' Creator.exe  /  ClsMemorySnapshot
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub FreeMemory(Arg1)  ' @005ab8d0
+  Arg1 = Me.field_40  ' @005ab925
+End Sub
+
+Sub TotalMemory(Arg1)  ' @005ab940
+  Arg1 = Me.field_3C  ' @005ab995
+End Sub
+
+Sub TotalVirtualMemory(Arg1)  ' @005ab9b0
+  Arg1 = Me.field_48  ' @005aba05
+End Sub
+
+Sub AvailableVirtualMemory(Arg1)  ' @005aba20
+  Arg1 = Me.field_4C  ' @005aba75
+End Sub
+
+Sub Class_Initialize()  ' @005aba90
+  Me.field_34 = 28  ' @005abad4
+  Kernel32.GlobalMemoryStatus(AddressOf(Me.field_34))  ' @005abada
+End Sub
+
+Sub Refresh()  ' @005abb10
+  Kernel32.GlobalMemoryStatus(AddressOf(Me.field_34))  ' @005abb4d
+End Sub

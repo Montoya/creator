@@ -1,0 +1,56 @@
+// Camera
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  oldM1 = 0
+   1  Mode = 0
+   2  Axis = 0
+   3  Rot = 0
+   4  RMin = 0
+   5  RRange = 0
+   6  ARMin = 0
+   7  ARRange = 0
+   8  Period = 0.0
+   9  Phase = 0.0
+  10  Time = 0
+  11  nHandle = -1
+  12  nDist = 0
+  13  MAXVOL = 32
+
+00118  if (((marker(1) <> 1) && (oldM1 == 1)) || (dflags(me) & 0x4000))
+           // /*-----------------------------------------------*
+           // *  Stop Looping Sound & Reset Brick Parameters  *
+           // *-----------------------------------------------*/
+00128      setloop(nHandle, 0)
+00136      modvol(nHandle, 0)
+00142      nHandle = -1
+           // /*---------------------------------------*
+           // *  Remove Viewpoint Panel if Necessary  *
+           // *---------------------------------------*/
+00173      if (#1024["ATTACHED"] == settype(child(child(sibling(child(me)))), 0))
+00180          fireevnt(4, 6)
+00182      end block
+00191      if (dflags(me) & 0x4000)
+               // /*------------------------*
+               // *  Kill Exploding Brick  *
+               // *------------------------*/
+00208          dflags(me) = (dflags(me) & ~0x4000)
+00210          kill(me)
+00211      end block
+00212  end block
+00222  if ((marker(1) == 1) && !dead?(me))
+00228      call(#1144)
+00234      if (oldM1 <> 1)
+               // /*------------------------*
+               // *  Start Whirring Sound  *
+               // *------------------------*/
+00252          nHandle = sound(63, 64, MAXVOL, 0)
+00260          setloop(nHandle, 1)
+00261      end block
+00269      nDist = vdist(me)
+00283      if ((2000 / nDist) > MAXVOL)
+00296          modvol(nHandle, MAXVOL)
+00297      else
+00314          modvol(nHandle, (2000 / nDist))
+00315      end block
+00316  end block
+00323  oldM1 = marker(1)
+00324  end

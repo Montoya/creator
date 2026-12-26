@@ -1,0 +1,47 @@
+// start object 1172
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 15
+   3  v3 = 0
+   4  v4 = 0
+   5  v5 = 0
+   6  v6 = 14
+   7  v7 = 0
+   8  v8 = 0
+
+00077  if (marker(1) == 1)
+00086      if actchild(parent(me), 0)
+00089          do
+00092          while mouseb()
+00095              waitf()
+00096          end while
+00125          parent(me)["ON"] = (1 - parent(me)["ON"])
+00126      end block
+00141      if (parent(me)["ON"] == 1)
+00150          if (v3 == 0)
+00184              if ((vrtime() - v7) > parent(me)["FLASHING RATE"])
+00195                  setcols(v6, 1, 17, me)
+00203                  v7 = vrtime()
+00209                  v3 = 1
+00210              end block
+00211          end block
+00218          if (v3 == 1)
+00252              if ((vrtime() - v7) > parent(me)["FLASHING RATE"])
+00262                  setcols(v1, 1, 17, me)
+00270                  v7 = vrtime()
+00276                  v3 = 0
+00277              end block
+00278          end block
+00279      else
+00289          setcols(v1, 1, 17, me)
+00291      end block
+00292  else
+00301      if (v4 == 1)
+00311          setcols(v1, 1, 17, me)
+00313      end block
+00314  end block
+00321  if actchild(parent(me), 0)
+00324  end block
+00332  v4 = marker(1)
+00333  end

@@ -1,0 +1,484 @@
+// world/world_003 object 1534
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0.0
+   3  v3 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   4  v4 = 0
+   5  v5 = 0
+   6  v6 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   7  v7 = 0
+   8  v8 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   9  v9 = 0
+  10  v10 = 0
+  11  v11 = 0
+  12  v12 = 0
+  13  v13 = 0
+  14  v14 = 0
+  15  v15 = 0
+  16  v16 = 0
+  17  v17 = 0
+  18  v18 = 0
+  19  v19 = 0
+  20  v20 = [0, 0, 0]
+  21  v21 = 0
+  22  v22 = 0
+  23  v23 = 0
+  24  v24 = 0
+  25  v25 = 0
+  26  v26 = 0
+  27  v27 = 0
+  28  v28 = 0
+  29  v29 = 0
+  30  v30 = 0
+  31  v31 = [0, 0, 0]
+  32  v32 = [0, 0, 0]
+  33  v33 = [0, 0, 0]
+  34  v34 = 80
+  35  v35 = 0
+  36  v36 = 0
+  37  v37 = 0
+  38  v38 = 0
+  39  v39 = [0, 0]
+  40  v40 = 0
+  41  v41 = 0
+  42  v42 = 0
+  43  v43 = 0
+  44  v44 = 0
+  45  v45 = 0
+  46  v46 = [0, 0]
+  47  v47 = 0
+  48  v48 = 0
+  49  v49 = 0
+  50  v50 = 3.14158296585083
+  51  v51 = 0.0
+  52  v52 = 0.0
+  53  v53 = 0.0
+  54  v54 = 0.0
+  55  v55 = 0.0
+  56  v56 = 0.0
+  57  v57 = 2000.0
+  58  v58 = 0.0020000000949949026
+  59  v59 = 0.029999999329447746
+  60  v60 = 60.0
+  61  v61 = 0.0
+  62  v62 = 0.0
+
+00838  if (((marker(1) <> 1) && (v16 == 1)) || (dflags(parent(me)) & 0x4000))
+00842      repeat 2
+00854          modvol(v46[(2 - inloop())], 0)
+00866          setloop(v46[(2 - inloop())], 0)
+00876          v46[(2 - inloop())] = -1
+00877      next
+00885      v9 = 0
+00896      if (dflags(parent(me)) & 0x4000)
+00903          fireevnt(4, 6)
+00923          dflags(parent(me)) = (dflags(parent(me)) & ~0x4000)
+00927          kill(parent(me))
+00928      end block
+00929  end block
+00941  if ((marker(1) == 1) && !dead?(parent(me)))
+00952      if (v16 <> marker(1))
+00966          v4 = child(parent(parent(me)))
+00972          v11 = 1
+00978          v13 = 0
+00979          do
+00994          while (v13 < numsibs(child(parent(parent(me)))))
+01007              if (dflags(v4) & 0x40)
+01015                  v11 = 0
+01016                  exit
+01019              end block
+01030              v4 = sibling(v4)
+01035              v13++
+01036          end while
+01046          v4 = parent(me)
+01047          do
+01058          while (parent(v4) <> #0)
+01071              v4 = parent(v4)
+01072          end while
+01106          if (!((dflags(v4) & 0x8) && (dflags(parent(me)) & 0x80)) || (v4 == parent(me)))
+01114              v11 = 0
+01115          else
+01127              #980.var[0] = me
+01138              #980.var[1] = 3
+01142              call(#980)
+01155              v40 = #980.var[2]
+01162              if (v40 > 0)
+01169                  repeat v40
+01196                      v8[(v40 - inloop())] = #980.var[9][(v40 - inloop())]
+01197                  next
+01200              end block
+01227              v56 = ((yrot(child(gsibling(child(parent(me)), 3))) + 360) % 360)
+01245              v17 = ((v56 + 0.5) / 90)
+01253              v20[0] = -1
+01264              if (#980.var[15] > 0)
+01281                  v7 = #980.var[14][0]
+01304                  v20[0] = v7["START"]
+01328                  v20[1] = v7["ENGINE"]
+01350                  v20[2] = v7["STOP"]
+01394                  parent(me)["ENGINE TYPE"] = v7["ENGINE TYPE"]
+01440                  parent(me)["IDLING PITCH"] = v7["IDLING PITCH"]
+01484                  parent(me)["PITCH RANGE"] = v7["PITCH RANGE"]
+01490                  v13 = 0
+01496                  v22 = 0
+01497                  do
+01511                  while (v13 < #980.var[15])
+01531                      v7 = #980.var[14][v13]
+01566                      if (attr?(parent(v7), 31) && (v7["ENGINE TYPE"] <> 0))
+01604                          if !strcmp(parent(v7)["VB DIALOGUE"], "hinge")
+01622                              v6[v22] = parent(v7)
+01644                              v6[v22]["Mode"] = 0
+01649                              v22++
+01650                          end block
+01651                      end block
+01656                      v13++
+01657                  end while
+01660              end block
+01700              if ((#980.var[8] == 1) && (((#980.var[7] % 2) == (v17 % 2)) || (#980.var[7] == -1)))
+01724                  v56 = ((yrot(v3[0]) + 360) % 360)
+01742                  v18 = ((v56 + 0.5) / 90)
+01743              else
+01751                  v11 = 0
+01752              end block
+01753          end block
+01754      end block
+01761      if (v11 == 1)
+01772          if (v16 <> marker(1))
+01805              v23 = (parent(me)["PATH LENGTH"] * v34)
+01835              v24 = (parent(me)["PATH WIDTH"] * v34)
+01868              v25 = (parent(me)["CORNER RADIUS"] * v34)
+01894              v51 = parent(me)["ORIENTATION"]
+01929              strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+01969              parent(me)["PHASE"] = parent(me)["START POSITION"]
+01986              parent(me)["SPEED"] = 0
+02023              parent(me)["REVERSE"] = parent(me)["DIRECTION"]
+02051              if (parent(me)["FIGURE-OF-EIGHT"] == 0)
+02079                  v27 = (2 * (((v50 * v25) + v23) + v24))
+02080              else
+02114                  v27 = ((v25 * ((3 * v50) + 4)) + (2 * (v23 + v24)))
+02115              end block
+02149              v28 = (parent(me)["START POSITION"] * v27)
+02170              parent(me)["TOP SPEED"] = 0
+02175              switch v17
+02178                  case 0
+02204                  v44 = (zsize(v4) - zcent(v4))
+02205                  case 1
+02223                  v44 = xcent(v4)
+02224                  case 2
+02242                  v44 = zcent(v4)
+02243                  case 3
+02269                  v44 = (xsize(v4) - xcent(v4))
+02270              end block
+02282              v45 = ypos(v4)
+02289              if actchild(parent(me), 0)
+02292              end block
+02308              v42 = ((vrtime() + 1000) + random(9000))
+02309          end block
+02316          if (v9 == 0)
+02349              apos(xcent(v4), 0, zcent(v4), v4, v32[0], null(), v32[2])
+02363              v31[0] = v32[0]
+02376              v31[2] = v32[2]
+02389              v33[0] = v32[0]
+02402              v33[2] = v32[2]
+02409              v35 = vrtime()
+02415              v9 = 1
+02416          end block
+02421          if v9
+02459              if !strcmp(parent(me)["CONTROLLER"], "AUTOMATIC")
+02467                  v12 = 0
+02468              else
+02476                  v12 = 1
+02477              end block
+02514              if ((parent(me)["TOP SPEED"] == 0) && ((vrtime() > v42) || actchild(parent(me), 0)))
+02525                  if (v20[0] <> -1)
+02537                      if !sound?(v46[1])
+02548                          if (v20[0] > 0)
+02571                              v46[0] = sound(v20[0], 64, -2000, 0)
+02581                              setloop(v46[0], 1)
+02620                              v48 = ((250 + random(250)) + (1000 * parent(me)["ENGINE TYPE"]))
+02627                              v35 = vrtime()
+02628                              do
+02659                              while (((marker(1) == 1) && !(dflags(parent(me)) & 0x4000)) && ((vrtime() - v35) < v48))
+02685                                  if (parent(me)["ENGINE TYPE"] == 1)
+02736                                      v62 = ((parent(me)["IDLING PITCH"] - 20) + ((20.0 * (vrtime() - v35)) / v48))
+02754                                      v47 = (100 * (v62 - int(v62)))
+02777                                      modpitch(v46[0], (int(v62) + (v47 * 256)))
+02784                                      if (v22 > 0)
+02792                                          v13 = 0
+02793                                          do
+02803                                          while (v13 < v22)
+02828                                              v6[v13]["Mode"] = 3
+02889                                              v6[v13]["Period"] = (10000 - (pow((v62 / parent(me)["IDLING PITCH"]), 2) * 10000))
+02894                                              v13++
+02895                                          end while
+02898                                      end block
+02899                                  end block
+02985                                  modvol(v46[0], ((-150 - ((350 * fabs(parent(me)["SPEED"])) / parent(me)["MAXIMUM SPEED"])) - ((1 - parent(me)["ENGINE TYPE"]) * 1000)))
+02986                                  waitf()
+02987                              end while
+02990                          end block
+02999                          if (v20[1] > 0)
+03025                              if (parent(me)["ENGINE TYPE"] == 0)
+03068                                  v46[1] = sound(v20[1], parent(me)["IDLING PITCH"], -1000, 0)
+03078                                  setloop(v46[1], 1)
+03079                              else
+03094                                  v46[1] = v46[0]
+03102                                  v46[0] = -1
+03103                              end block
+03104                          end block
+03114                          modvol(v46[0], 0)
+03124                          setloop(v46[0], 0)
+03131                          v35 = vrtime()
+03132                      end block
+03133                  end block
+03150                  parent(me)["SPEED"] = 0
+03222                  parent(me)["TOP SPEED"] = (parent(me)["MAXIMUM SPEED"] * parent(me)["SPEED/ACCEL FACTOR"])
+03223              end block
+03243              v55 = parent(me)["SPEED"]
+03255              #978.var[0] = parent(me)
+03268              #978.var[1] = v4
+03290              #978.var[2] = ((vrtime() - v35) / 1000.0)
+03300              #978.var[3] = 1
+03304              call(#978)
+03322              v25 = (#978.var[4] * v34)
+03340              v52 = ((vrtime() - v35) / 1000.0)
+03347              v35 = vrtime()
+03371              if (parent(me)["ENGINE TYPE"] == 0)
+03385                  #1133.var[0] = parent(me)
+03400                  #1133.var[1] = v46[1]
+03413                  #1133.var[2] = v21
+03445                  #1133.var[5] = parent(me)["MAXIMUM SPEED"]
+03458                  #1133.var[6] = v49
+03462                  call(#1133)
+03475                  v21 = #1133.var[3]
+03488                  v49 = #1133.var[6]
+03489              else
+03503                  #937.var[0] = parent(me)
+03518                  #937.var[1] = v46[1]
+03550                  #937.var[3] = parent(me)["MAXIMUM SPEED"]
+03563                  #937.var[4] = v49
+03567                  call(#937)
+03580                  v49 = #937.var[4]
+03581              end block
+03604              v56 = (abs((vdist(parent(me)) - 2000.0)) / 10000.0)
+03700              v41 = (parent(me)["DISTANCE STEP MAX"] - ((parent(me)["DISTANCE STEP MAX"] - parent(me)["DISTANCE STEP MIN"]) * exp(-v56)))
+03730              v30 = ((parent(me)["SPEED"] * v34) * v52)
+03741              if (abs(v30) > v41)
+03763                  v30 = (v41 * (v30 / abs(v30)))
+03764              end block
+03772              if (abs(v30) > 0)
+03781                  if (v12 == 0)
+03792                      v28 += v30
+03793                      do
+03803                      while (v28 >= v27)
+03814                          v28 -= v27
+03815                      end while
+03818                      do
+03825                      while (v28 < 0)
+03836                          v28 += v27
+03837                      end while
+03852                      #982.var[0] = v23
+03865                      #982.var[1] = v24
+03878                      #982.var[2] = v25
+03912                      #982.var[3] = parent(me)["FIGURE-OF-EIGHT"]
+03939                      #982.var[4] = parent(me)["AIRCRAFT"]
+03952                      #982.var[5] = v28
+03965                      #982.var[7] = v4
+03969                      call(#982)
+04021                      v0 = (#982.var[8] - (((v23 / 2) - v25) * (1 - parent(me)["FIGURE-OF-EIGHT"])))
+04033                      v1 = #982.var[9]
+04045                      v2 = #982.var[10]
+04052                      if (v9 == 1)
+04064                          v31[0] = v0
+04074                          v31[2] = v1
+04080                          v9 = 2
+04081                      end block
+04090                      yrot(v4) = 0
+04099                      if ((v17 + 1) % 2)
+04110                          xrot(v4) = 0
+04111                      else
+04122                          zrot(v4) = 0
+04123                      end block
+04157                      xpos(v4) = (v33[0] + ((v0 - v31[0]) - xcent(v4)))
+04191                      zpos(v4) = (v33[2] + ((v1 - v31[2]) - zcent(v4)))
+04213                      v32[0] = (xpos(v4) + xcent(v4))
+04235                      v32[2] = (zpos(v4) + zcent(v4))
+04252                      v0 = (v32[0] - v33[0])
+04269                      v1 = (v32[2] - v33[2])
+04330                      xpos(v4) = (v33[0] + (((v0 * fcos((v51 - (v17 * 90)))) - (v1 * fsin((v51 - (v17 * 90))))) - xcent(v4)))
+04391                      zpos(v4) = ((v33[2] + (v0 * fsin((v51 - (v17 * 90))))) + ((v1 * fcos((v51 - (v17 * 90)))) - zcent(v4)))
+04407                      yrot(v4) = (v2 - v51)
+04498                      if ((ypos(v4) <> parent(me)["CRUISING ALTITUDE"]) && ((ypos(v4) > 32) || (fabs(parent(me)["SPEED"]) > (0.5 * parent(me)["TOP SPEED"]))))
+04509                          if ((v17 + 1) % 2)
+04527                              xrot(v4) = -xrot(v4)
+04595                              xrot(v4) -= ((1 - v17) * ((v58 * (ypos(v4) - parent(me)["CRUISING ALTITUDE"])) - (xrot(v4) * v59)))
+04611                              xrot(v4) = -xrot(v4)
+04612                          else
+04630                              zrot(v4) = -zrot(v4)
+04698                              zrot(v4) -= ((v17 - 2) * ((v58 * (ypos(v4) - parent(me)["CRUISING ALTITUDE"])) - (zrot(v4) * v59)))
+04714                              zrot(v4) = -zrot(v4)
+04715                          end block
+04776                          ypos(v4) += (v30 * fsin((((((v17 + 1) % 2) * (1 - v17)) * xrot(v4)) + (((v17 % 2) * (v17 - 2)) * zrot(v4)))))
+04777                      end block
+04778                  else
+04845                      xpos(v4) += ((v30 * fcos(((((v17 + 1) % 2) * xrot(v4)) + ((v17 % 2) * zrot(v4))))) * fsin((yrot(v4) + (v17 * 90))))
+04906                      ypos(v4) += (v30 * fsin((((((v17 + 1) % 2) * (1 - v17)) * xrot(v4)) + (((v17 % 2) * (v17 - 2)) * zrot(v4)))))
+04971                      zpos(v4) += ((v30 * fcos(((((v17 + 1) % 2) * xrot(v4)) + ((v17 % 2) * zrot(v4))))) * fcos((yrot(v4) + (v17 * 90))))
+04978                      if (v25 <> 0)
+05008                          yrot(v4) -= (v30 * (180.0 / (v50 * v25)))
+05009                      end block
+05018                      if ((v17 + 1) % 2)
+05044                          v56 = (((v17 - 1) * counter(12)) - xrot(v4))
+05053                          if (v56 > 180)
+05063                              v56 -= 360
+05064                          end block
+05073                          if (v56 < -180)
+05083                              v56 += 360
+05084                          end block
+05093                          if (fabs(v56) > 0)
+05110                              if (fabs(v56) > (5 * v52))
+05138                                  xrot(v4) += ((5 * v52) * (v56 / abs(v56)))
+05139                              else
+05153                                  xrot(v4) += v56
+05154                              end block
+05155                          end block
+05156                      else
+05182                          v56 = (((2 - v17) * counter(12)) - zrot(v4))
+05191                          if (v56 > 180)
+05201                              v56 -= 360
+05202                          end block
+05211                          if (v56 < -180)
+05221                              v56 += 360
+05222                          end block
+05231                          if (fabs(v56) > 0)
+05248                              if (fabs(v56) > (5 * v52))
+05276                                  zrot(v4) += ((5 * v52) * (v56 / abs(v56)))
+05277                              else
+05291                                  zrot(v4) += v56
+05292                              end block
+05293                          end block
+05294                      end block
+05295                  end block
+05332                  if ((ypos(v4) >= v45) && (ypos(v4) < (xsize(v4) + zsize(v4))))
+05343                      if ((v17 + 1) % 2)
+05358                          v54 = abs(xrot(v4))
+05359                      else
+05374                          v54 = abs(zrot(v4))
+05375                      end block
+05398                      if ((ypos(v4) - (v44 * fsin(v54))) < 16)
+05423                          ypos(v4) = ((v44 * fsin(v54)) + 16)
+05424                      end block
+05425                  end block
+05436                  if (ypos(v4) > 100)
+05458                      v54 = ((yrot(v4) + 360) % 360)
+05467                      v54 -= v53
+05478                      if (fabs(v54) > 180)
+05500                          v54 -= (360 * (fabs(v54) / v54))
+05501                      end block
+05515                      v54 = (v54 / v52)
+05524                      if ((v17 + 1) % 2)
+05564                          v54 = fatan2(((parent(me)["SPEED"] * v54) * (1 - v17)), v57)
+05565                      else
+05605                          v54 = fatan2(((parent(me)["SPEED"] * v54) * (2 - v17)), v57)
+05606                      end block
+05618                      if (fabs(v54) > v60)
+05641                          v54 = (v60 * (v54 / fabs(v54)))
+05642                      end block
+05655                      #793.var[0] = v4
+05664                      if ((v17 + 1) % 2)
+05676                          #793.var[1] = 2
+05677                      else
+05689                          #793.var[1] = 0
+05690                      end block
+05703                      #793.var[2] = v54
+05716                      #793.var[3] = v52
+05720                      call(#793)
+05721                  end block
+05741                  v53 = ((yrot(v4) + 360) % 360)
+05802                  parent(me)["PITCH"] = (((((v17 + 1) % 2) * (1 - v17)) * xrot(v4)) + (((v17 % 2) * (2 - v17)) * zrot(v4)))
+05862                  parent(me)["ROLL"] = (((((v17 + 1) % 2) * (1 - v17)) * zrot(v4)) + (((v17 % 2) * (2 - v17)) * xrot(v4)))
+05875                  #979.var[0] = v4
+05879                  call(#979)
+05892                  v5 = #979.var[1]
+05901                  if (v5 <> #0)
+05925                      v32[0] = (xpos(v4) + xcent(v4))
+05947                      v32[2] = (zpos(v4) + zcent(v4))
+05960                      #983.var[0] = v5
+05975                      #983.var[1] = v32[0]
+05990                      #983.var[2] = v32[2]
+05994                      call(#983)
+06014                      if (#983.var[3] > (ypos(v4) + 20))
+06029                          #1225.var[0] = v4
+06033                          call(#1225)
+06038                          Explode(parent(me), 0)
+06063                          Explode(parent(me), (50 * fabs(parent(me)["SPEED"])))
+06065                      end block
+06066                  else
+06092                      if ((ypos(v4) < 100) && (ypos(v4) < v45))
+06126                          if ((fabs(xrot(v4)) < 5.0) && (fabs(zrot(v4)) < 5.0))
+06139                              ypos(v4) = 16
+06148                              xrot(v4) = 0
+06157                              zrot(v4) = 0
+06231                              parent(me)["SPEED"] = ((-0.44999998807907104 * parent(me)["MAXIMUM SPEED"]) * parent(me)["SPEED/ACCEL FACTOR"])
+06238                              if (v12 == 0)
+06261                                  parent(me)["TOP SPEED"] = 0
+06262                              end block
+06263                          end block
+06264                      end block
+06265                  end block
+06277                  v45 = ypos(v4)
+06327                  if ((xpos(v4) + xcent(v4)) < (#953["Minimum X"] - #953["Gap"]))
+06379                      xpos(v4) = (#953["Maximum X"] + (#953["Gap"] - xcent(v4)))
+06380                  end block
+06430                  if ((xpos(v4) + xcent(v4)) > (#953["Maximum X"] + #953["Gap"]))
+06482                      xpos(v4) = ((#953["Minimum X"] - #953["Gap"]) - xcent(v4))
+06483                  end block
+06533                  if ((zpos(v4) + zcent(v4)) < (#953["Minimum Z"] - #953["Gap"]))
+06585                      zpos(v4) = (#953["Maximum Z"] + (#953["Gap"] - zcent(v4)))
+06586                  end block
+06636                  if ((zpos(v4) + zcent(v4)) > (#953["Maximum Z"] + #953["Gap"]))
+06688                      zpos(v4) = ((#953["Minimum Z"] - #953["Gap"]) - zcent(v4))
+06689                  end block
+06700                  if v43 = Intersct(v4)
+06715                      #1225.var[0] = v4
+06719                      call(#1225)
+06724                      Explode(parent(me), 0)
+06749                      if ((ysize(object(v43)) <> 0) && (ysize(object(v43)) < 5000))
+06777                          Explode(object(v43), (50 * fabs(parent(me)["SPEED"])))
+06779                      end block
+06780                  end block
+06807                  if (ypos(v4) < ((xsize(v4) + zsize(v4)) / 20))
+06815                      v14 = 0
+06816                      do
+06826                      while (v14 < v40)
+06838                          if (v18 == v17)
+06891                              xrot(v3[v14]) -= (((v8[v14] * v30) * 360.0) / (v50 * ysize(v3[v14])))
+06892                          else
+06945                              xrot(v3[v14]) += (((v8[v14] * v30) * 360.0) / (v50 * ysize(v3[v14])))
+06946                          end block
+06951                          v14++
+06952                      end while
+06955                  end block
+06956              end block
+06957          end block
+06990          if (#1024["ATTACHED"] == settype(child(gsibling(child(parent(me)), 3)), 0))
+07024              if ((v12 == 0) && (#1024["USER-CONTROL"] == 1))
+07057                  parent(me)["PHASE"] = (v28 * (1.0 / v27))
+07087                  strcpy(parent(me)["CONTROLLER"], "USER")
+07088              end block
+07120              if ((v12 == 1) && (#1024["USER-CONTROL"] == 0))
+07157                  strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+07182                  v28 = (parent(me)["PHASE"] * v27)
+07188                  v9 = 0
+07189              end block
+07190          else
+07199              if (v12 == 1)
+07236                  strcpy(parent(me)["CONTROLLER"], "AUTOMATIC")
+07261                  v28 = (parent(me)["PHASE"] * v27)
+07267                  v9 = 0
+07268              end block
+07269          end block
+07270      end block
+07271  end block
+07279  v16 = marker(1)
+07280  end

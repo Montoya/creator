@@ -1,0 +1,52 @@
+// Tricycle Brick
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+
+       // /*
+       // *  ROUTINE TO ADJUST COLLISION CUBOID HEIGHTS WHEN SWITCHING BETWEEN BUILD & PLAY MODES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 29.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00014  if (marker(1) == 1)
+00022      if (nOldM1 <> 1)
+               // /*---------------------------------------*
+               // *  Shrink Side & Top Collision Cuboids  *
+               // *---------------------------------------*/
+00027          repeat 5
+00037              cysize(me, (inloop() + 1)) = 0
+00038          next
+               // /*------------------------------*
+               // *  Lower Top Collision Cuboid  *
+               // *------------------------------*/
+00053          cyoff(me, 2) = cyoff(me, 3)
+               // /*-------------*
+               // *  Hide Cage  *
+               // *-------------*/
+00057          invis(#60)
+00058      end block
+00059  else
+00067      if (nOldM1 == 1)
+               // /*---------------------------------------*
+               // *  Shrink Side & Top Collision Cuboids  *
+               // *---------------------------------------*/
+00072          repeat 5
+00088              cysize(me, (inloop() + 1)) = icysize(me, (inloop() + 1))
+00089          next
+               // /*------------------------------*
+               // *  Lower Top Collision Cuboid  *
+               // *------------------------------*/
+00103          cyoff(me, 2) = icyoff(me, 2)
+               // /*----------------*
+               // *  Display Cage  *
+               // *----------------*/
+00107          vis(#60)
+00108      end block
+00109  end block
+00116  nOldM1 = marker(1)
+00117  end

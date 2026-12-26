@@ -155,3 +155,34 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Local disc images and extracted game directories
+*.[iI][sS][oO]
+Creator.iso
+/disc/
+/game/
+/public/art/
+/analysis/
+/dist/
+
+# Game binaries, installer cabinets, worlds, saves and media
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.[oO][cC][xX]
+*.[cC][aA][bB]
+*.[vV][rR][tT]
+*.[dD][bB][dD]
+*.[lL][cC][aA]
+*.[bB][mM][pP]
+*.[wW][aA][vV]
+*.[aA][vV][iI]
+*.[bB][iI][nN]
+*.[zZ][iI][pP]
+
+# Local Python environment and caches
+.venv/
+__pycache__/

@@ -1,0 +1,65 @@
+// SCL Angle
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT1 = 0
+   1  OBJECT2 = 0
+   2  AXIS = 0
+   3  ANGLE = 0.0
+   4  fTheta = [0.0, 0.0]
+
+       // /*
+       // *  ROUTINE TO CALCULATE THE ANGLE BETWEEN TWO OBJECTS (0-180 DEG)
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 08.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT1 ... First object number
+       // *                          OBJECT2 ... Second object number
+       // *                          AXIS ...... Direction of rotation (0=x, 1=y, 2=z)
+       // *
+       // *  VARIABLES CALCULATED  : ANGLE ..... Angle between objects (0 to 180 degrees)
+       // *
+       // *
+       // */
+00040  if first()
+00044      kill(me)
+00045  else
+           // /*------------------------*
+           // *  Get Object Rotations  *
+           // *------------------------*/
+00051      switch AXIS
+00054          case 0
+00073          fTheta[0] = xrot(OBJECT1)
+00086          fTheta[1] = xrot(OBJECT2)
+00087          case 1
+00106          fTheta[0] = yrot(OBJECT1)
+00119          fTheta[1] = yrot(OBJECT2)
+00120          case 2
+00139          fTheta[0] = zrot(OBJECT1)
+00152          fTheta[1] = zrot(OBJECT2)
+           // /*--------------------------------------------*
+           // *  Convert Angles to Range 0 to 360 Degrees  *
+           // *--------------------------------------------*/
+00153      end block
+00162      if (fTheta[0] < 0)
+00172          fTheta += 360
+00173      end block
+00182      if (fTheta[1] < 0)
+00194          fTheta[1] += 360
+           // /*-----------------------------------------------------------*
+           // *  Convert Angular Difference to Range -180 to 180 Degrees  *
+           // *-----------------------------------------------------------*/
+00195      end block
+00208      fTheta[0] -= fTheta[1]
+00219      if (fTheta[0] > 180)
+00231          fTheta[0] -= 360
+00232      end block
+00243      if (fTheta[0] < -180)
+00255          fTheta[0] += 360
+00256      end block
+00269      ANGLE = fabs(fTheta[0])
+00270  end block
+00271  end

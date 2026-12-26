@@ -1,0 +1,92 @@
+// SCL Find Driver
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  MINIFIG = 0
+   2  oStart = 0
+   3  oCurrent = 0
+   4  ROTATION = 0
+   5  fRot = 0.0
+   6  fTime = 0.0
+   7  RATIO = 1.6094532012939453
+
+       // /*
+       // *  ROUTINE TO FIND OBJECT NUMBER OF CONTROLLING MINIFIGURE FOR AN 'INTELLIGENT' VEHICLE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 15.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : OBJECT .... Object number of vehicle
+       // *
+       // *  VARIABLES CALCULATED  : MINIFIG ... Object number of minifigure
+       // *                          ROTATION .. Rotation direction of minifigure
+       // *
+       // */
+00054  if first()
+00069      RATIO = -log(0.1999969482421875)
+00071      kill(me)
+00072  else
+00081      oStart = OBJECT
+00089      oCurrent = oStart
+00090      do
+00101      while (child(oCurrent) <> #0_RootObject)
+00114          oCurrent = child(oCurrent)
+00115      end while
+00118      do
+00127      while (oCurrent <> oStart)
+               // /*--------------------------------------------------*
+               // *  Check Object for 'Controlling Minifigure' Flag  *
+               // *--------------------------------------------------*/
+00141          if (dflags(oCurrent) & 0x80)
+00151              MINIFIG = oCurrent
+00152              exit
+00155          end block
+00166          if (sibling(oCurrent) <> #0_RootObject)
+                   // /*----------------------------*
+                   // *  Find Next Sibling/Parent  *
+                   // *----------------------------*/
+00179              oCurrent = sibling(oCurrent)
+00180              do
+00191              while (child(oCurrent) <> #0_RootObject)
+00204                  oCurrent = child(oCurrent)
+00205              end while
+00208          else
+00221              oCurrent = parent(oCurrent)
+00222          end block
+00223      end while
+00239      if (attr?(MINIFIG, 31) && attr?(OBJECT, 31))
+               // /*----------------------------------------------*
+               // *  Copy Minifigure Path Properties to Vehicle  *
+               // *----------------------------------------------*/
+00284          OBJECT["PATH LENGTH"] = MINIFIG["PATH LENGTH"]
+00325          OBJECT["PATH WIDTH"] = MINIFIG["PATH WIDTH"]
+00372          OBJECT["CORNER RADIUS"] = MINIFIG["CORNER RADIUS"]
+00415          OBJECT["ORIENTATION"] = MINIFIG["ORIENTATION"]
+00464          OBJECT["START POSITION"] = MINIFIG["START POSITION"]
+00515          OBJECT["FIGURE-OF-EIGHT"] = MINIFIG["FIGURE-OF-EIGHT"]
+00560          OBJECT["FOLLOW ROADS"] = MINIFIG["FOLLOW ROADS"]
+               // /*-------------------------------------------------*
+               // *  Copy Minifigure Driving Properties to Vehicle  *
+               // *-------------------------------------------------*/
+00632          OBJECT["TOP SPEED"] = (OBJECT["MAXIMUM SPEED"] * MINIFIG["SPEED/ACCEL FACTOR"])
+00714          OBJECT["ACCELERATION"] = (OBJECT["MAXIMUM ACCELERATION"] * MINIFIG["SPEED/ACCEL FACTOR"])
+00761          fTime = (OBJECT["TOP SPEED"] / OBJECT["ACCELERATION"])
+00789          OBJECT["FRICTION"] = (RATIO / fTime)
+00856          OBJECT["ENGINE FORCE"] = (OBJECT["TOP SPEED"] * (OBJECT["FRICTION"] / 0.800000011920929))
+00882          OBJECT["MINIFIGURE"] = settype(MINIFIG, 0)
+               // /*-------------------------------------------*
+               // *  Calculate Minifigure Rotation Direction  *
+               // *-------------------------------------------*/
+00901          fRot = yrot(child(gsibling(child(MINIFIG), 3)))
+00908          if (fRot < 0)
+00918              fRot += 360
+00919          end block
+00938          ROTATION = int(((fRot + 0.5) / 90))
+00939      else
+00948          MINIFIG = #0_RootObject
+00949      end block
+00950  end block
+00951  end

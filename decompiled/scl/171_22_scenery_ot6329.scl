@@ -1,0 +1,55 @@
+// L 449500 1[920]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nOldM1 = 0
+   1  nCel = 0
+   2  NUMCELS = 30
+   3  nStTime = 0
+   4  nHandle = 0
+   5  FREQ = 2.5
+   6  FLAG = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL WAVING FLAG
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 07.03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00078  if (((marker(1) <> 1) && (nOldM1 == 1)) || (dflags(me) & 0x4000))
+           // /*-----------------------------------------------*
+           // *  Stop Looping Sound & Reset Brick Parameters  *
+           // *-----------------------------------------------*/
+00088      setloop(nHandle, 0)
+00096      modvol(nHandle, 0)
+00102      nHandle = -1
+00112      ccel(FLAG, 2) = 1
+00121      if (dflags(me) & 0x4000)
+               // /*------------------------*
+               // *  Kill Exploding Brick  *
+               // *------------------------*/
+00138          dflags(me) = (dflags(me) & ~0x4000)
+00140          kill(me)
+00141      end block
+00142  end block
+00148  if (marker(1) == 1)
+00156      if (nOldM1 <> 1)
+               // /*-------------------------------*
+               // *  Define Waving Object Number  *
+               // *-------------------------------*/
+00165          nStTime = vrtime()
+00173          FLAG = #28
+00187          nHandle = sound(54, 64, -10, 0)
+00195          setloop(nHandle, 1)
+00196      end block
+00205      modvol(nHandle, -10)
+00234      nCel = (1 + ((((NUMCELS * FREQ) * (vrtime() - nStTime)) / 1000) % 30))
+           // /*--------------------------*
+           // *  Set Flag Animation Cel  *
+           // *--------------------------*/
+00246      ccel(FLAG, 2) = nCel
+00247  end block
+00254  nOldM1 = marker(1)
+00255  end

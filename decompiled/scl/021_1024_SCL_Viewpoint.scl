@@ -1,0 +1,327 @@
+// SCL Viewpoint
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  STDVPT = 1
+   1  nInit = 1
+   2  VTYPE = [39, 35]
+   3  nOldM1 = 0
+   4  nOldType = 1
+   5  ILOOP = 0
+   6  nOldPos = [2005969, 4176, 2004905]
+   7  nX = [0, 0]
+   8  nY = [0, 0]
+   9  nZ = [0, 0]
+  10  DISTANCE = 2500
+  11  nDist = 0
+  12  nVPPos = [0, 0, 0]
+  13  fXRot = 0.0
+  14  fYRot = 0.0
+  15  fZRot = 0.0
+  16  fTheta = 0.0
+  17  fPhi = 0.0
+  18  fOldRot = [24.9993896484375, 0.0]
+  19  ABOVE = 25.0
+  20  fOldVRot = 0.0
+  21  ATTACHED = 0
+  22  oVPObj = 0
+  23  oAttach = 0
+  24  VIEWPNT = 1024
+  25  oObj = 0
+  26  nUser = 0
+  27  nVis = 0
+
+       // /*
+       // *  ROUTINE TO CONTROL STANDARD VIEWPOINT
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 14.05.98
+       // *
+       // *  UPDATED : 01.08.98 (PAG) To keep viewpoint tilt between -60 and +75
+       // *            12.08.98 (PAG) To allow for return to build mode from viewpoint suite
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00249  if first()
+00257      VIEWPNT = me
+00258  end block
+00271  if ((marker(1) <> 1) && (nOldM1 == 1))
+00304      if (#1125_SCL_Minifigure_Camera_List["DISPLAY VIEWPOINTS"] == 2)
+               // /*-----------------------------------------------------------------------------*
+               // *  Returned to Build Mode From Viewpoint Suite - Reset to Standard Viewpoint  *
+               // *-----------------------------------------------------------------------------*/
+00310          setvp(STDVPT)
+00331          VIEWPNT["ATTACHED"] = -1
+00356          VIEWPNT["USER-CONTROL"] = 0
+00386          #1125_SCL_Minifigure_Camera_List["DISPLAY VIEWPOINTS"] = 0
+00387      end block
+00404      VIEWPNT["TYPE"] = 1
+00405  end block
+00411  if (getvp() == STDVPT)
+00419      if (nInit == 0)
+               // /*--------------*
+               // *  Reset Tilt  *
+               // *--------------*/
+00426          xvroff() = 25
+00431          nInit = 1
+           // /*----------------------------------------------------*
+           // *  Do Not Allow Viewpoint to Move Through the Floor  *
+           // *----------------------------------------------------*/
+00432      end block
+00444      if (ypos(parent(VIEWPNT)) < 0)
+00458          ypos(parent(VIEWPNT)) = 0
+00459      end block
+00468      if (ATTACHED <> #0_RootObject)
+               // /*--------------------------------------------------------------------------*
+               // *  Reset Viewpoint When Leaving Play Mode or if Attached Object is Killed  *
+               // *--------------------------------------------------------------------------*/
+00476          nVis = 1
+00485          oObj = ATTACHED
+00486          do
+00507          while ((oObj <> #0_RootObject) && (parent(oObj) <> oObj))
+00516              if !vis?(oObj)
+00524                  nVis = 0
+00525                  exit
+00528              end block
+00539              oObj = parent(oObj)
+00540          end while
+00562          if (((marker(1) <> 1) && (nOldM1 == 1)) || (nVis == 0))
+00585              VIEWPNT["ATTACHED"] = -1
+00610              VIEWPNT["USER-CONTROL"] = 0
+00627              VIEWPNT["TYPE"] = 0
+00628          end block
+00629      end block
+00651      if (VIEWPNT["ATTACHED"] == 0)
+               // /*----------------------------------------*
+               // *  Set Viewpoint Position & Orientation  *
+               // *----------------------------------------*/
+00665          xvoff() = (xsize(VIEWPNT) / 2)
+00677          yvoff() = (ysize(VIEWPNT) / 2)
+00689          zvoff() = (zsize(VIEWPNT) / 2)
+00695          yvroff() = zvroff() = 0
+               // /*-------------------------------------------------*
+               // *  Check Viewpoint Tilt Does Not Exceed Extremes  *
+               // *-------------------------------------------------*/
+00707          if ((xvroff() < -60) || (xvroff() > 75))
+00718              xvroff() = fOldRot[0]
+00719          end block
+00795          if (((((xpos(parent(VIEWPNT)) <> nOldPos[0]) || (ypos(parent(VIEWPNT)) <> nOldPos[1])) || (zpos(parent(VIEWPNT)) <> nOldPos[2])) || (xvroff() <> fOldRot[0])) || (yrot(VIEWPNT) <> fOldRot[1]))
+                   // /*-------------------------------------------*
+                   // *  Check For Viewpoint Overlap with Bricks  *
+                   // *-------------------------------------------*/
+00806              if Intersct(parent(VIEWPNT))
+                       // /*-------------------------------------*
+                       // *  Reset Previous Viewpoint Position  *
+                       // *-------------------------------------*/
+00831                  if (VIEWPNT["COLLIDING"] == 1)
+00850                      xpos(parent(VIEWPNT)) = nOldPos[0]
+00867                      ypos(parent(VIEWPNT)) = nOldPos[1]
+00884                      zpos(parent(VIEWPNT)) = nOldPos[2]
+00885                  end block
+00886              end block
+01062              if ((((xpos(parent(VIEWPNT)) < (#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"])) || (xpos(parent(VIEWPNT)) > (#953_SCL_Set_Arena["Maximum X"] + #953_SCL_Set_Arena["Gap"]))) || (zpos(parent(VIEWPNT)) < (#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]))) || (zpos(parent(VIEWPNT)) > (#953_SCL_Set_Arena["Maximum Z"] + #953_SCL_Set_Arena["Gap"])))
+                       // /*-------------------------------------------------------------------------*
+                       // *  Viewpoint Has Moved Outside Arena - Reset Previous Viewpoint Position  *
+                       // *-------------------------------------------------------------------------*/
+01081                  xpos(parent(VIEWPNT)) = nOldPos[0]
+01098                  ypos(parent(VIEWPNT)) = nOldPos[1]
+01115                  zpos(parent(VIEWPNT)) = nOldPos[2]
+                   // /*-----------------------------------------------*
+                   // *  Store Current Viewpoint Position & Rotation  *
+                   // *-----------------------------------------------*/
+01116              end block
+01132              nOldPos[0] = xpos(parent(VIEWPNT))
+01148              nOldPos[1] = ypos(parent(VIEWPNT))
+01164              nOldPos[2] = zpos(parent(VIEWPNT))
+01173              fOldRot[0] = xvroff()
+01187              fOldRot[1] = yrot(VIEWPNT)
+01188          end block
+01189      else
+01213          if (VIEWPNT["ATTACHED"] == -1)
+01236              VIEWPNT["ATTACHED"] = 0
+01244              ATTACHED = #0_RootObject
+                   // /*------------------------------*
+                   // *  Restore Standard Viewpoint  *
+                   // *------------------------------*/
+01250              setvtype(VTYPE[0])
+01267              xpos(parent(VIEWPNT)) = nOldPos[0]
+01284              ypos(parent(VIEWPNT)) = nOldPos[1]
+01301              zpos(parent(VIEWPNT)) = nOldPos[2]
+01315              yrot(VIEWPNT) = fOldRot[1]
+01327              xvoff() = (xsize(VIEWPNT) / 2)
+01339              yvoff() = (ysize(VIEWPNT) / 2)
+01351              zvoff() = (zsize(VIEWPNT) / 2)
+01360              xvroff() = fOldRot[0]
+01366              yvroff() = zvroff() = 0
+01367          else
+                   // /*------------------------------------------------*
+                   // *  Viewpoint is Attached to a Minifigure/Camera  *
+                   // *------------------------------------------------*/
+01395              ATTACHED = settype(VIEWPNT["ATTACHED"], 1)
+01411              switch VIEWPNT["TYPE"]
+01414                  case 0
+                       // /*------------------------*
+                       // *  Set 'Free' Viewpoint  *
+                       // *------------------------*/
+01429                  if (vtype() <> VTYPE[1])
+01437                      setvtype(VTYPE[1])
+01438                  end block
+01447                  yrot(VIEWPNT) = 0
+                       // /*---------------------------------------------------------------------*
+                       // *  'Attached' Viewpoint - Centre VP Object on Minifigure Head/Camera  *
+                       // *---------------------------------------------------------------------*/
+01494                  apos((xsize(ATTACHED) / 2), (ysize(ATTACHED) / 2), (zsize(ATTACHED) / 2), ATTACHED, nX[1], nY[1], nZ[1])
+01518                  apos(0, 0, 0, VIEWPNT, nX[0], nY[0], nZ[0])
+01533                  orient(ATTACHED, fXRot, fYRot, fZRot)
+                       // /*-----------------------------------------------------------*
+                       // *  Set Viewpoint Position Inside Minifigure Head or Camera  *
+                       // *-----------------------------------------------------------*/
+01550                  xvoff() = (nX[1] - nX[0])
+01566                  yvoff() = (nY[1] - nY[0])
+01582                  zvoff() = (nZ[1] - nZ[0])
+01589                  xvroff() = fXRot
+01600                  yvroff() = (180 - fYRot)
+01607                  zvroff() = fZRot
+01608                  case 1
+                       // /*-----------------------*
+                       // *  'Tracker' Viewpoint  *
+                       // *-----------------------*/
+01649                  apos(xcent(VIEWPNT), 0, zcent(VIEWPNT), VIEWPNT, nX[0], nY[0], nZ[0])
+01697                  apos((xsize(ATTACHED) / 2), (ysize(ATTACHED) / 2), (zsize(ATTACHED) / 2), ATTACHED, nX[1], nY[1], nZ[1])
+01708                  arot(ATTACHED, null(), fTheta, null())
+                       // /*----------------------------------------*
+                       // *  Calculate Centre of 'Allowed' Sphere  *
+                       // *----------------------------------------*/
+01734                  nX[1] -= ((DISTANCE * fcos(ABOVE)) * fsin(fTheta))
+01752                  nY[1] += (DISTANCE * fsin(ABOVE))
+01777                  nZ[1] += ((DISTANCE * fcos(ABOVE)) * fcos(fTheta))
+01784                  if (nOldType <> 1)
+                           // /*--------------------------------------------------------*
+                           // *  Place Viewpoint Object at Centre of 'Allowed' Sphere  *
+                           // *--------------------------------------------------------*/
+01810                      xpos(parent(VIEWPNT)) += (nX[1] - nX[0])
+01834                      ypos(parent(VIEWPNT)) += (nY[1] - nY[0])
+01858                      zpos(parent(VIEWPNT)) += (nZ[1] - nZ[0])
+01877                      yrot(VIEWPNT) = angle3d(ATTACHED, VIEWPNT, xvroff())
+01883                      xvroff() = -xvroff()
+01884                  else
+                           // /*--------------------------------------------------------------------------*
+                           // *  Calculate Distance of Viewpoint Object From Centre of 'Allowed' Sphere  *
+                           // *--------------------------------------------------------------------------*/
+01969                      nDist = (sqrt(((pow((nX[1] - nX[0]), 2) + pow((nY[1] - nY[0]), 2)) + pow((nZ[1] - nZ[0]), 2))) - VIEWPNT["DISTANCE OFFSET"])
+01976                      if (nDist > 0)
+                               // /*-----------------------------------------------------------------------*
+                               // *  Calculate 3D Angle Between Viewpoint and Centre of 'Allowed' Sphere  *
+                               // *-----------------------------------------------------------------------*/
+02011                          fPhi = fatan2((nZ[1] - nZ[0]), (nX[1] - nX[0]))
+02065                          fTheta = fatan2((nY[1] - nY[0]), sqrt((pow((nX[1] - nX[0]), 2) + pow((nZ[1] - nZ[0]), 2))))
+                               // /*------------------------------------------------------------*
+                               // *  Move Viewpoint Object Towards Centre of 'Allowed' Sphere  *
+                               // *------------------------------------------------------------*/
+02094                          xpos(parent(VIEWPNT)) += ((nDist * fcos(fTheta)) * fcos(fPhi))
+02116                          ypos(parent(VIEWPNT)) += (nDist * fsin(fTheta))
+02145                          zpos(parent(VIEWPNT)) += ((nDist * fcos(fTheta)) * fsin(fPhi))
+02146                      end block
+02147                  end block
+02148                  case 2
+                       // /*----------------------*
+                       // *  'Remote' Viewpoint  *
+                       // *----------------------*/
+02185                  apos(xcent(VIEWPNT), 0, zcent(VIEWPNT), VIEWPNT, nX[0], null(), nZ[0])
+02229                  apos((xsize(ATTACHED) / 2), (ysize(ATTACHED) / 2), (zsize(ATTACHED) / 2), ATTACHED, nX[1], null(), nZ[1])
+02264                  if ((abs((nX[1] - nX[0])) + abs((nZ[1] - nZ[0]))) < 500)
+                           // /*-------------------------*
+                           // *  Prevent 'Gimbal Lock'  *
+                           // *-------------------------*/
+02283                      xpos(parent(VIEWPNT)) = nVPPos[0]
+02300                      ypos(parent(VIEWPNT)) = nVPPos[1]
+02317                      zpos(parent(VIEWPNT)) = nVPPos[2]
+02318                  end block
+02319              end block
+02337              if (VIEWPNT["TYPE"] > 0)
+02357                  fPhi = angle3d(ATTACHED, VIEWPNT, fTheta)
+                       // /*-----------------------------------------------------------------*
+                       // *  Rotate Viewpoint to Keep Minifigure Head Within Azimuth Range  *
+                       // *-----------------------------------------------------------------*/
+02364                  if (fPhi < 0)
+02374                      fPhi += 360
+02375                  end block
+02387                  fYRot = yrot(VIEWPNT)
+02394                  if (fYRot < 0)
+02404                      fYRot += 360
+02405                  end block
+02414                  fYRot -= fPhi
+02423                  if (fYRot < -180)
+02433                      fYRot += 360
+02434                  end block
+02443                  if (fYRot > 180)
+02453                      fYRot -= 360
+02454                  end block
+02487                  if (fabs(fYRot) > VIEWPNT["ANGULAR OFFSET"])
+02539                      yrot(VIEWPNT) -= (fYRot - (VIEWPNT["ANGULAR OFFSET"] * (fYRot / fabs(fYRot))))
+                       // /*-------------------------------------------------------------------*
+                       // *  Rotate Viewpoint to Keep Minifigure Head Within Elevation Range  *
+                       // *-------------------------------------------------------------------*/
+02540                  end block
+02550                  fTheta = -fTheta
+02557                  if (fTheta < 0)
+02567                      fTheta += 360
+02568                  end block
+02575                  fXRot = xvroff()
+02582                  if (fXRot < 0)
+02592                      fXRot += 360
+02593                  end block
+02602                  fXRot -= fTheta
+02611                  if (fXRot < -180)
+02621                      fXRot += 360
+02622                  end block
+02631                  if (fXRot > 180)
+02641                      fXRot -= 360
+02642                  end block
+02683                  if ((fabs(fXRot) > VIEWPNT["ANGULAR OFFSET"]) && (fTheta < 80))
+02730                      xvroff() -= (fXRot - (VIEWPNT["ANGULAR OFFSET"] * (fXRot / fabs(fXRot))))
+                       // /*--------------------------------*
+                       // *  Set Viewpoint Type & Offsets  *
+                       // *--------------------------------*/
+02731                  end block
+02740                  if (vtype() <> VTYPE[0])
+02748                      setvtype(VTYPE[0])
+02749                  end block
+02761                  xvoff() = (xsize(VIEWPNT) / 2)
+02773                  yvoff() = (ysize(VIEWPNT) / 2)
+02785                  zvoff() = (zsize(VIEWPNT) / 2)
+02791                  yvroff() = zvroff() = 0
+                       // /*----------------------------*
+                       // *  Store Viewpoint Position  *
+                       // *----------------------------*/
+02807                  nVPPos[0] = xpos(parent(VIEWPNT))
+02823                  nVPPos[1] = ypos(parent(VIEWPNT))
+02839                  nVPPos[2] = zpos(parent(VIEWPNT))
+02870                  if ((nOldType <> VIEWPNT["TYPE"]) || (ATTACHED <> oAttach))
+                           // /*-------------------------*
+                           // *  Set Viewpoint Offsets  *
+                           // *-------------------------*/
+02884                      xvoff() = (xsize(VIEWPNT) / 2)
+02896                      yvoff() = (ysize(VIEWPNT) / 2)
+02908                      zvoff() = (zsize(VIEWPNT) / 2)
+02916                      xvroff() = yvroff() = zvroff() = 0
+02917                  end block
+02918              end block
+02919          end block
+02920      end block
+02928      nOldM1 = marker(1)
+02948      nOldType = VIEWPNT["TYPE"]
+02957      oAttach = ATTACHED
+02958  end block
+02987  if (VIEWPNT["USER-CONTROL"] <> nUser)
+           // /*-----------------------------------*
+           // *  Reset User Control Input Values  *
+           // *-----------------------------------*/
+02995      marker(8) = 0
+03001      marker(9) = 0
+03007      counter(10) = 0
+03013      counter(11) = 0
+03019      counter(12) = 0
+03020  end block
+03048  nUser = VIEWPNT["USER-CONTROL"]
+03049  end

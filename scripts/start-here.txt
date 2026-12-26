@@ -1,0 +1,50 @@
+LEGO Creator for the web
+
+Playing on your Mac
+
+1. Keep this folder together. Double-click Play Creator.command in Finder.
+   The launcher uses Python 3.9 or later and a browser with WebGL 2.
+   You can play offline. Leave the Terminal window open while you play.
+2. If the game doesn't open automatically, visit http://127.0.0.1:5173/
+   in the browser you want to use for your saves.
+3. Click to start the films or press Escape to skip. Choose ? and then
+   Sound off for silent play. Click the Wizard and then a control to
+   hear a tip. Choose Wizard Trainer for a guided lesson.
+
+Building
+
+Open the upper Toy Box. Choose a category and a part, move into the world,
+then click to place it. Drag to move a piece. Right-drag to lift it.
+Use Return to turn and Tab to change colour. Command-click selects more
+pieces. Command-drag moves a piece up over another. Try Command-Z to undo
+and Command-Shift-Z to redo. Fn-Left returns to the starting viewpoint.
+
+Drag the red ball to look around and move. Right-drag it to move sideways
+or up and down. Switch to Play to see your creation in action. You can
+pick a camera in Viewpoints, switch a light with a click or pull down a
+catapult and let go. Switch back to Build to make changes.
+
+For a trackpad, press ? and choose Trackpad shortcuts, then Enable
+shortcuts. Option-drag in the world to lift a brick. Option-drag the
+red ball to move sideways or change height. Option-click Examine to
+reverse direction. For the mouse camera, hold Shift and Option, drag
+a little in the world, let go and move again. Repeat to stop. On a
+PC, use Alt in place of Option.
+
+Keeping your work
+
+The last build and My Toy Box are stored in this browser on this Mac.
+If you have another copy running at the same address, the launcher will
+use it. Close the old game and stop its server before changing copies.
+Open only one game tab at a time.
+
+In Build, choose ? and Save to file for a copy you can keep outside the
+browser. A ZIP pairs a Creator world or model with a preview. Choose JSON
+for a backup of the current build. Use Open file to load one again.
+Make a backup before clearing your browser data or changing browsers.
+
+When you're finished, close the game tab and press Control-C in the
+launcher's Terminal window to stop the local server.
+
+This is a private copy using game data from your PC CD-ROM. Keep it
+local. The original agreement and library notices are in Licenses.

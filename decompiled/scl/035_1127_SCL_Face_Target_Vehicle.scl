@@ -1,0 +1,49 @@
+// SCL Face Target Vehicle
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OBJECT = 0
+   1  TARGET = 0
+   2  MAXROT = 0.0
+   3  VEHROT = 0.0
+   4  fPhi = [0.0, 0.0]
+
+       // /*
+       // *  ROUTINE TO TURN ONE OBJECT TO FACE ANOTHER
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 19.05.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET    : OBJECT ...... Object to turn
+       // *                        TARGET ...... Object to face
+       // *                        MAXROT ...... Maximum allowed turning angle
+       // *                        VEHROT ...... Vehicle Rotation
+       // */
+00043  if first()
+00047      kill(me)
+00048  else
+           // /*-------------------------------------*
+           // *  Calculate Required Angular Change  *
+           // *-------------------------------------*/
+00073      fPhi[0] = (angle(TARGET, OBJECT) - (VEHROT * 90))
+00093      fPhi[1] = (fPhi[0] - yrot(OBJECT))
+00104      if (fPhi[1] < -180)
+00116          fPhi[1] += 360
+00117      end block
+00128      if (fPhi[1] > 180)
+00140          fPhi[1] -= 360
+00141      end block
+00154      if (fabs(fPhi[1]) < MAXROT)
+00169          yrot(OBJECT) += fPhi[1]
+00170      else
+               // /*------------------------------------*
+               // *  Calculate Allowed Angular Change  *
+               // *------------------------------------*/
+00183          if (fabs(fPhi[1]) <> 0)
+00211              yrot(OBJECT) += (MAXROT * (fPhi[1] / fabs(fPhi[1])))
+00212          end block
+00213      end block
+00214  end block
+00215  end

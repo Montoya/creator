@@ -1,0 +1,93 @@
+// SCL Active Movie
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nSwitch = 0
+   1  oSource = 0
+   2  nHandle = 0
+   3  nQuery = [0, 0, 0, 0, 0, 0]
+   4  nRefCnt = 0
+   5  nFName = ''
+   6  p = 6
+   7  DONE = 0
+
+       // /*
+       // *  ROUTINE TO PLAY A MOVIE FILE
+       // *
+       // *  AUTHOR  : Jon Grove
+       // *  VERSION : 0.1
+       // *  CREATED : 17.07.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00333  if (DONE == 0)
+           // /*-----------------------------*
+           // *  Set Movie Path & Filename  *
+           // *-----------------------------*/
+00359      p = #1567_SCL_Load_User_Sounds["LOAD SOUND"]
+00369      if (p[0] <> 0)
+00396          strcpy(nFName, #1567_SCL_Load_User_Sounds["LOAD SOUND"])
+00414          strcat(nFName, "lego.avi")
+00427          nHandle = dsopen(nFName, 276, 0)
+00434          oSource = #0_RootObject
+00440          nRefCnt = 0
+00446          DONE = 1
+00447      end block
+00448  else
+           // /*----------------*
+           // *  Housekeeping  *
+           // *----------------*/
+00456      if (me == #6_SCL_Active_Movie)
+00464          if (marker(1) <> 1)
+                   // /*-----------------------------*
+                   // *  Stop Movie if Not in Play  *
+                   // *-----------------------------*/
+00473              if (nRefCnt <> 0)
+00481                  dsstop(nHandle)
+00487                  nRefCnt = 0
+00488              end block
+00489          else
+                   // /*------------------------------------*
+                   // *  Restart Movie if it has Finished  *
+                   // *------------------------------------*/
+00504              if (dsquery(nHandle, nQuery[0]) == 0)
+00522                  if ((nRefCnt > 0) && (nQuery[2] == 0))
+00530                      dsplay(nHandle)
+                       // /*------------------------------*
+                       // *  Set Appropriate Volume/Pan  *
+                       // *------------------------------*/
+00531                  end block
+00532              end block
+00540              if (oSource <> #0_RootObject)
+00554                  dsmodvol(nHandle, -500, oSource)
+00555              else
+00568                  dsmodvol(nHandle, 20, oSource)
+00569              end block
+00570          end block
+00571      else
+00579          if (marker(1) == 1)
+00587              if (nSwitch == 1)
+                       // /*-----------------------------------------------------------*
+                       // *  Movie Turned On - Start Up Movie if Not Already Playing  *
+                       // *-----------------------------------------------------------*/
+00594                  oSource = me
+00601                  if (nRefCnt == 0)
+00609                      dsplay(nHandle)
+00610                  end block
+00615                  nRefCnt++
+00616              else
+                       // /*---------------------------------*
+                       // *  Movie Turned Off - Stop Movie  *
+                       // *---------------------------------*/
+00623                  nRefCnt--
+00629                  if (oSource == me)
+00638                      oSource = #0_RootObject
+00639                  end block
+00646                  if (nRefCnt <= 0)
+00654                      nRefCnt = 0
+00660                      dsstop(nHandle)
+00661                  end block
+00662              end block
+00663          end block
+00664      end block
+00665  end block
+00666  end

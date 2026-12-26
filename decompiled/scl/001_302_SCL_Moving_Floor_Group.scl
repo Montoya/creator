@@ -1,0 +1,33 @@
+// SCL Moving Floor Group
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  OFFSET = 2000
+   1  GRIDSIZE = 80
+
+       // /*
+       // *  ROUTINE TO MOVE STUD CARPET
+       // *
+       // *  AUTHOR  : Chris Andrew
+       // *  VERSION : 0.1
+       // *  CREATED : 03.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00044  xpos(me) = (((xview() - OFFSET) / GRIDSIZE) * GRIDSIZE)
+00064  zpos(me) = (((zview() - OFFSET) / GRIDSIZE) * GRIDSIZE)
+       // /*----------------------------------------------*
+       // *  Ensure Carpet Does Not Extend Beyond Arena  *
+       // *----------------------------------------------*/
+00111  if (xpos(me) < (((#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]) / GRIDSIZE) * GRIDSIZE))
+00160      xpos(me) = (((#953_SCL_Set_Arena["Minimum X"] - #953_SCL_Set_Arena["Gap"]) / GRIDSIZE) * GRIDSIZE)
+00161  end block
+00213  if (xpos(me) > (((#953_SCL_Set_Arena["Maximum X"] + (#953_SCL_Set_Arena["Gap"] - xsize(me))) / GRIDSIZE) * GRIDSIZE))
+00267      xpos(me) = (((#953_SCL_Set_Arena["Maximum X"] + (#953_SCL_Set_Arena["Gap"] - xsize(me))) / GRIDSIZE) * GRIDSIZE)
+00268  end block
+00315  if (zpos(me) < (((#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]) / GRIDSIZE) * GRIDSIZE))
+00364      zpos(me) = (((#953_SCL_Set_Arena["Minimum Z"] - #953_SCL_Set_Arena["Gap"]) / GRIDSIZE) * GRIDSIZE)
+00365  end block
+00417  if (zpos(me) > (((#953_SCL_Set_Arena["Maximum Z"] + (#953_SCL_Set_Arena["Gap"] - zsize(me))) / GRIDSIZE) * GRIDSIZE))
+00471      zpos(me) = (((#953_SCL_Set_Arena["Maximum Z"] + (#953_SCL_Set_Arena["Gap"] - zsize(me))) / GRIDSIZE) * GRIDSIZE)
+00472  end block
+00473  end

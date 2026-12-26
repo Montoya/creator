@@ -1,0 +1,97 @@
+// L 243200 1 PART 6 D1[914]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nPalette = 0
+   1  INVIS = 0
+   2  WHITE = 15
+   3  ON = 0
+   4  nOldM1 = 0
+   5  nColour = 0
+   6  BLUE = 10
+   7  nStTime = 0
+   8  nRandom = 0
+   9  LAMP = [0, 0]
+
+       // /*
+       // *  ROUTINE TO CONTROL LAMP
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 17.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00086  if (marker(1) == 1)
+00095      if (nOldM1 <> 1)
+               // /*------------------------------*
+               // *  Define Lamp Object Numbers  *
+               // *------------------------------*/
+00107          LAMP[0] = #4_L_243200_1_PART_6_D1_914_
+00117          LAMP[1] = #5
+00118      end block
+00140      if (parent(me)["REAL-TIME"] == 0)
+00149          if actchild(parent(me), 0)
+                   // /*-------------------------------------*
+                   // *  Toggle Lamp On/Off By Mouse Click  *
+                   // *-------------------------------------*/
+00152              do
+00155              while mouseb()
+00158                  waitf()
+00159              end while
+00188              parent(me)["ON"] = (1 - parent(me)["ON"])
+00189          end block
+00190      else
+               // /*-------------------------------------*
+               // *  Toggle Lamp On/Off By Time of Day  *
+               // *-------------------------------------*/
+00197          nPalette = palette?()
+00212          if (parent(me)["ON"] == 0)
+00241              if ((abs(#1026["level"]) >= 100) && (nPalette <> 4))
+00257                  parent(me)["ON"] = 1
+00258              end block
+00259          else
+00288              if ((abs(#1026["level"]) < 100) || (nPalette == 4))
+00304                  parent(me)["ON"] = 0
+00305              end block
+00306          end block
+00307      end block
+00322      if (parent(me)["ON"] == 1)
+00331          if (ON == 0)
+00365              if ((vrtime() - nStTime) > parent(me)["FLASHING RATE"])
+                       // /*------------------------------------*
+                       // *  Light Red Lamp & Hide Green Lamp  *
+                       // *------------------------------------*/
+00381                  setcols(BLUE, 1, 17, LAMP[0])
+00395                  setcols(INVIS, 1, 17, LAMP[1])
+00403                  nStTime = vrtime()
+00409                  ON = 1
+00410              end block
+00411          end block
+00418          if (ON == 1)
+00452              if ((vrtime() - nStTime) > parent(me)["FLASHING RATE"])
+                       // /*------------------------------------*
+                       // *  Light Green Lamp & Hide Red Lamp  *
+                       // *------------------------------------*/
+00467                  setcols(INVIS, 1, 17, LAMP[0])
+00482                  setcols(BLUE, 1, 17, LAMP[1])
+00490                  nStTime = vrtime()
+00496                  ON = 0
+00497              end block
+00498          end block
+00499      else
+00514          setcols(INVIS, 1, 17, LAMP[0])
+00528          setcols(INVIS, 1, 17, LAMP[1])
+00530      end block
+00531  else
+00540      if (nOldM1 == 1)
+00555          setcols(INVIS, 1, 17, LAMP[0])
+00569          setcols(INVIS, 1, 17, LAMP[1])
+00571      end block
+00572  end block
+       // /*----------------------*
+       // *  Clear Mouse Buffer  *
+       // *----------------------*/
+00579  if actchild(parent(me), 0)
+00582  end block
+00590  nOldM1 = marker(1)
+00591  end

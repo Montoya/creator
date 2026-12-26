@@ -1,0 +1,627 @@
+// Minifigure Drive[869]
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nX = 0
+   1  nZ = 0
+   2  fTheta = 0.0
+   3  WHEEL = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   4  BIKE = 0
+   5  oTerrain = 0
+   6  oRoadSeg = 0
+   7  DIR = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   8  nActive = 0
+   9  nReset = 0
+  10  nControl = 0
+  11  nLimit = 0
+  12  PLAY = 0
+  13  CONTROL = 0
+  14  nCrash = 0
+  15  ILOOP = 0
+  16  JLOOP = 0
+  17  nTerrain = 0
+  18  nOldM1 = 0
+  19  BIKEROT = 0
+  20  WHROT = 0
+  21  PATHDIR = 0
+  22  nGear = 0
+  23  LENGTH = 0
+  24  WIDTH = 0
+  25  RADIUS = 0
+  26  nY = 0
+  27  nLength = 0
+  28  nL = 0
+  29  nLOld = 0
+  30  nDist = 0
+  31  nCentPos = [0, 0, 0]
+  32  nVehPos = [0, 0, 0]
+  33  nStPos = [0, 0, 0]
+  34  VRUNITS = 80
+  35  HOFFSET = 30
+  36  nStTime = 0
+  37  nXOld = 0
+  38  nYOld = 0
+  39  nZOld = 0
+  40  NUMWHEEL = 0
+  41  nStpDist = 0
+  42  nSize = 0
+  43  nHitObj = 0
+  44  nRdSpeed = 0
+  45  nPathNum = 0
+  46  nIgnit = 0
+  47  nHandle = [-1, -1]
+  48  DISTANCE = 0
+  49  nCrTime = 0
+  50  PI = 3.14158296585083
+  51  ROTATION = 0.0
+  52  fTime = 0.0
+  53  fXRotOld = 0.0
+  54  fYRotOld = 0.0
+  55  fZRotOld = 0.0
+  56  fOldVel = [0.0, 0.0]
+  57  fTemp = 0.0
+  58  fPhi = [0.0, 0.0]
+  59  fYRot = 0.0
+  60  fYROld = 0.0
+  61  MAXLEAN = 60.0
+  62  GRAVITY = 5000.0
+
+       // /*
+       // *  ROUTINE TO CONTROL BIKE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 30.06.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00821  if (((marker(1) <> 1) && (PLAY == 1)) || (dflags(parent(parent(me))) & 0x4000))
+           // /*------------------------------------------------------*
+           // *  Stop Motorbike Sounds & Reset Motorbike Parameters  *
+           // *------------------------------------------------------*/
+00825      repeat 2
+00837          modvol(nHandle[(2 - inloop())], 0)
+00849          setloop(nHandle[(2 - inloop())], 0)
+00859          nHandle[(2 - inloop())] = -1
+00860      next
+00882      BIKE["STOPPED"] = 0
+00888      nActive = 0
+00901      if (dflags(parent(parent(me))) & 0x4000)
+               // /*--------------------------------------------------------------------*
+               // *  Kill Exploding Minifigure (Remove UI Control Panel if Necessary)  *
+               // *--------------------------------------------------------------------*/
+00934          if (#1024["ATTACHED"] == settype(child(gsibling(parent(me), 3)), 0))
+00941              fireevnt(4, 6)
+00943          end block
+00966          dflags(parent(parent(me))) = (dflags(parent(parent(me))) & ~0x4000)
+00972          kill(parent(parent(me)))
+00973      end block
+00979      PLAY = 0
+00980  end block
+00994  if ((marker(1) == 1) && !dead?(parent(parent(me))))
+01005      if (nOldM1 <> marker(1))
+               // /*--------------------------------*
+               // *  Find Motorbike Object Number  *
+               // *--------------------------------*/
+01013          nControl = 1
+01023          BIKE = parent(parent(me))
+01024          do
+01035          while (parent(BIKE) <> #0)
+01048              BIKE = parent(BIKE)
+01049          end while
+01062          if (BIKE <> parent(parent(me)))
+01070              nControl = 0
+01071          else
+                   // /*-----------------------------------*
+                   // *  Create List of Motorbike Wheels  *
+                   // *-----------------------------------*/
+01083              #980.var[0] = me
+01094              #980.var[1] = 3
+01098              call(#980)
+01111              NUMWHEEL = #980.var[2]
+01118              if (NUMWHEEL > 0)
+01125                  repeat NUMWHEEL
+01152                      DIR[(NUMWHEEL - inloop())] = #980.var[9][(NUMWHEEL - inloop())]
+01153                  next
+                   // /*----------------------------------*
+                   // *  Calculate Minifigure Direction  *
+                   // *----------------------------------*/
+01156              end block
+01183              fTemp = ((yrot(child(gsibling(child(parent(me)), 3))) + 360) % 360)
+01201              BIKEROT = ((fTemp + 0.5) / 90)
+                   // /*-----------------------------------------*
+                   // *  Check Wheel Alignment with Minifigure  *
+                   // *-----------------------------------------*/
+01241              if ((#980.var[8] == 1) && (((#980.var[7] % 2) == (BIKEROT % 2)) || (#980.var[7] == -1)))
+01250                  if (NUMWHEEL > 0)
+01274                      fTemp = ((yrot(WHEEL[0]) + 360) % 360)
+01292                      WHROT = ((fTemp + 0.5) / 90)
+01293                  end block
+01294              else
+01302                  nControl = 0
+01303              end block
+01304          end block
+01305      end block
+01312      if (nControl == 1)
+01323          if (nOldM1 <> marker(1))
+01331              PLAY = 1
+                   // /*-----------------------------------------*
+                   // *  Set Initial Automatic Path Parameters  *
+                   // *-----------------------------------------*/
+01363              LENGTH = (BIKE["PATH LENGTH"] * VRUNITS)
+01394              WIDTH = (BIKE["PATH WIDTH"] * VRUNITS)
+01428              RADIUS = (BIKE["CORNER RADIUS"] * VRUNITS)
+01455              ROTATION = BIKE["ORIENTATION"]
+01475              BIKE["REVERSE"] = 1
+01481              PATHDIR = 0
+01498              if ((ROTATION > 90) && (ROTATION < 270))
+01517                  ROTATION = ((ROTATION + 180) % 360)
+01556                  BIKE["REVERSE"] = (1 - BIKE["REVERSE"])
+01585                  if (BIKE["FIGURE-OF-EIGHT"] == 0)
+01593                      PATHDIR = 1
+01594                  end block
+01595              end block
+01631              strcpy(BIKE["CONTROLLER"], "AUTOMATIC")
+01673              BIKE["PHASE"] = BIKE["START POSITION"]
+01691              BIKE["SPEED"] = 0
+01720              if (BIKE["FIGURE-OF-EIGHT"] == 0)
+01748                  nLength = (2 * (((PI * RADIUS) + LENGTH) + WIDTH))
+01749              else
+01783                  nLength = ((RADIUS * ((3 * PI) + 4)) + (2 * (LENGTH + WIDTH)))
+01784              end block
+01819              nL = (BIKE["START POSITION"] * nLength)
+01841              BIKE["TOP SPEED"] = 0
+01859              BIKE["SPEED"] = 0
+                   // /*---------------------------*
+                   // *  Clear Activation Buffer  *
+                   // *---------------------------*/
+01875              nCrTime = ((vrtime() + 1000) + random(9000))
+01882              if actchild(parent(me), 0)
+01885              end block
+01886          end block
+01893          if (nActive == 0)
+                   // /*----------------------------------------------------*
+                   // *  Calculate Path Centre Co-ordinates at Zero Phase  *
+                   // *----------------------------------------------------*/
+01926              apos(xcent(BIKE), 0, zcent(BIKE), BIKE, nVehPos[0], null(), nVehPos[2])
+01940              nCentPos[0] = nVehPos[0]
+01953              nCentPos[2] = nVehPos[2]
+01966              nStPos[0] = nVehPos[0]
+01979              nStPos[2] = nVehPos[2]
+01999              nXOld = (xpos(BIKE) + xcent(BIKE))
+02019              nYOld = (ypos(BIKE) + ycent(BIKE))
+02039              nZOld = (zpos(BIKE) + zcent(BIKE))
+02045              fXRotOld = 0
+02051              fYRotOld = 0
+02057              fZRotOld = 0
+02064              nStTime = vrtime()
+02070              nActive = 1
+02071          end block
+02076          if nActive
+02115              if !strcmp(BIKE["CONTROLLER"], "AUTOMATIC")
+02123                  CONTROL = 0
+02124              else
+02132                  CONTROL = 1
+02133              end block
+02171              if ((BIKE["TOP SPEED"] == 0) && ((vrtime() > nCrTime) || actchild(parent(me), 0)))
+                       // /*--------------------------------------------------------*
+                       // *  Play Engine Start Sound & Start Looping Engine Sound  *
+                       // *--------------------------------------------------------*/
+02183                  if !sound?(nHandle[1])
+02202                      nHandle[0] = sound(46, 64, -2000, 0)
+02212                      setloop(nHandle[0], 1)
+02220                      nIgnit = 230
+02227                      nStTime = vrtime()
+02228                      do
+02261                      while (((marker(1) == 1) && !(dflags(parent(parent(me))) & 0x4000)) && ((vrtime() - nStTime) < nIgnit))
+02264                          waitf()
+02265                      end while
+02284                      nHandle[1] = sound(47, 60, -1000, 0)
+02294                      setloop(nHandle[1], 1)
+02304                      modvol(nHandle[0], 0)
+02314                      setloop(nHandle[0], 0)
+                       // /*-------------------------------------------*
+                       // *  Update Motorbike Speed & Turning Radius  *
+                       // *-------------------------------------------*/
+02315                  end block
+02360                  BIKE["TOP SPEED"] = BIKE["MAXIMUM SPEED"]
+02367                  nStTime = vrtime()
+02368              end block
+02397              if ((BIKE["STOPPED"] == 1) && (random((frmrate() * 10)) == 1))
+02419                  BIKE["STOPPED"] = 0
+02420              end block
+02443              fOldVel[0] = BIKE["SPEED"]
+02456              #978.var[0] = BIKE
+02469              #978.var[1] = BIKE
+02491              #978.var[2] = ((vrtime() - nStTime) / 1000.0)
+02501              #978.var[3] = 0
+02505              call(#978)
+02523              RADIUS = (#978.var[4] * VRUNITS)
+                   // /*-------------------------------------------------*
+                   // *  Don't Allow Motorbike to Reverse in User Mode  *
+                   // *-------------------------------------------------*/
+02582              if ((((CONTROL == 1) && (BIKE["SPEED"] < -2)) && (fOldVel[1] < 0)) && (BIKE["SPEED"] < fOldVel[1]))
+02607                  BIKE["SPEED"] = fOldVel[1]
+02608              end block
+02641              if ((CONTROL == 0) && (BIKE["FOLLOW ROADS"] == 1))
+                       // /*------------------------------------------------------------*
+                       // *  Motorbike Following Roads - Update Direction (and Speed)  *
+                       // *------------------------------------------------------------*/
+02664                  if (fabs(BIKE["SPEED"]) > 1)
+02690                      #1138.var[0] = (xpos(BIKE) + xcent(BIKE))
+02714                      #1138.var[1] = (zpos(BIKE) + zcent(BIKE))
+02747                      #1138.var[2] = ((VRUNITS * abs(BIKE["SPEED"])) / frmrate())
+02785                      if (#1138.var[2] > BIKE["DISTANCE STEP MAX"])
+02824                          #1138.var[2] = BIKE["DISTANCE STEP MAX"]
+02825                      end block
+02872                      #1138.var[4] = ((yrot(BIKE) + (90 * BIKEROT)) + (180 * BIKE["REVERSE"]))
+02885                      #1138.var[5] = oRoadSeg
+02898                      #1138.var[6] = nPathNum
+02934                      #1138.var[3] = ((VRUNITS * BIKE["TOP SPEED"]) / frmrate())
+02972                      if (#1138.var[3] > BIKE["DISTANCE STEP MAX"])
+03011                          #1138.var[3] = BIKE["DISTANCE STEP MAX"]
+03012                      end block
+03016                      call(#1138)
+03029                      oRoadSeg = #1138.var[5]
+03042                      nPathNum = #1138.var[6]
+03066                      yrot(BIKE) = (#1138.var[4] - (90 * BIKEROT))
+03086                      nRdSpeed = ((#1138.var[2] * frmrate()) / VRUNITS)
+03107                      if (BIKE["REVERSE"] == 1)
+03119                          nRdSpeed = -nRdSpeed
+03130                          yrot(BIKE) += 180
+03131                      end block
+03155                      if (abs(nRdSpeed) < abs(BIKE["SPEED"]))
+03198                          BIKE["SPEED"] += ((nRdSpeed - BIKE["SPEED"]) / 10)
+03199                      else
+03242                          BIKE["SPEED"] += ((nRdSpeed - BIKE["SPEED"]) / 50)
+03243                      end block
+                       // /*--------------------------------*
+                       // *  Update Engine Pitch & Volume  *
+                       // *--------------------------------*/
+03244                  end block
+03245              end block
+03258              #1133.var[0] = BIKE
+03273              #1133.var[1] = nHandle[1]
+03286              #1133.var[2] = nGear
+03319              #1133.var[5] = BIKE["MAXIMUM SPEED"]
+03332              #1133.var[6] = DISTANCE
+03336              call(#1133)
+03349              nGear = #1133.var[3]
+03362              DISTANCE = #1133.var[6]
+                   // /*-----------------------------------*
+                   // *  Check for Instantaneous Braking  *
+                   // *-----------------------------------*/
+03418              if ((BIKE["HIT BRAKES"] == 1) && !strcmp(BIKE["CONTROLLER"], "USER"))
+03431                  sound(48, 64, -2500, 0)
+03432              end block
+03455              BIKE["HIT BRAKES"] = 0
+03532              if ((CONTROL == 1) && ((((fOldVel[0] > 0) && (BIKE["SPEED"] < 0)) && (counter(10) < 0)) || (((fOldVel[0] < 0) && (BIKE["SPEED"] >= 0)) && (counter(10) > 0))))
+                       // /*--------------------------*
+                       // *  Toggle Forward-Reverse  *
+                       // *--------------------------*/
+03541                  nStTime = vrtime()
+03542                  do
+03600                  while (((marker(1) == 1) && !(dflags(parent(me)) & 0x4000)) && ((vrtime() - nStTime) < (BIKE["GEAR-CHANGE TIME"] * 1000)))
+03603                      waitf()
+03604                  end while
+03613                  nStTime = vrtime()
+03635                  BIKE["SPEED"] = counter(10) = 0
+03636              end block
+03654              fTime = ((vrtime() - nStTime) / 1000.0)
+03661              nStTime = vrtime()
+                   // /*---------------------------*
+                   // *  Calculate Distance Step  *
+                   // *---------------------------*/
+03685              fTemp = (abs((vdist(BIKE) - 2000.0)) / 10000.0)
+03784              nStpDist = (BIKE["DISTANCE STEP MAX"] - ((BIKE["DISTANCE STEP MAX"] - BIKE["DISTANCE STEP MIN"]) * exp(-fTemp)))
+03815              nDist = ((BIKE["SPEED"] * VRUNITS) * fTime)
+03826              if (abs(nDist) > nStpDist)
+03848                  nDist = (nStpDist * (nDist / abs(nDist)))
+03849              end block
+03857              if (abs(nDist) > 0)
+03866                  if (CONTROL == 0)
+                           // /*---------------------*
+                           // *                     *
+                           // *  AUTOMATIC MOTION   *
+                           // *                     *
+                           // *---------------------*/
+03894                      if (BIKE["FOLLOW ROADS"] == 0)
+                               // /*------------------------*
+                               // *  Update Path Position  *
+                               // *------------------------*/
+03905                          nL += nDist
+03906                          do
+03916                          while (nL >= nLength)
+03927                              nL -= nLength
+03928                          end while
+03931                          do
+03938                          while (nL < 0)
+03949                              nL += nLength
+03950                          end while
+                               // /*------------------------------------------------------*
+                               // *  Convert Path Position to (X,Z) Position & Rotation  *
+                               // *------------------------------------------------------*/
+03965                          #982.var[0] = LENGTH
+03978                          #982.var[1] = WIDTH
+03991                          #982.var[2] = RADIUS
+04026                          #982.var[3] = BIKE["FIGURE-OF-EIGHT"]
+04054                          #982.var[4] = BIKE["AIRCRAFT"]
+04067                          #982.var[5] = nL
+04080                          #982.var[7] = BIKE
+04093                          #982.var[14] = PATHDIR
+04097                          call(#982)
+04150                          nX = (#982.var[8] - (((LENGTH / 2) - RADIUS) * (1 - BIKE["FIGURE-OF-EIGHT"])))
+04162                          nZ = #982.var[9]
+04174                          fTheta = #982.var[10]
+04181                          if (nActive == 1)
+                                   // /*----------------------------------*
+                                   // * Calculate Motorbike Path Centre  *
+                                   // *----------------------------------*/
+04193                              nCentPos[0] = nX
+04203                              nCentPos[2] = nZ
+04209                              nActive = 2
+04210                          end block
+04219                          yrot(BIKE) = 0
+                               // /*------------------------------*
+                               // *  Set New Motorbike Position  *
+                               // *------------------------------*/
+04253                          xpos(BIKE) = (nStPos[0] + ((nX - nCentPos[0]) - xcent(BIKE)))
+04287                          zpos(BIKE) = (nStPos[2] + ((nZ - nCentPos[2]) - zcent(BIKE)))
+04309                          nVehPos[0] = (xpos(BIKE) + xcent(BIKE))
+04331                          nVehPos[2] = (zpos(BIKE) + zcent(BIKE))
+                               // /*------------------------------------------------*
+                               // *  Apply Rotational Transformation to Motorbike  *
+                               // *------------------------------------------------*/
+04348                          nX = (nVehPos[0] - nStPos[0])
+04365                          nZ = (nVehPos[2] - nStPos[2])
+04426                          xpos(BIKE) = (nStPos[0] + (((nX * fcos((ROTATION - (BIKEROT * 90)))) - (nZ * fsin((ROTATION - (BIKEROT * 90))))) - xcent(BIKE)))
+04487                          zpos(BIKE) = ((nStPos[2] + (nX * fsin((ROTATION - (BIKEROT * 90))))) + ((nZ * fcos((ROTATION - (BIKEROT * 90)))) - zcent(BIKE)))
+                               // /*---------------------------*
+                               // *  Set Motorbike Direction  *
+                               // *---------------------------*/
+04503                          yrot(BIKE) = (fTheta - ROTATION)
+04504                      else
+                               // /*------------------------------------------------*
+                               // *  Motorbike Following Roads - Set New Position  *
+                               // *------------------------------------------------*/
+04537                          xpos(BIKE) += (nDist * fsin((yrot(BIKE) + (BIKEROT * 90))))
+04568                          zpos(BIKE) += (nDist * fcos((yrot(BIKE) + (BIKEROT * 90))))
+04569                      end block
+04570                  else
+                           // /*--------------------------*
+                           // *                          *
+                           // *  USER-CONTROLLED MOTION  *
+                           // *                          *
+                           // *--------------------------*/
+04603                      xpos(BIKE) -= (nDist * fsin((yrot(BIKE) + (BIKEROT * 90))))
+04634                      zpos(BIKE) -= (nDist * fcos((yrot(BIKE) + (BIKEROT * 90))))
+04641                      if (RADIUS <> 0)
+04671                          yrot(BIKE) += (nDist * (180.0 / (PI * RADIUS)))
+04672                      end block
+04673                  end block
+                       // /*-----------------------------------------*
+                       // *  Calculate Rate of Change of Direction  *
+                       // *-----------------------------------------*/
+04693                  fYRot = ((yrot(BIKE) + 360) % 360)
+04702                  fYRot -= fYROld
+04713                  if (fabs(fYRot) > 180)
+04735                      fYRot -= (360 * (fabs(fYRot) / fYRot))
+04736                  end block
+04757                  if (BIKE["REVERSE"] == 0)
+04769                      fYRot = -fYRot
+04770                  end block
+04784                  fYRot = (fYRot / fTime)
+                       // /*--------------------------------------------------*
+                       // *  Calculate Required Leaning Angle & Update Lean  *
+                       // *--------------------------------------------------*/
+04793                  if ((BIKEROT + 1) % 2)
+04843                      fYRot = (fatan2(((BIKE["SPEED"] * fYRot) * (BIKEROT - 1)), GRAVITY) * ((2 * CONTROL) - 1))
+04844                  else
+04894                      fYRot = (fatan2(((BIKE["SPEED"] * fYRot) * (BIKEROT - 2)), GRAVITY) * ((2 * CONTROL) - 1))
+04895                  end block
+04907                  if (fabs(fYRot) > MAXLEAN)
+04930                      fYRot = (MAXLEAN * (fYRot / fabs(fYRot)))
+04931                  end block
+04944                  #793.var[0] = BIKE
+04953                  if ((BIKEROT + 1) % 2)
+04965                      #793.var[1] = 2
+04966                  else
+04978                      #793.var[1] = 0
+04979                  end block
+04992                  #793.var[2] = fYRot
+05005                  #793.var[3] = fTime
+05009                  call(#793)
+05029                  fYROld = ((yrot(BIKE) + 360) % 360)
+                       // /*---------------------*
+                       // *  Check for Wheelie  *
+                       // *---------------------*/
+05068                  if (((fabs(BIKE["SPEED"]) - fabs(fOldVel[1])) / fTime) > 7.5)
+05079                      if ((BIKEROT + 1) % 2)
+05099                          #793.var[2] = (50 * (BIKEROT - 1))
+05100                      else
+05120                          #793.var[2] = (50 * (2 - BIKEROT))
+05121                      end block
+05122                  else
+05134                      #793.var[2] = 0
+05135                  end block
+05154                  #793.var[1] = (2 - #793.var[1])
+05158                  call(#793)
+05181                  fOldVel[1] = BIKE["SPEED"]
+                       // /*------------------------------------------------------*
+                       // *  Check Whether Motorbike is Inside a Terrain Object  *
+                       // *------------------------------------------------------*/
+05194                  #979.var[0] = BIKE
+05198                  call(#979)
+05211                  oTerrain = #979.var[1]
+05220                  if (oTerrain <> #0)
+                           // /*------------------------------*
+                           // *  Place Motorbike on Terrain  *
+                           // *------------------------------*/
+05231                      if ((BIKEROT + 1) % 2)
+05245                          fZRotOld = zrot(BIKE)
+05246                      else
+05260                          fXRotOld = xrot(BIKE)
+05261                      end block
+05274                      #971.var[0] = BIKE
+05287                      #971.var[1] = oTerrain
+05300                      #971.var[2] = HOFFSET
+05313                      #971.var[6] = BIKEROT
+05317                      call(#971)
+05326                      if ((BIKEROT + 1) % 2)
+05340                          zrot(BIKE) = fZRotOld
+05341                      else
+05355                          xrot(BIKE) = fXRotOld
+05356                      end block
+05357                  else
+05370                      if (ypos(BIKE) > 16)
+                               // /*---------------------*
+                               // *  Move Vehicle Down  *
+                               // *---------------------*/
+05385                          #1128.var[0] = BIKE
+05404                          #1128.var[1] = (ypos(BIKE) - 16)
+05408                          call(#1128)
+05409                      else
+05422                          ypos(BIKE) = 16
+05423                      end block
+05424                  end block
+                       // /*-------------------------------------------------*
+                       // *  Check for Motorbike Reaching Arena Boundaries  *
+                       // *-------------------------------------------------*/
+05474                  if ((xpos(BIKE) + xcent(BIKE)) < (#953["Minimum X"] - #953["Gap"]))
+05526                      xpos(BIKE) = (#953["Maximum X"] + (#953["Gap"] - xcent(BIKE)))
+05527                  end block
+05577                  if ((xpos(BIKE) + xcent(BIKE)) > (#953["Maximum X"] + #953["Gap"]))
+05629                      xpos(BIKE) = ((#953["Minimum X"] - #953["Gap"]) - xcent(BIKE))
+05630                  end block
+05680                  if ((zpos(BIKE) + zcent(BIKE)) < (#953["Minimum Z"] - #953["Gap"]))
+05732                      zpos(BIKE) = (#953["Maximum Z"] + (#953["Gap"] - zcent(BIKE)))
+05733                  end block
+05783                  if ((zpos(BIKE) + zcent(BIKE)) > (#953["Maximum Z"] + #953["Gap"]))
+05835                      zpos(BIKE) = ((#953["Minimum Z"] - #953["Gap"]) - zcent(BIKE))
+                       // /*-----------------------------------------------------*
+                       // *  Check for Collisions (Including Arena Boundaries)  *
+                       // *-----------------------------------------------------*/
+05836                  end block
+05849                  if (nHitObj = Intersct(BIKE) > 0)
+                           // /*-----------------------------------------------*
+                           // *  Find Destructa Bricks (if any) in Motorbike  *
+                           // *-----------------------------------------------*/
+05864                      #1225.var[0] = BIKE
+05868                      call(#1225)
+05877                      if attr?(object(nHitObj), 31)
+05918                          if !strcmp(object(nHitObj)["VB DIALOGUE"], "destructa")
+05941                              object(nHitObj)["EXPLODE"] = 2
+05942                          end block
+05943                      end block
+05965                      if (fabs(BIKE["SPEED"]) > 5)
+05997                          sound(41, 64, (-250 * fabs(BIKE["SPEED"])), 0)
+                           // /*---------------------------------------------------------------------------*
+                           // *  Collision Has Occurred - Reverse Motorbike Speed (Applying Restitution)  *
+                           // *---------------------------------------------------------------------------*/
+05998                      end block
+06005                      if (CONTROL == 0)
+06029                          BIKE["TOP SPEED"] = 0
+06030                      end block
+06087                      BIKE["SPEED"] = (-BIKE["RESTITUTION"] * BIKE["SPEED"])
+06112                      fOldVel[0] = fabs(BIKE["SPEED"])
+06139                      if ((CONTROL == 0) && (BIKE["POLICE"] == 0))
+06180                          BIKE["REVERSE"] = (1 - BIKE["REVERSE"])
+06186                          nActive = 0
+06192                          nCrash = 1
+06208                          nCrTime = ((vrtime() + 1000) + random(3000))
+06209                      else
+06217                          counter(10) = 0
+06218                      end block
+06224                      nReset = 1
+06225                  end block
+06232                  if (nReset == 1)
+                           // /*--------------------------------------*
+                           // *  Reset Previous Position & Rotation  *
+                           // *--------------------------------------*/
+06257                      xrot(BIKE) = yrot(BIKE) = zrot(BIKE) = 0
+06276                      nX = (xpos(BIKE) + xcent(BIKE))
+06296                      nY = (ypos(BIKE) + ycent(BIKE))
+06315                      nZ = (zpos(BIKE) + zcent(BIKE))
+06332                      xpos(BIKE) += (nXOld - nX)
+06350                      ypos(BIKE) += (nYOld - nY)
+06367                      zpos(BIKE) += (nZOld - nZ)
+06379                      yrot(BIKE) = fYRotOld
+06391                      xrot(BIKE) = fXRotOld
+06403                      zrot(BIKE) = fZRotOld
+06412                      nL = nLOld
+                       // /*----------------------------------------*
+                       // *  Record Motorbike Position & Rotation  *
+                       // *----------------------------------------*/
+06413                  end block
+06433                  nXOld = (xpos(BIKE) + xcent(BIKE))
+06453                  nYOld = (ypos(BIKE) + ycent(BIKE))
+06473                  nZOld = (zpos(BIKE) + zcent(BIKE))
+06485                  fXRotOld = xrot(BIKE)
+06497                  fYRotOld = yrot(BIKE)
+06509                  fZRotOld = zrot(BIKE)
+06518                  nLOld = nL
+06525                  if (nReset == 0)
+                           // /*-----------------------*
+                           // *  Set Wheel Rotations  *
+                           // *-----------------------*/
+06533                      JLOOP = 0
+06534                      do
+06544                      while (JLOOP < NUMWHEEL)
+06556                          if (WHROT == BIKEROT)
+06618                              xrot(WHEEL[JLOOP]) -= ((1 - (2 * CONTROL)) * (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP]))))
+06619                          else
+06681                              xrot(WHEEL[JLOOP]) += ((1 - (2 * CONTROL)) * (((DIR[JLOOP] * nDist) * 360.0) / (PI * ysize(WHEEL[JLOOP]))))
+06682                          end block
+06687                          JLOOP++
+06688                      end while
+06691                  end block
+06697                  nReset = 0
+06698              end block
+06727              if ((BIKE["REVERSE"] == 0) && (vrtime() > nCrTime))
+                       // /*----------------------------*
+                       // *  Stop Motorbike Reversing  *
+                       // *----------------------------*/
+06749                  BIKE["REVERSE"] = 1
+06756                  if (nCrash == 1)
+                           // /*--------------------------------------------------------------*
+                           // *  Adjust Motorbike Path to Avoid Last Obstacle Collided With  *
+                           // *--------------------------------------------------------------*/
+06765                      ROTATION += 10
+06771                      nActive = 0
+06777                      nCrash = 0
+06778                  end block
+06779              end block
+06780          end block
+06811          if (#1024["ATTACHED"] == settype(child(gsibling(parent(me), 3)), 0))
+                   // /*--------------------------------------------------------------------------*
+                   // *  Viewpoint Attached to Minifigure - Check for Automatic or User Control  *
+                   // *--------------------------------------------------------------------------*/
+06845              if ((CONTROL == 0) && (#1024["USER-CONTROL"] == 1))
+06879                  BIKE["PHASE"] = (nL * (1.0 / nLength))
+06910                  strcpy(BIKE["CONTROLLER"], "USER")
+06913                  settrig(0, me)
+06947                  BIKE["SPEED"] = -BIKE["SPEED"]
+06953                  marker(10) = 1
+06954              end block
+06986              if ((CONTROL == 1) && (#1024["USER-CONTROL"] == 0))
+07024                  strcpy(BIKE["CONTROLLER"], "AUTOMATIC")
+07050                  nL = (BIKE["PHASE"] * nLength)
+07072                  BIKE["TOP SPEED"] = 0
+07106                  BIKE["SPEED"] = -BIKE["SPEED"]
+07112                  nActive = 0
+07113              end block
+07114          else
+07123              if (CONTROL == 1)
+                       // /*----------------------------------------------------------------*
+                       // *  Viewpoint Not Attached to Minifigure - Set Automatic Control  *
+                       // *----------------------------------------------------------------*/
+07161                  strcpy(BIKE["CONTROLLER"], "AUTOMATIC")
+07187                  nL = (BIKE["PHASE"] * nLength)
+07209                  BIKE["TOP SPEED"] = 0
+07243                  BIKE["SPEED"] = -BIKE["SPEED"]
+07249                  nActive = 0
+07250              end block
+07251          end block
+07252      end block
+07253  end block
+07261  nOldM1 = marker(1)
+07262  end

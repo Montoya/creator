@@ -1,0 +1,191 @@
+' Creator.exe  /  frmBuildinstructs
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Click()  ' @00556b60
+  Call Module.sub_5B0A20()  ' @00556ba0
+End Sub
+
+Sub Form_Load()  ' @00556bd0
+  If DisplayWidth >= 1024 Then  ' @00556c72
+    Call frmBuildinstructs.ScaleX((0 + DesktopLeft), 3, 1)  ' @00556cff
+    Call frmBuildinstructs.ScaleY((DesktopTop + 180), 3, 1)  ' @00556dba
+    Call frmBuildinstructs.ScaleX(350, 3, 1)  ' @00556e42
+    Call frmBuildinstructs.ScaleY(459, 3, 1)  ' @00556ed5
+    v_0055718a_t1C = CInt(frmBuildinstructs.ScaleY((DesktopTop + 180), 3, 1))  ' @00556edd
+    v_0055718a_t38 = CInt(frmBuildinstructs.ScaleX(350, 3, 1))  ' @00556edd
+    v_0055718a_tF0 = frmBuildinstructs.ScaleY(459, 3, 1)  ' @00556edd
+    If HRESULT_00556ed5 < 0 Then  ' @00556edd
+      CheckHRESULT Me  ' @00556eef
+      v_005571a4_eax = CInt(frmBuildinstructs.ScaleY(459, 3, 1))  ' @00556f01
+      v_005571a4_t1C = CInt(frmBuildinstructs.ScaleY((DesktopTop + 180), 3, 1))  ' @00556f01
+      v_005571a4_t24 = CInt(frmBuildinstructs.ScaleX((0 + DesktopLeft), 3, 1))  ' @00556f01
+      v_005571a4_t38 = CInt(frmBuildinstructs.ScaleX(350, 3, 1))  ' @00556f01
+    Else
+L_0055718a:
+      v_005571a4_eax = CInt(v_0055718a_tF0)  ' @00557196
+      v_005571a4_t1C = v_0055718a_t1C  ' @00557196
+      v_005571a4_t24 = CInt(frmBuildinstructs.ScaleX((0 + DesktopLeft), 3, 1))  ' @00557196
+      v_005571a4_t38 = v_0055718a_t38  ' @00557196
+    End If
+  Else
+    If DisplayWidth = 800 Then  ' @00556f0b
+      Call frmBuildinstructs.ScaleX((0 + DesktopLeft), 3, 1)  ' @00556f98
+      Call frmBuildinstructs.ScaleY((DesktopTop + 140), 3, 1)  ' @00557053
+      Call frmBuildinstructs.ScaleX(273, 3, 1)  ' @005570db
+      Call frmBuildinstructs.ScaleY(359, 3, 1)  ' @0055716e
+      v_0055718a_t1C = CInt(frmBuildinstructs.ScaleY((DesktopTop + 140), 3, 1))  ' @00557176
+      v_0055718a_t38 = CInt(frmBuildinstructs.ScaleX(273, 3, 1))  ' @00557176
+      v_0055718a_tF0 = frmBuildinstructs.ScaleY(359, 3, 1)  ' @00557176
+      GoTo L_0055718a
+    Else
+      v_005571a4_eax = 0  ' @0055719e
+      v_005571a4_t1C = 0  ' @0055719e
+      v_005571a4_t24 = 0  ' @0055719e
+      v_005571a4_t38 = 0  ' @0055719e
+    End If
+  End If
+  Call frmBuildinstructs.Move(v_005571a4_t24, v_005571a4_t1C, v_005571a4_t38, v_005571a4_eax)  ' @00557251
+  Call Module.sub_5ACAB0(t7C, Me)  ' @0055728e
+  LoadResPicture("BACKGROUND_PDA1_{width}")  ' @0055733b
+  frmBuildinstructs.Picture = LoadResPicture("BACKGROUND_PDA1_{width}")  ' @00557366
+  LoadResPicture("BI_{width}_LEFT-OFF")  ' @00557449
+  frmBuildinstructs.list_instruct.ListImages()  ' @0055746b
+  frmBuildinstructs.list_instruct.ListImages.Add(1, Missing, LoadResPicture("BI_{width}_LEFT-OFF"))  ' @005574f7
+  LoadResPicture("BI_{width}_LEFT-ON")  ' @0055761f
+  frmBuildinstructs.list_instruct.ListImages()  ' @00557641
+  frmBuildinstructs.list_instruct.ListImages.Add(2, Missing, LoadResPicture("BI_{width}_LEFT-ON"))  ' @005576ca
+  LoadResPicture("BI_{width}_RIGHT-OFF")  ' @005577f2
+  frmBuildinstructs.list_instruct.ListImages()  ' @00557814
+  frmBuildinstructs.list_instruct.ListImages.Add(3, Missing, LoadResPicture("BI_{width}_RIGHT-OFF"))  ' @005578a0
+  LoadResPicture("BI_{width}_RIGHT-ON")  ' @005579c8
+  frmBuildinstructs.list_instruct.ListImages()  ' @005579ea
+  frmBuildinstructs.list_instruct.ListImages.Add(4, Missing, LoadResPicture("BI_{width}_RIGHT-ON"))  ' @00557a76
+  LoadResPicture("BUT_{width}_OK_OFF")  ' @00557b9e
+  frmBuildinstructs.list_instruct.ListImages()  ' @00557bc0
+  frmBuildinstructs.list_instruct.ListImages.Add(5, Missing, LoadResPicture("BUT_{width}_OK_OFF"))  ' @00557c4c
+  LoadResPicture("BUT_{width}_OK_ON")  ' @00557d74
+  frmBuildinstructs.list_instruct.ListImages()  ' @00557d96
+  frmBuildinstructs.list_instruct.ListImages.Add(6, Missing, LoadResPicture("BUT_{width}_OK_ON"))  ' @00557e22
+  LoadResPicture("BI_{width}_PHOTO-ON")  ' @00557f4a
+  frmBuildinstructs.list_instruct.ListImages()  ' @00557f6c
+  frmBuildinstructs.list_instruct.ListImages.Add(7, Missing, LoadResPicture("BI_{width}_PHOTO-ON"))  ' @00557ff8
+  LoadResPicture("BI_{width}_BACK")  ' @00558137
+  frmBuildinstructs.BuildInstrPane.Picture = LoadResPicture("BI_{width}_BACK")  ' @0055817a
+  frmBuildinstructs.list_instruct.ListImages()  ' @00558205
+  Read frmBuildinstructs.list_instruct.ListImages(1).Picture  ' @00558274
+  frmBuildinstructs.But_step(0).Picture = frmBuildinstructs.list_instruct.ListImages(1).Picture  ' BI_800_LEFT-OFF / BI_1024_LEFT-OFF  ' @005582b7
+  frmBuildinstructs.list_instruct.ListImages()  ' @0055834c
+  Read frmBuildinstructs.list_instruct.ListImages(3).Picture  ' @005583bb
+  frmBuildinstructs.But_step(1).Picture = frmBuildinstructs.list_instruct.ListImages(3).Picture  ' BI_800_RIGHT-OFF / BI_1024_RIGHT-OFF  ' @005583fe
+  frmBuildinstructs.list_instruct.ListImages()  ' @0055846f
+  Read frmBuildinstructs.list_instruct.ListImages(5).Picture  ' @005584de
+  frmBuildinstructs.Quitmode.Picture = frmBuildinstructs.list_instruct.ListImages(5).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @00558521
+  frmBuildinstructs.list_instruct.ListImages()  ' @0055858a
+  Read frmBuildinstructs.list_instruct.ListImages(7).Picture  ' @005585f9
+  frmBuildinstructs.PicPrint.Picture = frmBuildinstructs.list_instruct.ListImages(7).Picture  ' BI_800_PHOTO-ON / BI_1024_PHOTO-ON  ' @00558624
+End Sub
+
+Sub PicPrint_Click()  ' @00558720
+  If HelpMode = 1 Then  ' @00558791
+    Call Module.sub_5B0550("10080")  ' @005587a5
+  Else
+    frmButsounds.Butsnder.StopAllSounds()  ' @005587dc
+    Call frmButsounds.Play(Sound_I0518)  ' @00558835
+    frmViz.Viz.SetMarker(0, 20)  ' @005588c1
+  End If
+End Sub
+
+Sub Quitmode_Click()  ' @00558930
+  If HelpMode = 1 Then  ' @005589a4
+    Call Module.sub_5B0550("10102")  ' @005589b8
+  Else
+    Call frmButsounds.Play(Sound_I0025)  ' @005589fe
+    frmViz.Viz.SetMarker(1, 100)  ' @00558a89
+    frmButsEd.Enabled = True  ' @00558ad5
+    frmButsEd.But_buildinstr.Enabled = True  ' @00558b26
+    g_5E019C = 0  ' @00558b4e
+    Call frmPDAEditmain.Show()  ' @00558bb3
+    Call frmBuildinstructs.Hide()  ' @00558bfb
+    frmBuildinstructs.Visible = False  ' @00558c37
+    Call Module.sub_5B20F0(0)  ' @00558c5a
+  End If
+End Sub
+
+Sub Quitmode_MouseDown(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00558cb0
+  If HelpMode <> 1 Then  ' @00558d2d
+    frmBuildinstructs.list_instruct.ListImages()  ' @00558d57
+    Read frmBuildinstructs.list_instruct.ListImages(6).Picture  ' @00558dbd
+    frmBuildinstructs.Quitmode.Picture = frmBuildinstructs.list_instruct.ListImages(6).Picture  ' BUT_800_OK_ON / BUT_1024_OK_ON  ' @00558de8
+  End If
+End Sub
+
+Sub Quitmode_MouseUp(ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00558ea0
+  If HelpMode <> 1 Then  ' @00558f1d
+    frmBuildinstructs.list_instruct.ListImages()  ' @00558f47
+    Read frmBuildinstructs.list_instruct.ListImages(5).Picture  ' @00558fad
+    frmBuildinstructs.Quitmode.Picture = frmBuildinstructs.list_instruct.ListImages(5).Picture  ' BUT_800_OK_OFF / BUT_1024_OK_OFF  ' @00558fd8
+  End If
+End Sub
+
+Sub But_step_MouseDown(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @00559090
+  If Button = 1 Then  ' @005590fd
+    If HelpMode = 1 Then  ' @00559123
+      If Index = 0 Then  ' @0055912b
+        Call Module.sub_5B0550("10079")  ' @0055913f
+      End If
+      If Index = 1 Then  ' @00559151
+        Call Module.sub_5B0550("10081")  ' @00559169
+      End If
+    Else
+      frmButsounds.Butsnder.IsPlaying(Sound_I0004)  ' @005591d2
+      If frmButsounds.Butsnder.IsPlaying(Sound_I0004) = 0 Then  ' @0055921c
+        Call frmButsounds.Play(Sound_I0004)  ' @00559252
+      End If
+      If Index <> 0 Then  ' @00559280
+        If Index = 1 Then  ' @00559287
+          frmBuildinstructs.tmr_redo.Enabled = True  ' @005592a4
+          frmBuildinstructs.list_instruct.ListImages()  ' @00559303
+          Read frmBuildinstructs.list_instruct.ListImages(4).Picture  ' @00559369
+          frmBuildinstructs.But_step(1).Picture = frmBuildinstructs.list_instruct.ListImages(4).Picture  ' BI_800_RIGHT-ON / BI_1024_RIGHT-ON  ' @00559394
+        End If
+      Else
+        frmBuildinstructs.tmr_undo.Enabled = True  ' @005593f1
+        frmBuildinstructs.list_instruct.ListImages()  ' @00559450
+        Read frmBuildinstructs.list_instruct.ListImages(2).Picture  ' @005594b3
+        frmBuildinstructs.But_step(0).Picture = frmBuildinstructs.list_instruct.ListImages(2).Picture  ' BI_800_LEFT-ON / BI_1024_LEFT-ON  ' @005594de
+      End If
+    End If
+  End If
+End Sub
+
+Sub But_step_MouseUp(ByRef Index As Integer, ByRef Button As Integer, ByRef Shift As Integer, ByRef X As Single, ByRef Y As Single)  ' @005595a0
+  If Button = 1 Then  ' @00559607
+    If Index <> 0 Then  ' @00559615
+      If Index = 1 Then  ' @0055961c
+        frmBuildinstructs.tmr_redo.Enabled = False  ' @0055963f
+        frmBuildinstructs.list_instruct.ListImages()  ' @0055969e
+        Read frmBuildinstructs.list_instruct.ListImages(3).Picture  ' @00559704
+        frmBuildinstructs.But_step(1).Picture = frmBuildinstructs.list_instruct.ListImages(3).Picture  ' BI_800_RIGHT-OFF / BI_1024_RIGHT-OFF  ' @0055972f
+      End If
+    Else
+      frmBuildinstructs.tmr_undo.Enabled = False  ' @00559792
+      frmBuildinstructs.list_instruct.ListImages()  ' @005597f1
+      Read frmBuildinstructs.list_instruct.ListImages(1).Picture  ' @00559857
+      frmBuildinstructs.But_step(0).Picture = frmBuildinstructs.list_instruct.ListImages(1).Picture  ' BI_800_LEFT-OFF / BI_1024_LEFT-OFF  ' @00559882
+    End If
+  End If
+End Sub
+
+Sub tmr_undo_Timer()  ' @00559940
+  frmViz.Viz.SetMarker(0, 18)  ' @005599e5
+End Sub
+
+Sub tmr_redo_Timer()  ' @00559a50
+  frmViz.Viz.SetMarker(0, 17)  ' @00559af5
+End Sub

@@ -1,0 +1,112 @@
+// SCL Spot Height
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  TERRAIN = 0
+   1  XPOS = 0
+   2  ZPOS = 0
+   3  SPOTHT = 0
+   4  nX = 0
+   5  nY = [0, 0, 0]
+   6  nZ = 0
+   7  nSpotHt = [0, 0]
+   8  FACET_X = 0
+   9  FACET_Z = 0
+  10  nXOrigin = 0
+  11  nZOrigin = 0
+  12  STARTPT = 8
+  13  nNearPnt = [0, 0, 0, 0]
+  14  NUMPTS_X = 11
+  15  NUMPTS_Z = 11
+  16  STUDHT = 16
+  17  fGrad = 0.0
+
+       // /*
+       // *  ROUTINE TO CALCULATE THE SPOT HEIGHT OF TERRAIN AT A DEFINED (X,Z) POSITION
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 02.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // *
+       // *  VARIABLES TO SET      : TERRAIN ... Object number of terrain tile
+       // *                          XPOS ...... X-Position of point
+       // *                          ZPOS ...... Z-Position of point
+       // *
+       // *  VARIABLES CALCULATED  : SPOTHT .... Height of terrain at point
+       // *
+       // */
+00161  if first()
+00165      kill(me)
+00166  else
+           // /*------------------------------------------------------------*
+           // *  Calculate Number of Polygon Points in X and Z Directions  *
+           // *------------------------------------------------------------*/
+00186      FACET_X = (xsize(TERRAIN) / (NUMPTS_X - 1))
+00204      FACET_Z = (zsize(TERRAIN) / (NUMPTS_Z - 1))
+           // /*-----------------------------*
+           // *  Calculate Offset of Point  *
+           // *-----------------------------*/
+00218      apos(0, 0, 0, TERRAIN, nXOrigin, null(), nZOrigin)
+00232      nX = (XPOS - nXOrigin)
+00245      nZ = (ZPOS - nZOrigin)
+           // /*---------------------------------*
+           // *  Check Point is Inside Terrain  *
+           // *---------------------------------*/
+00291      if (((((TERRAIN == #0_RootObject) || (nX < 0)) || (nX > xsize(TERRAIN))) || (nZ < 0)) || (nZ > zsize(TERRAIN)))
+00302          SPOTHT = STUDHT
+00303      else
+               // /*---------------------------------*
+               // *  Calculate Nearest Four Points  *
+               // *---------------------------------*/
+00341          nNearPnt[0] = ((STARTPT + (nX / FACET_X)) + ((nZ / FACET_Z) * NUMPTS_X))
+00356          nNearPnt[1] = (nNearPnt[0] + 1)
+00374          nNearPnt[2] = (nNearPnt[0] + NUMPTS_X)
+00395          nNearPnt[3] = ((nNearPnt[0] + NUMPTS_X) + 1)
+               // /*----------------------------------*
+               // *  Calculate Nearest Three Points  *
+               // *----------------------------------*/
+00419          nX = (nX - ((nX / FACET_X) * FACET_X))
+00443          nZ = (nZ - ((nZ / FACET_Z) * FACET_Z))
+00463          fGrad = (FACET_Z * (1.0 / FACET_X))
+00478          if (nZ <= (fGrad * nX))
+                   // /*-----------------------------*
+                   // *  Type 1 Triangular Polygon  *
+                   // *-----------------------------*/
+00494              nNearPnt[2] = nNearPnt[3]
+00511              offset(TERRAIN, nNearPnt[0], null(), nY[0], null())
+00529              offset(TERRAIN, nNearPnt[1], null(), nY[1], null())
+00547              offset(TERRAIN, nNearPnt[2], null(), nY[2], null())
+                   // /*-----------------------------------------------*
+                   // *  Calculate Spot Height on Triangular Polygon  *
+                   // *-----------------------------------------------*/
+00568              fGrad = (nZ * (1.0 / FACET_Z))
+00600              nSpotHt[0] = (nY[0] + (fGrad * (nY[2] - nY[0])))
+00632              nSpotHt[1] = (nY[1] + (fGrad * (nY[2] - nY[1])))
+00643              if (fGrad < 1.0)
+00679                  fGrad = ((nX - (FACET_X * fGrad)) / (FACET_X - (FACET_X * fGrad)))
+00680              end block
+00710              SPOTHT = (nSpotHt[0] + (fGrad * (nSpotHt[1] - nSpotHt[0])))
+00711          else
+                   // /*-----------------------------*
+                   // *  Type 2 Triangular Polygon  *
+                   // *-----------------------------*/
+00726              nNearPnt[1] = nNearPnt[2]
+00740              nNearPnt[2] = nNearPnt[3]
+00757              offset(TERRAIN, nNearPnt[0], null(), nY[0], null())
+00775              offset(TERRAIN, nNearPnt[1], null(), nY[1], null())
+00793              offset(TERRAIN, nNearPnt[2], null(), nY[2], null())
+                   // /*-----------------------------------------------*
+                   // *  Calculate Spot Height on Triangular Polygon  *
+                   // *-----------------------------------------------*/
+00814              fGrad = (nZ * (1.0 / FACET_Z))
+00846              nSpotHt[0] = (nY[0] + (fGrad * (nY[1] - nY[0])))
+00878              nSpotHt[1] = (nY[0] + (fGrad * (nY[2] - nY[0])))
+00885              if (fGrad > 0)
+00906                  fGrad = (nX / (FACET_X * fGrad))
+00907              end block
+00942              SPOTHT = ((STUDHT + nSpotHt[0]) + (fGrad * (nSpotHt[1] - nSpotHt[0])))
+00943          end block
+00944      end block
+00945  end block
+00946  end

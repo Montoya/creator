@@ -1,0 +1,44 @@
+{
+  "name": "creator-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./ --target es2022",
+    "build:pages": "npm run build -- --mode pages",
+    "package:mac": "python3 scripts/package_game.py",
+    "package:offline": "python3 scripts/offline.py",
+    "package:source": "python3 scripts/package_source.py",
+    "test:catalogue": "node scripts/catalogue-check.mjs --play",
+    "test:catalogue:combined": "node scripts/catalogue-play-check.mjs --native --combined",
+    "test:catalogue:play": "node scripts/catalogue-play-check.mjs",
+    "test:catalogue:return": "node scripts/catalogue-play-check.mjs --native",
+    "test:catalogue:settings": "node scripts/catalogue-play-check.mjs --settings",
+    "test:catalogue:ignition": "node scripts/traffic-check.mjs --ignition",
+    "test:catalogue:handoff": "node scripts/traffic-check.mjs --handoff",
+    "test:catalogue:walking": "node scripts/traffic-check.mjs --walking",
+    "test:catalogue:spatial": "node scripts/traffic-check.mjs --spatial",
+    "test:catalogue:landings": "node scripts/traffic-check.mjs --landings",
+    "test:catalogue:traffic": "node scripts/traffic-check.mjs --catalogue",
+    "test:catalogue:approach": "node scripts/catalogue-approach.mjs",
+    "test:catalogue:views": "node scripts/catalogue-views.mjs",
+    "test:paint": "node scripts/shelf-paint-check.mjs",
+    "test:long": "node scripts/long-play-check.mjs --minutes=60",
+    "smoke": "node scripts/smoke.mjs",
+    "test:export": "node scripts/seed-check.mjs --export && node scripts/copy-replay.mjs --export && node scripts/manipulate.mjs --export && node scripts/manipulate.mjs --export --arena && node scripts/designer-cases.mjs --export && node scripts/action-cases.mjs --export && node scripts/slope-check.mjs --export && node scripts/joint-check.mjs --export && node scripts/play-hinge-check.mjs --export && node scripts/chain-check.mjs --export && node scripts/obstructions.mjs --export && node scripts/graph-check.mjs --export && node scripts/contact-check.mjs --export && node scripts/truck-check.mjs --export",
+    "test:native": "node scripts/transitions-check.mjs && node scripts/thumbnail-check.mjs && node scripts/bitmap-native-check.mjs && node scripts/daylight-check.mjs && node scripts/hardware-check.mjs && node scripts/mouse-check.mjs && node scripts/detonator-check.mjs && node scripts/instrument-check.mjs && node scripts/slider-check.mjs && node scripts/turn-check.mjs && node scripts/command-check.mjs && node scripts/manipulate.mjs && node scripts/manipulate.mjs --arena && node scripts/arena-check.mjs && node scripts/drag-replay.mjs --arena && node scripts/link-check.mjs --arena && node scripts/drag-replay.mjs && node scripts/selection-check.mjs && node scripts/undo-check.mjs && node scripts/history-check.mjs && node scripts/steps-check.mjs && node scripts/instruction-check.mjs && node scripts/target-check.mjs && node scripts/play-target-check.mjs && node scripts/seed-check.mjs && node scripts/copy-replay.mjs && node scripts/clearance-check.mjs && node scripts/paint-check.mjs && node scripts/link-check.mjs && node scripts/cursor-check.mjs && node scripts/figure-check.mjs && node scripts/action-check.mjs && ACTIONS=1 node scripts/model-check.mjs && node scripts/native-check.mjs && node scripts/engine-check.mjs && node scripts/scl-check.mjs && node scripts/rider-check.mjs && node scripts/road-check.mjs && node scripts/terrain-check.mjs && node scripts/path-check.mjs && node scripts/truck-check.mjs && node scripts/contact-check.mjs && node scripts/graph-check.mjs && node scripts/play-check.mjs && node scripts/return-check.mjs && node scripts/schedule-check.mjs && node scripts/key-drive-check.mjs && node scripts/traffic-check.mjs && node scripts/world-check.mjs && node scripts/world-check.mjs --flight && node scripts/overlap-blasts.mjs && node scripts/desktop-timing-check.mjs && node scripts/tour-check.mjs && node scripts/ball-check.mjs && node scripts/sound-ride-check.mjs && LIVE=1 node scripts/model-check.mjs && RIDES=1 node scripts/model-check.mjs && node scripts/probe-check.mjs && node scripts/slope-check.mjs && node scripts/impact-check.mjs && WALK=1 node scripts/impact-check.mjs && HILL=1 node scripts/impact-check.mjs && KEYS=1 node scripts/impact-check.mjs && node scripts/ride-camera-check.mjs && node scripts/tower-check.mjs && node scripts/joint-check.mjs && node scripts/play-hinge-check.mjs && node scripts/chain-check.mjs && node scripts/obstructions.mjs && node scripts/camera-wall.mjs && node scripts/mechanism-replay.mjs && node scripts/blast-check.mjs && node scripts/launcher-check.mjs && node scripts/coverage-check.mjs && STUDS=1 node scripts/model-check.mjs && PLAY=1 node scripts/model-check.mjs && node scripts/pointer-check.mjs && node scripts/hit-check.mjs && node scripts/highlight-check.mjs && node scripts/outline-check.mjs && node scripts/driver-check.mjs && node scripts/model-check.mjs && SCREENS=1 node scripts/model-check.mjs && SPRINGS=1 node scripts/model-check.mjs && MECHANISMS=1 node scripts/model-check.mjs && BLASTS=1 node scripts/model-check.mjs && SHOTS=1 node scripts/model-check.mjs && node scripts/colour-check.mjs && node scripts/floor-check.mjs && node scripts/shadow-check.mjs && node scripts/carry-check.mjs && node scripts/pair-check.mjs && node scripts/play-shadow-check.mjs && node scripts/order-check.mjs && node scripts/depth-check.mjs && node scripts/collision-check.mjs && node scripts/sky-check.mjs",
+    "test:roundtrip": "node scripts/roundtrip.mjs && node scripts/roundtrip.mjs --selections && node scripts/shape-check.mjs",
+    "test:io": "node scripts/io-check.mjs --all && node scripts/shelf-order-check.mjs && node scripts/shelf-turn-check.mjs && node scripts/role-check.mjs",
+    "test:trainer": "python3 scripts/trainer_check.py && python3 scripts/font_check.py && node scripts/lesson-check.mjs",
+    "test:vb": "python3 scripts/vbsource_check.py",
+    "test:vrt": "python3 scripts/vrt_check.py && python3 scripts/script_variants.py",
+    "test": "node scripts/check.mjs && node scripts/film-check.mjs && node scripts/cad-check.mjs && node scripts/spatial-check.mjs && node scripts/contact-grid-check.mjs && node scripts/order-index-check.mjs && node scripts/drag-check.mjs && node scripts/compat.mjs && node scripts/simulate.mjs && npm run test:roundtrip"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "vite": "6.4.6"
+  }
+}

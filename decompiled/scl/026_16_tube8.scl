@@ -1,0 +1,15 @@
+// tube8
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+
+00014  if activate(me, 0)
+00022      ccel(me, 1)++
+00034      if (ccel(me, 1) > lcel(me, 1))
+00047          ccel(me, 1) = fcel(me, 1)
+00048      end block
+00049      do
+00052      while mouseb()
+00055          waitf()
+00056      end while
+00061      clrtrig(me, 0)
+00062  end block
+00063  end

@@ -1,0 +1,159 @@
+' Creator.exe  /  frmExit
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @00572340
+  Read Screen.TwipsPerPixelX  ' @00572439
+  If Screen.TwipsPerPixelX <> 15 Then  ' @00572485
+    v_0057249d_tC4 = 1  ' @00572491
+  Else
+    v_0057249d_tC4 = 0  ' @00572493
+  End If
+  If -v_0057249d_tC4 <> 0 Then  ' @005724be
+    Read Screen.TwipsPerPixelX  ' @00572561
+    Read frmExit.lblReason.Font  ' @005725d9
+    Read frmExit.lblReason.Font  ' @005726b5
+    frmExit.lblReason.Font.Size = CInt(((frmExit.lblReason.Font.Size * Screen.TwipsPerPixelX) / 15))  ' @00572723
+  End If
+  LoadResPicture("ALERTBOX", t3C)  ' @005727f3
+  frmExit.Picture = LoadResPicture("ALERTBOX", t3C)  ' @00572857
+  Read frmExit.Width  ' @005728b9
+  Read Screen.Width  ' @00572991
+  frmExit.Left = CInt(((Screen.Width - frmExit.Width) / 2))  ' @00572a33
+  Read frmExit.Width  ' @00572a8f
+  Read Screen.Width  ' @00572b67
+  frmExit.Top = CInt(((Screen.Width - frmExit.Width) / 2))  ' @00572c09
+  On Error Resume Next  ' @00572c70
+  frmExit.Image1(0).Left = 135.0  ' @00572cf9
+  frmExit.Image1(0).Top = 114.0  ' @00572dce
+  frmExit.Image1(1).Left = 57.0  ' @00572ea3
+  frmExit.Image1(1).Top = 114.0  ' @00572f78
+End Sub
+
+Sub Form_Click()  ' @00573040
+  Call Module.sub_5B0A20()  ' @00573080
+End Sub
+
+Sub Image1_Click(ByRef Index As Integer)  ' @005730b0
+  If Index <> 0 Then  ' @00573163
+    If Index = 1 Then  ' @0057316a
+      Call frmButsounds.Play(Sound_I0009)  ' @005731a3
+      Call frmExit.Hide()  ' @005731e9
+    End If
+  Else
+    Read frmExit.Tag  ' @00573215
+    If frmExit.Tag = "Abort" Then  ' @00573259
+      frmExit.listexitpics.ListImages()  ' @005732ab
+      Read frmExit.listexitpics.ListImages(2).Picture  ' @0057330e
+      frmExit.Image1(0).Picture = frmExit.listexitpics.ListImages(2).Picture  ' @0057334b
+      Read frmExit.Width  ' @005733ab
+      Read Screen.Width  ' @0057340a
+      frmExit.Left = (CInt((Screen.Width - frmExit.Width)) / 2)  ' @00573486
+      Read frmExit.Top  ' @005734ab
+      Read Screen.Height  ' @00573504
+      frmExit.Top = (CInt((Screen.Height - frmExit.Top)) / 2)  ' @0057357a
+      Call Module.sub_5B0530()  ' @00573595
+    Else
+      If frmExit.Tag = "Import" Then  ' @005735af
+        Call frmExit.Hide()  ' @005735b8
+        frmButsounds.Butsnder.StopAllSounds()  ' @005735f8
+        Call frmButsounds.Play(Sound_I0025)  ' @00573651
+        Call Module.sub_5B5B40(-1)  ' @00573686
+        frmViz.Viz.SetMarker(0, 13)  ' @00573721
+        FormSaved = -1  ' @00573741
+      Else
+        If frmExit.Tag = "Erase World" Then  ' @0057375d
+          PendingImport = 0  ' @0057377e
+          frmPDAEditmain.MousePointer = 11  ' @005737a7
+          Kill(((MyWorldsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @00573866
+          Kill(((MyWorldsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "bmp"))  ' @0057391c
+          frmButsounds.Butsnder.StopAllSounds()  ' @00573964
+          Call frmButsounds.Play(Sound_I0514)  ' @005739c0
+          frmPDAEditmain.Warelist.Path = MyWorldsFolder  ' @00573a1f
+          FirstWare = MyWorldStart  ' @00573a58
+          RefreshShelf = 1  ' @00573a61
+          frmPDAEditmain.MousePointer = 0  ' @00573a88
+          Call Module.sub_5C13A0()  ' @00573aa0
+          Call frmExit.Hide()  ' @00573aab
+        Else
+          If frmExit.Tag = "Erase Model" Then  ' @00573adc
+            PendingImport = 0  ' @00573afd
+            frmPDAEditmain.MousePointer = 11  ' @00573b26
+            Kill(((MyModelsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "lca"))  ' @00573be5
+            Kill(((MyModelsFolder + Left(WareFilename, (Len(WareFilename) - 3))) + "bmp"))  ' @00573c9c
+            frmButsounds.Butsnder.StopAllSounds()  ' @00573ce4
+            Call frmButsounds.Play(Sound_I0514)  ' @00573d48
+            frmPDAEditmain.Warelist.Path = MyModelsFolder  ' @00573da3
+            FirstWare = MyModelStart  ' @00573deb
+            RefreshShelf = 2  ' @00573df1
+            Call Module.sub_5C13A0()  ' @00573df7
+            frmPDAEditmain.MousePointer = 0  ' @00573e1c
+            Call frmExit.Hide()  ' @00573e3e
+          Else
+            If frmExit.Tag = "Quit" Then  ' @00573e76
+              Call frmExit.Centreexitform()  ' @00573e7f
+              frmButsounds.Butsnder.StopAllSounds()  ' @00573ebf
+              Call frmButsounds.Play(Sound_I0008)  ' @00573f18
+              frmViz.Visible = False  ' @00573f61
+              frmViz.Viz.SetMarker(1, 100)  ' @00574016
+L_00574075:
+              frmButsounds.Butsnder.IsPlaying(Sound_I0008)  ' @005740a4
+              If frmButsounds.Butsnder.IsPlaying(Sound_I0008) <> 0 Then  ' @005740da
+                GoTo L_00574075
+              End If
+              frmButsounds.Butsnder.StopAllSounds()  ' @00574105
+              frmSound.Audio.StopAllSounds()  ' @0057414c
+              frmExit.listexitpics.ListImages()  ' @005741b1
+              Read frmExit.listexitpics.ListImages(2).Picture  ' @00574214
+              frmExit.Image1(0).Picture = frmExit.listexitpics.ListImages(2).Picture  ' @00574251
+              Call frmExit.Refresh()  ' @005742ae
+              Read Forms.Count  ' @0057434f
+              For t24 = (Forms.Count - 1) To 0 Step -1  ' @0057437d
+L_0057439d:
+              If InRange(t24) <> 0 Then  ' @0057439f
+                Forms(t24).MousePointer = 11  ' @00574480
+                Next t24  ' @005744a6
+                GoTo L_0057439d
+              End If
+              Call Module.sub_5AED50(t54)  ' @005744b7
+            End If
+          End If
+        End If
+      End If
+    End If
+  End If
+End Sub
+
+Sub abort()  ' @00574580
+  Read frmExit.Width  ' @005745cd
+  Read Screen.Width  ' @0057464e
+  frmExit.Left = CInt(((Screen.Width - frmExit.Width) / 2))  ' @005746af
+  Read frmExit.Height  ' @005746df
+  Read Screen.Height  ' @0057475a
+  frmExit.Top = CInt(((Screen.Height - frmExit.Height) / 2))  ' @005747b1
+  LoadResString(105)  ' @0057482a
+  frmExit.lblReason.Caption = LoadResString(105)  ' @00574847
+  frmExit.Image1(1).Visible = False  ' @005748dc
+  frmExit.Tag = "Abort"  ' @0057492a
+  frmExit.Enabled = True  ' @00574962
+  Call frmExit.Show()  ' @005749d6
+End Sub
+
+Sub Centreexitform()  ' @00574a40
+  Read frmViz.Left  ' @00574aed
+  frmViz.Viz.Width()  ' @00574b2a
+  Call frmExit.ScaleX(frmViz.Viz.Width(), 3, 1)  ' @00574b9e
+  Read frmExit.Width  ' @00574bce
+  Read frmViz.Top  ' @00574c0f
+  frmViz.Viz.Height()  ' @00574c49
+  Call frmExit.ScaleY(frmViz.Viz.Height(), 3, 1)  ' @00574cc6
+  Read frmExit.Height  ' @00574cec
+  Call frmExit.ScaleX(250, 3, 1)  ' @00574d5d
+  Call frmExit.ScaleY(200, 3, 1)  ' @00574dd4
+  Call frmExit.Move(((frmViz.Left + DesktopLeft) + CInt(((frmExit.ScaleX(frmViz.Viz.Width(), 3, 1) / 2) - (frmExit.Width / 2)))), ((frmViz.Top + DesktopTop) + CInt(((frmExit.ScaleY(frmViz.Viz.Height(), 3, 1) / 2) - (frmExit.Height / 2)))), frmExit.ScaleX(250, 3, 1), frmExit.ScaleY(200, 3, 1))  ' @00574fb7
+End Sub

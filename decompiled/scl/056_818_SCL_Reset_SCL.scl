@@ -1,0 +1,51 @@
+// SCL Reset SCL
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  SCL = 6
+   1  OBJECT = 0
+   2  oStart = 0
+   3  oCurrent = 0
+
+       // /*
+       // *  ROUTINE TO RESET SCL ON A DUPLICATED BRICK STRUCTURE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 25.08.98
+       // *
+       // *  VARIABLES TO SET    :   OBJECT ...... Object number of duplicate
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00032  if first()
+00036      kill(me)
+00037  else
+00046      oStart = OBJECT
+00054      oCurrent = oStart
+00055      do
+00066      while (child(oCurrent) <> #0_RootObject)
+00079          oCurrent = child(oCurrent)
+00080      end while
+00083      do
+00092      while (oCurrent <> oStart)
+               // /*----------------------------------------------------------*
+               // *  Check Object for SCL Attribute & Reset SCL as Required  *
+               // *----------------------------------------------------------*/
+00103          if attr?(oCurrent, SCL)
+00110              resetf(oCurrent)
+00111          end block
+00122          if (sibling(oCurrent) <> #0_RootObject)
+                   // /*----------------------------*
+                   // *  Find Next Sibling/Parent  *
+                   // *----------------------------*/
+00135              oCurrent = sibling(oCurrent)
+00136              do
+00147              while (child(oCurrent) <> #0_RootObject)
+00160                  oCurrent = child(oCurrent)
+00161              end while
+00164          else
+00177              oCurrent = parent(oCurrent)
+00178          end block
+00179      end while
+00182  end block
+00183  end

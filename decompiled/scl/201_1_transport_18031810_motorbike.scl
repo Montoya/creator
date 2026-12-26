@@ -1,0 +1,30 @@
+// Motorbike
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  nActive = 0
+
+       // /*
+       // *  ROUTINE TO EDIT MINIFIGURE PROPERTIES
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 20.04.98
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00024  if (nActive == 0)
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+00044      #998["CHANGE"] = 1
+00062      #1007["CHANGE"] = 1
+00067      nActive = 1
+00068  end block
+00072  if prpchng?(me)
+           // /*-----------------------*
+           // *  Update Path Display  *
+           // *-----------------------*/
+00092      #998["CHANGE"] = 1
+00110      #1007["CHANGE"] = 1
+00111  end block
+00112  end

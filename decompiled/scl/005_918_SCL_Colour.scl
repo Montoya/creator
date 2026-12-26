@@ -1,0 +1,108 @@
+// SCL Colour
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  col = 0
+   1  colmode = 0
+   2  colobj = 0
+   3  coldelta = 1
+   4  i = 0
+   5  InUndo = 0
+   6  NEWBRICK = 0
+   7  nTime = 0
+   8  nOldCol = 0
+
+       // /*
+       // *  ROUTINE TO COLOUR SELECTED BRICK(S)
+       // *
+       // *  AUTHOR  : Jon Grove/Chris Andrew
+       // *  VERSION : 0.1
+       // *  CREATED : 03.98
+       // *
+       // *  UPDATED : 18.06.87 (PAG) To prevent sound occuring when a brick cannot re-colour on import
+       // *            10.08.98 (PAG) to set world changed marker (13)
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00063  if first()
+           // /*---------------------------*
+           // *  Set Initial Colour Mode  *
+           // *---------------------------*/
+00073      col = colmode = 0
+00079      coldelta = 1
+00081      kill(me)
+00082  else
+00092      if (vrtime() > nTime)
+00109          InUndo = LegoUndo(#1038_SCL_Undo.var[6])
+00115          if (colmode == 0)
+00125              nOldCol = col
+00141              i = ColBrick(#889_SCL_Select.var[0], -1)
+00148              if (i >= 0)
+00156                  if !InUndo
+00169                      LegoUndo(#1038_SCL_Undo.var[3])
+00170                  end block
+00178                  col = i
+00179                  do
+00197                      col = (((col + 21) + coldelta) % 21)
+00215                  until (ColBrick(#889_SCL_Select.var[0], col) == col)
+00226                  if (col <> i)
+00234                      if !InUndo
+00247                          LegoUndo(#1038_SCL_Undo.var[4])
+00248                      end block
+00259                      sound(13, 65, 127, 8)
+00270                      sound(13, 64, 127, 9)
+00276                      marker(13) = 1
+00277                  else
+00285                      if !InUndo
+00298                          LegoUndo(#1038_SCL_Undo.var[5])
+00299                      end block
+00300                  end block
+00306                  coldelta = 1
+00307              end block
+00315              col = nOldCol
+00316          end block
+00322          if (colmode == 1)
+00340              i = ColBrick(#889_SCL_Select.var[0], -2)
+00351              if (i & (1 << col))
+                       // /*--------------------*
+                       // *  Colour Selection  *
+                       // *--------------------*/
+00359                  if !InUndo
+00372                      LegoUndo(#1038_SCL_Undo.var[3])
+00373                  end block
+00387                  ColBrick(#889_SCL_Select.var[0], col)
+00393                  if !InUndo
+00406                      LegoUndo(#1038_SCL_Undo.var[4])
+00407                  end block
+00418                  sound(13, 64, 127, 8)
+00429                  sound(13, 65, 127, 9)
+00435                  marker(13) = 1
+00436              else
+                       // /*--------------------------*
+                       // *  Can't Colour Selection  *
+                       // *--------------------------*/
+00461                  if ((col <> ColBrick(#889_SCL_Select.var[0], -1)) && (NEWBRICK == 0))
+00473                      sound(40, 64, 127, 0)
+00483                      sound(40, 65, 127, 0)
+00484                  end block
+00485              end block
+00486          end block
+00492          if (colmode == 2)
+                   // /*-------------------------------------------------------*
+                   // *  Copy Currently Selected Colour from Activated Brick  *
+                   // *-------------------------------------------------------*/
+00505              i = ColBrick(colobj, -1)
+00512              if (i >= 0)
+00522                  col = i
+                   // /*---------------------------------------*
+                   // *  Increment Currently Selected Colour  *
+                   // *---------------------------------------*/
+00523              end block
+00524          end block
+00531          if (colmode == 3)
+00545              col = ((col + 1) % 21)
+00546          end block
+00552          NEWBRICK = 0
+00563          nTime = (vrtime() + counter(1))
+00564      end block
+00565  end block
+00566  end

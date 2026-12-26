@@ -1,0 +1,121 @@
+// start object 2031
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  v0 = 0
+   1  v1 = 0
+   2  v2 = 0.0
+   3  v3 = 35.0
+   4  v4 = 5.0
+   5  v5 = 0.0
+   6  v6 = 0
+   7  v7 = 0
+   8  v8 = 0
+   9  v9 = 0
+  10  v10 = 500
+  11  v11 = 0
+  12  v12 = 0
+  13  v13 = 0
+  14  v14 = 0
+  15  v15 = 0
+
+00134  if (marker(1) == 1)
+00143      if (v6 <> 1)
+00163          v2 = ((yrot(child(me)) + 360) % 360)
+00181          v7 = (int((v2 + 0.5)) / 90)
+00189          v14 = #1897
+00197          v15 = #2028
+00202          if actchild(me, 0)
+00205          end block
+00210          v0 = 0
+00211      end block
+00244      if (actchild(me, 0) && (v14["Klaxxon On/Off"] == 0))
+00250          v0++
+00251      end block
+00257      if (v0 == 1)
+00264          v1 = 0
+00270          v5 = 0
+00277          v11 = vrtime()
+00278          do
+00325          while (!(((v7 % 2) && (fabs(zrot(me)) >= v3)) || (((v7 + 1) % 2) && (fabs(xrot(me)) >= v3))) && (marker(1) == 1))
+00339              v12 = (vrtime() - v11)
+00346              v11 = vrtime()
+00364              v2 = (v12 * (v3 / v10))
+00379              v8 = (1 + (v2 / v4))
+00385              v9 = 0
+00386              do
+00402              while ((v9 < v8) && (marker(1) == 1))
+00416                  if (v9 == (v8 - 1))
+00447                      xrot(me) += ((((v7 + 1) % 2) * (v7 - 1)) * (v2 % v4))
+00474                      zrot(me) += (((v7 % 2) * (2 - v7)) * (v2 % v4))
+00475                  else
+00502                      xrot(me) += ((((v7 + 1) % 2) * (v7 - 1)) * v4)
+00525                      zrot(me) += (((v7 % 2) * (2 - v7)) * v4)
+00526                  end block
+00550                  if ((fabs(xrot(me)) >= v3) || (fabs(zrot(me)) >= v3))
+00577                      xrot(me) = ((((v7 + 1) % 2) * (v7 - 1)) * v3)
+00600                      zrot(me) = (((v7 % 2) * (2 - v7)) * v3)
+00627                      v14["Klaxxon On/Off"] = 1
+00632                      v1 = 1
+00633                      exit
+00636                  end block
+00658                  if ((v13 = Intersct(me) > 0) && (v13 <> settype(v15, 0)))
+00678                      xrot(me) = (((v7 + 1) % 2) * v5)
+00694                      zrot(me) = ((v7 % 2) * v5)
+00695                      exit
+00698                  end block
+00728                  v5 = ((((v7 + 1) % 2) * xrot(me)) + ((v7 % 2) * zrot(me)))
+00733                  v9++
+00734              end while
+00746              if (v9 < v8)
+00749                  exit
+00752              end block
+00753              waitf()
+00754          end while
+00761          v0 = 2
+00762      end block
+00769      if (v0 == 3)
+00801          v5 = ((((v7 + 1) % 2) * xrot(me)) + ((v7 % 2) * zrot(me)))
+00808          v11 = vrtime()
+00809          do
+00821          while ((xrot(me) + zrot(me)) <> 0)
+00835              v12 = (vrtime() - v11)
+00842              v11 = vrtime()
+00860              v2 = (v12 * (v3 / v10))
+00875              v8 = (1 + (v2 / v4))
+00881              v9 = 0
+00882              do
+00898              while ((v9 < v8) && (marker(1) == 1))
+00912                  if (v9 == (v8 - 1))
+00943                      xrot(me) -= ((((v7 + 1) % 2) * (v7 - 1)) * (v2 % v4))
+00970                      zrot(me) -= (((v7 % 2) * (2 - v7)) * (v2 % v4))
+00971                  else
+00998                      xrot(me) -= ((((v7 + 1) % 2) * (v7 - 1)) * v4)
+01021                      zrot(me) -= (((v7 % 2) * (2 - v7)) * v4)
+01022                  end block
+01066                  if ((((((v7 + 1) % 2) * (v7 - 1)) * xrot(me)) < 0) || ((((v7 % 2) * (2 - v7)) * zrot(me)) < 0))
+01074                      xrot(me) = 0
+01080                      zrot(me) = 0
+01081                      exit
+01084                  end block
+01106                  if ((v13 = Intersct(me) > 0) && (v13 <> settype(v15, 0)))
+01126                      xrot(me) = (((v7 + 1) % 2) * v5)
+01142                      zrot(me) = ((v7 % 2) * v5)
+01143                      exit
+01146                  end block
+01176                  v5 = ((((v7 + 1) % 2) * xrot(me)) + ((v7 % 2) * zrot(me)))
+01181                  v9++
+01182              end while
+01194              if (v9 < v8)
+01197                  exit
+01200              end block
+01201              waitf()
+01202          end while
+01224          if (((xrot(me) == 0) && (zrot(me) == 0)) && (v1 == 1))
+01253              v14["Klaxxon On/Off"] = 1
+01254          end block
+01259          v0 = 0
+01260      end block
+01265      if actchild(me, 0)
+01268      end block
+01269  end block
+01277  v6 = marker(1)
+01278  end

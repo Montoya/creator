@@ -1,0 +1,199 @@
+' Creator.exe  /  frmTutlauncher
+' Recovered VB5 pseudocode for normal execution. See ../assembly/<form>.<method>.asm.
+' @ addresses refer to the native image. The JSON graph includes error and initialization paths.
+' Names for storage and temporary values are inferred. g_ global, field_ member, t local,
+' v_ value shared by paths, IID_ interface. The offsets and instruction addresses use hexadecimal.
+' Read operations and calls reused in expressions describe one result. An empty arm has no recovered effects.
+' ? unresolved, … omitted arguments, {width} display width, {n} computed index or string.
+' This is a partial reconstruction of the native instructions, not compilable Visual Basic.
+
+Sub Form_Load()  ' @0059a270
+  frmTutlauncher.ScaleMode = 3  ' @0059a2f3
+  Call frmTutlauncher.PicAlertbox.Move(557, 163, 250, 200)  ' @0059a3ba
+  Read frmWiz.modeswitch.Tag  ' @0059a456
+  LoadPicture(((((InstallPath & "\wav\iface\bg") & frmWiz.modeswitch.Tag) & DisplayWidth) & ".bmp"))  ' @0059a4f9
+  frmTutlauncher.imgBackdrop.Picture = LoadPicture(((((InstallPath & "\wav\iface\bg") & frmWiz.modeswitch.Tag) & DisplayWidth) & ".bmp"))  ' @0059a534
+  frmTutlauncher.imgBackdrop.Top = DesktopTop  ' @0059a5b7
+  frmTutlauncher.imgBackdrop.Left = DesktopLeft  ' @0059a5fa
+  frmTutlauncher.imgBackdrop.Visible = True  ' @0059a63e
+  If DisplayWidth = 1024 Then  ' @0059a668
+    TutorialLeft = ((DesktopLeft + 362) + 66)  ' @0059a6ca
+    v_0059a742_edx = ((DesktopTop + 40) + 50)  ' @0059a6f1
+  Else
+    TutorialLeft = (DesktopLeft + 278)  ' @0059a72e
+    v_0059a742_edx = (DesktopTop + 31)  ' @0059a73f
+  End If
+  TutorialTop = v_0059a742_edx  ' @0059a756
+  Read Screen.TwipsPerPixelX  ' @0059a79f
+  If Screen.TwipsPerPixelX <> 15 Then  ' @0059a7da
+    Read Screen.TwipsPerPixelX  ' @0059a827
+    Read frmTutlauncher.lblReason.Font  ' @0059a85c
+    Read frmTutlauncher.lblReason.Font  ' @0059a8fb
+    frmTutlauncher.lblReason.Font.Size = CInt(((frmTutlauncher.lblReason.Font.Size * Screen.TwipsPerPixelX) / 15))  ' @0059a93b
+  End If
+  LoadResPicture("ALERTBOX")  ' @0059a9e7
+  frmTutlauncher.PicAlertbox.Picture = LoadResPicture("ALERTBOX")  ' @0059aa30
+  If DisplayWidth = 1024 Then  ' @0059aa69
+    Call frmTutlauncher.PicAlertbox.Move(557, 163, 250, 200)  ' @0059ab10
+  Else
+    Call frmTutlauncher.PicAlertbox.Move(402, 108, 250, 200)  ' @0059abc4
+  End If
+  frmTutlauncher.ImgRetry(0).Left = 135.0  ' @0059ac31
+  frmTutlauncher.ImgRetry(0).Top = 114.0  ' @0059ac94
+  frmTutlauncher.ImgRetry(1).Left = 57.0  ' @0059acf7
+  frmTutlauncher.ImgRetry(1).Top = 114.0  ' @0059ad5a
+  Read Screen.Width  ' @0059adc6
+  frmTutlauncher.Width = Screen.Width  ' @0059ade8
+  Read Screen.Height  ' @0059ae50
+  frmTutlauncher.Height = Screen.Height  ' @0059ae6c
+  Me.field_34 = 0  ' @0059ae8f
+End Sub
+
+Sub DisableControls()  ' @0059af30
+  frmButsEd.Enabled = False  ' @0059af96
+  frmPDAEditmain.Enabled = False  ' @0059afdc
+  frmWiz.wizardtimer.Enabled = False  ' @0059b02b
+  frmViz.Viz.Visible = True  ' @0059b08a
+  frmViz.Console.Enabled = False  ' @0059b0dc
+  frmViz.imgPitch.Enabled = False  ' @0059b140
+  frmViz.but_examine.Enabled = False  ' @0059b196
+  frmViz.HomeButton.Enabled = False  ' @0059b1ec
+  frmViz.Pic_Centre.Enabled = False  ' @0059b242
+  frmViz.Viz.Visible = True  ' @0059b2a7
+  frmViz.Enabled = True  ' @0059b2e8
+End Sub
+
+Sub ImgRetry_Click(ByRef Index As Integer)  ' @0059b340
+  If Index <> 0 Then  ' @0059b390
+    If Index = 1 Then  ' @0059b397
+      Call frmTutlauncher.Hide()  ' @0059b3a0
+      Call frmButsounds.CreateSounds()  ' @0059b3e7
+      Call Module.sub_5B6500(0)  ' @0059b40a
+      Call Module.sub_5ABC20()  ' @0059b40f
+      Unload frmTutlauncher  ' @0059b448
+    End If
+  Else
+    Screen.MousePointer = 11  ' @0059b4ae
+    Call frmTutlauncher.Findtutorials()  ' @0059b4cc
+    Screen.MousePointer = 0  ' @0059b526
+  End If
+End Sub
+
+Sub Findtutorials()  ' @0059b580
+  frmViz.Viz.SetMarker(15, 1)  ' @0059b6a4
+  frmTutlauncher.PicAlertbox.Visible = False  ' @0059b709
+  frmTutlauncher.Drive1.Visible = False  ' @0059b795
+  frmTutlauncher.Dir1.Visible = False  ' @0059b821
+  frmTutlauncher.File1.Visible = False  ' @0059b8ad
+  GetSetting("LEGOCreator", "Configuration", "Path", "Path not found")  ' @0059b957
+  frmViz.Visible = False  ' @0059b9d1
+  t90 = 0  ' @0059ba3d
+  frmTutlauncher.Dir1.Path = GetSetting("LEGOCreator", "Configuration", "Path", "Path not found")  ' @0059ba8e
+  Call frmTutlauncher.Dir1.Refresh()  ' @0059bb24
+  Read frmTutlauncher.Dir1.ListCount  ' @0059bbc9
+  For t80 = 0 To (frmTutlauncher.Dir1.ListCount - 1) Step 1  ' @0059bc6b
+L_0059c24f:
+  If InRange(t80) = 0 Then  ' @0059c256
+    frmTutlauncher.Dir1.Path = "\"  ' @0059c29a
+    Read frmTutlauncher.Drive1.ListCount  ' @0059c36c
+    For t80 = 0 To (frmTutlauncher.Drive1.ListCount - 1) Step 1  ' @0059c40e
+    v_0059c6ad_tE0 = ""  ' @0059c426
+L_0059c6ad:
+    If InRange(t80) <> 0 Then  ' @0059c6b4
+      Read frmTutlauncher.Drive1.List  ' @0059c476
+      result_0059c4d0 = Kernel32.GetDriveTypeA(Ansi(tE4))  ' @0059c4d0
+      v_0059c688_tE0 = v_0059c6ad_tE0  ' @0059c562
+      If result_0059c4d0 = 5 Then  ' @0059c562
+        Read frmTutlauncher.Drive1.List  ' @0059c5b3
+        v_0059c688_tE0 = (v_0059c6ad_tE0 + Left(tE4, 2))  ' @0059c685
+      End If
+      Next t80  ' @0059c6a1
+      v_0059c6ad_tE0 = v_0059c688_tE0  ' @0059c6a7
+      GoTo L_0059c6ad
+    End If
+    t60 = 1  ' @0059c708
+    v_0059c70e_t60 = 1  ' @0059c708
+    v_0059c70e_tE0 = v_0059c6ad_tE0  ' @0059c708
+L_0059c70e:
+    On Error Resume Next  ' @0059c717
+    Read frmTutlauncher.Dir1.Path  ' @0059c75d
+    frmTutlauncher.Dir1.Path = (Mid(v_0059c70e_tE0, v_0059c70e_t60, 2) + "\")  ' @0059c89d
+    Read frmTutlauncher.Dir1.Path  ' @0059c95a
+    v_0059d52c_t60 = v_0059c70e_t60  ' @0059ca07
+    v_0059d52c_tE0 = v_0059c70e_tE0  ' @0059ca07
+    If frmTutlauncher.Dir1.Path <> frmTutlauncher.Dir1.Path Then  ' @0059ca07
+      Call frmTutlauncher.Dir1.Refresh()  ' @0059ca46
+      Read frmTutlauncher.Dir1.ListCount  ' @0059cb18
+      For t70 = 0 To frmTutlauncher.Dir1.ListCount Step 1  ' @0059cbb0
+      v_0059d51f_t60 = v_0059c70e_t60  ' @0059cbc8
+      v_0059d51f_tE0 = v_0059c70e_tE0  ' @0059cbc8
+L_0059d51f:
+      v_0059d52c_t60 = v_0059d51f_t60  ' @0059d526
+      v_0059d52c_tE0 = v_0059d51f_tE0  ' @0059d526
+      If InRange(t70) = 0 Then  ' @0059d526
+L_0059d52c:
+        If (((v_0059d52c_t60 + 2) + 1) > Len(v_0059d52c_tE0)) Or (t40 > 12) Then  ' @0059d61e
+          frmTutlauncher.lblReason.Caption = "Please Insert CD in Drive"  ' @0059d6a5
+          frmTutlauncher.PicAlertbox.Visible = True  ' @0059d72b
+          Call frmTutlauncher.SetFocus()  ' @0059d7cf
+        Else
+          v_0059c70e_t60 = (v_0059d52c_t60 + 2)  ' @0059d624
+          v_0059c70e_tE0 = v_0059d52c_tE0  ' @0059d624
+          GoTo L_0059c70e
+        End If
+      Else
+        Read frmTutlauncher.Dir1.List  ' @0059cc18
+        Read frmTutlauncher.Dir1.Path  ' @0059cc96
+        If tE4 = (frmTutlauncher.Dir1.Path & "tutorial") Then  ' @0059cd59
+          Read frmTutlauncher.Dir1.List  ' @0059cdcd
+          frmTutlauncher.File1.Path = tE4  ' @0059ce28
+          frmTutlauncher.File1.FileName = "creator.dbd"  ' @0059ced0
+          Read frmTutlauncher.File1.ListCount  ' @0059cf61
+          If frmTutlauncher.File1.ListCount = 1 Then  ' @0059cfd1
+            Me.field_34 = -1  ' @0059cfe1
+            Call Module.sub_5B6940("Build")  ' @0059d006
+L_0059d061:
+            frmViz.Viz.GetMarker(1)  ' @0059d0a7
+            If frmViz.Viz.GetMarker(1) = 1 Then  ' @0059d107
+              GoTo L_0059d061
+            End If
+            frmTutlauncher.tmr_retry.Enabled = False  ' @0059d149
+            t40 = 0  ' @0059d1b8
+            Read frmTutlauncher.Dir1.List  ' @0059d209
+            Shell((((((tE4 & "\demo32.exe -q -c -x") & TutorialLeft) & " -y") & TutorialTop) & " creator.dbd"), 1)  ' @0059d2e4
+            tA0 = 5  ' @0059d306
+            Load frmTutorialhandler  ' @0059d3eb
+            frmTutorialhandler.tmr_tutorials.Enabled = True  ' @0059d4aa
+          Else
+L_0059d4fa:
+            Next t70  ' @0059d513
+            GoTo L_0059d51f
+          End If
+        Else
+          GoTo L_0059d4fa
+        End If
+      End If
+    Else
+      GoTo L_0059d52c
+    End If
+  Else
+    Read frmTutlauncher.Dir1.List  ' @0059bcd3
+    If tE4 = (GetSetting("LEGOCreator", "Configuration", "Path", "Path not found") + "\Tutorial") Then  ' @0059bdb3
+      Me.field_34 = -1  ' @0059bdc3
+      Call Module.sub_5B6940("Build")  ' @0059bde8
+L_0059be43:
+      frmViz.Viz.GetMarker(1)  ' @0059be89
+      If frmViz.Viz.GetMarker(1) = 1 Then  ' @0059bee9
+        GoTo L_0059be43
+      End If
+      frmViz.Enabled = False  ' @0059bf45
+      Shell((((((InstallPath & "\Tutorial\demo32.exe -q -c -x") & TutorialLeft) & " -y") & TutorialTop) & " creator.dbd"), 1)  ' @0059c027
+      tA0 = 5  ' @0059c049
+      Load frmTutorialhandler  ' @0059c11b
+      frmTutorialhandler.tmr_tutorials.Enabled = True  ' @0059c1da
+    Else
+      Next t80  ' @0059c243
+      GoTo L_0059c24f
+    End If
+  End If
+End Sub

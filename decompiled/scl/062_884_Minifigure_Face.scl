@@ -1,0 +1,46 @@
+// Minifigure Face
+// SCL pseudocode. Numbers are byte offsets. Recovered initial memory follows.
+   0  oVP_Veh = 0
+   1  oVeh = 0
+
+       // /*
+       // *  ROUTINE TO UPDATE VIEWPOINT PARAMETERS IF ATTACHED TO MINIFIGURE
+       // *
+       // *  AUTHOR  : Paul Grimster
+       // *  VERSION : 0.1
+       // *  CREATED : 21.05.98
+       // *
+       // *
+       // *  (c) Copyright Superscape Ltd.
+       // *
+       // */
+00019  if (marker(1) == 1)
+00044      if (#1024_SCL_Viewpoint["ATTACHED"] == settype(me, 0))
+               // /*------------------------------------------------------------------------------------------*
+               // *  Viewpoint Attached to this Minifigure - Update Viewpoint to Allow for Vehicle Movement  *
+               // *------------------------------------------------------------------------------------------*/
+00050          call(#1024_SCL_Viewpoint)
+00075          parent(parent(me))["DAMPING"] = 0.10000000149011612
+00076      else
+00118          if ((parent(parent(me))["TYPE"] > 1) && (#1024_SCL_Viewpoint["ATTACHED"] <> 0))
+00143              oVP_Veh = object(#1024_SCL_Viewpoint["ATTACHED"])
+00144              do
+00154              while (parent(oVP_Veh) <> #0_RootObject)
+00165                  oVP_Veh = parent(oVP_Veh)
+00166              end while
+00173              oVeh = me
+00174              do
+00184              while (parent(oVeh) <> #0_RootObject)
+00195                  oVeh = parent(oVeh)
+00196              end while
+00206              if (oVeh == oVP_Veh)
+                       // /*--------------------------------------------------------------------------------------*
+                       // *  Viewpoint Attached to Object in Same Vehicle as this Minifigure - Update Viewpoint  *
+                       // *--------------------------------------------------------------------------------------*/
+00212                  call(#1024_SCL_Viewpoint)
+00213              end block
+00214          end block
+00239          parent(parent(me))["DAMPING"] = 1.0
+00240      end block
+00241  end block
+00242  end
